@@ -35,12 +35,12 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#060A0D] text-white flex flex-col font-sans selection:bg-peach selection:text-black">
+    <div className="min-h-screen w-full bg-white text-slate-900 flex flex-col font-sans selection:bg-peach selection:text-petrol">
       {/* Clean Navbar */}
       <Navbar currentPage={currentPage} onNavigate={navigateTo} />
 
       {/* Main Pages */}
-      <main className="flex-grow">
+      <main className="flex-grow w-full bg-white">
         {(currentPage === '/' || currentPage === '/capabilities' || currentPage === '/philosophy' || currentPage === '/diagnostic') && (
           <HomePage onNavigate={navigateTo} />
         )}

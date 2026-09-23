@@ -35,104 +35,106 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
   ];
 
   return (
-    <div className="min-h-screen pt-28 pb-24 max-w-6xl mx-auto px-4 sm:px-8 bg-white text-slate-900">
-      {/* Header */}
-      <div className="max-w-2xl mb-12 space-y-3">
-        <span className="text-xs font-mono font-bold text-[#E28B6D] uppercase tracking-wider">
-          Selected Work
-        </span>
-        <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-petrol">
-          Projects & Systems We've Built
-        </h1>
-        <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-          Real production systems where high-performance software and clean compliance work together.
-        </p>
-      </div>
-
-      {/* Projects List */}
-      <div className="space-y-8">
-        {projects.map((proj) => (
-          <div
-            key={proj.id}
-            className="editorial-card p-8 rounded-2xl flex flex-col lg:flex-row justify-between gap-8"
-          >
-            <div className="space-y-4 max-w-2xl">
-              <div className="flex items-center gap-3 font-mono text-xs">
-                <span className="text-petrol font-bold">PROJECT {proj.id}</span>
-                <span className="text-slate-300">•</span>
-                <span className="text-slate-500 font-medium">{proj.category}</span>
-              </div>
-
-              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-petrol">
-                {proj.title}
-              </h2>
-
-              <p className="text-slate-600 text-sm leading-relaxed">
-                {proj.summary}
-              </p>
-
-              {/* Metrics */}
-              <div className="flex flex-wrap gap-3 pt-2">
-                {proj.metrics.map((m, mIdx) => (
-                  <div
-                    key={mIdx}
-                    className="px-3 py-1.5 rounded-md bg-[#F8FAFC] border border-slate-200 text-xs font-mono text-petrol font-bold"
-                  >
-                    {m}
-                  </div>
-                ))}
-              </div>
-
-              {/* Tags */}
-              <div className="flex flex-wrap gap-2 pt-2">
-                {proj.tags.map((t, tIdx) => (
-                  <span
-                    key={tIdx}
-                    className="text-[11px] font-mono text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded"
-                  >
-                    {t}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {/* Action */}
-            <div className="lg:self-center shrink-0">
-              <button
-                onClick={() => {
-                  sounds.playClick();
-                  onNavigate('/contact');
-                }}
-                className="px-5 py-3 rounded-lg btn-petrol text-xs font-mono font-bold flex items-center gap-2"
-              >
-                <span>Build something like this</span>
-                <ArrowRight className="w-3.5 h-3.5 text-peach" />
-              </button>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* Callout */}
-      <div className="mt-16 petrol-card p-8 sm:p-10 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-6">
-        <div>
-          <h3 className="font-display text-2xl font-bold text-white">
-            Have a project you want to discuss?
-          </h3>
-          <p className="text-slate-200 text-xs sm:text-sm mt-1 max-w-lg">
-            Send us your requirements. We'll give you an honest technical assessment and a clear quote.
+    <div className="w-full bg-white min-h-screen pt-28 pb-24 text-slate-900">
+      <div className="max-w-6xl mx-auto px-4 sm:px-8">
+        {/* Header */}
+        <div className="max-w-2xl mb-12 space-y-3">
+          <span className="text-xs font-mono font-bold text-[#E28B6D] uppercase tracking-wider">
+            Selected Work
+          </span>
+          <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-petrol">
+            Projects & Systems We've Built
+          </h1>
+          <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+            Real production systems where high-performance software and clean compliance work together.
           </p>
         </div>
 
-        <button
-          onClick={() => {
-            sounds.playClick();
-            onNavigate('/contact');
-          }}
-          className="px-6 py-3 rounded-lg btn-peach text-xs font-bold shrink-0 tracking-wide"
-        >
-          Contact Our Team →
-        </button>
+        {/* Projects List */}
+        <div className="space-y-8">
+          {projects.map((proj) => (
+            <div
+              key={proj.id}
+              className="editorial-card p-8 rounded-2xl flex flex-col lg:flex-row justify-between gap-8 bg-white border border-slate-200"
+            >
+              <div className="space-y-4 max-w-2xl">
+                <div className="flex items-center gap-3 font-mono text-xs">
+                  <span className="text-petrol font-bold">PROJECT {proj.id}</span>
+                  <span className="text-slate-300">•</span>
+                  <span className="text-slate-500 font-medium">{proj.category}</span>
+                </div>
+
+                <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-petrol">
+                  {proj.title}
+                </h2>
+
+                <p className="text-slate-600 text-sm leading-relaxed">
+                  {proj.summary}
+                </p>
+
+                {/* Metrics */}
+                <div className="flex flex-wrap gap-3 pt-2">
+                  {proj.metrics.map((m, mIdx) => (
+                    <div
+                      key={mIdx}
+                      className="px-3 py-1.5 rounded-md bg-[#F8FAFC] border border-slate-200 text-xs font-mono text-petrol font-bold"
+                    >
+                      {m}
+                    </div>
+                  ))}
+                </div>
+
+                {/* Tags */}
+                <div className="flex flex-wrap gap-2 pt-2">
+                  {proj.tags.map((t, tIdx) => (
+                    <span
+                      key={tIdx}
+                      className="text-[11px] font-mono text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {/* Action */}
+              <div className="lg:self-center shrink-0">
+                <button
+                  onClick={() => {
+                    sounds.playClick();
+                    onNavigate('/contact');
+                  }}
+                  className="px-5 py-3 rounded-lg btn-petrol text-xs font-mono font-bold flex items-center gap-2"
+                >
+                  <span>Build something like this</span>
+                  <ArrowRight className="w-3.5 h-3.5 text-peach" />
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Callout */}
+        <div className="mt-16 petrol-card p-8 sm:p-10 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-6">
+          <div>
+            <h3 className="font-display text-2xl font-bold text-white">
+              Have a project you want to discuss?
+            </h3>
+            <p className="text-slate-200 text-xs sm:text-sm mt-1 max-w-lg">
+              Send us your requirements. We'll give you an honest technical assessment and a clear quote.
+            </p>
+          </div>
+
+          <button
+            onClick={() => {
+              sounds.playClick();
+              onNavigate('/contact');
+            }}
+            className="px-6 py-3 rounded-lg btn-peach text-xs font-bold shrink-0 tracking-wide"
+          >
+            Contact Our Team →
+          </button>
+        </div>
       </div>
     </div>
   );
