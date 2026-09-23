@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { sounds } from '../utils/sound';
 
 interface ProjectsPageProps {
@@ -35,16 +35,16 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
   ];
 
   return (
-    <div className="min-h-screen pt-28 pb-24 max-w-6xl mx-auto px-4 sm:px-8">
+    <div className="min-h-screen pt-28 pb-24 max-w-6xl mx-auto px-4 sm:px-8 bg-white text-slate-900">
       {/* Header */}
       <div className="max-w-2xl mb-12 space-y-3">
-        <span className="text-xs font-mono font-bold text-peach uppercase tracking-wider">
+        <span className="text-xs font-mono font-bold text-[#E28B6D] uppercase tracking-wider">
           Selected Work
         </span>
-        <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-white">
+        <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-petrol">
           Projects & Systems We've Built
         </h1>
-        <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+        <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
           Real production systems where high-performance software and clean compliance work together.
         </p>
       </div>
@@ -58,25 +58,25 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
           >
             <div className="space-y-4 max-w-2xl">
               <div className="flex items-center gap-3 font-mono text-xs">
-                <span className="text-peach font-bold">PROJECT {proj.id}</span>
-                <span className="text-slate-500">•</span>
-                <span className="text-slate-300">{proj.category}</span>
+                <span className="text-petrol font-bold">PROJECT {proj.id}</span>
+                <span className="text-slate-300">•</span>
+                <span className="text-slate-500 font-medium">{proj.category}</span>
               </div>
 
-              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-white">
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-petrol">
                 {proj.title}
               </h2>
 
-              <p className="text-slate-300 text-sm leading-relaxed">
+              <p className="text-slate-600 text-sm leading-relaxed">
                 {proj.summary}
               </p>
 
               {/* Metrics */}
-              <div className="flex flex-wrap gap-4 pt-2">
+              <div className="flex flex-wrap gap-3 pt-2">
                 {proj.metrics.map((m, mIdx) => (
                   <div
                     key={mIdx}
-                    className="px-3 py-1.5 rounded-md bg-[#060A0D] border border-white/10 text-xs font-mono text-peach font-semibold"
+                    className="px-3 py-1.5 rounded-md bg-[#F8FAFC] border border-slate-200 text-xs font-mono text-petrol font-bold"
                   >
                     {m}
                   </div>
@@ -88,7 +88,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
                 {proj.tags.map((t, tIdx) => (
                   <span
                     key={tIdx}
-                    className="text-[11px] font-mono text-slate-400 bg-white/5 px-2.5 py-0.5 rounded"
+                    className="text-[11px] font-mono text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded"
                   >
                     {t}
                   </span>

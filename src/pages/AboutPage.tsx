@@ -1,6 +1,5 @@
 import React from 'react';
-import { ArrowRight, CheckCircle2, ShieldCheck, Code, Sparkles, Terminal } from 'lucide-react';
-import { CuteRobotInteractive } from '../components/CuteRobotInteractive';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { sounds } from '../utils/sound';
 
 interface AboutPageProps {
@@ -30,17 +29,17 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
   ];
 
   return (
-    <div className="min-h-screen pt-28 pb-24 max-w-6xl mx-auto px-4 sm:px-8">
+    <div className="min-h-screen pt-28 pb-24 max-w-6xl mx-auto px-4 sm:px-8 bg-white text-slate-900">
       
       {/* Header */}
       <div className="max-w-2xl mb-12 space-y-3">
-        <span className="text-xs font-mono font-bold text-peach uppercase tracking-wider">
+        <span className="text-xs font-mono font-bold text-[#E28B6D] uppercase tracking-wider">
           About Us
         </span>
-        <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-white">
+        <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-petrol">
           Why We Built Treo Studios
         </h1>
-        <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+        <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
           We saw a huge gap in the market: traditional web agencies don't understand business operations, and traditional corporate consultants don't understand software. We brought them together.
         </p>
       </div>
@@ -48,36 +47,36 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
       {/* The Short Story / Philosophy */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-16">
         <div className="lg:col-span-8 editorial-card p-8 rounded-2xl space-y-4">
-          <h2 className="font-display text-2xl font-bold text-white">
+          <h2 className="font-display text-2xl font-bold text-petrol">
             Built by operators who hate friction
           </h2>
-          <p className="text-slate-300 text-sm leading-relaxed">
+          <p className="text-slate-600 text-sm leading-relaxed">
             Most businesses we spoke with were tired of the runaround. They paid an agency for a Shopify store or a WordPress site, but their inventory was a mess on Excel. They had leads coming in, but nobody followed up because they didn't have a CRM. And their corporate tax filings were six months late because their accountant had no idea how online revenue worked.
           </p>
-          <p className="text-slate-300 text-sm leading-relaxed">
+          <p className="text-slate-600 text-sm leading-relaxed">
             Treo Studios fixes that completely. When you work with us, your customer-facing website, your internal operational systems, and your corporate compliance (SECP and FBR e-filings) talk to each other seamlessly.
           </p>
 
-          <div className="pt-2 flex flex-wrap gap-4 text-xs font-mono text-peach">
+          <div className="pt-2 flex flex-wrap gap-4 text-xs font-mono text-petrol font-semibold">
             <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-peach" /> No junior outsourcing
+              <CheckCircle2 className="w-4 h-4 text-petrol" /> No junior outsourcing
             </span>
             <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-peach" /> 100% Code ownership
+              <CheckCircle2 className="w-4 h-4 text-petrol" /> 100% Code ownership
             </span>
             <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-peach" /> Direct founder communication
+              <CheckCircle2 className="w-4 h-4 text-petrol" /> Direct founder communication
             </span>
           </div>
         </div>
 
         {/* Treo Bot Companion Feature */}
         <div className="lg:col-span-4 petrol-card p-6 rounded-2xl text-center flex flex-col items-center">
-          <div className="w-32 h-32 rounded-xl overflow-hidden bg-[#0A1015] border border-peach/30 mb-4">
+          <div className="w-28 h-28 rounded-xl overflow-hidden bg-white/10 border border-peach/40 mb-3 p-1">
             <img
               src="/assets/robot/eilik-cute-blue-bot-avatar.png"
               alt="Treo Bot Mascot"
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover rounded-lg"
             />
           </div>
           <h3 className="font-display font-bold text-lg text-white">Treo-Bot</h3>
@@ -89,11 +88,11 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
 
       {/* The Core Team Structure */}
       <div className="space-y-6">
-        <div className="border-b border-white/10 pb-4">
-          <span className="text-xs font-mono font-bold text-peach uppercase tracking-wider">
+        <div className="border-b border-slate-200 pb-4">
+          <span className="text-xs font-mono font-bold text-[#E28B6D] uppercase tracking-wider">
             Leadership & Craft
           </span>
-          <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-white mt-1">
+          <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-petrol mt-1">
             Who Actually Works on Your Project
           </h2>
         </div>
@@ -105,16 +104,16 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
               className="editorial-card p-6 rounded-xl flex flex-col justify-between space-y-4"
             >
               <div className="space-y-3">
-                <span className="text-[11px] font-mono text-peach font-bold uppercase">
+                <span className="text-[11px] font-mono text-petrol font-bold uppercase bg-petrol/10 px-2 py-0.5 rounded">
                   {member.role}
                 </span>
-                <h3 className="font-display font-bold text-lg text-white">
+                <h3 className="font-display font-bold text-lg text-petrol">
                   {member.title}
                 </h3>
-                <div className="text-xs font-mono text-slate-400">
+                <div className="text-xs font-mono text-slate-500">
                   Focus: {member.focus}
                 </div>
-                <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
+                <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
                   {member.bio}
                 </p>
               </div>
@@ -125,10 +124,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
 
       {/* Call to Action */}
       <div className="mt-16 text-center space-y-4">
-        <h3 className="font-display text-2xl sm:text-3xl font-bold text-white">
+        <h3 className="font-display text-2xl sm:text-3xl font-bold text-petrol">
           Want to see how we can help your business?
         </h3>
-        <p className="text-slate-300 text-sm max-w-md mx-auto">
+        <p className="text-slate-600 text-sm max-w-md mx-auto">
           Let’s jump on a quick 15-minute call. No pitch decks, just honest advice.
         </p>
         <div className="pt-2">

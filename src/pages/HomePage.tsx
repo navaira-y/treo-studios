@@ -1,20 +1,14 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { 
+  ArrowRight, 
   ArrowUpRight, 
   CheckCircle2, 
   XCircle, 
-  ArrowRight, 
-  Globe, 
-  Smartphone, 
-  Database, 
-  FileCheck, 
-  Search,
   MessageCircle,
-  Clock,
   ShieldCheck,
   Zap
 } from 'lucide-react';
-import { CuteRobotInteractive } from '../components/CuteRobotInteractive';
+import { StandingRobotWithEyes } from '../components/StandingRobotWithEyes';
 import { sounds } from '../utils/sound';
 
 interface HomePageProps {
@@ -22,28 +16,22 @@ interface HomePageProps {
 }
 
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
-  const [activeTab, setActiveTab] = useState<'all' | 'code' | 'compliance'>('all');
-
   const problems = [
     {
       title: "Your Website Doesn't Bring in Sales",
-      desc: "You paid for a website or Shopify store, but it takes 4 seconds to load, drops checkouts, and is completely invisible on Google and new AI search engines (ChatGPT, Perplexity).",
-      icon: XCircle,
+      desc: "You paid for a website or Shopify store, but it takes 4 seconds to load, drops mobile checkouts, and is completely invisible on Google and new AI search engines (ChatGPT, Perplexity).",
     },
     {
       title: "Running Operations on Spreadsheets",
-      desc: "Orders live in Excel, leads get lost in WhatsApp chats, and you are paying for 5 different software tools that don't talk to each other.",
-      icon: XCircle,
+      desc: "Orders live in Excel, leads get lost in WhatsApp chats, and you are paying for 5 different software subscriptions that don't talk to each other.",
     },
     {
       title: "SECP & FBR Compliance Anxiety",
       desc: "Late annual returns (Form 29), unreconciled sales tax, or sudden audit notices because legal filing was treated as an afterthought.",
-      icon: XCircle,
     },
     {
       title: "Managing 4 Different Freelancers",
-      desc: "You are wasting hours coordinating between a web developer, a designer, an SEO guy, and an accountant—who all blame each other when something breaks.",
-      icon: XCircle,
+      desc: "You are wasting hours coordinating between a web developer, a designer, an SEO person, and an accountant—who all blame each other when something breaks.",
     },
   ];
 
@@ -51,7 +39,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
     {
       num: "01",
       title: "One Partner Under One Roof",
-      desc: "No finger-pointing. We design the interface, write the code, set up the CRM, and handle your SECP and FBR tax e-filing.",
+      desc: "No finger-pointing. We design the interface, write the code, set up your CRM, and handle your SECP and FBR tax e-filing.",
     },
     {
       num: "02",
@@ -118,25 +106,25 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   ];
 
   return (
-    <div className="min-h-screen pt-24 pb-20">
+    <div className="min-h-screen pt-24 pb-20 bg-white text-slate-900">
       
-      {/* 1. HERO SECTION */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-8 pt-10 sm:pt-16 pb-20">
+      {/* 1. HERO SECTION: Light background, Standing Robot with mouse-tracking eyes */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-8 pt-8 sm:pt-14 pb-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           
-          {/* Left Text */}
+          {/* Left Hero Copy */}
           <div className="lg:col-span-7 space-y-6 text-left">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-petrol text-peach font-mono text-xs font-semibold">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#014E62]/10 text-petrol font-mono text-xs font-bold border border-petrol/20">
               <span className="w-2 h-2 rounded-full bg-peach" />
               <span>DIGITAL SYSTEMS + CORPORATE E-FILING</span>
             </div>
 
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.08] tracking-tight">
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-black text-petrol leading-[1.08] tracking-tight">
               Your digital front converts.<br />
-              <span className="text-peach">Your backend actually works.</span>
+              <span className="text-[#E28B6D]">Your backend actually works.</span>
             </h1>
 
-            <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-xl">
+            <p className="text-slate-600 text-base sm:text-lg leading-relaxed max-w-xl">
               We build custom web & mobile apps, bespoke CRMs, e-commerce stores, and handle your Pakistan SECP & FBR corporate e-filings—all under one roof.
             </p>
 
@@ -165,61 +153,34 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               </button>
             </div>
 
-            <div className="pt-4 flex flex-wrap items-center gap-5 text-xs font-mono text-slate-400">
-              <span className="flex items-center gap-1.5 text-white">
-                <CheckCircle2 className="w-4 h-4 text-peach" />
+            <div className="pt-4 flex flex-wrap items-center gap-5 text-xs font-mono text-slate-500">
+              <span className="flex items-center gap-1.5 text-slate-700 font-medium">
+                <CheckCircle2 className="w-4 h-4 text-petrol" />
                 Zero Freelancer Chaos
               </span>
-              <span className="flex items-center gap-1.5 text-white">
-                <CheckCircle2 className="w-4 h-4 text-peach" />
+              <span className="flex items-center gap-1.5 text-slate-700 font-medium">
+                <CheckCircle2 className="w-4 h-4 text-petrol" />
                 100% SECP/FBR Clean
               </span>
-              <span className="flex items-center gap-1.5 text-white">
-                <CheckCircle2 className="w-4 h-4 text-peach" />
+              <span className="flex items-center gap-1.5 text-slate-700 font-medium">
+                <CheckCircle2 className="w-4 h-4 text-petrol" />
                 GEO & AI Search Ready
               </span>
             </div>
           </div>
 
-          {/* Right Mascot Hero Card: Eilik Style Cute Blue Robot */}
-          <div className="lg:col-span-5 flex justify-center">
-            <div className="relative w-full max-w-sm rounded-2xl bg-dark-card border border-white/10 p-6 shadow-xl flex flex-col items-center text-center">
-              
-              {/* Eilik Style Desktop Robot Mascot */}
-              <div className="relative w-full aspect-square rounded-xl overflow-hidden bg-[#0A1015] border border-petrol/40 flex items-center justify-center mb-4">
-                <img
-                  src="/assets/robot/eilik-cute-blue-bot.png"
-                  alt="Treo Bot Desktop Mascot"
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute bottom-3 left-3 right-3 py-1.5 px-3 rounded-lg bg-[#060A0D]/90 border border-petrol/60 flex items-center justify-between font-mono text-[11px]">
-                  <span className="text-white font-semibold">Treo-Bot</span>
-                  <span className="text-peach font-bold">Studio Companion</span>
+          {/* Right Hero Mascot: Standing directly on the page, NO background box, custom drawn eyes tracking cursor! */}
+          <div className="lg:col-span-5 flex flex-col items-center justify-center pt-4 lg:pt-0">
+            <div className="relative flex flex-col items-center">
+              {/* The Standing Robot with Transparent Background and Real-Time Mouse-Tracking Eyes */}
+              <StandingRobotWithEyes width={290} />
+
+              <div className="mt-2 text-center">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-mono text-petrol font-bold">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                  <span>Treo-Bot // Move your cursor</span>
                 </div>
               </div>
-
-              <div className="w-full text-left space-y-1 font-mono text-xs">
-                <div className="flex justify-between text-slate-400">
-                  <span>SPECIALTY:</span>
-                  <span className="text-peach font-bold">Code + Compliance</span>
-                </div>
-                <div className="flex justify-between text-slate-400">
-                  <span>JURISDICTION:</span>
-                  <span className="text-white">Pakistan & Global</span>
-                </div>
-              </div>
-
-              {/* Direct message prompt */}
-              <button
-                onClick={() => {
-                  sounds.playClick();
-                  onNavigate('/contact');
-                }}
-                className="mt-4 w-full py-2.5 rounded-lg bg-petrol hover:bg-petrol-light text-white text-xs font-mono font-bold transition-colors flex items-center justify-center gap-1.5"
-              >
-                <span>Book an introductory call</span>
-                <ArrowRight className="w-3.5 h-3.5 text-peach" />
-              </button>
             </div>
           </div>
 
@@ -227,17 +188,17 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       </section>
 
       {/* 2. THE REAL PROBLEMS YOU'RE FACING RIGHT NOW */}
-      <section id="problems" className="py-20 border-t border-white/10 bg-[#080D11]">
+      <section id="problems" className="py-20 border-t border-slate-200/80 bg-[#F8FAFC]">
         <div className="max-w-6xl mx-auto px-4 sm:px-8">
           
-          <div className="max-w-2xl mb-12 space-y-3">
-            <span className="text-xs font-mono font-bold text-peach uppercase tracking-wider">
+          <div className="max-w-2xl mb-12 space-y-2">
+            <span className="text-xs font-mono font-bold text-[#E28B6D] uppercase tracking-wider">
               The Reality
             </span>
-            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white">
+            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-petrol">
               The problems scaling businesses face every day
             </h2>
-            <p className="text-slate-300 text-sm sm:text-base">
+            <p className="text-slate-600 text-sm sm:text-base">
               Most businesses don't fail from lack of hustle—they get bogged down by messy tools, broken websites, and unexpected tax penalties.
             </p>
           </div>
@@ -249,14 +210,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 className="editorial-card p-6 sm:p-7 rounded-xl space-y-3"
               >
                 <div className="flex items-center gap-3">
-                  <span className="w-8 h-8 rounded-lg bg-[#140D0E] border border-rose-500/30 text-rose-400 flex items-center justify-center font-mono text-xs font-bold">
+                  <span className="w-8 h-8 rounded-lg bg-rose-50 border border-rose-200 text-rose-500 flex items-center justify-center font-mono text-xs font-bold">
                     ✕
                   </span>
-                  <h3 className="font-display font-bold text-lg text-white">
+                  <h3 className="font-display font-bold text-lg text-petrol">
                     {prob.title}
                   </h3>
                 </div>
-                <p className="text-slate-300 text-sm leading-relaxed pl-11">
+                <p className="text-slate-600 text-sm leading-relaxed pl-11">
                   {prob.desc}
                 </p>
               </div>
@@ -267,17 +228,17 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       </section>
 
       {/* 3. HOW WE BENEFIT YOU (THE VALUE OUTCOME) */}
-      <section className="py-20 border-t border-white/10">
+      <section className="py-20 border-t border-slate-200/80 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-8">
           
-          <div className="max-w-2xl mb-12 space-y-3">
-            <span className="text-xs font-mono font-bold text-peach uppercase tracking-wider">
+          <div className="max-w-2xl mb-12 space-y-2">
+            <span className="text-xs font-mono font-bold text-petrol uppercase tracking-wider">
               Your Concrete Benefit
             </span>
-            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white">
+            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-petrol">
               How Treo Studios fixes this for you
             </h2>
-            <p className="text-slate-300 text-sm sm:text-base">
+            <p className="text-slate-600 text-sm sm:text-base">
               We replace fragmented agencies and freelance headaches with a single, reliable team that handles both your engineering and compliance.
             </p>
           </div>
@@ -289,13 +250,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 className="editorial-card p-6 rounded-xl flex flex-col justify-between"
               >
                 <div className="space-y-3">
-                  <div className="text-xs font-mono font-bold text-peach">
+                  <div className="text-xs font-mono font-bold text-[#E28B6D]">
                     {item.num}
                   </div>
-                  <h3 className="font-display font-bold text-base text-white">
+                  <h3 className="font-display font-bold text-base text-petrol">
                     {item.title}
                   </h3>
-                  <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
+                  <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
                     {item.desc}
                   </p>
                 </div>
@@ -307,19 +268,19 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       </section>
 
       {/* 4. WHAT WE DO (CONCISE & FACTUAL SERVICES) */}
-      <section id="services" className="py-20 border-t border-white/10 bg-[#080D11]">
+      <section id="services" className="py-20 border-t border-slate-200/80 bg-[#F8FAFC]">
         <div className="max-w-6xl mx-auto px-4 sm:px-8">
           
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
-              <span className="text-xs font-mono font-bold text-peach uppercase tracking-wider">
+              <span className="text-xs font-mono font-bold text-[#E28B6D] uppercase tracking-wider">
                 Our Services
               </span>
-              <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white mt-1">
+              <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-petrol mt-1">
                 What We Build & Deliver
               </h2>
             </div>
-            <p className="text-slate-400 text-xs sm:text-sm max-w-md font-mono">
+            <p className="text-slate-500 text-xs sm:text-sm max-w-md font-mono">
               Clear deliverables. No hourly fluff. Built to run your business smoothly.
             </p>
           </div>
@@ -331,32 +292,32 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 className="editorial-card p-7 rounded-xl flex flex-col justify-between space-y-5"
               >
                 <div>
-                  <div className="flex items-center justify-between pb-3 border-b border-white/10 font-mono text-xs">
-                    <span className="text-peach font-bold">{svc.badge}</span>
-                    <span className="text-slate-400 text-[11px]">{svc.tag}</span>
+                  <div className="flex items-center justify-between pb-3 border-b border-slate-100 font-mono text-xs">
+                    <span className="text-petrol font-bold">{svc.badge}</span>
+                    <span className="text-slate-500 text-[11px]">{svc.tag}</span>
                   </div>
 
-                  <h3 className="font-display font-bold text-xl text-white mt-3">
+                  <h3 className="font-display font-bold text-xl text-petrol mt-3">
                     {svc.title}
                   </h3>
 
-                  <ul className="mt-4 space-y-2 text-xs sm:text-sm text-slate-300">
+                  <ul className="mt-4 space-y-2 text-xs sm:text-sm text-slate-700">
                     {svc.points.map((pt, pIdx) => (
                       <li key={pIdx} className="flex items-start gap-2.5">
-                        <CheckCircle2 className="w-4 h-4 text-peach shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-petrol shrink-0 mt-0.5" />
                         <span>{pt}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="pt-4 border-t border-white/10">
+                <div className="pt-4 border-t border-slate-100">
                   <button
                     onClick={() => {
                       sounds.playClick();
                       onNavigate('/contact');
                     }}
-                    className="text-xs font-mono text-peach hover:text-white flex items-center gap-1 font-bold"
+                    className="text-xs font-mono text-petrol hover:text-[#E28B6D] flex items-center gap-1 font-bold transition-colors"
                   >
                     <span>Discuss this for your business</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -369,52 +330,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* 5. INTERACTIVE EILIK BOT SCROLL SPOTLIGHT */}
-      <section className="py-20 border-t border-white/10">
-        <div className="max-w-4xl mx-auto px-4 sm:px-8">
-          <div className="petrol-card p-8 sm:p-10 rounded-2xl flex flex-col sm:flex-row items-center gap-8">
-            
-            {/* Interactive SVG Eilik Robot */}
-            <div className="shrink-0 flex justify-center">
-              <CuteRobotInteractive size="md" />
-            </div>
-
-            {/* Content */}
-            <div className="space-y-3 text-left">
-              <span className="text-xs font-mono font-bold text-peach uppercase tracking-wider">
-                Meet Treo-Bot
-              </span>
-              <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-white">
-                Technology should be smart, clean, and friendly.
-              </h3>
-              <p className="text-slate-200 text-xs sm:text-sm leading-relaxed">
-                We don't overwhelm you with jargon or 50-page proposals. We look at your business, pinpoint what's broken in your website or backend, and get it built.
-              </p>
-              <div className="pt-2">
-                <button
-                  onClick={() => {
-                    sounds.playClick();
-                    onNavigate('/about');
-                  }}
-                  className="text-xs font-mono text-peach hover:underline flex items-center gap-1 font-bold"
-                >
-                  <span>Read more about our team and philosophy</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* 6. CALL TO ACTION */}
-      <section className="py-20 border-t border-white/10 text-center">
+      {/* 5. DIRECT CALL TO ACTION BLOCK */}
+      <section className="py-20 border-t border-slate-200/80 bg-white text-center">
         <div className="max-w-3xl mx-auto px-4 sm:px-8 space-y-6">
-          <h2 className="font-display text-3xl sm:text-4xl font-black text-white">
+          <h2 className="font-display text-3xl sm:text-4xl font-black text-petrol">
             Ready to fix your systems?
           </h2>
-          <p className="text-slate-300 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+          <p className="text-slate-600 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
             Tell us what you are building. We'll tell you honestly what tech stack you need and whether your corporate filings are compliant.
           </p>
           <div className="flex flex-wrap justify-center gap-4 pt-2">

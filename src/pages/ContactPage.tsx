@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, CheckCircle2, MessageCircle, Mail, Clock, ShieldCheck, Send } from 'lucide-react';
+import { ArrowRight, CheckCircle2, MessageCircle, ShieldCheck, Send } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { sounds } from '../utils/sound';
 
@@ -36,17 +36,17 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
   };
 
   return (
-    <div className="min-h-screen pt-28 pb-24 max-w-5xl mx-auto px-4 sm:px-8">
+    <div className="min-h-screen pt-28 pb-24 max-w-5xl mx-auto px-4 sm:px-8 bg-white text-slate-900">
       
       {/* Header */}
       <div className="max-w-2xl mb-12 space-y-3">
-        <span className="text-xs font-mono font-bold text-peach uppercase tracking-wider">
+        <span className="text-xs font-mono font-bold text-[#E28B6D] uppercase tracking-wider">
           Contact Us
         </span>
-        <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-white">
+        <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-petrol">
           Let’s Talk About Your Business
         </h1>
-        <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+        <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
           Whether you need a custom web or mobile app, an internal CRM to clean up operations, or corporate SECP & FBR tax e-filing in Pakistan—we respond within 24 hours.
         </p>
       </div>
@@ -86,23 +86,23 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
           <div className="editorial-card p-6 rounded-2xl space-y-4 font-mono text-xs">
             <div className="text-slate-400 uppercase tracking-wider">Direct Coordinates:</div>
 
-            <div className="space-y-2 text-slate-300">
-              <div className="flex justify-between py-1.5 border-b border-white/10">
-                <span className="text-slate-500">EMAIL:</span>
-                <span className="text-peach">partners@treostudios.com</span>
+            <div className="space-y-2 text-slate-600">
+              <div className="flex justify-between py-1.5 border-b border-slate-100">
+                <span className="text-slate-400">EMAIL:</span>
+                <span className="text-petrol font-semibold">partners@treostudios.com</span>
               </div>
-              <div className="flex justify-between py-1.5 border-b border-white/10">
-                <span className="text-slate-500">JURISDICTION:</span>
-                <span className="text-white">Pakistan (Lahore / Islamabad) & Global</span>
+              <div className="flex justify-between py-1.5 border-b border-slate-100">
+                <span className="text-slate-400">JURISDICTION:</span>
+                <span className="text-slate-800">Pakistan (Lahore / Islamabad) & Global</span>
               </div>
               <div className="flex justify-between py-1.5">
-                <span className="text-slate-500">REPLY SLA:</span>
-                <span className="text-white">Within 24 Hours</span>
+                <span className="text-slate-400">REPLY SLA:</span>
+                <span className="text-petrol font-semibold">Within 24 Hours</span>
               </div>
             </div>
 
-            <div className="pt-2 text-[11px] text-slate-400 flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-peach shrink-0" />
+            <div className="pt-2 text-[11px] text-slate-500 flex items-center gap-2">
+              <ShieldCheck className="w-4 h-4 text-petrol shrink-0" />
               <span>Strict mutual non-disclosure & confidential review</span>
             </div>
           </div>
@@ -111,18 +111,18 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
 
         {/* Right Column: Clean Short Form */}
         <div className="lg:col-span-7">
-          <div className="editorial-card p-8 rounded-2xl shadow-xl">
+          <div className="editorial-card p-8 rounded-2xl shadow-md">
             
             {submitted ? (
               <div className="py-12 text-center space-y-4">
-                <div className="w-12 h-12 rounded-full bg-peach/20 text-peach mx-auto flex items-center justify-center">
+                <div className="w-12 h-12 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200 mx-auto flex items-center justify-center">
                   <CheckCircle2 className="w-6 h-6 stroke-[2.5]" />
                 </div>
-                <h3 className="font-display text-2xl font-bold text-white">
+                <h3 className="font-display text-2xl font-bold text-petrol">
                   Message Received!
                 </h3>
-                <p className="text-slate-300 text-sm max-w-sm mx-auto leading-relaxed">
-                  Thanks for reaching out, <span className="text-peach font-bold">{formData.name}</span>. A senior partner will review your notes and contact you within 24 hours.
+                <p className="text-slate-600 text-sm max-w-sm mx-auto leading-relaxed">
+                  Thanks for reaching out, <span className="text-petrol font-bold">{formData.name}</span>. A senior partner will review your notes and contact you within 24 hours.
                 </p>
                 <div className="pt-4">
                   <button
@@ -138,19 +138,19 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-5">
-                <div className="border-b border-white/10 pb-3">
-                  <h3 className="font-display font-bold text-lg text-white">
+                <div className="border-b border-slate-100 pb-3">
+                  <h3 className="font-display font-bold text-lg text-petrol">
                     Tell Us About Your Project
                   </h3>
-                  <p className="text-slate-400 text-xs">
+                  <p className="text-slate-500 text-xs">
                     Short form, no spam, direct communication.
                   </p>
                 </div>
 
                 {/* Name */}
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-mono text-slate-300">
-                    Your Name <span className="text-peach">*</span>
+                  <label className="block text-xs font-mono text-slate-700 font-semibold">
+                    Your Name <span className="text-[#E28B6D]">*</span>
                   </label>
                   <input
                     type="text"
@@ -158,14 +158,14 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                     placeholder="e.g. Tariq Khan"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-lg bg-[#060A0D] border border-white/10 focus:border-peach focus:outline-none text-white text-sm"
+                    className="w-full px-4 py-2.5 rounded-lg bg-[#F8FAFC] border border-slate-200 focus:border-petrol focus:bg-white focus:outline-none text-slate-900 text-sm"
                   />
                 </div>
 
                 {/* Email or WhatsApp */}
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-mono text-slate-300">
-                    Email or WhatsApp Number <span className="text-peach">*</span>
+                  <label className="block text-xs font-mono text-slate-700 font-semibold">
+                    Email or WhatsApp Number <span className="text-[#E28B6D]">*</span>
                   </label>
                   <input
                     type="text"
@@ -173,19 +173,19 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                     placeholder="tariq@example.com or +92 300 1234567"
                     value={formData.contactInfo}
                     onChange={(e) => setFormData({ ...formData, contactInfo: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-lg bg-[#060A0D] border border-white/10 focus:border-peach focus:outline-none text-white text-sm"
+                    className="w-full px-4 py-2.5 rounded-lg bg-[#F8FAFC] border border-slate-200 focus:border-petrol focus:bg-white focus:outline-none text-slate-900 text-sm"
                   />
                 </div>
 
                 {/* What do you need? */}
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-mono text-slate-300">
+                  <label className="block text-xs font-mono text-slate-700 font-semibold">
                     What are you looking for?
                   </label>
                   <select
                     value={formData.serviceInterest}
                     onChange={(e) => setFormData({ ...formData, serviceInterest: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-lg bg-[#060A0D] border border-white/10 focus:border-peach focus:outline-none text-white text-sm"
+                    className="w-full px-4 py-2.5 rounded-lg bg-[#F8FAFC] border border-slate-200 focus:border-petrol focus:bg-white focus:outline-none text-slate-900 text-sm"
                   >
                     <option>Both Engineering (Web/App/CRM) & SECP/FBR E-Filing</option>
                     <option>Custom Web & Mobile App Development</option>
@@ -197,8 +197,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
 
                 {/* Message */}
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-mono text-slate-300">
-                    Brief note about what you are building or fixing <span className="text-peach">*</span>
+                  <label className="block text-xs font-mono text-slate-700 font-semibold">
+                    Brief note about what you are building or fixing <span className="text-[#E28B6D]">*</span>
                   </label>
                   <textarea
                     rows={4}
@@ -206,7 +206,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                     placeholder="Tell us a little bit about what you do, what challenges you are facing, and what timeline you have in mind..."
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full p-4 rounded-lg bg-[#060A0D] border border-white/10 focus:border-peach focus:outline-none text-white text-sm leading-relaxed"
+                    className="w-full p-4 rounded-lg bg-[#F8FAFC] border border-slate-200 focus:border-petrol focus:bg-white focus:outline-none text-slate-900 text-sm leading-relaxed"
                   />
                 </div>
 

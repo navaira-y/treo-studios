@@ -50,8 +50,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
       <div
         className={`max-w-6xl mx-auto rounded-xl px-5 sm:px-6 py-3.5 transition-all duration-300 border flex items-center justify-between ${
           scrolled
-            ? 'bg-[#060A0D]/95 border-petrol backdrop-blur-md shadow-lg'
-            : 'bg-[#060A0D]/80 border-white/10'
+            ? 'bg-white/95 border-slate-200 backdrop-blur-md shadow-md'
+            : 'bg-white/90 border-slate-200/80'
         }`}
       >
         {/* Brand Logo with Eilik Bot icon */}
@@ -59,27 +59,27 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
           onClick={() => handleNav('/')}
           className="flex items-center gap-3 text-left focus:outline-none group"
         >
-          <div className="w-8 h-8 rounded-lg overflow-hidden border border-peach/40 bg-petrol shrink-0">
+          <div className="w-9 h-9 rounded-xl overflow-hidden border border-peach/50 bg-[#F1F7F9] shrink-0 p-0.5">
             <img
               src="/assets/robot/eilik-cute-blue-bot-avatar.png"
               alt="Treo Bot"
-              className="w-full h-full object-cover group-hover:scale-110 transition-transform"
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform"
             />
           </div>
-          <div className="flex items-center gap-1.5 font-display font-extrabold text-base tracking-tight text-white">
+          <div className="flex items-center gap-1.5 font-display font-black text-lg tracking-tight text-petrol">
             <span>TREO</span>
-            <span className="text-peach text-xs font-mono font-normal">STUDIOS</span>
+            <span className="text-peach text-xs font-mono font-bold bg-petrol px-1.5 py-0.5 rounded">STUDIOS</span>
           </div>
         </button>
 
         {/* Desktop Links */}
-        <nav className="hidden md:flex items-center gap-7 text-xs font-mono text-slate-300">
+        <nav className="hidden md:flex items-center gap-7 text-xs font-mono text-slate-700">
           {navLinks.map((item) => (
             <button
               key={item.path}
               onClick={() => handleNav(item.path)}
-              className={`hover:text-peach transition-colors ${
-                currentPage === item.path ? 'text-peach font-bold' : ''
+              className={`hover:text-petrol font-semibold transition-colors ${
+                currentPage === item.path ? 'text-petrol underline underline-offset-4' : ''
               }`}
             >
               {item.label}
@@ -101,7 +101,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
         {/* Mobile menu toggle */}
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="md:hidden p-2 text-slate-300 hover:text-white"
+          className="md:hidden p-2 text-slate-700 hover:text-petrol"
         >
           {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
@@ -109,12 +109,12 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="md:hidden mt-2 max-w-6xl mx-auto p-4 rounded-xl bg-[#060A0D] border border-petrol space-y-3 font-mono text-xs">
+        <div className="md:hidden mt-2 max-w-6xl mx-auto p-4 rounded-xl bg-white border border-slate-200 shadow-xl space-y-3 font-mono text-xs">
           {navLinks.map((item) => (
             <button
               key={item.path}
               onClick={() => handleNav(item.path)}
-              className="w-full text-left py-2 px-3 rounded hover:bg-petrol/40 text-slate-200"
+              className="w-full text-left py-2 px-3 rounded hover:bg-slate-50 text-slate-800 font-medium"
             >
               {item.label}
             </button>

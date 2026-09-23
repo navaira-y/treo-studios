@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, ChevronRight, MessageSquare, ArrowRight } from 'lucide-react';
+import { X, ChevronRight, ArrowRight } from 'lucide-react';
 import { sounds } from '../utils/sound';
 
 interface TreoBotCompanionProps {
@@ -34,10 +34,10 @@ export const TreoBotCompanion: React.FC<TreoBotCompanionProps> = ({ onNavigate }
             sounds.playClick();
             setIsOpen(true);
           }}
-          className="mb-3 max-w-xs bg-[#0A1015] border border-petrol p-3 rounded-xl shadow-xl text-left cursor-pointer hover:border-peach transition-all"
+          className="mb-3 max-w-xs bg-white border border-slate-200 p-3 rounded-xl shadow-xl text-left cursor-pointer hover:border-petrol transition-all"
         >
           <div className="flex items-start justify-between gap-2">
-            <span className="text-peach text-xs font-mono font-bold">
+            <span className="text-petrol text-xs font-mono font-bold">
               Hi! I'm Treo-Bot
             </span>
             <button
@@ -45,15 +45,15 @@ export const TreoBotCompanion: React.FC<TreoBotCompanionProps> = ({ onNavigate }
                 e.stopPropagation();
                 setBubbleDismissed(true);
               }}
-              className="text-slate-400 hover:text-white p-0.5"
+              className="text-slate-400 hover:text-slate-700 p-0.5"
             >
               <X className="w-3.5 h-3.5" />
             </button>
           </div>
-          <p className="text-xs text-slate-200 mt-1 leading-relaxed">
+          <p className="text-xs text-slate-700 mt-1 leading-relaxed">
             Need help fixing your website, custom CRM, or Pakistan SECP & FBR filings?
           </p>
-          <div className="mt-1.5 text-[11px] text-peach font-mono flex items-center gap-1 font-semibold">
+          <div className="mt-1.5 text-[11px] text-[#E28B6D] font-mono flex items-center gap-1 font-semibold">
             <span>Quick FAQ</span>
             <ChevronRight className="w-3 h-3" />
           </div>
@@ -62,15 +62,15 @@ export const TreoBotCompanion: React.FC<TreoBotCompanionProps> = ({ onNavigate }
 
       {/* Floating Dialog */}
       {isOpen && (
-        <div className="mb-3 w-80 max-w-[calc(100vw-2rem)] bg-[#0A1015] border border-petrol rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+        <div className="mb-3 w-80 max-w-[calc(100vw-2rem)] bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-hidden flex flex-col">
           {/* Header */}
-          <div className="p-3.5 bg-petrol flex items-center justify-between">
+          <div className="p-3.5 bg-petrol flex items-center justify-between text-white">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg overflow-hidden bg-white/10 border border-peach/50 shrink-0">
+              <div className="w-8 h-8 rounded-lg overflow-hidden bg-white/10 border border-peach/50 shrink-0 p-0.5">
                 <img
                   src="/assets/robot/eilik-cute-blue-bot-avatar.png"
                   alt="Treo Bot"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover rounded"
                 />
               </div>
               <div>
@@ -91,13 +91,13 @@ export const TreoBotCompanion: React.FC<TreoBotCompanionProps> = ({ onNavigate }
           </div>
 
           {/* Body */}
-          <div className="p-4 space-y-3 max-h-72 overflow-y-auto text-xs">
+          <div className="p-4 space-y-3 max-h-72 overflow-y-auto text-xs bg-[#F8FAFC]">
             {quickFaq.map((item, idx) => (
-              <div key={idx} className="p-2.5 rounded-lg bg-[#060A0D] border border-white/5 space-y-1">
-                <div className="font-semibold text-peach flex items-start gap-1">
+              <div key={idx} className="p-2.5 rounded-lg bg-white border border-slate-200/80 space-y-1">
+                <div className="font-semibold text-petrol flex items-start gap-1">
                   <span>Q: {item.q}</span>
                 </div>
-                <p className="text-slate-300 text-[11px] leading-relaxed">
+                <p className="text-slate-600 text-[11px] leading-relaxed">
                   {item.a}
                 </p>
               </div>
@@ -105,7 +105,7 @@ export const TreoBotCompanion: React.FC<TreoBotCompanionProps> = ({ onNavigate }
           </div>
 
           {/* Quick Contact Button */}
-          <div className="p-3 bg-[#060A0D] border-t border-white/10">
+          <div className="p-3 bg-white border-t border-slate-200">
             <button
               onClick={() => {
                 sounds.playClick();
@@ -127,18 +127,18 @@ export const TreoBotCompanion: React.FC<TreoBotCompanionProps> = ({ onNavigate }
           sounds.playClick();
           setIsOpen(!isOpen);
         }}
-        className="flex items-center gap-2.5 p-1.5 pr-3.5 rounded-full bg-[#060A0D] border border-peach/40 shadow-lg hover:border-peach transition-all"
+        className="flex items-center gap-2.5 p-1.5 pr-3.5 rounded-full bg-white border border-slate-300 shadow-lg hover:border-petrol transition-all"
       >
-        <div className="w-9 h-9 rounded-full overflow-hidden bg-petrol border border-peach shrink-0">
+        <div className="w-9 h-9 rounded-full overflow-hidden bg-[#F1F7F9] border border-peach shrink-0 p-0.5">
           <img
             src="/assets/robot/eilik-cute-blue-bot-avatar.png"
             alt="Treo Bot"
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover rounded-full"
           />
         </div>
         <div className="text-left font-mono">
-          <div className="text-xs font-bold text-white">Treo-Bot</div>
-          <div className="text-[10px] text-peach">
+          <div className="text-xs font-bold text-petrol">Treo-Bot</div>
+          <div className="text-[10px] text-[#E28B6D]">
             {isOpen ? 'Close' : 'Ask a question'}
           </div>
         </div>
