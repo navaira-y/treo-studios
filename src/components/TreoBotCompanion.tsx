@@ -1,112 +1,81 @@
 import React, { useState } from 'react';
-import { Sparkles, X, ChevronRight, Shield, Terminal, Zap, Bot } from 'lucide-react';
+import { X, ChevronRight, MessageSquare, ArrowRight } from 'lucide-react';
 import { sounds } from '../utils/sound';
 
 interface TreoBotCompanionProps {
-  onOpenDiagnostic?: () => void;
-  onNavigate?: (page: string) => void;
+  onNavigate: (page: string) => void;
 }
 
-export const TreoBotCompanion: React.FC<TreoBotCompanionProps> = ({
-  onOpenDiagnostic,
-  onNavigate,
-}) => {
+export const TreoBotCompanion: React.FC<TreoBotCompanionProps> = ({ onNavigate }) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState<'insights' | 'faq' | 'status'>('insights');
   const [bubbleDismissed, setBubbleDismissed] = useState(false);
 
-  const insights = [
+  const quickFaq = [
     {
-      title: "The Silent Scaling Killer",
-      desc: "Companies don't die from lack of ideas; they suffocate in back-office chaos, disconnected spreadsheets, and SECP/FBR regulatory blind spots.",
-      tag: "Strategy",
+      q: "Why do you combine web development with Pakistan e-filing?",
+      a: "Because you can't scale an e-commerce store, SaaS, or agency if your invoices don't match FBR tax requirements or your SECP Form 29 filings are late. We make sure your code and corporate filings work together.",
     },
     {
-      title: "GEO is replacing traditional SEO",
-      desc: "Perplexity, Claude, and ChatGPT are the new front door. If your technical architecture doesn't export verified JSON-LD entities, AI engines won't recommend you.",
-      tag: "Engineering",
-    },
-    {
-      title: "Why Corporate E-Filing is Tech Infrastructure",
-      desc: "Automated FBR invoicing and statutory SECP corporate filings prevent frozen bank accounts and enable foreign investment rounds.",
-      tag: "Compliance",
-    },
-  ];
-
-  const quickAnswers = [
-    {
-      q: "How does Treo combine custom dev with corporate e-filing?",
-      a: "Like Clause & Code, we treat your business as a single living organism. Your custom web/portal code links straight into clean bookkeeping, tax invoicing, and SECP compliance so your backend never breaks.",
+      q: "Can you build on Shopify and also do custom web apps?",
+      a: "Yes. We build high-converting Shopify & WordPress stores, and we build custom Next.js web applications, Flutter mobile apps, and bespoke CRMs.",
     },
     {
       q: "What is Generative Engine Optimization (GEO)?",
-      a: "While legacy SEO aims for Google blue links, GEO structures your enterprise digital footprint so generative LLMs (ChatGPT, Gemini, Perplexity) cite and recommend your brand directly.",
-    },
-    {
-      q: "Can you build on Shopify or WordPress and also do custom apps?",
-      a: "Yes. We engineer enterprise Shopify Plus and WordPress headless setups for rapid commerce, while building custom Next.js/React and Flutter portals for bespoke internal systems.",
+      a: "It's next-generation SEO. When potential customers ask Perplexity, ChatGPT, or Claude for recommendations, our schema ensures your business gets cited directly.",
     },
   ];
 
   return (
     <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end">
-      {/* Speech Bubble teaser if not opened */}
+      {/* Speech Bubble */}
       {!isOpen && !bubbleDismissed && (
         <div
           onClick={() => {
             sounds.playClick();
             setIsOpen(true);
           }}
-          className="mb-3 max-w-xs bg-slate-900/95 border border-cyan-500/40 backdrop-blur-xl p-3.5 rounded-2xl shadow-2xl text-left cursor-pointer group hover:border-cyan-400 transition-all duration-300 animate-float"
+          className="mb-3 max-w-xs bg-[#0A1015] border border-petrol p-3 rounded-xl shadow-xl text-left cursor-pointer hover:border-peach transition-all"
         >
           <div className="flex items-start justify-between gap-2">
-            <div className="flex items-center gap-1.5 text-cyan-400 text-xs font-mono font-semibold">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>TREO-BOT INTEL</span>
-            </div>
+            <span className="text-peach text-xs font-mono font-bold">
+              Hi! I'm Treo-Bot
+            </span>
             <button
               onClick={(e) => {
                 e.stopPropagation();
                 setBubbleDismissed(true);
               }}
-              className="text-slate-400 hover:text-white p-0.5 rounded"
-              title="Dismiss"
+              className="text-slate-400 hover:text-white p-0.5"
             >
               <X className="w-3.5 h-3.5" />
             </button>
           </div>
-          <p className="text-xs text-slate-200 mt-1.5 font-normal leading-relaxed">
-            "Stop duct-taping SaaS tools. Let’s look at your systems & corporate filing roadmap."
+          <p className="text-xs text-slate-200 mt-1 leading-relaxed">
+            Need help fixing your website, custom CRM, or Pakistan SECP & FBR filings?
           </p>
-          <div className="mt-2 text-[10px] text-cyan-400/90 font-mono flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-            <span>Explore diagnostic architect</span>
+          <div className="mt-1.5 text-[11px] text-peach font-mono flex items-center gap-1 font-semibold">
+            <span>Quick FAQ</span>
             <ChevronRight className="w-3 h-3" />
           </div>
         </div>
       )}
 
-      {/* Main Companion Dialog */}
+      {/* Floating Dialog */}
       {isOpen && (
-        <div className="mb-4 w-96 max-w-[calc(100vw-2rem)] bg-slate-950/95 border border-cyan-500/30 backdrop-blur-2xl rounded-3xl shadow-[0_20px_60px_-15px_rgba(0,180,255,0.3)] overflow-hidden flex flex-col transition-all duration-300">
+        <div className="mb-3 w-80 max-w-[calc(100vw-2rem)] bg-[#0A1015] border border-petrol rounded-2xl shadow-2xl overflow-hidden flex flex-col">
           {/* Header */}
-          <div className="p-4 bg-gradient-to-r from-blue-950/60 via-slate-900 to-slate-950 border-b border-cyan-500/20 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="relative w-10 h-10 rounded-xl overflow-hidden border border-cyan-400/50 bg-slate-900 shadow-md">
+          <div className="p-3.5 bg-petrol flex items-center justify-between">
+            <div className="flex items-center gap-2.5">
+              <div className="w-8 h-8 rounded-lg overflow-hidden bg-white/10 border border-peach/50 shrink-0">
                 <img
-                  src="/assets/robot/cute-blue-robot-avatar.png"
+                  src="/assets/robot/eilik-cute-blue-bot-avatar.png"
                   alt="Treo Bot"
                   className="w-full h-full object-cover"
                 />
-                <span className="absolute bottom-0.5 right-0.5 w-2 h-2 rounded-full bg-cyan-400 ring-2 ring-slate-950" />
               </div>
               <div>
-                <div className="flex items-center gap-2">
-                  <h4 className="font-display font-bold text-sm text-white">Treo-Bot Companion</h4>
-                  <span className="px-1.5 py-0.5 text-[9px] font-mono bg-cyan-500/20 text-cyan-300 rounded border border-cyan-500/30">
-                    AI v2.4
-                  </span>
-                </div>
-                <p className="text-[11px] text-slate-400 font-mono">Systems & Compliance Strategist</p>
+                <h4 className="font-display font-bold text-sm text-white">Treo-Bot</h4>
+                <p className="text-[10px] font-mono text-peach">Desktop Companion</p>
               </div>
             </div>
 
@@ -115,159 +84,38 @@ export const TreoBotCompanion: React.FC<TreoBotCompanionProps> = ({
                 sounds.playClick();
                 setIsOpen(false);
               }}
-              className="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-slate-800/80 transition-colors"
+              className="text-white/80 hover:text-white p-1 rounded"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
 
-          {/* Nav Tabs */}
-          <div className="grid grid-cols-3 border-b border-slate-800 text-xs font-mono bg-slate-900/40">
-            <button
-              onClick={() => {
-                sounds.playClick();
-                setActiveTab('insights');
-              }}
-              className={`py-2 px-3 text-center border-b-2 transition-colors ${
-                activeTab === 'insights'
-                  ? 'border-cyan-400 text-cyan-300 font-semibold bg-cyan-500/5'
-                  : 'border-transparent text-slate-400 hover:text-slate-200'
-              }`}
-            >
-              Strategic Intel
-            </button>
-            <button
-              onClick={() => {
-                sounds.playClick();
-                setActiveTab('faq');
-              }}
-              className={`py-2 px-3 text-center border-b-2 transition-colors ${
-                activeTab === 'faq'
-                  ? 'border-cyan-400 text-cyan-300 font-semibold bg-cyan-500/5'
-                  : 'border-transparent text-slate-400 hover:text-slate-200'
-              }`}
-            >
-              Architecture FAQ
-            </button>
-            <button
-              onClick={() => {
-                sounds.playClick();
-                setActiveTab('status');
-              }}
-              className={`py-2 px-3 text-center border-b-2 transition-colors ${
-                activeTab === 'status'
-                  ? 'border-cyan-400 text-cyan-300 font-semibold bg-cyan-500/5'
-                  : 'border-transparent text-slate-400 hover:text-slate-200'
-              }`}
-            >
-              Telemetry
-            </button>
-          </div>
-
           {/* Body */}
-          <div className="p-4 max-h-80 overflow-y-auto space-y-3 text-xs">
-            {activeTab === 'insights' && (
-              <>
-                <div className="p-3 rounded-xl bg-cyan-950/20 border border-cyan-500/20 text-slate-300 leading-relaxed">
-                  <p className="font-medium text-white mb-1 flex items-center gap-1.5 text-cyan-300">
-                    <Sparkles className="w-3.5 h-3.5" />
-                    Treo Brand Positioning Protocol
-                  </p>
-                  We don’t sell fragmented hourly services or cheap cards. We architect sovereign corporate engines: code that scales your business, and compliance that protects your equity.
+          <div className="p-4 space-y-3 max-h-72 overflow-y-auto text-xs">
+            {quickFaq.map((item, idx) => (
+              <div key={idx} className="p-2.5 rounded-lg bg-[#060A0D] border border-white/5 space-y-1">
+                <div className="font-semibold text-peach flex items-start gap-1">
+                  <span>Q: {item.q}</span>
                 </div>
-
-                <div className="space-y-2 mt-2">
-                  {insights.map((item, idx) => (
-                    <div
-                      key={idx}
-                      className="p-3 rounded-xl bg-slate-900/70 border border-slate-800 hover:border-cyan-500/30 transition-colors"
-                    >
-                      <div className="flex items-center justify-between mb-1">
-                        <span className="font-semibold text-slate-100">{item.title}</span>
-                        <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-cyan-400">
-                          {item.tag}
-                        </span>
-                      </div>
-                      <p className="text-slate-400 text-[11px] leading-relaxed">{item.desc}</p>
-                    </div>
-                  ))}
-                </div>
-              </>
-            )}
-
-            {activeTab === 'faq' && (
-              <div className="space-y-2.5">
-                {quickAnswers.map((item, idx) => (
-                  <div key={idx} className="p-3 rounded-xl bg-slate-900/60 border border-slate-800/80">
-                    <div className="font-semibold text-cyan-300 mb-1 flex items-start gap-1.5">
-                      <ChevronRight className="w-3.5 h-3.5 mt-0.5 text-cyan-400 shrink-0" />
-                      <span>{item.q}</span>
-                    </div>
-                    <p className="text-slate-300 text-[11px] leading-relaxed pl-5">{item.a}</p>
-                  </div>
-                ))}
+                <p className="text-slate-300 text-[11px] leading-relaxed">
+                  {item.a}
+                </p>
               </div>
-            )}
-
-            {activeTab === 'status' && (
-              <div className="space-y-2 font-mono text-[11px]">
-                <div className="p-3 rounded-xl bg-slate-900/80 border border-slate-800 space-y-2">
-                  <div className="flex justify-between items-center text-slate-400">
-                    <span>STUDIO CORE</span>
-                    <span className="text-emerald-400 flex items-center gap-1">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
-                      ACTIVE
-                    </span>
-                  </div>
-                  <div className="flex justify-between items-center text-slate-400">
-                    <span>SECP / IRIS GATEWAY</span>
-                    <span className="text-cyan-400">VERIFIED STATUS</span>
-                  </div>
-                  <div className="flex justify-between items-center text-slate-400">
-                    <span>GEO ENGINE (LLM SEARCH)</span>
-                    <span className="text-cyan-400">CALIBRATED</span>
-                  </div>
-                  <div className="flex justify-between items-center text-slate-400">
-                    <span>CUSTOM CRM / ERP STACK</span>
-                    <span className="text-emerald-400">PRODUCTION GRADE</span>
-                  </div>
-                  <div className="flex justify-between items-center text-slate-400">
-                    <span>STUDIO ACCREDITATION</span>
-                    <span className="text-slate-200">AWWWARDS CANDIDATE</span>
-                  </div>
-                </div>
-
-                <div className="p-3 rounded-xl bg-blue-950/20 border border-blue-500/20 text-slate-300">
-                  <p className="text-[10px] text-cyan-400 font-semibold mb-1">SOVEREIGN STACK PROTOCOL</p>
-                  <p className="text-[11px] text-slate-400">
-                    Pakistan corporate registration (SECP) and FBR tax automation integrated directly with custom software architectures.
-                  </p>
-                </div>
-              </div>
-            )}
+            ))}
           </div>
 
-          {/* Quick Actions Footer */}
-          <div className="p-3 bg-slate-900/90 border-t border-slate-800 flex items-center gap-2">
+          {/* Quick Contact Button */}
+          <div className="p-3 bg-[#060A0D] border-t border-white/10">
             <button
               onClick={() => {
                 sounds.playClick();
-                if (onOpenDiagnostic) onOpenDiagnostic();
-                else if (onNavigate) onNavigate('/diagnostic');
+                setIsOpen(false);
+                onNavigate('/contact');
               }}
-              className="flex-1 py-2 px-3 rounded-xl bg-cyan-500 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-cyan-400 transition-colors"
+              className="w-full py-2 px-3 rounded-lg btn-peach text-xs font-bold flex items-center justify-center gap-1.5"
             >
-              <Zap className="w-3.5 h-3.5" />
-              <span>Launch Scope Architect</span>
-            </button>
-            <button
-              onClick={() => {
-                sounds.playClick();
-                if (onNavigate) onNavigate('/contact');
-              }}
-              className="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-mono text-xs transition-colors"
-            >
-              Dispatch
+              <span>Chat With Our Team</span>
+              <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
         </div>
@@ -279,25 +127,19 @@ export const TreoBotCompanion: React.FC<TreoBotCompanionProps> = ({
           sounds.playClick();
           setIsOpen(!isOpen);
         }}
-        className="group relative flex items-center gap-3 p-2 pr-4 rounded-full bg-slate-900/90 border border-cyan-500/40 backdrop-blur-xl shadow-[0_10px_25px_-5px_rgba(0,180,255,0.4)] hover:border-cyan-400 hover:scale-105 active:scale-95 transition-all duration-200"
+        className="flex items-center gap-2.5 p-1.5 pr-3.5 rounded-full bg-[#060A0D] border border-peach/40 shadow-lg hover:border-peach transition-all"
       >
-        <div className="relative w-11 h-11 rounded-full overflow-hidden border-2 border-cyan-400 bg-slate-950 shrink-0">
+        <div className="w-9 h-9 rounded-full overflow-hidden bg-petrol border border-peach shrink-0">
           <img
-            src="/assets/robot/cute-blue-robot-avatar.png"
+            src="/assets/robot/eilik-cute-blue-bot-avatar.png"
             alt="Treo Bot"
-            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+            className="w-full h-full object-cover"
           />
-          <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-cyan-400 ring-2 ring-slate-950 animate-pulse" />
         </div>
         <div className="text-left font-mono">
-          <div className="text-[11px] font-bold text-white flex items-center gap-1.5">
-            <span>TREO-BOT</span>
-            <span className="text-[9px] text-cyan-400 bg-cyan-500/10 px-1 py-0.2 rounded border border-cyan-500/20">
-              CORE
-            </span>
-          </div>
-          <div className="text-[10px] text-slate-400">
-            {isOpen ? 'Close Assistant' : 'Strategy & Systems'}
+          <div className="text-xs font-bold text-white">Treo-Bot</div>
+          <div className="text-[10px] text-peach">
+            {isOpen ? 'Close' : 'Ask a question'}
           </div>
         </div>
       </button>

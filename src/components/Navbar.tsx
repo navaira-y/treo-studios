@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Volume2, VolumeX, Menu, X, ArrowUpRight, ShieldCheck, Terminal, Compass } from 'lucide-react';
+import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { sounds } from '../utils/sound';
 
 interface NavbarProps {
@@ -9,177 +9,124 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
   const [scrolled, setScrolled] = useState(false);
-  const [soundEnabled, setSoundEnabled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener('scroll', onScroll);
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const handleToggleSound = () => {
-    const active = sounds.toggle();
-    setSoundEnabled(active);
-  };
-
-  const navItems = [
-    { label: 'Capabilities', path: '/capabilities', badge: '01' },
-    { label: 'The Thesis', path: '/philosophy', badge: '02' },
-    { label: 'Blueprints', path: '/blueprints', badge: '03' },
-    { label: 'Scope Diagnostic', path: '/diagnostic', badge: 'New' },
+  const navLinks = [
+    { label: 'What We Do', path: '/#services' },
+    { label: 'Projects', path: '/projects' },
+    { label: 'About Us', path: '/about' },
+    { label: 'Contact', path: '/contact' },
   ];
 
-  const handleNavClick = (path: string) => {
+  const handleNav = (path: string) => {
     sounds.playClick();
+    setMobileOpen(false);
+
+    if (path.startsWith('/#')) {
+      if (currentPage !== '/') {
+        onNavigate('/');
+        setTimeout(() => {
+          const el = document.getElementById(path.replace('/#', ''));
+          el?.scrollIntoView({ behavior: 'smooth' });
+        }, 100);
+      } else {
+        const el = document.getElementById(path.replace('/#', ''));
+        el?.scrollIntoView({ behavior: 'smooth' });
+      }
+      return;
+    }
+
     onNavigate(path);
-    setMobileMenuOpen(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-40 px-4 sm:px-6 lg:px-8 pt-4 transition-all duration-300">
+    <header className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-8 pt-4">
       <div
-        className={`max-w-7xl mx-auto rounded-2xl transition-all duration-300 border ${
+        className={`max-w-6xl mx-auto rounded-xl px-5 sm:px-6 py-3.5 transition-all duration-300 border flex items-center justify-between ${
           scrolled
-            ? 'bg-slate-950/80 backdrop-blur-xl border-cyan-500/20 shadow-[0_10px_30px_-10px_rgba(0,180,255,0.15)] py-3 px-5'
-            : 'bg-slate-950/40 backdrop-blur-md border-slate-800/60 py-4 px-6'
+            ? 'bg-[#060A0D]/95 border-petrol backdrop-blur-md shadow-lg'
+            : 'bg-[#060A0D]/80 border-white/10'
         }`}
       >
-        <div className="flex items-center justify-between">
-          {/* Logo Brand with Cute Blue Robot Identity */}
-          <button
-            onClick={() => handleNavClick('/')}
-            className="flex items-center gap-3 group text-left focus:outline-none"
-          >
-            <div className="relative w-9 h-9 rounded-xl overflow-hidden border border-cyan-500/40 bg-slate-900 group-hover:border-cyan-400 group-hover:scale-105 transition-all duration-200">
-              <img
-                src="/assets/robot/cute-blue-robot-avatar.png"
-                alt="Treo Studios Robot Identity"
-                className="w-full h-full object-cover"
-              />
-              <span className="absolute top-0 right-0 w-2 h-2 rounded-full bg-cyan-400 ring-2 ring-slate-950 animate-pulse" />
-            </div>
+        {/* Brand Logo with Eilik Bot icon */}
+        <button
+          onClick={() => handleNav('/')}
+          className="flex items-center gap-3 text-left focus:outline-none group"
+        >
+          <div className="w-8 h-8 rounded-lg overflow-hidden border border-peach/40 bg-petrol shrink-0">
+            <img
+              src="/assets/robot/eilik-cute-blue-bot-avatar.png"
+              alt="Treo Bot"
+              className="w-full h-full object-cover group-hover:scale-110 transition-transform"
+            />
+          </div>
+          <div className="flex items-center gap-1.5 font-display font-extrabold text-base tracking-tight text-white">
+            <span>TREO</span>
+            <span className="text-peach text-xs font-mono font-normal">STUDIOS</span>
+          </div>
+        </button>
 
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="font-display font-extrabold text-base sm:text-lg tracking-tight text-white group-hover:text-cyan-400 transition-colors">
-                  TREO
-                </span>
-                <span className="text-[10px] font-mono tracking-widest text-cyan-400/80 px-1.5 py-0.5 rounded bg-cyan-950/40 border border-cyan-500/30">
-                  STUDIOS
-                </span>
-              </div>
-              <p className="hidden sm:block text-[10px] font-mono text-slate-400 tracking-wider">
-                SYSTEMS & COMPLIANCE
-              </p>
-            </div>
-          </button>
-
-          {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center gap-1 lg:gap-2">
-            {navItems.map((item) => {
-              const isActive = currentPage === item.path;
-              return (
-                <button
-                  key={item.path}
-                  onClick={() => handleNavClick(item.path)}
-                  onMouseEnter={() => sounds.playHover()}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-mono transition-all duration-200 relative group ${
-                    isActive
-                      ? 'text-cyan-300 bg-cyan-950/30 border border-cyan-500/30 shadow-[0_0_15px_rgba(0,210,255,0.1)]'
-                      : 'text-slate-300 hover:text-white hover:bg-slate-900/60'
-                  }`}
-                >
-                  <span className="text-[10px] text-slate-500 group-hover:text-cyan-400 mr-1.5 font-mono">
-                    {item.badge}
-                  </span>
-                  <span>{item.label}</span>
-                </button>
-              );
-            })}
-          </nav>
-
-          {/* Right Action Cluster */}
-          <div className="flex items-center gap-2 sm:gap-3">
-            {/* Audio Feedback Toggle */}
+        {/* Desktop Links */}
+        <nav className="hidden md:flex items-center gap-7 text-xs font-mono text-slate-300">
+          {navLinks.map((item) => (
             <button
-              onClick={handleToggleSound}
-              title={soundEnabled ? 'Mute audio feedback' : 'Enable tactile audio feedback'}
-              className={`p-2 rounded-xl border text-xs font-mono transition-colors flex items-center gap-1.5 ${
-                soundEnabled
-                  ? 'border-cyan-500/50 text-cyan-300 bg-cyan-950/40 shadow-[0_0_10px_rgba(0,210,255,0.2)]'
-                  : 'border-slate-800 text-slate-400 hover:text-slate-200 hover:bg-slate-900'
+              key={item.path}
+              onClick={() => handleNav(item.path)}
+              className={`hover:text-peach transition-colors ${
+                currentPage === item.path ? 'text-peach font-bold' : ''
               }`}
             >
-              {soundEnabled ? (
-                <>
-                  <Volume2 className="w-3.5 h-3.5 text-cyan-400 animate-pulse" />
-                  <span className="hidden xl:inline text-[10px]">FX ON</span>
-                </>
-              ) : (
-                <>
-                  <VolumeX className="w-3.5 h-3.5" />
-                  <span className="hidden xl:inline text-[10px]">FX OFF</span>
-                </>
-              )}
+              {item.label}
             </button>
+          ))}
+        </nav>
 
-            {/* Direct Strategic Intake CTA */}
-            <button
-              onClick={() => handleNavClick('/contact')}
-              onMouseEnter={() => sounds.playHover()}
-              className="relative px-4 sm:px-5 py-2 rounded-xl bg-gradient-to-r from-blue-600 via-cyan-500 to-sky-400 text-slate-950 font-bold text-xs sm:text-sm tracking-wide shadow-[0_0_20px_rgba(0,210,255,0.25)] hover:shadow-[0_0_30px_rgba(0,210,255,0.45)] hover:scale-105 active:scale-95 transition-all duration-200 flex items-center gap-1.5 overflow-hidden group"
-            >
-              <span className="relative z-10 flex items-center gap-1">
-                <span>Executive Dispatch</span>
-                <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-              </span>
-              <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
-            </button>
-
-            {/* Mobile Hamburger */}
-            <button
-              onClick={() => {
-                sounds.playClick();
-                setMobileMenuOpen(!mobileMenuOpen);
-              }}
-              className="md:hidden p-2 rounded-xl border border-slate-800 text-slate-300 hover:text-white"
-            >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
-          </div>
+        {/* Call to Action button */}
+        <div className="hidden sm:flex items-center gap-3">
+          <button
+            onClick={() => handleNav('/contact')}
+            className="px-4 py-2 rounded-lg btn-peach text-xs font-bold tracking-wide flex items-center gap-1.5 shadow-sm"
+          >
+            <span>Let's Talk</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </button>
         </div>
 
-        {/* Mobile Dropdown Menu */}
-        {mobileMenuOpen && (
-          <div className="md:hidden mt-4 pt-4 border-t border-slate-800/80 space-y-2 pb-2">
-            {navItems.map((item) => (
-              <button
-                key={item.path}
-                onClick={() => handleNavClick(item.path)}
-                className={`w-full text-left px-4 py-2.5 rounded-xl text-sm font-mono flex items-center justify-between ${
-                  currentPage === item.path
-                    ? 'bg-cyan-950/40 text-cyan-300 border border-cyan-500/30'
-                    : 'text-slate-300 hover:bg-slate-900'
-                }`}
-              >
-                <span>{item.label}</span>
-                <span className="text-xs text-cyan-400 font-mono">{item.badge}</span>
-              </button>
-            ))}
-
-            <button
-              onClick={() => handleNavClick('/contact')}
-              className="w-full mt-3 py-3 px-4 rounded-xl bg-cyan-500 text-slate-950 font-bold text-sm text-center"
-            >
-              Executive Project Intake
-            </button>
-          </div>
-        )}
+        {/* Mobile menu toggle */}
+        <button
+          onClick={() => setMobileOpen(!mobileOpen)}
+          className="md:hidden p-2 text-slate-300 hover:text-white"
+        >
+          {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+        </button>
       </div>
+
+      {/* Mobile Drawer */}
+      {mobileOpen && (
+        <div className="md:hidden mt-2 max-w-6xl mx-auto p-4 rounded-xl bg-[#060A0D] border border-petrol space-y-3 font-mono text-xs">
+          {navLinks.map((item) => (
+            <button
+              key={item.path}
+              onClick={() => handleNav(item.path)}
+              className="w-full text-left py-2 px-3 rounded hover:bg-petrol/40 text-slate-200"
+            >
+              {item.label}
+            </button>
+          ))}
+          <button
+            onClick={() => handleNav('/contact')}
+            className="w-full py-2.5 btn-peach rounded text-center font-bold"
+          >
+            Let's Talk →
+          </button>
+        </div>
+      )}
     </header>
   );
 };

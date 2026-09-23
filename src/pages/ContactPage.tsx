@@ -1,167 +1,128 @@
-import React, { useState, useEffect } from 'react';
-import { 
-  ShieldCheck, 
-  Send, 
-  CheckCircle2, 
-  Clock, 
-  Lock, 
-  MessageSquare, 
-  ArrowUpRight, 
-  FileCheck,
-  Building,
-  Mail,
-  User,
-  Sparkles
-} from 'lucide-react';
+import React, { useState } from 'react';
+import { ArrowRight, CheckCircle2, MessageCircle, Mail, Clock, ShieldCheck, Send } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { sounds } from '../utils/sound';
 
 interface ContactPageProps {
-  initialBrief?: string;
   onNavigate: (page: string) => void;
 }
 
-export const ContactPage: React.FC<ContactPageProps> = ({ initialBrief = '', onNavigate }) => {
+export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
   const [formData, setFormData] = useState({
-    fullName: '',
-    email: '',
-    company: '',
-    scale: '$250k - $1M / year',
-    brief: initialBrief || '',
-    timeline: 'Within 30 Days',
-    channel: 'Google Meet / Zoom',
+    name: '',
+    contactInfo: '',
+    serviceInterest: 'Both Engineering & Compliance',
+    message: '',
   });
 
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-
-  useEffect(() => {
-    if (initialBrief && !formData.brief) {
-      setFormData((prev) => ({ ...prev, brief: initialBrief }));
-    }
-  }, [initialBrief]);
+  const [loading, setLoading] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     sounds.playClick();
-    setIsSubmitting(true);
+    setLoading(true);
 
     setTimeout(() => {
-      setIsSubmitting(false);
+      setLoading(false);
       setSubmitted(true);
       sounds.playSuccess();
       confetti({
-        particleCount: 70,
-        spread: 80,
-        origin: { y: 0.6 },
-        colors: ['#00F0FF', '#38BDF8', '#2563EB', '#ffffff'],
+        particleCount: 50,
+        spread: 70,
+        colors: ['#FAAA8C', '#014E62', '#ffffff'],
       });
-    }, 1200);
+    }, 800);
   };
 
   return (
-    <div className="relative min-h-screen pt-28 pb-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      {/* Background ambient lighting */}
-      <div className="absolute top-20 right-1/3 w-[600px] h-[300px] bg-cyan-600/10 blur-[140px] pointer-events-none rounded-full" />
-
+    <div className="min-h-screen pt-28 pb-24 max-w-5xl mx-auto px-4 sm:px-8">
+      
       {/* Header */}
-      <div className="max-w-3xl mb-12 space-y-4">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/60 border border-cyan-500/30 text-cyan-400 font-mono text-xs">
-          <Lock className="w-3.5 h-3.5" />
-          <span>CONFIDENTIAL INTAKE PROTOCOL</span>
-        </div>
-        <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-white tracking-tight">
-          Initiate Executive Architecture Review
+      <div className="max-w-2xl mb-12 space-y-3">
+        <span className="text-xs font-mono font-bold text-peach uppercase tracking-wider">
+          Contact Us
+        </span>
+        <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-white">
+          Let’s Talk About Your Business
         </h1>
         <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-          No automated junior sales reps. Every dispatch is reviewed directly by a Principal Systems Architect and Corporate Compliance Partner within 24 hours.
+          Whether you need a custom web or mobile app, an internal CRM to clean up operations, or corporate SECP & FBR tax e-filing in Pakistan—we respond within 24 hours.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         
-        {/* Left Column: Strategic SLAs and Positioning */}
-        <div className="lg:col-span-5 space-y-8">
+        {/* Left Column: Direct channels and guarantee */}
+        <div className="lg:col-span-5 space-y-6">
           
-          <div className="rounded-3xl border border-cyan-500/20 bg-slate-950/80 backdrop-blur-xl p-8 space-y-6">
-            <h3 className="font-display text-xl font-bold text-white flex items-center gap-2">
-              <ShieldCheck className="w-5 h-5 text-cyan-400" />
-              <span>The Treo Executive SLA</span>
-            </h3>
-
-            <div className="space-y-4 text-xs font-mono">
-              <div className="p-3.5 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-1">
-                <div className="text-cyan-300 font-bold flex items-center gap-2">
-                  <Clock className="w-4 h-4 text-cyan-400" />
-                  <span>24-Hour Review Turnaround</span>
-                </div>
-                <p className="text-slate-400 font-sans leading-relaxed">
-                  We analyze your tech stack, friction bottlenecks, and SECP/FBR filing history before our initial conversation.
-                </p>
-              </div>
-
-              <div className="p-3.5 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-1">
-                <div className="text-cyan-300 font-bold flex items-center gap-2">
-                  <Lock className="w-4 h-4 text-cyan-400" />
-                  <span>Strict NDA Guarantee</span>
-                </div>
-                <p className="text-slate-400 font-sans leading-relaxed">
-                  All shared financial metrics, software ideas, and corporate structures are protected under mutual confidentiality from moment zero.
-                </p>
-              </div>
-
-              <div className="p-3.5 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-1">
-                <div className="text-cyan-300 font-bold flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-cyan-400" />
-                  <span>Feasibility & Architecture Scope</span>
-                </div>
-                <p className="text-slate-400 font-sans leading-relaxed">
-                  You receive an honest technical feasibility roadmap—even if we determine you don't need our engagement.
-                </p>
-              </div>
+          {/* Quick WhatsApp Block */}
+          <div className="petrol-card p-6 rounded-2xl space-y-4">
+            <div className="flex items-center gap-2.5 text-peach">
+              <MessageCircle className="w-5 h-5" />
+              <span className="font-mono text-xs font-bold uppercase">
+                Fastest Response
+              </span>
             </div>
+            <h3 className="font-display font-bold text-xl text-white">
+              Prefer WhatsApp?
+            </h3>
+            <p className="text-slate-200 text-xs sm:text-sm leading-relaxed">
+              Message us directly. A senior lead will review your message and reply promptly.
+            </p>
+            <a
+              href="https://wa.me/?text=Hi%20Treo%20Studios,%20I'd%20like%20to%20discuss%20a%20project%20for%20my%20business."
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => sounds.playClick()}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg btn-peach text-xs font-bold tracking-wide"
+            >
+              <span>Chat on WhatsApp</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </a>
           </div>
 
-          {/* Direct Coordinate Channels */}
-          <div className="p-6 rounded-3xl border border-slate-800 bg-slate-950/60 text-xs font-mono space-y-4">
-            <div className="text-slate-400 uppercase tracking-wider">Direct Studio Coordinates:</div>
-            
+          {/* Details & SLA */}
+          <div className="editorial-card p-6 rounded-2xl space-y-4 font-mono text-xs">
+            <div className="text-slate-400 uppercase tracking-wider">Direct Coordinates:</div>
+
             <div className="space-y-2 text-slate-300">
-              <div className="flex justify-between items-center py-2 border-b border-slate-900">
-                <span className="text-slate-500">EXECUTIVE DESK:</span>
-                <span className="text-cyan-300">partners@treostudios.com</span>
+              <div className="flex justify-between py-1.5 border-b border-white/10">
+                <span className="text-slate-500">EMAIL:</span>
+                <span className="text-peach">partners@treostudios.com</span>
               </div>
-              <div className="flex justify-between items-center py-2 border-b border-slate-900">
-                <span className="text-slate-500">REGULATORY DESK:</span>
-                <span className="text-emerald-400">compliance@treostudios.com</span>
-              </div>
-              <div className="flex justify-between items-center py-2 border-b border-slate-900">
+              <div className="flex justify-between py-1.5 border-b border-white/10">
                 <span className="text-slate-500">JURISDICTION:</span>
-                <span>Lahore • Islamabad • Dubai</span>
+                <span className="text-white">Pakistan (Lahore / Islamabad) & Global</span>
               </div>
-              <div className="flex justify-between items-center py-2">
-                <span className="text-slate-500">HOURS:</span>
-                <span>Mon – Sat / 09:00 – 19:00 PKT</span>
+              <div className="flex justify-between py-1.5">
+                <span className="text-slate-500">REPLY SLA:</span>
+                <span className="text-white">Within 24 Hours</span>
               </div>
+            </div>
+
+            <div className="pt-2 text-[11px] text-slate-400 flex items-center gap-2">
+              <ShieldCheck className="w-4 h-4 text-peach shrink-0" />
+              <span>Strict mutual non-disclosure & confidential review</span>
             </div>
           </div>
 
         </div>
 
-        {/* Right Column: Intake Dispatch Form */}
+        {/* Right Column: Clean Short Form */}
         <div className="lg:col-span-7">
-          <div className="rounded-3xl border border-cyan-500/30 bg-slate-950/90 backdrop-blur-2xl p-8 sm:p-10 shadow-2xl relative">
+          <div className="editorial-card p-8 rounded-2xl shadow-xl">
             
             {submitted ? (
-              <div className="py-12 text-center space-y-6">
-                <div className="w-16 h-16 rounded-2xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 mx-auto flex items-center justify-center">
-                  <CheckCircle2 className="w-8 h-8 stroke-[2.5]" />
+              <div className="py-12 text-center space-y-4">
+                <div className="w-12 h-12 rounded-full bg-peach/20 text-peach mx-auto flex items-center justify-center">
+                  <CheckCircle2 className="w-6 h-6 stroke-[2.5]" />
                 </div>
-                <h3 className="font-display text-3xl font-extrabold text-white">
-                  Executive Dispatch Received
+                <h3 className="font-display text-2xl font-bold text-white">
+                  Message Received!
                 </h3>
-                <p className="text-slate-300 max-w-md mx-auto text-sm leading-relaxed">
-                  Thank you, <span className="text-cyan-300 font-semibold">{formData.fullName || 'Partner'}</span>. Your technical and regulatory brief has been ingested into our review queue. A partner will contact you at <span className="text-cyan-300 font-semibold">{formData.email}</span> within 24 hours.
+                <p className="text-slate-300 text-sm max-w-sm mx-auto leading-relaxed">
+                  Thanks for reaching out, <span className="text-peach font-bold">{formData.name}</span>. A senior partner will review your notes and contact you within 24 hours.
                 </p>
                 <div className="pt-4">
                   <button
@@ -169,180 +130,101 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialBrief = '', onN
                       sounds.playClick();
                       onNavigate('/');
                     }}
-                    className="px-6 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs font-mono transition-colors"
+                    className="px-5 py-2.5 rounded-lg btn-peach text-xs font-bold"
                   >
-                    Return to Studio Home →
+                    Back to Home →
                   </button>
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-6">
-                
-                <div className="flex items-center justify-between pb-4 border-b border-slate-800">
-                  <span className="font-mono text-xs text-white font-bold tracking-wide">
-                    VENTURE ARCHITECTURE INTAKE
-                  </span>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-950/60 text-cyan-300 border border-cyan-500/30">
-                    STAGE 01
-                  </span>
+              <form onSubmit={handleSubmit} className="space-y-5">
+                <div className="border-b border-white/10 pb-3">
+                  <h3 className="font-display font-bold text-lg text-white">
+                    Tell Us About Your Project
+                  </h3>
+                  <p className="text-slate-400 text-xs">
+                    Short form, no spam, direct communication.
+                  </p>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  {/* Full Name */}
-                  <div className="space-y-2">
-                    <label className="block text-xs font-mono text-slate-300">
-                      Your Name / Title <span className="text-cyan-400">*</span>
-                    </label>
-                    <div className="relative">
-                      <input
-                        type="text"
-                        required
-                        placeholder="e.g. Tariq Khan, Founder & CEO"
-                        value={formData.fullName}
-                        onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 focus:border-cyan-400 focus:outline-none text-white text-xs sm:text-sm font-sans"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Email */}
-                  <div className="space-y-2">
-                    <label className="block text-xs font-mono text-slate-300">
-                      Work Email <span className="text-cyan-400">*</span>
-                    </label>
-                    <div className="relative">
-                      <input
-                        type="email"
-                        required
-                        placeholder="tariq@company.com"
-                        value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 focus:border-cyan-400 focus:outline-none text-white text-xs sm:text-sm font-sans"
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  {/* Company Name */}
-                  <div className="space-y-2">
-                    <label className="block text-xs font-mono text-slate-300">
-                      Venture / Company Legal Title <span className="text-cyan-400">*</span>
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="e.g. Apex Omnichannel (Pvt.) Ltd."
-                      value={formData.company}
-                      onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 focus:border-cyan-400 focus:outline-none text-white text-xs sm:text-sm font-sans"
-                    />
-                  </div>
-
-                  {/* Revenue / Scale Range */}
-                  <div className="space-y-2">
-                    <label className="block text-xs font-mono text-slate-300">
-                      Current Scale / Velocity Range
-                    </label>
-                    <select
-                      value={formData.scale}
-                      onChange={(e) => setFormData({ ...formData, scale: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 focus:border-cyan-400 focus:outline-none text-white text-xs sm:text-sm font-sans"
-                    >
-                      <option>$100k - $500k GMV (Scaling Seed)</option>
-                      <option>$500k - $2M GMV (Series A / High Growth)</option>
-                      <option>$2M - $10M GMV (Enterprise Holding)</option>
-                      <option>$10M+ Enterprise Operation</option>
-                      <option>Pre-Revenue / Stealth Architecture</option>
-                    </select>
-                  </div>
-                </div>
-
-                {/* Brief & Systems Requirements */}
-                <div className="space-y-2">
-                  <div className="flex justify-between items-center">
-                    <label className="block text-xs font-mono text-slate-300">
-                      Architecture Blueprint & Scope Summary <span className="text-cyan-400">*</span>
-                    </label>
-                    <button
-                      type="button"
-                      onClick={() => onNavigate('/diagnostic')}
-                      className="text-[11px] font-mono text-cyan-400 hover:text-cyan-300"
-                    >
-                      Configure via Scope Architect →
-                    </button>
-                  </div>
-                  <textarea
-                    rows={5}
+                {/* Name */}
+                <div className="space-y-1.5">
+                  <label className="block text-xs font-mono text-slate-300">
+                    Your Name <span className="text-peach">*</span>
+                  </label>
+                  <input
+                    type="text"
                     required
-                    placeholder="Describe your current tech stack, operational bottlenecks, CRM requirements, and SECP/FBR tax filing status..."
-                    value={formData.brief}
-                    onChange={(e) => setFormData({ ...formData, brief: e.target.value })}
-                    className="w-full p-4 rounded-xl bg-slate-900 border border-slate-800 focus:border-cyan-400 focus:outline-none text-white text-xs sm:text-sm font-mono leading-relaxed"
+                    placeholder="e.g. Tariq Khan"
+                    value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    className="w-full px-4 py-2.5 rounded-lg bg-[#060A0D] border border-white/10 focus:border-peach focus:outline-none text-white text-sm"
                   />
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  {/* Desired Timeline */}
-                  <div className="space-y-2">
-                    <label className="block text-xs font-mono text-slate-300">
-                      Deployment Horizon
-                    </label>
-                    <select
-                      value={formData.timeline}
-                      onChange={(e) => setFormData({ ...formData, timeline: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 focus:border-cyan-400 focus:outline-none text-white text-xs sm:text-sm font-sans"
-                    >
-                      <option>Immediate (Next 2-4 Weeks)</option>
-                      <option>Next Quarter (1-3 Months)</option>
-                      <option>Strategic Long-Term Architecture</option>
-                    </select>
-                  </div>
-
-                  {/* Channel Preference */}
-                  <div className="space-y-2">
-                    <label className="block text-xs font-mono text-slate-300">
-                      Executive Session Preference
-                    </label>
-                    <select
-                      value={formData.channel}
-                      onChange={(e) => setFormData({ ...formData, channel: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 focus:border-cyan-400 focus:outline-none text-white text-xs sm:text-sm font-sans"
-                    >
-                      <option>Google Meet / Zoom (Confidential)</option>
-                      <option>Direct WhatsApp Executive Channel</option>
-                      <option>In-Person Session (Lahore / Islamabad / Dubai)</option>
-                      <option>Asynchronous Written Proposal</option>
-                    </select>
-                  </div>
+                {/* Email or WhatsApp */}
+                <div className="space-y-1.5">
+                  <label className="block text-xs font-mono text-slate-300">
+                    Email or WhatsApp Number <span className="text-peach">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="tariq@example.com or +92 300 1234567"
+                    value={formData.contactInfo}
+                    onChange={(e) => setFormData({ ...formData, contactInfo: e.target.value })}
+                    className="w-full px-4 py-2.5 rounded-lg bg-[#060A0D] border border-white/10 focus:border-peach focus:outline-none text-white text-sm"
+                  />
                 </div>
 
-                {/* Submit Action */}
-                <div className="pt-2">
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="w-full py-4 rounded-2xl bg-gradient-to-r from-cyan-500 via-sky-400 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-display font-bold text-sm tracking-wide shadow-[0_0_30px_rgba(0,210,255,0.4)] transition-all flex items-center justify-center gap-2 group disabled:opacity-60"
+                {/* What do you need? */}
+                <div className="space-y-1.5">
+                  <label className="block text-xs font-mono text-slate-300">
+                    What are you looking for?
+                  </label>
+                  <select
+                    value={formData.serviceInterest}
+                    onChange={(e) => setFormData({ ...formData, serviceInterest: e.target.value })}
+                    className="w-full px-4 py-2.5 rounded-lg bg-[#060A0D] border border-white/10 focus:border-peach focus:outline-none text-white text-sm"
                   >
-                    {isSubmitting ? (
-                      <span className="flex items-center gap-2">
-                        <Sparkles className="w-4 h-4 animate-spin" />
-                        Encrypting & Dispatching Intake...
-                      </span>
-                    ) : (
-                      <>
-                        <span>Transmit Strategic Dispatch</span>
-                        <Send className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                      </>
-                    )}
-                  </button>
+                    <option>Both Engineering (Web/App/CRM) & SECP/FBR E-Filing</option>
+                    <option>Custom Web & Mobile App Development</option>
+                    <option>Custom CRM / Internal Operations Portal</option>
+                    <option>E-Commerce Store (Shopify / WordPress)</option>
+                    <option>Pakistan Corporate SECP & FBR E-Filing Only</option>
+                  </select>
                 </div>
 
-                <div className="flex items-center justify-center gap-2 text-[11px] font-mono text-slate-500">
-                  <Lock className="w-3.5 h-3.5 text-cyan-400" />
-                  <span>256-Bit Encrypted Transfer • Mutual Non-Disclosure Binding</span>
+                {/* Message */}
+                <div className="space-y-1.5">
+                  <label className="block text-xs font-mono text-slate-300">
+                    Brief note about what you are building or fixing <span className="text-peach">*</span>
+                  </label>
+                  <textarea
+                    rows={4}
+                    required
+                    placeholder="Tell us a little bit about what you do, what challenges you are facing, and what timeline you have in mind..."
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    className="w-full p-4 rounded-lg bg-[#060A0D] border border-white/10 focus:border-peach focus:outline-none text-white text-sm leading-relaxed"
+                  />
                 </div>
 
+                {/* Submit button */}
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full py-3 rounded-lg btn-peach text-sm font-bold flex items-center justify-center gap-2 shadow-sm disabled:opacity-50"
+                >
+                  {loading ? (
+                    <span>Submitting...</span>
+                  ) : (
+                    <>
+                      <span>Send Message</span>
+                      <Send className="w-4 h-4" />
+                    </>
+                  )}
+                </button>
               </form>
             )}
 

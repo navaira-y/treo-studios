@@ -1,24 +1,20 @@
 import React, { useState } from 'react';
 import { 
   ArrowUpRight, 
-  ShieldCheck, 
-  Layers, 
-  Terminal, 
-  Cpu, 
-  Search, 
-  Database, 
   CheckCircle2, 
-  Sparkles, 
-  ChevronRight, 
-  Shield, 
-  Lock,
-  Zap,
-  Globe2,
-  FileCheck
+  XCircle, 
+  ArrowRight, 
+  Globe, 
+  Smartphone, 
+  Database, 
+  FileCheck, 
+  Search,
+  MessageCircle,
+  Clock,
+  ShieldCheck,
+  Zap
 } from 'lucide-react';
 import { CuteRobotInteractive } from '../components/CuteRobotInteractive';
-import { DualEngineVisualizer } from '../components/DualEngineVisualizer';
-import { InteractiveTerminal } from '../components/InteractiveTerminal';
 import { sounds } from '../utils/sound';
 
 interface HomePageProps {
@@ -26,724 +22,421 @@ interface HomePageProps {
 }
 
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
-  const [activeHeroMode, setActiveHeroMode] = useState<'architect' | 'dev' | 'compliance'>('architect');
-  const [robotView, setRobotView] = useState<'3d' | 'interactive'>('3d');
+  const [activeTab, setActiveTab] = useState<'all' | 'code' | 'compliance'>('all');
 
-  const heroModeDetails = {
-    architect: {
-      headline: "Where Digital Product Meets Corporate Shield",
-      subhead: "Most agencies build slick websites that collapse behind the scenes. Treo Studios engineers the unified corporate continuum: high-velocity web & mobile applications, bespoke internal CRMs, and continuous Pakistan SECP & FBR e-filing infrastructure.",
-      metric: "Unified Stack Efficiency: +380%",
-      badge: "SOVEREIGN SYSTEM ARCHITECTURE",
+  const problems = [
+    {
+      title: "Your Website Doesn't Bring in Sales",
+      desc: "You paid for a website or Shopify store, but it takes 4 seconds to load, drops checkouts, and is completely invisible on Google and new AI search engines (ChatGPT, Perplexity).",
+      icon: XCircle,
     },
-    dev: {
-      headline: "Custom Web, Mobile, CRM & Generative AI Search (GEO)",
-      subhead: "From headless Shopify Plus and high-concurrency Next.js apps to Flutter cross-platform products and custom internal portals. Every line of code is structured with Generative Engine Optimization (GEO) so AI engines cite your brand.",
-      metric: "Sub-Second Latency & AI Vector Readiness",
-      badge: "ADVANCED SOFTWARE ENGINEERING",
+    {
+      title: "Running Operations on Spreadsheets",
+      desc: "Orders live in Excel, leads get lost in WhatsApp chats, and you are paying for 5 different software tools that don't talk to each other.",
+      icon: XCircle,
     },
-    compliance: {
-      headline: "Pakistan Corporate E-Filing & SECP Governance",
-      subhead: "Stop treating tax and corporate filings like a dusty paperwork afterthought. We turn statutory SECP compliance, FBR Iris e-filing, and digital sales tax invoicing into automated, audit-proof infrastructure.",
-      metric: "0 Statutory Fines • 100% SECP Audit Cleanliness",
-      badge: "LEGAL-TECH & REGULATORY DEFENSE",
+    {
+      title: "SECP & FBR Compliance Anxiety",
+      desc: "Late annual returns (Form 29), unreconciled sales tax, or sudden audit notices because legal filing was treated as an afterthought.",
+      icon: XCircle,
     },
-  };
+    {
+      title: "Managing 4 Different Freelancers",
+      desc: "You are wasting hours coordinating between a web developer, a designer, an SEO guy, and an accountant—who all blame each other when something breaks.",
+      icon: XCircle,
+    },
+  ];
 
-  const currentMode = heroModeDetails[activeHeroMode];
+  const benefits = [
+    {
+      num: "01",
+      title: "One Partner Under One Roof",
+      desc: "No finger-pointing. We design the interface, write the code, set up the CRM, and handle your SECP and FBR tax e-filing.",
+    },
+    {
+      num: "02",
+      title: "Optimized for AI Search (GEO + SEO)",
+      desc: "People now search on Perplexity and ChatGPT as much as Google. We engineer your site so search engines and AI models cite and recommend your business.",
+    },
+    {
+      num: "03",
+      title: "Custom Systems You Actually Own",
+      desc: "Stop paying $1,500/month for rigid SaaS tools. We build custom CRMs and client portals tailored precisely to how your business operates.",
+    },
+    {
+      num: "04",
+      title: "Zero Compliance Penalties",
+      desc: "We file your SECP statutory returns and FBR Iris declarations accurately and on time, keeping your business audit-clean and bank accounts safe.",
+    },
+  ];
+
+  const services = [
+    {
+      title: "Web & Mobile Applications",
+      badge: "ENGINEERING",
+      points: [
+        "Fast, custom web applications built with Next.js and React",
+        "Cross-platform iOS and Android mobile apps using Flutter",
+        "Clean UI/UX design with high-converting user flows",
+        "Generative Engine Optimization (GEO) & Technical SEO",
+      ],
+      tag: "Next.js • Flutter • React",
+    },
+    {
+      title: "E-Commerce Platforms",
+      badge: "COMMERCE",
+      points: [
+        "Custom Shopify and Shopify Plus store builds",
+        "High-performance WordPress & WooCommerce stores",
+        "Custom checkout flows with local and global payment gateways",
+        "Inventory syncing and automated order alerts",
+      ],
+      tag: "Shopify • WooCommerce • Stripe",
+    },
+    {
+      title: "Custom CRMs & Internal Portals",
+      badge: "SYSTEMS",
+      points: [
+        "Tailor-made CRMs that replace messy spreadsheets",
+        "Client extranets for documents, order tracking, and billing",
+        "Automated WhatsApp, SMS, and email notification pipelines",
+        "Role-based access so your team sees only what they need",
+      ],
+      tag: "PostgreSQL • APIs • Webhooks",
+    },
+    {
+      title: "Corporate E-Filing (Pakistan)",
+      badge: "COMPLIANCE",
+      points: [
+        "SECP statutory annual return e-filing (Form A & Form 29)",
+        "FBR Iris corporate income tax return filing",
+        "Monthly Sales Tax (STRN & Annexure-C) reconciliation",
+        "Company incorporation and NTN/STRN registration",
+      ],
+      tag: "SECP eServices • FBR Iris",
+    },
+  ];
 
   return (
-    <div className="relative min-h-screen pt-24 pb-20 overflow-hidden">
-      {/* Background Gradients & Noise */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[500px] bg-gradient-to-tr from-blue-700/15 via-cyan-500/10 to-transparent blur-[140px] pointer-events-none rounded-full" />
-      <div className="absolute top-0 right-0 w-96 h-96 bg-cyan-600/10 blur-[120px] pointer-events-none rounded-full" />
-      <div className="absolute inset-0 bg-noise opacity-40 pointer-events-none" />
-
-      {/* HERO SECTION */}
-      <section className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-14 pb-20">
-        
-        {/* Top Telemetry Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-slate-800/80 font-mono text-[11px] text-slate-400">
-          <div className="flex items-center gap-3">
-            <span className="flex items-center gap-1.5 text-cyan-400 font-bold">
-              <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping" />
-              TREO CORE: ACTIVE
-            </span>
-            <span className="text-slate-700">|</span>
-            <span>JURISDICTION: PAKISTAN (SECP & FBR) & GLOBAL</span>
-            <span className="text-slate-700 hidden sm:inline">|</span>
-            <span className="hidden sm:inline text-slate-400">GEO: LLM KNOWLEDGE READY</span>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">
-              AUDIT SLA: 100%
-            </span>
-            <span className="px-2 py-0.5 rounded bg-cyan-500/10 border border-cyan-500/30 text-cyan-300">
-              AWWWARDS CANDIDATE
-            </span>
-          </div>
-        </div>
-
-        {/* Hero Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+    <div className="min-h-screen pt-24 pb-20">
+      
+      {/* 1. HERO SECTION */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-8 pt-10 sm:pt-16 pb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           
-          {/* Left Column: Strategic Manifesto & Headlines */}
+          {/* Left Text */}
           <div className="lg:col-span-7 space-y-6 text-left">
-            
-            {/* Mode Switcher Badges */}
-            <div className="flex flex-wrap items-center gap-2">
-              {(['architect', 'dev', 'compliance'] as const).map((m) => (
-                <button
-                  key={m}
-                  onClick={() => {
-                    sounds.playClick();
-                    setActiveHeroMode(m);
-                  }}
-                  className={`px-3 py-1 rounded-full text-xs font-mono transition-all duration-300 flex items-center gap-1.5 border ${
-                    activeHeroMode === m
-                      ? 'bg-cyan-500/20 text-cyan-300 border-cyan-400 shadow-[0_0_15px_rgba(0,210,255,0.25)]'
-                      : 'bg-slate-900/60 text-slate-400 border-slate-800 hover:text-slate-200'
-                  }`}
-                >
-                  {m === 'architect' && <Cpu className="w-3.5 h-3.5 text-cyan-400" />}
-                  {m === 'dev' && <Terminal className="w-3.5 h-3.5 text-blue-400" />}
-                  {m === 'compliance' && <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />}
-                  <span className="capitalize">{m} Mode</span>
-                </button>
-              ))}
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-petrol text-peach font-mono text-xs font-semibold">
+              <span className="w-2 h-2 rounded-full bg-peach" />
+              <span>DIGITAL SYSTEMS + CORPORATE E-FILING</span>
             </div>
 
-            {/* Giant Display Headline */}
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.08]">
-              {activeHeroMode === 'architect' && (
-                <>
-                  Systems that <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-300 to-blue-500">scale.</span><br />
-                  Compliance that <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">holds.</span>
-                </>
-              )}
-              {activeHeroMode === 'dev' && (
-                <>
-                  Code that <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">converts.</span><br />
-                  Portals that <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 to-cyan-400">automate.</span>
-                </>
-              )}
-              {activeHeroMode === 'compliance' && (
-                <>
-                  SECP returns <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">filed.</span><br />
-                  FBR audits <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-blue-400">shielded.</span>
-                </>
-              )}
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.08] tracking-tight">
+              Your digital front converts.<br />
+              <span className="text-peach">Your backend actually works.</span>
             </h1>
 
-            {/* Strategic Subhead */}
-            <p className="text-base sm:text-lg text-slate-300 font-normal leading-relaxed max-w-2xl">
-              {currentMode.subhead}
+            <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-xl">
+              We build custom web & mobile apps, bespoke CRMs, e-commerce stores, and handle your Pakistan SECP & FBR corporate e-filings—all under one roof.
             </p>
 
-            {/* Action Bar (No cheesy "buy service" cards! Instead, strategic intake and diagnostic) */}
-            <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+            <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <button
                 onClick={() => {
                   sounds.playClick();
-                  onNavigate('/diagnostic');
+                  onNavigate('/contact');
                 }}
-                className="px-7 py-4 rounded-2xl bg-gradient-to-r from-cyan-500 via-sky-400 to-blue-600 text-slate-950 font-display font-bold text-sm tracking-wide shadow-[0_0_35px_rgba(0,210,255,0.35)] hover:shadow-[0_0_50px_rgba(0,210,255,0.6)] hover:scale-105 active:scale-95 transition-all duration-300 flex items-center justify-center gap-2 group"
+                className="px-6 py-3.5 rounded-lg btn-peach text-sm font-bold flex items-center justify-center gap-2 shadow-sm"
               >
-                <span>Launch Scope Architect</span>
-                <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                <span>Let's Discuss Your Business</span>
+                <ArrowRight className="w-4 h-4" />
               </button>
 
               <button
                 onClick={() => {
                   sounds.playClick();
-                  onNavigate('/philosophy');
+                  const el = document.getElementById('problems');
+                  el?.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="px-6 py-4 rounded-2xl bg-slate-900/80 hover:bg-slate-800 border border-slate-700/80 text-white font-mono text-xs sm:text-sm transition-all duration-200 flex items-center justify-center gap-2"
+                className="px-6 py-3.5 rounded-lg btn-petrol text-sm font-semibold flex items-center justify-center gap-2"
               >
-                <span>The Clause & Code Thesis</span>
-                <ArrowUpRight className="w-4 h-4 text-cyan-400" />
+                <span>See How We Help</span>
+                <ArrowUpRight className="w-4 h-4 text-peach" />
               </button>
             </div>
 
-            {/* Micro proof bar */}
-            <div className="pt-4 flex items-center gap-6 text-xs font-mono text-slate-400">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-cyan-400" />
-                <span>Zero SaaS Sprawl</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-cyan-400" />
-                <span>SECP/FBR Audit Protection</span>
-              </div>
-              <div className="flex items-center gap-2 hidden sm:flex">
-                <CheckCircle2 className="w-4 h-4 text-cyan-400" />
-                <span>Generative Search (GEO)</span>
-              </div>
+            <div className="pt-4 flex flex-wrap items-center gap-5 text-xs font-mono text-slate-400">
+              <span className="flex items-center gap-1.5 text-white">
+                <CheckCircle2 className="w-4 h-4 text-peach" />
+                Zero Freelancer Chaos
+              </span>
+              <span className="flex items-center gap-1.5 text-white">
+                <CheckCircle2 className="w-4 h-4 text-peach" />
+                100% SECP/FBR Clean
+              </span>
+              <span className="flex items-center gap-1.5 text-white">
+                <CheckCircle2 className="w-4 h-4 text-peach" />
+                GEO & AI Search Ready
+              </span>
             </div>
           </div>
 
-          {/* Right Column: The Iconic Cute Blue Robot Identity */}
-          <div className="lg:col-span-5 flex flex-col items-center justify-center relative">
-            
-            {/* Ambient Backlight */}
-            <div className="absolute inset-0 bg-gradient-to-b from-cyan-500/20 via-blue-600/10 to-transparent blur-3xl -z-10 rounded-full scale-90 animate-pulse-glow" />
-
-            {/* High-Fidelity 3D Robot Card */}
-            <div className="relative w-full max-w-md rounded-3xl border border-cyan-500/30 bg-slate-950/70 backdrop-blur-2xl p-6 shadow-[0_25px_60px_-15px_rgba(0,180,255,0.25)] overflow-hidden group">
+          {/* Right Mascot Hero Card: Eilik Style Cute Blue Robot */}
+          <div className="lg:col-span-5 flex justify-center">
+            <div className="relative w-full max-w-sm rounded-2xl bg-dark-card border border-white/10 p-6 shadow-xl flex flex-col items-center text-center">
               
-              {/* Scanline effect */}
-              <div className="absolute inset-0 bg-gradient-to-b from-transparent via-cyan-500/5 to-transparent h-20 w-full animate-scan pointer-events-none" />
-
-              {/* Card Header with View Toggle */}
-              <div className="flex items-center justify-between pb-4 border-b border-slate-800/80">
-                <div className="flex items-center gap-2.5">
-                  <div className="w-3 h-3 rounded-full bg-cyan-400 animate-ping" />
-                  <span className="font-mono text-xs text-white font-semibold tracking-wider">
-                    TREO-BOT // STUDIO MASCOT
-                  </span>
-                </div>
-                
-                {/* 3D vs Live Interactive Toggle */}
-                <div className="flex items-center gap-1 bg-slate-900 p-0.5 rounded-lg border border-slate-800 font-mono text-[10px]">
-                  <button
-                    onClick={() => {
-                      sounds.playClick();
-                      setRobotView('3d');
-                    }}
-                    className={`px-2 py-0.5 rounded transition-all ${
-                      robotView === '3d'
-                        ? 'bg-cyan-500 text-slate-950 font-bold'
-                        : 'text-slate-400 hover:text-white'
-                    }`}
-                  >
-                    3D Render
-                  </button>
-                  <button
-                    onClick={() => {
-                      sounds.playClick();
-                      setRobotView('interactive');
-                    }}
-                    className={`px-2 py-0.5 rounded transition-all ${
-                      robotView === 'interactive'
-                        ? 'bg-cyan-500 text-slate-950 font-bold'
-                        : 'text-slate-400 hover:text-white'
-                    }`}
-                  >
-                    Live Tracker
-                  </button>
+              {/* Eilik Style Desktop Robot Mascot */}
+              <div className="relative w-full aspect-square rounded-xl overflow-hidden bg-[#0A1015] border border-petrol/40 flex items-center justify-center mb-4">
+                <img
+                  src="/assets/robot/eilik-cute-blue-bot.png"
+                  alt="Treo Bot Desktop Mascot"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute bottom-3 left-3 right-3 py-1.5 px-3 rounded-lg bg-[#060A0D]/90 border border-petrol/60 flex items-center justify-between font-mono text-[11px]">
+                  <span className="text-white font-semibold">Treo-Bot</span>
+                  <span className="text-peach font-bold">Studio Companion</span>
                 </div>
               </div>
 
-              {/* Robot Visual Area */}
-              {robotView === '3d' ? (
-                <div className="relative my-4 aspect-[4/3] rounded-2xl overflow-hidden border border-cyan-500/20 bg-slate-900 group-hover:border-cyan-400/50 transition-all duration-500">
-                  <img
-                    src="/assets/robot/cute-blue-robot.png"
-                    alt="Cute Blue Robot Treo Mascot"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                  />
-                  <div className="absolute bottom-3 left-3 right-3 bg-slate-950/80 backdrop-blur-md p-2.5 rounded-xl border border-cyan-500/30 flex items-center justify-between">
-                    <span className="text-[11px] font-mono text-slate-300">
-                      Studio Identity // Single Robot Mascot
-                    </span>
-                    <span className="text-[10px] font-mono text-cyan-400 font-bold">
-                      ACTIVE
-                    </span>
-                  </div>
+              <div className="w-full text-left space-y-1 font-mono text-xs">
+                <div className="flex justify-between text-slate-400">
+                  <span>SPECIALTY:</span>
+                  <span className="text-peach font-bold">Code + Compliance</span>
                 </div>
-              ) : (
-                <div className="relative my-4 py-6 aspect-[4/3] rounded-2xl border border-cyan-500/30 bg-gradient-to-b from-slate-900/90 to-slate-950 flex flex-col items-center justify-center">
-                  <CuteRobotInteractive size="lg" mode={activeHeroMode} />
-                  <p className="text-[10px] font-mono text-cyan-400 mt-2">
-                    Move your mouse — robot eyes follow your cursor
+                <div className="flex justify-between text-slate-400">
+                  <span>JURISDICTION:</span>
+                  <span className="text-white">Pakistan & Global</span>
+                </div>
+              </div>
+
+              {/* Direct message prompt */}
+              <button
+                onClick={() => {
+                  sounds.playClick();
+                  onNavigate('/contact');
+                }}
+                className="mt-4 w-full py-2.5 rounded-lg bg-petrol hover:bg-petrol-light text-white text-xs font-mono font-bold transition-colors flex items-center justify-center gap-1.5"
+              >
+                <span>Book an introductory call</span>
+                <ArrowRight className="w-3.5 h-3.5 text-peach" />
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      {/* 2. THE REAL PROBLEMS YOU'RE FACING RIGHT NOW */}
+      <section id="problems" className="py-20 border-t border-white/10 bg-[#080D11]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-8">
+          
+          <div className="max-w-2xl mb-12 space-y-3">
+            <span className="text-xs font-mono font-bold text-peach uppercase tracking-wider">
+              The Reality
+            </span>
+            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white">
+              The problems scaling businesses face every day
+            </h2>
+            <p className="text-slate-300 text-sm sm:text-base">
+              Most businesses don't fail from lack of hustle—they get bogged down by messy tools, broken websites, and unexpected tax penalties.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {problems.map((prob, idx) => (
+              <div
+                key={idx}
+                className="editorial-card p-6 sm:p-7 rounded-xl space-y-3"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="w-8 h-8 rounded-lg bg-[#140D0E] border border-rose-500/30 text-rose-400 flex items-center justify-center font-mono text-xs font-bold">
+                    ✕
+                  </span>
+                  <h3 className="font-display font-bold text-lg text-white">
+                    {prob.title}
+                  </h3>
+                </div>
+                <p className="text-slate-300 text-sm leading-relaxed pl-11">
+                  {prob.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+
+        </div>
+      </section>
+
+      {/* 3. HOW WE BENEFIT YOU (THE VALUE OUTCOME) */}
+      <section className="py-20 border-t border-white/10">
+        <div className="max-w-6xl mx-auto px-4 sm:px-8">
+          
+          <div className="max-w-2xl mb-12 space-y-3">
+            <span className="text-xs font-mono font-bold text-peach uppercase tracking-wider">
+              Your Concrete Benefit
+            </span>
+            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white">
+              How Treo Studios fixes this for you
+            </h2>
+            <p className="text-slate-300 text-sm sm:text-base">
+              We replace fragmented agencies and freelance headaches with a single, reliable team that handles both your engineering and compliance.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {benefits.map((item, idx) => (
+              <div
+                key={idx}
+                className="editorial-card p-6 rounded-xl flex flex-col justify-between"
+              >
+                <div className="space-y-3">
+                  <div className="text-xs font-mono font-bold text-peach">
+                    {item.num}
+                  </div>
+                  <h3 className="font-display font-bold text-base text-white">
+                    {item.title}
+                  </h3>
+                  <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
+                    {item.desc}
                   </p>
                 </div>
-              )}
-
-              {/* Interactive Robot Telemetry & Interactive Controller */}
-              <div className="mt-4 pt-3 border-t border-slate-800 space-y-2 text-xs font-mono">
-                <div className="flex justify-between items-center text-slate-400">
-                  <span>ACTIVE COGNITIVE PROTOCOL</span>
-                  <span className="text-cyan-300 font-bold">{activeHeroMode.toUpperCase()}_ENGINE</span>
-                </div>
-                <div className="flex justify-between items-center text-slate-400">
-                  <span>VELOCITY GAIN</span>
-                  <span className="text-emerald-400">{currentMode.metric}</span>
-                </div>
               </div>
-
-              {/* Bottom Interactive Trigger */}
-              <div className="mt-4 pt-3 flex items-center justify-between">
-                <span className="text-[11px] text-slate-400">Need immediate strategic direction?</span>
-                <button
-                  onClick={() => {
-                    sounds.playClick();
-                    onNavigate('/contact');
-                  }}
-                  className="text-xs font-mono text-cyan-400 hover:text-cyan-300 flex items-center gap-1 group-hover:translate-x-0.5 transition-transform"
-                >
-                  <span>Dispatch brief</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            </div>
+            ))}
           </div>
+
         </div>
       </section>
 
-      {/* STRATEGIC TICKER / KINETIC STRIP */}
-      <section className="border-y border-cyan-500/20 bg-slate-950/60 backdrop-blur-md py-4 overflow-hidden relative">
-        <div className="animate-marquee whitespace-nowrap flex items-center gap-12 font-mono text-xs uppercase tracking-widest text-slate-400">
-          <span className="text-cyan-400 font-bold flex items-center gap-2">
-            <Sparkles className="w-3.5 h-3.5" /> BESPOKE REACT & NEXT.JS PLATFORMS
-          </span>
-          <span className="text-slate-600">•</span>
-          <span>HIGH-CONCURRENCY FLUTTER & REACT NATIVE</span>
-          <span className="text-slate-600">•</span>
-          <span className="text-white font-bold flex items-center gap-2">
-            <Zap className="w-3.5 h-3.5 text-cyan-400" /> CUSTOM CRM & INTERNAL PORTAL ENGINES
-          </span>
-          <span className="text-slate-600">•</span>
-          <span>ENTERPRISE SHOPIFY PLUS & WORDPRESS VIP</span>
-          <span className="text-slate-600">•</span>
-          <span className="text-cyan-400 font-bold flex items-center gap-2">
-            <Search className="w-3.5 h-3.5" /> GENERATIVE ENGINE OPTIMIZATION (GEO)
-          </span>
-          <span className="text-slate-600">•</span>
-          <span className="text-emerald-400 font-bold flex items-center gap-2">
-            <ShieldCheck className="w-3.5 h-3.5" /> PAKISTAN SECP STATUTORY E-FILING
-          </span>
-          <span className="text-slate-600">•</span>
-          <span>FBR IRIS TAX & SALES TAX AUTOMATION</span>
-          <span className="text-slate-600">•</span>
-          <span>ZERO COMMODITY CARDS — PURE SOVEREIGN ARCHITECTURE</span>
-          <span className="text-slate-600">•</span>
-        </div>
-      </section>
-
-      {/* THE BRAND STRATEGIST THESIS (Modeled after Clause & Code) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-32">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      {/* 4. WHAT WE DO (CONCISE & FACTUAL SERVICES) */}
+      <section id="services" className="py-20 border-t border-white/10 bg-[#080D11]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-8">
           
-          <div className="lg:col-span-5 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/60 border border-cyan-500/30 text-cyan-400 font-mono text-xs">
-              <Shield className="w-3.5 h-3.5" />
-              <span>THE OPERATOR'S RECKONING</span>
-            </div>
-
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
-              We clean up the chaos behind the brand.
-            </h2>
-
-            <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-              We know what it’s like. On the outside, everything looks fine: a polished Instagram, decent sales, maybe a Shopify store or a new app.
-            </p>
-
-            <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
-              But behind the scenes? Leads slip through WhatsApp chats. Customer data is duct-taped across five SaaS tools. Operations depend on manual spreadsheets. And statutory corporate compliance—SECP annual filings, FBR tax returns, withholding reconciliation—is ignored until a legal notice arrives.
-            </p>
-
-            <div className="p-4 rounded-2xl bg-cyan-950/20 border border-cyan-500/30 text-slate-200 text-xs sm:text-sm font-mono">
-              <p className="text-cyan-300 font-bold mb-1">THE CLAUSE & CODE PRINCIPLE:</p>
-              "You cannot scale code without legal compliance, and you cannot run modern compliance without software systems."
-            </div>
-
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
-              <button
-                onClick={() => {
-                  sounds.playClick();
-                  onNavigate('/philosophy');
-                }}
-                className="inline-flex items-center gap-2 text-cyan-400 hover:text-cyan-300 font-mono text-xs sm:text-sm font-bold group"
-              >
-                <span>Read our full strategic manifesto</span>
-                <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </button>
+              <span className="text-xs font-mono font-bold text-peach uppercase tracking-wider">
+                Our Services
+              </span>
+              <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white mt-1">
+                What We Build & Deliver
+              </h2>
             </div>
-          </div>
-
-          <div className="lg:col-span-7">
-            {/* The Dual Engine Visualizer */}
-            <DualEngineVisualizer />
-          </div>
-        </div>
-      </section>
-
-      {/* THE 3 ARCHITECTURAL PILLARS (Positioned, Not Sold as Cheap Cards) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/60 border border-cyan-500/30 text-cyan-400 font-mono text-xs">
-            <span>FOUNDATIONAL ARCHITECTURE</span>
-          </div>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight">
-            The Three Sovereign Vectors
-          </h2>
-          <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
-            We don't offer generic freelance services. We construct the three interconnected layers of modern commercial sovereignty.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          
-          {/* Vector 1: Surface */}
-          <div className="relative rounded-3xl bg-slate-950/80 border border-cyan-500/20 p-8 flex flex-col justify-between hover:border-cyan-400/50 hover:shadow-[0_15px_40px_-10px_rgba(0,210,255,0.2)] transition-all duration-300 group">
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-cyan-400 text-xs tracking-widest">VECTOR 01</span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-300 border border-cyan-500/30">
-                  CONVERSION
-                </span>
-              </div>
-              <h3 className="font-display text-2xl font-bold text-white group-hover:text-cyan-300 transition-colors">
-                Surface Engineering & Platforms
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                The revenue front that customers see, interact with, and pay through. Built for raw velocity and zero friction.
-              </p>
-
-              <ul className="space-y-2.5 pt-4 border-t border-slate-800/80 text-xs text-slate-300 font-mono">
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
-                  <span>Custom Web & Mobile Apps (Next.js / Flutter)</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
-                  <span>Enterprise Shopify Plus & Headless Commerce</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
-                  <span>WordPress VIP & Bespoke CMS Stacks</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
-                  <span>Cognitive UI/UX Systems & Conversion Prototyping</span>
-                </li>
-                <li className="flex items-center gap-2 text-cyan-300 font-semibold">
-                  <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
-                  <span>GEO (Generative Engine Optimization) for AI search</span>
-                </li>
-              </ul>
-            </div>
-
-            <div className="mt-8 pt-6 border-t border-slate-800">
-              <button
-                onClick={() => {
-                  sounds.playClick();
-                  onNavigate('/capabilities');
-                }}
-                className="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-cyan-500 hover:text-slate-950 text-slate-300 font-mono text-xs transition-all duration-200 flex items-center justify-center gap-1.5"
-              >
-                <span>Inspect Surface Architecture</span>
-                <ChevronRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          </div>
-
-          {/* Vector 2: Machinery */}
-          <div className="relative rounded-3xl bg-slate-950/80 border border-blue-500/20 p-8 flex flex-col justify-between hover:border-blue-400/50 hover:shadow-[0_15px_40px_-10px_rgba(37,99,235,0.25)] transition-all duration-300 group">
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-blue-400 text-xs tracking-widest">VECTOR 02</span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-500/10 text-blue-300 border border-blue-500/30">
-                  OPERATIONS
-                </span>
-              </div>
-              <h3 className="font-display text-2xl font-bold text-white group-hover:text-blue-300 transition-colors">
-                Operational Machinery & CRMs
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                The back-office brain. We replace fragile spreadsheets and expensive disjointed SaaS with custom internal systems.
-              </p>
-
-              <ul className="space-y-2.5 pt-4 border-t border-slate-800/80 text-xs text-slate-300 font-mono">
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />
-                  <span>Bespoke CRM & Enterprise Sales Pipelines</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />
-                  <span>Custom Client Portals & Secure Extranets</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />
-                  <span>ERP Microservices & Warehouse Integrations</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />
-                  <span>Automated Event Webhooks & Notification Bots</span>
-                </li>
-                <li className="flex items-center gap-2 text-blue-300 font-semibold">
-                  <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />
-                  <span>Role-Based Access Control (RBAC) & Audit Trails</span>
-                </li>
-              </ul>
-            </div>
-
-            <div className="mt-8 pt-6 border-t border-slate-800">
-              <button
-                onClick={() => {
-                  sounds.playClick();
-                  onNavigate('/capabilities');
-                }}
-                className="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-blue-600 hover:text-white text-slate-300 font-mono text-xs transition-all duration-200 flex items-center justify-center gap-1.5"
-              >
-                <span>Inspect Operational Machinery</span>
-                <ChevronRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          </div>
-
-          {/* Vector 3: Regulatory Shield */}
-          <div className="relative rounded-3xl bg-slate-950/80 border border-emerald-500/20 p-8 flex flex-col justify-between hover:border-emerald-400/50 hover:shadow-[0_15px_40px_-10px_rgba(16,185,129,0.2)] transition-all duration-300 group">
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-emerald-400 text-xs tracking-widest">VECTOR 03</span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">
-                  SOVEREIGNTY
-                </span>
-              </div>
-              <h3 className="font-display text-2xl font-bold text-white group-hover:text-emerald-300 transition-colors">
-                Corporate E-Filing & Compliance
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                The legal armor. Pakistan SECP and FBR tax governance integrated directly into your digital architecture.
-              </p>
-
-              <ul className="space-y-2.5 pt-4 border-t border-slate-800/80 text-xs text-slate-300 font-mono">
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                  <span>SECP Statutory E-Filing (Form A & Form 29)</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                  <span>FBR Iris Income Tax E-Filing & NTN Structuring</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                  <span>Monthly Sales Tax (Annexure-C) & STRN Filings</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                  <span>Withholding Tax Management & Tax Exemption Slips</span>
-                </li>
-                <li className="flex items-center gap-2 text-emerald-300 font-semibold">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                  <span>Digital POS & FBR Invoicing Integration</span>
-                </li>
-              </ul>
-            </div>
-
-            <div className="mt-8 pt-6 border-t border-slate-800">
-              <button
-                onClick={() => {
-                  sounds.playClick();
-                  onNavigate('/capabilities');
-                }}
-                className="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-emerald-600 hover:text-white text-slate-300 font-mono text-xs transition-all duration-200 flex items-center justify-center gap-1.5"
-              >
-                <span>Inspect Regulatory Defense</span>
-                <ChevronRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* INTERACTIVE TERMINAL & STACK SIMULATOR */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/60 border border-cyan-500/30 text-cyan-400 font-mono text-xs mb-3">
-              <Terminal className="w-3.5 h-3.5" />
-              <span>LIVE INFRASTRUCTURE KERNEL</span>
-            </div>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
-              Test The Pipeline Architecture
-            </h2>
-            <p className="text-slate-400 text-sm mt-1 max-w-xl">
-              Inspect how Treo links Generative Engine Optimization (GEO), bespoke CRM pipelines, and automated SECP/FBR tax filing into a single executable codebase.
+            <p className="text-slate-400 text-xs sm:text-sm max-w-md font-mono">
+              Clear deliverables. No hourly fluff. Built to run your business smoothly.
             </p>
           </div>
 
-          <div className="font-mono text-xs text-cyan-400">
-            Click 'Execute Test' to simulate payload flow →
-          </div>
-        </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {services.map((svc, idx) => (
+              <div
+                key={idx}
+                className="editorial-card p-7 rounded-xl flex flex-col justify-between space-y-5"
+              >
+                <div>
+                  <div className="flex items-center justify-between pb-3 border-b border-white/10 font-mono text-xs">
+                    <span className="text-peach font-bold">{svc.badge}</span>
+                    <span className="text-slate-400 text-[11px]">{svc.tag}</span>
+                  </div>
 
-        <InteractiveTerminal />
-      </section>
+                  <h3 className="font-display font-bold text-xl text-white mt-3">
+                    {svc.title}
+                  </h3>
 
-      {/* FEATURED BLUEPRINTS (Deep Architectural Case Studies) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/60 border border-cyan-500/30 text-cyan-400 font-mono text-xs mb-3">
-              <Layers className="w-3.5 h-3.5" />
-              <span>PROVEN OPERATIONAL BLUEPRINTS</span>
-            </div>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
-              Systems We Have Engineered
-            </h2>
-            <p className="text-slate-400 text-sm mt-1 max-w-xl">
-              Real architectural case studies showing the compounding synergy between digital front, operational portal, and sovereign filing.
-            </p>
-          </div>
+                  <ul className="mt-4 space-y-2 text-xs sm:text-sm text-slate-300">
+                    {svc.points.map((pt, pIdx) => (
+                      <li key={pIdx} className="flex items-start gap-2.5">
+                        <CheckCircle2 className="w-4 h-4 text-peach shrink-0 mt-0.5" />
+                        <span>{pt}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
 
-          <button
-            onClick={() => {
-              sounds.playClick();
-              onNavigate('/blueprints');
-            }}
-            className="text-xs font-mono text-cyan-400 hover:text-cyan-300 flex items-center gap-1.5"
-          >
-            <span>View all production blueprints</span>
-            <ArrowUpRight className="w-4 h-4" />
-          </button>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          
-          {/* Blueprint 1 */}
-          <div className="rounded-3xl border border-slate-800 bg-slate-950/70 p-6 sm:p-8 hover:border-cyan-500/40 transition-all duration-300 group">
-            <div className="flex items-center justify-between pb-4 border-b border-slate-800 font-mono text-xs">
-              <span className="text-cyan-400">BLUEPRINT_01 // COMMERCE & LOGISTICS</span>
-              <span className="text-slate-400">PAKISTAN & GCC</span>
-            </div>
-
-            <h3 className="font-display text-2xl font-bold text-white mt-4 group-hover:text-cyan-300 transition-colors">
-              Aura Logistics: Headless Shopify + Custom Warehouse CRM + Automated FBR Sales Tax
-            </h3>
-
-            <p className="text-slate-300 text-xs sm:text-sm mt-3 leading-relaxed">
-              A scaled luxury brand was leaking 28% of operating profit due to manual order packing, WhatsApp stock checks, and delayed FBR sales tax returns.
-            </p>
-
-            <div className="grid grid-cols-3 gap-3 my-6 p-4 rounded-2xl bg-slate-900/60 border border-slate-800 text-center font-mono">
-              <div>
-                <div className="text-cyan-400 font-bold text-lg">0.3s</div>
-                <div className="text-[10px] text-slate-400">Checkout Speed</div>
-              </div>
-              <div>
-                <div className="text-emerald-400 font-bold text-lg">-92%</div>
-                <div className="text-[10px] text-slate-400">Order Dispatch Lag</div>
-              </div>
-              <div>
-                <div className="text-white font-bold text-lg">100%</div>
-                <div className="text-[10px] text-slate-400">FBR Sales Tax Auto-Filed</div>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap gap-2 text-[11px] font-mono">
-              <span className="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-slate-300">Shopify Plus</span>
-              <span className="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-slate-300">Postgres Custom CRM</span>
-              <span className="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-cyan-300">GEO Entity Engine</span>
-              <span className="px-2.5 py-1 rounded bg-emerald-950/40 border border-emerald-500/30 text-emerald-300">FBR Iris API Gateway</span>
-            </div>
-          </div>
-
-          {/* Blueprint 2 */}
-          <div className="rounded-3xl border border-slate-800 bg-slate-950/70 p-6 sm:p-8 hover:border-cyan-500/40 transition-all duration-300 group">
-            <div className="flex items-center justify-between pb-4 border-b border-slate-800 font-mono text-xs">
-              <span className="text-cyan-400">BLUEPRINT_02 // FINTECH & CORPORATE HOLDINGS</span>
-              <span className="text-slate-400">ISLAMABAD & DUBAI</span>
-            </div>
-
-            <h3 className="font-display text-2xl font-bold text-white mt-4 group-hover:text-cyan-300 transition-colors">
-              Apex Global Capital: Next.js Enterprise Portal + SECP Statutory Vault + AI Search Authority
-            </h3>
-
-            <p className="text-slate-300 text-xs sm:text-sm mt-3 leading-relaxed">
-              Multi-entity investment firm requiring enterprise client confidentiality, audited statutory governance for foreign LP due diligence, and Generative Engine Optimization.
-            </p>
-
-            <div className="grid grid-cols-3 gap-3 my-6 p-4 rounded-2xl bg-slate-900/60 border border-slate-800 text-center font-mono">
-              <div>
-                <div className="text-cyan-400 font-bold text-lg">#1</div>
-                <div className="text-[10px] text-slate-400">Perplexity AI Citation</div>
-              </div>
-              <div>
-                <div className="text-emerald-400 font-bold text-lg">0 Risk</div>
-                <div className="text-[10px] text-slate-400">SECP Form 29 & A Vault</div>
-              </div>
-              <div>
-                <div className="text-white font-bold text-lg">3.4x</div>
-                <div className="text-[10px] text-slate-400">LP Inflow Rate</div>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap gap-2 text-[11px] font-mono">
-              <span className="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-slate-300">Next.js 15</span>
-              <span className="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-slate-300">Client Vault Extranet</span>
-              <span className="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-cyan-300">GEO Knowledge Graph</span>
-              <span className="px-2.5 py-1 rounded bg-emerald-950/40 border border-emerald-500/30 text-emerald-300">SECP Statutory Automation</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ROBOT INSPECTOR & PHILOSOPHIC ANCHOR */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div className="relative rounded-3xl border border-cyan-500/30 bg-gradient-to-b from-slate-950/90 via-slate-900/90 to-slate-950/90 p-8 sm:p-12 lg:p-16 overflow-hidden">
-          
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            
-            {/* Robot Image Feature */}
-            <div className="lg:col-span-5 flex justify-center">
-              <div className="relative w-full max-w-sm rounded-2xl overflow-hidden border border-cyan-500/30 shadow-[0_15px_40px_rgba(0,210,255,0.25)] group">
-                <img
-                  src="/assets/robot/cute-blue-robot-inspecting.png"
-                  alt="Cute Blue Robot Inspecting Code and Compliance Shields"
-                  className="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-60" />
-                <div className="absolute bottom-3 left-3 right-3 text-center">
-                  <span className="text-[10px] font-mono text-cyan-300 bg-slate-950/80 px-2 py-1 rounded border border-cyan-500/30">
-                    Mascot Identity // Guardian of Code & Sovereign Shield
-                  </span>
+                <div className="pt-4 border-t border-white/10">
+                  <button
+                    onClick={() => {
+                      sounds.playClick();
+                      onNavigate('/contact');
+                    }}
+                    className="text-xs font-mono text-peach hover:text-white flex items-center gap-1 font-bold"
+                  >
+                    <span>Discuss this for your business</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
                 </div>
               </div>
+            ))}
+          </div>
+
+        </div>
+      </section>
+
+      {/* 5. INTERACTIVE EILIK BOT SCROLL SPOTLIGHT */}
+      <section className="py-20 border-t border-white/10">
+        <div className="max-w-4xl mx-auto px-4 sm:px-8">
+          <div className="petrol-card p-8 sm:p-10 rounded-2xl flex flex-col sm:flex-row items-center gap-8">
+            
+            {/* Interactive SVG Eilik Robot */}
+            <div className="shrink-0 flex justify-center">
+              <CuteRobotInteractive size="md" />
             </div>
 
-            {/* Content Narrative */}
-            <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/60 border border-cyan-500/30 text-cyan-400 font-mono text-xs">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>EXECUTIVE DIAGNOSTIC</span>
-              </div>
-
-              <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-                Don’t hire another random freelancer. Architect your sovereign stack.
-              </h2>
-
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                Whether you need a full enterprise web & mobile build, a proprietary internal CRM that frees your team from spreadsheets, or guaranteed SECP corporate returns and Iris FBR tax filings—we scope your infrastructure comprehensively.
+            {/* Content */}
+            <div className="space-y-3 text-left">
+              <span className="text-xs font-mono font-bold text-peach uppercase tracking-wider">
+                Meet Treo-Bot
+              </span>
+              <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-white">
+                Technology should be smart, clean, and friendly.
+              </h3>
+              <p className="text-slate-200 text-xs sm:text-sm leading-relaxed">
+                We don't overwhelm you with jargon or 50-page proposals. We look at your business, pinpoint what's broken in your website or backend, and get it built.
               </p>
-
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+              <div className="pt-2">
                 <button
                   onClick={() => {
                     sounds.playClick();
-                    onNavigate('/diagnostic');
+                    onNavigate('/about');
                   }}
-                  className="px-6 py-3.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-display font-bold text-sm tracking-wide shadow-[0_0_25px_rgba(0,210,255,0.3)] transition-all flex items-center justify-center gap-2"
+                  className="text-xs font-mono text-peach hover:underline flex items-center gap-1 font-bold"
                 >
-                  <Zap className="w-4 h-4 fill-current" />
-                  <span>Configure Your System Blueprint</span>
-                </button>
-
-                <button
-                  onClick={() => {
-                    sounds.playClick();
-                    onNavigate('/contact');
-                  }}
-                  className="px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white font-mono text-xs sm:text-sm transition-all flex items-center justify-center gap-2"
-                >
-                  <span>Request Strategic SLA Review</span>
-                  <ArrowUpRight className="w-4 h-4 text-cyan-400" />
+                  <span>Read more about our team and philosophy</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
             </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* 6. CALL TO ACTION */}
+      <section className="py-20 border-t border-white/10 text-center">
+        <div className="max-w-3xl mx-auto px-4 sm:px-8 space-y-6">
+          <h2 className="font-display text-3xl sm:text-4xl font-black text-white">
+            Ready to fix your systems?
+          </h2>
+          <p className="text-slate-300 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+            Tell us what you are building. We'll tell you honestly what tech stack you need and whether your corporate filings are compliant.
+          </p>
+          <div className="flex flex-wrap justify-center gap-4 pt-2">
+            <button
+              onClick={() => {
+                sounds.playClick();
+                onNavigate('/contact');
+              }}
+              className="px-7 py-3.5 rounded-lg btn-peach text-sm font-bold flex items-center gap-2 shadow-sm"
+            >
+              <span>Talk Directly With Us</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+            <button
+              onClick={() => {
+                sounds.playClick();
+                onNavigate('/projects');
+              }}
+              className="px-6 py-3.5 rounded-lg btn-petrol text-sm font-semibold text-white"
+            >
+              View Our Work →
+            </button>
           </div>
         </div>
       </section>
