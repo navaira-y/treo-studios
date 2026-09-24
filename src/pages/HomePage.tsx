@@ -102,7 +102,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       <div ref={containerRef} className="relative w-full h-[260vh] bg-white">
         
         {/* Sticky 100vh Viewport */}
-        <div className="sticky top-0 h-screen w-full flex flex-col justify-between items-center pt-30 sm:pt-32 pb-4 px-2 sm:px-6 bg-white overflow-hidden">
+        <div className="sticky top-0 h-screen w-full flex flex-col justify-between items-center pt-[135px] sm:pt-[145px] pb-8 sm:pb-12 px-2 sm:px-6 bg-white overflow-hidden">
           
           {/* Top: Broad-width headline (2 to 3 lines max) */}
           <div
@@ -176,10 +176,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
           </div>
 
-          {/* Lower Section: Front-Facing Robot with feet clearly grounded above bottom edge */}
-          <div className="flex flex-col items-center shrink-0 mb-3">
+          {/* Lower Section: Front-Facing Robot with feet clearly lifted and grounded above bottom edge */}
+          <div className="flex flex-col items-center shrink-0 mb-6 sm:mb-8">
             <StandingRobotWithEyes
-              width={180}
+              width={160}
               scale={robotScale}
             />
             
@@ -198,15 +198,15 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       <section className="py-24 bg-[#F8FAFC] border-y border-slate-200/80">
         <div className="max-w-6xl mx-auto px-4 sm:px-8">
           
-          <div className="max-w-2xl mb-14 space-y-2">
+          <div className="max-w-3xl mb-14 space-y-3">
             <span className="text-xs font-mono font-bold text-[#E28B6D] uppercase tracking-wider">
-              The Problem
+              The Operational Reality
             </span>
-            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-petrol">
-              Why scaling businesses outgrow standard agencies
+            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-petrol leading-tight">
+              Why fast-growing companies stall on standard software & agencies
             </h2>
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-              When a company scales, template websites and fragmented freelance work become bottlenecks.
+              Businesses don't slow down because they lack ambition. They stall when brittle workflows, unmaintainable code, and regulatory blindspots quietly drain executive momentum.
             </p>
           </div>
 
@@ -217,10 +217,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 01
               </div>
               <h3 className="font-display font-bold text-lg text-petrol">
-                SaaS Sprawl & Tool Friction
+                The "Franken-Stack" Tax
               </h3>
               <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
-                Paying for 6 different monthly tools that don't sync, leaving your team copying data between WhatsApp, Excel, and disparate dashboards.
+                Paying thousands every month for 7 disconnected SaaS tools. Your team becomes a human integration layer—manually copying orders, customer chats, and inventory numbers between WhatsApp and messy spreadsheets.
               </p>
             </div>
 
@@ -229,10 +229,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 02
               </div>
               <h3 className="font-display font-bold text-lg text-petrol">
-                The Slow Template Trap
+                Agency Zombie Code
               </h3>
               <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
-                Shopify or WordPress stores overloaded with 25 plugins. They lag on mobile checkouts and are invisible to modern AI search engines (GEO).
+                Traditional agencies pitch you senior directors, then hand your project to rotating junior freelancers. You receive bloated templates loaded with 25 plugins that lag on mobile checkouts, break constantly, and lack documentation.
               </p>
             </div>
 
@@ -241,10 +241,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 03
               </div>
               <h3 className="font-display font-bold text-lg text-petrol">
-                The Compliance Blindspot
+                The Regulatory Scaling Wall
               </h3>
               <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
-                Growing digital sales while ignoring corporate tax rules until unexpected FBR notices or missed SECP annual filings create legal exposure.
+                Digital transactions surge, but corporate governance is left behind. Unsynchronized tax withholding, mismatched e-invoicing, and neglected SECP/FBR statutory filings suddenly trigger bank freezes and legal exposure.
               </p>
             </div>
 
@@ -253,103 +253,103 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* 3. CORE ENGINEERING PRACTICE (WHAT WE BUILD) */}
+      {/* 3. HOW TREO HELPS YOU (CORE SYSTEMS & INFRASTRUCTURE) */}
       <section id="systems" className="py-24 bg-white border-b border-slate-200/80">
         <div className="max-w-6xl mx-auto px-4 sm:px-8">
           
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
             <div>
               <span className="text-xs font-mono font-bold text-[#E28B6D] uppercase tracking-wider">
-                Engineering Practice
+                How We Help You Win
               </span>
-              <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-petrol mt-1">
-                Custom Systems Built to Scale
+              <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-petrol mt-1 leading-tight">
+                We Engineer Your Operational Backbone
               </h2>
             </div>
             <p className="text-slate-500 text-xs sm:text-sm max-w-md font-mono">
-              Production assets you own 100%. No recurring vendor lock-in.
+              Custom digital assets, private CRMs, and legal corporate infrastructure you own 100%.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
             
-            {/* 01 Web & Mobile */}
+            {/* 01 Digital Revenue Platforms */}
             <div className="editorial-card p-8 rounded-2xl space-y-4 bg-white">
               <div className="flex items-center justify-between font-mono text-xs pb-3 border-b border-slate-100">
-                <span className="text-petrol font-bold">DIGITAL PLATFORMS</span>
+                <span className="text-petrol font-bold">REVENUE PLATFORMS</span>
                 <span className="text-slate-400">Next.js • Flutter • React</span>
               </div>
               <h3 className="font-display font-bold text-2xl text-petrol">
                 Custom Web & Mobile Applications
               </h3>
               <p className="text-slate-600 text-sm leading-relaxed">
-                Sub-second edge rendered web applications and 60FPS native mobile apps (iOS & Android). Built with conversion-focused UI/UX and structured with Generative Engine Optimization (GEO) so AI engines cite your brand.
+                We replace sluggish templates with sub-second, edge-rendered web platforms and native mobile apps built for rapid conversion. Engineered with Generative Engine Optimization (GEO) so AI engines like ChatGPT and Perplexity actively discover and recommend your brand.
               </p>
               <ul className="space-y-1.5 text-xs text-slate-700 font-medium pt-2">
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-petrol" />
-                  <span>Full-stack Next.js & React engineering</span>
+                  <span>Sub-second page speeds that slash bounce rates by up to 40%</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-petrol" />
-                  <span>Cross-platform iOS and Android mobile apps via Flutter</span>
+                  <span>Native 60FPS mobile apps for iOS and Android via Flutter</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-petrol" />
-                  <span>GEO entity schema for Perplexity & ChatGPT recommendations</span>
+                  <span>GEO entity schema turning AI search engines into customer pipelines</span>
                 </li>
               </ul>
             </div>
 
-            {/* 02 E-Commerce */}
+            {/* 02 High-Volume Commerce */}
             <div className="editorial-card p-8 rounded-2xl space-y-4 bg-white">
               <div className="flex items-center justify-between font-mono text-xs pb-3 border-b border-slate-100">
                 <span className="text-petrol font-bold">COMMERCE INFRASTRUCTURE</span>
-                <span className="text-slate-400">Shopify Plus • WooCommerce</span>
+                <span className="text-slate-400">Headless • Shopify Plus • Custom</span>
               </div>
               <h3 className="font-display font-bold text-2xl text-petrol">
-                High-Volume E-Commerce Platforms
+                High-Volume E-Commerce Systems
               </h3>
               <p className="text-slate-600 text-sm leading-relaxed">
-                Custom Shopify Plus stores and enterprise WooCommerce builds engineered without plugin drag. Instant checkouts, localized payment gateways, and automated multi-warehouse stock syncing.
+                We strip away fragile third-party plugins in favor of custom, headless commerce architecture. Instant 1-click checkouts, automated multi-warehouse inventory syncing, and localized payment gateways that do not crash under peak ad campaigns.
               </p>
               <ul className="space-y-1.5 text-xs text-slate-700 font-medium pt-2">
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-petrol" />
-                  <span>Custom Liquid themes & headless Storefront API</span>
+                  <span>Zero plugin drag: fast, lightweight custom storefront code</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-petrol" />
-                  <span>Automated multi-warehouse inventory syncing</span>
+                  <span>Automated multi-channel stock sync across ERPs and warehouses</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-petrol" />
-                  <span>Instant checkout with card, COD, and local payment rails</span>
+                  <span>Frictionless card, COD, and cross-border payment gateway integrations</span>
                 </li>
               </ul>
             </div>
 
-            {/* 03 Bespoke CRMs */}
+            {/* 03 Bespoke CRMs & Operational Machinery */}
             <div className="editorial-card p-8 rounded-2xl space-y-4 bg-white md:col-span-2">
               <div className="flex items-center justify-between font-mono text-xs pb-3 border-b border-slate-100">
-                <span className="text-petrol font-bold">OPERATIONAL MACHINERY</span>
-                <span className="text-slate-400">PostgreSQL • Custom APIs • Webhooks</span>
+                <span className="text-petrol font-bold">OPERATIONAL SOVEREIGNTY</span>
+                <span className="text-slate-400">PostgreSQL • Node • Automated Pipelines</span>
               </div>
               <h3 className="font-display font-bold text-2xl text-petrol">
-                Proprietary CRMs & Client Portals
+                Proprietary CRMs & Unified Operating Dashboards
               </h3>
               <p className="text-slate-600 text-sm leading-relaxed max-w-3xl">
-                Replace messy spreadsheets with an internal operating system built for your exact workflow. Includes client extranets for document signoffs, role-based staff access, and automated notification pipelines.
+                We replace disjointed SaaS subscriptions and messy spreadsheets with a central operating dashboard tailored strictly to your business rules. Give your team single-click fulfillment, automated client onboarding, and live financial metrics with zero monthly per-seat licensing.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs font-mono text-petrol font-semibold">
                 <div className="p-3 bg-slate-50 rounded-lg border border-slate-200">
-                  ✓ Zero SaaS seat fees
+                  ✓ 100% IP ownership & zero per-seat fees
                 </div>
                 <div className="p-3 bg-slate-50 rounded-lg border border-slate-200">
-                  ✓ Tailored customer pipelines
+                  ✓ Automated order routing & customer sync
                 </div>
                 <div className="p-3 bg-slate-50 rounded-lg border border-slate-200">
-                  ✓ Automated order dispatch
+                  ✓ Role-based access control with audit trails
                 </div>
               </div>
             </div>
