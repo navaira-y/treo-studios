@@ -52,20 +52,20 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
   const bumpiness = Math.max(0, Math.min(1, 1 - (scrollProgress - 0.12) / 0.56));
 
   // Dynamic SVG path for the road across a 300-unit card:
-  // Baseline is at exact vertical center (y=24) of the 48-unit SVG.
-  // Peak bump goes up to 24 - 18 * bumpiness.
-  // When bumpiness = 0: peak is at 24 (100% straight horizontal line at y=24).
-  const peakY = 24 - 18 * bumpiness;
-  const wavePath = `M 0 24 Q 37.5 ${peakY} 75 24 Q 112.5 ${peakY} 150 24 Q 187.5 ${peakY} 225 24 Q 262.5 ${peakY} 300 24`;
+  // Baseline is at y=28 of the 32-unit SVG, lowered right above the text.
+  // Peak bump goes up to 28 - 18 * bumpiness.
+  // When bumpiness = 0: peak is at 28 (100% straight horizontal line at y=28).
+  const peakY = 28 - 18 * bumpiness;
+  const wavePath = `M 0 28 Q 37.5 ${peakY} 75 28 Q 112.5 ${peakY} 150 28 Q 187.5 ${peakY} 225 28 Q 262.5 ${peakY} 300 28`;
 
   // 3. ROLLING SHAPE PROGRESS & ROTATION ACROSS THE ROW (from 4% on Card 1 to 96% on Card 3)
   const ballProg = Math.min(1, Math.max(0, (scrollProgress - 0.05) / 0.88));
   const ballRotation = ballProg * 720;
   const ballLeftPercent = 4 + ballProg * 92;
 
-  // The inner dot rides directly on the road line all the way:
+  // The shape's bottom surface rolls directly on the road line:
   // It follows the road bumps smoothly, then glides flat when the road straightens
-  const bumpOffset = -Math.abs(Math.sin(ballProg * Math.PI * 12)) * (9 * bumpiness);
+  const bumpOffset = Math.abs(Math.sin(ballProg * Math.PI * 12)) * (14 * bumpiness);
 
   return (
     <div id="systems" ref={containerRef} className="relative w-full h-[320vh] bg-white border-b border-slate-200/80">
@@ -115,24 +115,25 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
                 <span className="text-[11px] font-bold text-petrol/80 tracking-wider uppercase">SPEED & CONVERSION</span>
               </div>
 
-              {/* Middle: Dynamic Road (transforms from bumpy to straight, NO dotted line) */}
-              <div className="relative w-full h-24 my-auto flex items-center">
-                {/* The Road: Dynamically smooths out as scroll progresses */}
-                <svg className="w-full h-12 stroke-white fill-none" viewBox="0 0 300 48" preserveAspectRatio="none">
-                  <path d={wavePath} strokeWidth="2.4" strokeLinecap="round" />
-                </svg>
-              </div>
+              {/* Lower Section: Road Line lowered right above the text + Title & System Text */}
+              <div className="flex flex-col shrink-0">
+                {/* The Road: Dynamically smooths out as scroll progresses, lowered above text */}
+                <div className="relative w-full h-8 mb-3 flex items-end">
+                  <svg className="w-full h-8 stroke-white fill-none" viewBox="0 0 300 32" preserveAspectRatio="none">
+                    <path d={wavePath} strokeWidth="2.4" strokeLinecap="round" />
+                  </svg>
+                </div>
 
-              {/* Bottom: Title & Real Strategic Problem/System Text */}
-              <div className="space-y-2 shrink-0">
-                <h3 className="font-display font-black text-2xl lg:text-3xl text-petrol leading-[1.12]">
-                  High-Velocity <br />
-                  <span className="font-serif italic font-normal text-petrol/90">Storefronts & Apps</span>
-                </h3>
-                
-                <p className="text-xs lg:text-[13px] text-petrol/90 font-medium leading-relaxed">
-                  We eliminate 4-second latency bleeds and checkout drop-off with sub-800ms edge-rendered Next.js platforms and 60FPS Flutter mobile apps.
-                </p>
+                <div className="space-y-1.5">
+                  <h3 className="font-display font-black text-2xl lg:text-3xl text-petrol leading-[1.12]">
+                    High-Velocity <br />
+                    <span className="font-serif italic font-normal text-petrol/90">Storefronts & Apps</span>
+                  </h3>
+                  
+                  <p className="text-xs lg:text-[13px] text-petrol/90 font-medium leading-relaxed">
+                    We eliminate 4-second latency bleeds and checkout drop-off with sub-800ms edge-rendered Next.js platforms and 60FPS Flutter mobile apps.
+                  </p>
+                </div>
               </div>
 
             </div>
@@ -155,24 +156,25 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
                 <span className="text-[11px] font-bold text-petrol/80 tracking-wider uppercase">OPERATIONAL OS</span>
               </div>
 
-              {/* Middle: Dynamic Road (transforms from bumpy to straight, NO dotted line) */}
-              <div className="relative w-full h-24 my-auto flex items-center">
+              {/* Lower Section: Road Line lowered right above the text + Title & System Text */}
+              <div className="flex flex-col shrink-0">
                 {/* The Road: Dynamically smooths out */}
-                <svg className="w-full h-12 stroke-white fill-none" viewBox="0 0 300 48" preserveAspectRatio="none">
-                  <path d={wavePath} strokeWidth="2.4" strokeLinecap="round" />
-                </svg>
-              </div>
+                <div className="relative w-full h-8 mb-3 flex items-end">
+                  <svg className="w-full h-8 stroke-white fill-none" viewBox="0 0 300 32" preserveAspectRatio="none">
+                    <path d={wavePath} strokeWidth="2.4" strokeLinecap="round" />
+                  </svg>
+                </div>
 
-              {/* Bottom: Title & Real Strategic Problem/System Text */}
-              <div className="space-y-2 shrink-0">
-                <h3 className="font-display font-black text-2xl lg:text-3xl text-petrol leading-[1.12]">
-                  Proprietary <br />
-                  <span className="font-serif italic font-normal text-petrol/90">Business CRMs</span>
-                </h3>
+                <div className="space-y-1.5">
+                  <h3 className="font-display font-black text-2xl lg:text-3xl text-petrol leading-[1.12]">
+                    Proprietary <br />
+                    <span className="font-serif italic font-normal text-petrol/90">Business CRMs</span>
+                  </h3>
 
-                <p className="text-xs lg:text-[13px] text-petrol/90 font-medium leading-relaxed">
-                  We replace 20+ hours of weekly spreadsheet and WhatsApp busywork with a central operating dashboard automating order routing with zero per-seat fees.
-                </p>
+                  <p className="text-xs lg:text-[13px] text-petrol/90 font-medium leading-relaxed">
+                    We replace 20+ hours of weekly spreadsheet and WhatsApp busywork with a central operating dashboard automating order routing with zero per-seat fees.
+                  </p>
+                </div>
               </div>
 
             </div>
@@ -195,49 +197,53 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
                 <span className="text-[11px] font-bold text-petrol/80 tracking-wider uppercase">IP SOVEREIGNTY</span>
               </div>
 
-              {/* Middle: Dynamic Road (transforms from bumpy to straight, NO dotted line) */}
-              <div className="relative w-full h-24 my-auto flex items-center">
+              {/* Lower Section: Road Line lowered right above the text + Title & System Text */}
+              <div className="flex flex-col shrink-0">
                 {/* The Road: Dynamically smooths out to flat line */}
-                <svg className="w-full h-12 stroke-white fill-none" viewBox="0 0 300 48" preserveAspectRatio="none">
-                  <path d={wavePath} strokeWidth="2.4" strokeLinecap="round" />
-                </svg>
-              </div>
+                <div className="relative w-full h-8 mb-3 flex items-end">
+                  <svg className="w-full h-8 stroke-white fill-none" viewBox="0 0 300 32" preserveAspectRatio="none">
+                    <path d={wavePath} strokeWidth="2.4" strokeLinecap="round" />
+                  </svg>
+                </div>
 
-              {/* Bottom: Title & Real Strategic Problem/System Text */}
-              <div className="space-y-2 shrink-0">
-                <h3 className="font-display font-black text-2xl lg:text-3xl text-petrol leading-[1.12]">
-                  Sovereign <br />
-                  <span className="font-serif italic font-normal text-petrol/90">Code Architecture</span>
-                </h3>
+                <div className="space-y-1.5">
+                  <h3 className="font-display font-black text-2xl lg:text-3xl text-petrol leading-[1.12]">
+                    Sovereign <br />
+                    <span className="font-serif italic font-normal text-petrol/90">Code Architecture</span>
+                  </h3>
 
-                <p className="text-xs lg:text-[13px] text-petrol/90 font-medium leading-relaxed">
-                  We rescue fragile agency zombie code through forensic audits, automated testing pipelines, and technical documentation—giving you 100% IP ownership.
-                </p>
+                  <p className="text-xs lg:text-[13px] text-petrol/90 font-medium leading-relaxed">
+                    We rescue fragile agency zombie code through forensic audits, automated testing pipelines, and technical documentation—giving you 100% IP ownership.
+                  </p>
+                </div>
               </div>
 
             </div>
           </div>
 
-          {/* SINGLE CONTINUOUS ROLLING OBJECT: Inner circle/dot touches and rides directly on the road line */}
+          {/* SINGLE CONTINUOUS ROLLING OBJECT: Surface sits and rolls directly on the road line */}
           <div
             className="absolute pointer-events-none z-20 flex items-center justify-center transition-transform duration-75"
             style={{
-              // Center dot rides directly on the road line all the way
-              top: `calc(50% + ${bumpOffset}px)`,
+              // Bottom surface of the 48px shape sits directly on the road line (~160px from card bottom)
+              bottom: `calc(160px + ${bumpOffset}px)`,
               left: `${ballLeftPercent}%`,
-              transform: `translate(-50%, -50%) rotate(${ballRotation}deg)`,
+              width: 48,
+              height: 48,
+              transform: `translate(-50%, 0) rotate(${ballRotation}deg)`,
+              transformOrigin: '50% 50%',
             }}
           >
             {/* Shape Morph: Square in Card 1 (bumpy), Dodecagon in Card 2 (gentler), Circle in Card 3 (flat) */}
             {ballProg < 0.33 ? (
-              // 1. Square on Card 1 with center dot riding road line
-              <div className="w-14 h-14 border-2 border-white rounded-none flex items-center justify-center shadow-sm">
+              // 1. Square on Card 1 with center dot, surface rolling on road line
+              <div className="w-12 h-12 border-2 border-white rounded-none flex items-center justify-center shadow-sm">
                 <div className="w-2.5 h-2.5 bg-white rounded-full shadow-sm" />
               </div>
             ) : ballProg < 0.67 ? (
-              // 2. 12-sided Polygon on Card 2 with center dot riding road line
-              <div className="w-14 h-14 relative flex items-center justify-center">
-                <svg className="w-14 h-14 overflow-visible" viewBox="-30 -30 60 60">
+              // 2. 12-sided Polygon on Card 2 with center dot, surface rolling on road line
+              <div className="w-12 h-12 relative flex items-center justify-center">
+                <svg className="w-12 h-12 overflow-visible" viewBox="-30 -30 60 60">
                   <polygon
                     points="26,0 22.5,13 13,22.5 0,26 -13,22.5 -22.5,13 -26,0 -22.5,-13 -13,-22.5 0,-26 13,-22.5 22.5,-13"
                     fill="none"
@@ -248,8 +254,8 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
                 <div className="absolute w-2.5 h-2.5 bg-white rounded-full shadow-sm" />
               </div>
             ) : (
-              // 3. Perfect Circle on Card 3 with center dot riding road line
-              <div className="w-14 h-14 border-2 border-white rounded-full flex items-center justify-center shadow-sm">
+              // 3. Perfect Circle on Card 3 with center dot, surface rolling on road line
+              <div className="w-12 h-12 border-2 border-white rounded-full flex items-center justify-center shadow-sm">
                 <div className="w-2.5 h-2.5 bg-white rounded-full shadow-sm" />
               </div>
             )}
