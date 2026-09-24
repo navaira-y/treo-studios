@@ -102,7 +102,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       <div ref={containerRef} className="relative w-full h-[260vh] bg-white">
         
         {/* Sticky 100vh Viewport */}
-        <div className="sticky top-0 h-screen w-full flex flex-col justify-between items-center pt-[135px] sm:pt-[145px] pb-8 sm:pb-12 px-2 sm:px-6 bg-white overflow-hidden">
+        <div className="sticky top-0 h-screen w-full flex flex-col justify-between items-center pt-24 sm:pt-28 pb-16 sm:pb-20 px-2 sm:px-6 bg-white overflow-hidden">
           
           {/* Top: Broad-width headline (2 to 3 lines max) */}
           <div
@@ -177,9 +177,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           </div>
 
           {/* Lower Section: Front-Facing Robot with feet clearly lifted and grounded above bottom edge */}
-          <div className="flex flex-col items-center shrink-0 mb-6 sm:mb-8">
+          <div className="flex flex-col items-center shrink-0 mb-8 sm:mb-12 relative -top-3 sm:-top-5">
             <StandingRobotWithEyes
-              width={160}
+              width={145}
               scale={robotScale}
             />
             
@@ -217,10 +217,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 01
               </div>
               <h3 className="font-display font-bold text-lg text-petrol">
-                The "Franken-Stack" Tax
+                The Silent Conversion Bleed
               </h3>
               <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
-                Paying thousands every month for 7 disconnected SaaS tools. Your team becomes a human integration layer—manually copying orders, customer chats, and inventory numbers between WhatsApp and messy spreadsheets.
+                You invest heavily in customer acquisition, but your store or app takes 4+ seconds to load on mobile. Clashing plugins and sluggish checkouts silently drop 35%+ of buyers before payment clears. You aren't losing to competitors—you're losing to latency.
               </p>
             </div>
 
@@ -229,10 +229,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 02
               </div>
               <h3 className="font-display font-bold text-lg text-petrol">
-                Agency Zombie Code
+                Hostage Code & Rebuild Carousels
               </h3>
               <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
-                Traditional agencies pitch you senior directors, then hand your project to rotating junior freelancers. You receive bloated templates loaded with 25 plugins that lag on mobile checkouts, break constantly, and lack documentation.
+                Agencies pitch senior directors, then assign rotating junior freelancers. You receive bloated, undocumented "zombie code" held together by duct tape. Every minor feature request breaks production, trapping you in costly rebuild cycles.
               </p>
             </div>
 
@@ -241,10 +241,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 03
               </div>
               <h3 className="font-display font-bold text-lg text-petrol">
-                The Regulatory Scaling Wall
+                Operational Blindness & "Human APIs"
               </h3>
               <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
-                Digital transactions surge, but corporate governance is left behind. Unsynchronized tax withholding, mismatched e-invoicing, and neglected SECP/FBR statutory filings suddenly trigger bank freezes and legal exposure.
+                Your sales grew, but internal systems didn't. Order fulfillment and finance are glued together by WhatsApp messages and fragile Google Sheets. Staff wastes 25+ hours a week re-keying data between disconnected dashboards, creating inventory errors.
               </p>
             </div>
 
@@ -260,14 +260,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
             <div>
               <span className="text-xs font-mono font-bold text-[#E28B6D] uppercase tracking-wider">
-                How We Help You Win
+                How Treo Solves This
               </span>
               <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-petrol mt-1 leading-tight">
-                We Engineer Your Operational Backbone
+                We Turn Your Technology Into an Unfair Advantage
               </h2>
             </div>
             <p className="text-slate-500 text-xs sm:text-sm max-w-md font-mono">
-              Custom digital assets, private CRMs, and legal corporate infrastructure you own 100%.
+              Bespoke digital revenue engines, private operating CRMs, and legal architecture you own 100%.
             </p>
           </div>
 
@@ -280,7 +280,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 <span className="text-slate-400">Next.js • Flutter • React</span>
               </div>
               <h3 className="font-display font-bold text-2xl text-petrol">
-                Custom Web & Mobile Applications
+                High-Performance Web & Mobile Applications
               </h3>
               <p className="text-slate-600 text-sm leading-relaxed">
                 We replace sluggish templates with sub-second, edge-rendered web platforms and native mobile apps built for rapid conversion. Engineered with Generative Engine Optimization (GEO) so AI engines like ChatGPT and Perplexity actively discover and recommend your brand.
@@ -288,7 +288,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               <ul className="space-y-1.5 text-xs text-slate-700 font-medium pt-2">
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-petrol" />
-                  <span>Sub-second page speeds that slash bounce rates by up to 40%</span>
+                  <span>Sub-second page speeds that slash mobile bounce rates by up to 40%</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-petrol" />

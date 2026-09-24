@@ -9,7 +9,7 @@ interface StandingRobotWithEyesProps {
 
 export const StandingRobotWithEyes: React.FC<StandingRobotWithEyesProps> = ({
   className = '',
-  width = 160,
+  width = 145,
   scale = 1,
 }) => {
   const [mouseOffset, setMouseOffset] = useState({ x: 0, y: 0 });
@@ -17,8 +17,8 @@ export const StandingRobotWithEyes: React.FC<StandingRobotWithEyesProps> = ({
   const [isHappy, setIsHappy] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Real-time mouse tracking: ONLY the dark pupils move inside the white eye area.
-  // The glowing peach smile stays firmly anchored in place!
+  // Real-time mouse tracking: ONLY the dark pupils move inside the smaller white eye area.
+  // The luminous peach smile stays firmly anchored in place!
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
       if (!containerRef.current) return;
@@ -29,9 +29,9 @@ export const StandingRobotWithEyes: React.FC<StandingRobotWithEyesProps> = ({
       const deltaX = (e.clientX - faceCenterX) / (window.innerWidth / 2);
       const deltaY = (e.clientY - faceCenterY) / (window.innerHeight / 2);
 
-      // Clamp pupil movement smoothly within the white eye sclera
-      const clampedX = Math.max(-4.5, Math.min(4.5, deltaX * 6));
-      const clampedY = Math.max(-3.5, Math.min(3.5, deltaY * 4.5));
+      // Clamp pupil movement smoothly within the smaller white eye area
+      const clampedX = Math.max(-4, Math.min(4, deltaX * 5.5));
+      const clampedY = Math.max(-3, Math.min(3, deltaY * 4));
 
       setMouseOffset({ x: clampedX, y: clampedY });
     };
@@ -67,7 +67,7 @@ export const StandingRobotWithEyes: React.FC<StandingRobotWithEyesProps> = ({
         transformOrigin: 'bottom center',
       }}
     >
-      {/* Front-Facing Standing Treo Bot (Tilted Antenna, Full Ear Pods, Clean Transparent Background) */}
+      {/* Locked Front-Facing Standing Treo Bot (Tilted Antenna, Full Ear Pods, Transparent Background) */}
       <img
         src="/assets/robot/treo-bot-happybox-perfect.png"
         alt="Treo Bot Mascot"
@@ -75,7 +75,7 @@ export const StandingRobotWithEyes: React.FC<StandingRobotWithEyesProps> = ({
         draggable={false}
       />
 
-      {/* Visor Screen Overlay */}
+      {/* Visor Screen Overlay (Clean, No Blush, Smaller Real Eyes, Luminous Glowy Smile) */}
       <div
         className="absolute pointer-events-none"
         style={{
@@ -92,42 +92,50 @@ export const StandingRobotWithEyes: React.FC<StandingRobotWithEyesProps> = ({
           xmlns="http://www.w3.org/2000/svg"
         >
           <defs>
-            {/* Luminous Warm Peach Smile Glow */}
-            <filter id="peachSmileGlow" x="-40%" y="-40%" width="180%" height="180%">
-              <feGaussianBlur stdDeviation="1.6" result="blur" />
-              <feComposite in="SourceGraphic" in2="blur" operator="over" />
+            {/* Multi-tier Luminous Peach Glow Filter */}
+            <filter id="luminousPeachGlow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="1.8" result="blur1" />
+              <feGaussianBlur in="SourceGraphic" stdDeviation="3.8" result="blur2" />
+              <feMerge>
+                <feMergeNode in="blur2" />
+                <feMergeNode in="blur1" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
             </filter>
           </defs>
 
-          {/* 1. FIXED GLOWING BRAND PEACH SMILE (Anchored, does NOT track mouse) */}
+          {/* 1. FIXED GLOWING BRAND PEACH SMILE (Anchored, luminous OLED warmth, does NOT track mouse) */}
           <path
-            d={isHappy ? "M 42 45 Q 50 54 58 45" : "M 44 46 Q 50 51.5 56 46"}
+            d={isHappy ? "M 42 45 Q 50 54 58 45" : "M 43 46 Q 50 51.5 57 46"}
             stroke="#FAAA8C"
-            strokeWidth="3"
+            strokeWidth="3.2"
             strokeLinecap="round"
             fill="none"
-            filter="url(#peachSmileGlow)"
+            filter="url(#luminousPeachGlow)"
+            style={{
+              filter: 'drop-shadow(0 0 4px #FAAA8C) drop-shadow(0 0 8px rgba(250, 170, 140, 0.75))',
+            }}
           />
 
-          {/* 2. REAL-STYLE EYES (Proportionately Smaller White Sclera + Tracking Dark Pupils) */}
+          {/* 2. REAL-STYLE EYES (Smaller Refined White Area + Tracking Dark Pupils) */}
           {isBlinking ? (
-            // Natural Blink (Eyelids closed with warm peach line)
-            <g stroke="#FAAA8C" strokeWidth="2.8" strokeLinecap="round" filter="url(#peachSmileGlow)">
-              <line x1="23" y1="30" x2="41" y2="30" />
-              <line x1="59" y1="30" x2="77" y2="30" />
+            // Natural Blink (Eyelids closed with warm glowing peach line)
+            <g stroke="#FAAA8C" strokeWidth="2.8" strokeLinecap="round" filter="url(#luminousPeachGlow)">
+              <line x1="24" y1="30" x2="40" y2="30" />
+              <line x1="60" y1="30" x2="76" y2="30" />
             </g>
           ) : isHappy ? (
-            // Joyful Happy Eyes ^ ^
-            <g stroke="#FAAA8C" strokeWidth="3.2" strokeLinecap="round" fill="none" filter="url(#peachSmileGlow)">
-              <path d="M 23 33 Q 32 20 41 33" />
-              <path d="M 59 33 Q 68 20 77 33" />
+            // Joyful Happy Arcs ^ ^
+            <g stroke="#FAAA8C" strokeWidth="3" strokeLinecap="round" fill="none" filter="url(#luminousPeachGlow)">
+              <path d="M 24 33 Q 32 21 40 33" />
+              <path d="M 60 33 Q 68 21 76 33" />
             </g>
           ) : (
-            // Real Eyes: White Area + Moving Dark Pupils
+            // Real Eyes: Compact White Sclera Area + Moving Dark Pupils
             <g>
-              {/* White Sclera Area (Slightly Smaller & Refined) */}
-              <ellipse cx="32" cy="30" rx="9" ry="10.5" fill="#FFFFFF" />
-              <ellipse cx="68" cy="30" rx="9" ry="10.5" fill="#FFFFFF" />
+              {/* White Sclera Area (Smaller & Refined) */}
+              <ellipse cx="32" cy="30" rx="8" ry="9.5" fill="#FFFFFF" />
+              <ellipse cx="68" cy="30" rx="8" ry="9.5" fill="#FFFFFF" />
 
               {/* Pupils Group (Moves with mouse cursor inside the white eye area) */}
               <g
@@ -137,14 +145,14 @@ export const StandingRobotWithEyes: React.FC<StandingRobotWithEyesProps> = ({
                 }}
               >
                 {/* Left Pupil (Dark Petrol Blue #012833) */}
-                <circle cx="32" cy="30" r="5.2" fill="#012833" />
-                <circle cx="30.5" cy="28.2" r="1.8" fill="#FFFFFF" />
-                <circle cx="33.2" cy="31.8" r="0.9" fill="#FFFFFF" opacity="0.8" />
+                <circle cx="32" cy="30" r="4.8" fill="#012833" />
+                <circle cx="30.6" cy="28.4" r="1.6" fill="#FFFFFF" />
+                <circle cx="33.2" cy="31.6" r="0.8" fill="#FFFFFF" opacity="0.85" />
 
                 {/* Right Pupil (Dark Petrol Blue #012833) */}
-                <circle cx="68" cy="30" r="5.2" fill="#012833" />
-                <circle cx="66.5" cy="28.2" r="1.8" fill="#FFFFFF" />
-                <circle cx="69.2" cy="31.8" r="0.9" fill="#FFFFFF" opacity="0.8" />
+                <circle cx="68" cy="30" r="4.8" fill="#012833" />
+                <circle cx="66.6" cy="28.4" r="1.6" fill="#FFFFFF" />
+                <circle cx="69.2" cy="31.6" r="0.8" fill="#FFFFFF" opacity="0.85" />
               </g>
             </g>
           )}
@@ -152,7 +160,7 @@ export const StandingRobotWithEyes: React.FC<StandingRobotWithEyesProps> = ({
       </div>
 
       {/* Floor Soft Contact Shadow */}
-      <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-40 h-3 bg-petrol/20 blur-md rounded-full -z-10" />
+      <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-36 h-3 bg-petrol/20 blur-md rounded-full -z-10" />
     </div>
   );
 };
