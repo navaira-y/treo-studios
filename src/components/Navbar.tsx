@@ -61,7 +61,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
         >
           <div className="w-9 h-9 rounded-xl overflow-hidden border border-peach/50 bg-[#F1F7F9] shrink-0 p-0.5">
             <img
-              src="/assets/robot/eilik-cute-blue-bot-avatar.png"
+              src="/assets/robot/treo-bot-avatar.png"
               alt="Treo Bot"
               className="w-full h-full object-cover group-hover:scale-105 transition-transform"
             />

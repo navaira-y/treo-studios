@@ -68,7 +68,7 @@ export const TreoBotCompanion: React.FC<TreoBotCompanionProps> = ({ onNavigate }
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-lg overflow-hidden bg-white/10 border border-peach/50 shrink-0 p-0.5">
                 <img
-                  src="/assets/robot/eilik-cute-blue-bot-avatar.png"
+                  src="/assets/robot/treo-bot-avatar.png"
                   alt="Treo Bot"
                   className="w-full h-full object-cover rounded"
                 />
@@ -131,7 +131,7 @@ export const TreoBotCompanion: React.FC<TreoBotCompanionProps> = ({ onNavigate }
       >
         <div className="w-9 h-9 rounded-full overflow-hidden bg-[#F1F7F9] border border-peach shrink-0 p-0.5">
           <img
-            src="/assets/robot/eilik-cute-blue-bot-avatar.png"
+            src="/assets/robot/treo-bot-avatar.png"
             alt="Treo Bot"
             className="w-full h-full object-cover rounded-full"
           />

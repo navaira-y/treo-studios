@@ -75,7 +75,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           <div className="lg:col-span-4 petrol-card p-6 rounded-2xl text-center flex flex-col items-center">
             <div className="w-28 h-28 rounded-xl overflow-hidden bg-white/10 border border-peach/40 mb-3 p-1">
               <img
-                src="/assets/robot/eilik-cute-blue-bot-avatar.png"
+                src="/assets/robot/treo-bot-avatar.png"
                 alt="Treo Bot Mascot"
                 className="w-full h-full object-cover rounded-lg"
               />

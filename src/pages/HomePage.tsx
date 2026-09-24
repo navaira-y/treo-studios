@@ -104,7 +104,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         {/* Sticky 100vh Viewport */}
         <div className="sticky top-0 h-screen w-full flex flex-col justify-between items-center pt-20 pb-4 px-2 sm:px-6 bg-white overflow-hidden">
           
-          {/* Top: Broad-width headline (2 to 3 lines max) with subtle border below */}
+          {/* Top: Broad-width headline (2 to 3 lines max) */}
           <div
             className="w-full max-w-6xl mx-auto text-center transition-transform duration-75 ease-out"
             style={{
@@ -112,14 +112,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               transformOrigin: 'top center',
             }}
           >
-            <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-[#014E62]/10 text-petrol font-mono text-[11px] font-bold border border-petrol/20 mb-2">
-              <span className="w-2 h-2 rounded-full bg-peach" />
-              <span>DIGITAL SYSTEMS PARTNER</span>
-            </div>
-
             {/* Fits cleanly into 2 or 3 lines max with generous width */}
-            <h1 className="font-display text-2xl sm:text-4xl lg:text-[46px] font-black text-petrol tracking-tight leading-[1.14] pb-4 border-b border-slate-200">
-              Treo is your business's dedicated software<br className="hidden sm:inline" /> & digital systems partner.
+            <h1 className="font-display text-2xl sm:text-4xl lg:text-[46px] font-black text-petrol tracking-tight leading-[1.14]">
+              Treo is your business's dedicated software<br className="hidden sm:inline" /> & <span className="text-[#E28B6D]">digital systems partner</span>.
             </h1>
           </div>
 

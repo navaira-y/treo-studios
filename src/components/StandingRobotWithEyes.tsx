@@ -9,7 +9,7 @@ interface StandingRobotWithEyesProps {
 
 export const StandingRobotWithEyes: React.FC<StandingRobotWithEyesProps> = ({
   className = '',
-  width = 320,
+  width = 300,
   scale = 1,
 }) => {
   const [mouseOffset, setMouseOffset] = useState({ x: 0, y: 0 });
@@ -22,15 +22,15 @@ export const StandingRobotWithEyes: React.FC<StandingRobotWithEyesProps> = ({
     const handleMouseMove = (e: MouseEvent) => {
       if (!containerRef.current) return;
       const rect = containerRef.current.getBoundingClientRect();
-      const faceCenterX = rect.left + rect.width * 0.5;
-      const faceCenterY = rect.top + rect.height * 0.28;
+      const faceCenterX = rect.left + rect.width * 0.458;
+      const faceCenterY = rect.top + rect.height * 0.215;
 
       const deltaX = (e.clientX - faceCenterX) / (window.innerWidth / 2);
       const deltaY = (e.clientY - faceCenterY) / (window.innerHeight / 2);
 
-      // Clamp movement within screen visor
-      const clampedX = Math.max(-8, Math.min(8, deltaX * 10));
-      const clampedY = Math.max(-6, Math.min(6, deltaY * 8));
+      // Clamp movement smoothly within the OLED screen visor bounds
+      const clampedX = Math.max(-7, Math.min(7, deltaX * 9));
+      const clampedY = Math.max(-5, Math.min(5, deltaY * 7));
 
       setMouseOffset({ x: clampedX, y: clampedY });
     };
@@ -44,14 +44,14 @@ export const StandingRobotWithEyes: React.FC<StandingRobotWithEyesProps> = ({
     const blinkInterval = setInterval(() => {
       setIsBlinking(true);
       setTimeout(() => setIsBlinking(false), 160);
-    }, 3800);
+    }, 3600);
     return () => clearInterval(blinkInterval);
   }, []);
 
   const handleClick = () => {
     sounds.playClick();
     setIsHappy(true);
-    setTimeout(() => setIsHappy(false), 1500);
+    setTimeout(() => setIsHappy(false), 1600);
   };
 
   return (
@@ -66,78 +66,83 @@ export const StandingRobotWithEyes: React.FC<StandingRobotWithEyesProps> = ({
         transformOrigin: 'bottom center',
       }}
     >
-      {/* Front-Facing Standing 3D Robot (Transparent Background) */}
+      {/* Front-Facing Standing 3D Robot with Crossed Arms (Transparent Background) */}
       <img
-        src="/assets/robot/eilik-front-bot-cleanface.png"
-        alt="Standing Eilik Robot Facing Camera"
-        className="w-full h-auto drop-shadow-[0_20px_40px_rgba(1,78,98,0.18)]"
+        src="/assets/robot/treo-bot-crossed-arms-clean.png"
+        alt="Treo Bot Mascot with Crossed Arms"
+        className="w-full h-auto drop-shadow-[0_20px_35px_rgba(1,78,98,0.16)]"
         draggable={false}
       />
 
-      {/* Custom Drawn Eyes & Face Overlay Symmetrically Centered Over Visor */}
+      {/* Dynamic Interactive SVG Circular Eyes Symmetrically Overlaying the OLED Visor */}
       <div
         className="absolute pointer-events-none"
         style={{
-          left: '28.5%',
-          top: '16.5%',
-          width: '43%',
-          height: '22%',
+          left: '24.4%',
+          top: '10.4%',
+          width: '42.8%',
+          height: '22.3%',
         }}
       >
         <svg
-          viewBox="0 0 100 65"
+          viewBox="0 0 100 80"
           className="w-full h-full overflow-visible"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
         >
           <defs>
-            <filter id="eyeGlowLight" x="-20%" y="-20%" width="140%" height="140%">
-              <feGaussianBlur stdDeviation="1.5" result="blur" />
+            <filter id="eyeGlowLight" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="1.8" result="blur" />
               <feComposite in="SourceGraphic" in2="blur" operator="over" />
             </filter>
+            <radialGradient id="pupilCyanGrad" cx="35%" cy="35%" r="65%">
+              <stop offset="0%" stopColor="#80F4FF" />
+              <stop offset="60%" stopColor="#00E5FF" />
+              <stop offset="100%" stopColor="#0099B8" />
+            </radialGradient>
           </defs>
 
           {/* PEACH BLUSH CHEEKS (#FAAA8C) */}
-          <ellipse cx="14" cy="48" rx="7.5" ry="4.5" fill="#FAAA8C" opacity="0.9" />
-          <ellipse cx="86" cy="48" rx="7.5" ry="4.5" fill="#FAAA8C" opacity="0.9" />
+          <ellipse cx="14" cy="58" rx="7" ry="4" fill="#FAAA8C" opacity="0.85" />
+          <ellipse cx="86" cy="58" rx="7" ry="4" fill="#FAAA8C" opacity="0.85" />
 
-          {/* DYNAMIC TRACKING EYES (MOVES WITH CURSOR) */}
+          {/* DYNAMIC TRACKING CIRCULAR EYES (MOVES WITH CURSOR) */}
           <g
             style={{
               transform: `translate(${mouseOffset.x}px, ${mouseOffset.y}px)`,
-              transition: 'transform 0.05s ease-out',
+              transition: 'transform 0.06s ease-out',
             }}
           >
             {isBlinking ? (
-              // Blink state
-              <g stroke="#00E5FF" strokeWidth="4" strokeLinecap="round" filter="url(#eyeGlowLight)">
-                <line x1="22" y1="28" x2="40" y2="28" />
-                <line x1="60" y1="28" x2="78" y2="28" />
+              // Blink state (flat glowing lines)
+              <g stroke="#00E5FF" strokeWidth="4.5" strokeLinecap="round" filter="url(#eyeGlowLight)">
+                <line x1="17" y1="42" x2="39" y2="42" />
+                <line x1="61" y1="42" x2="83" y2="42" />
               </g>
             ) : isHappy ? (
               // Happy Arc Eyes ^ ^
               <g stroke="#00E5FF" strokeWidth="4.5" strokeLinecap="round" fill="none" filter="url(#eyeGlowLight)">
-                <path d="M 20 30 Q 31 14 42 30" />
-                <path d="M 58 30 Q 69 14 80 30" />
+                <path d="M 17 48 Q 28 30 39 48" />
+                <path d="M 61 48 Q 72 30 83 48" />
               </g>
             ) : (
-              // Big cute anime Eilik digital eyes
+              // Cute Circular Digital Eyes that track cursor and blink
               <g filter="url(#eyeGlowLight)">
                 {/* Left Eye */}
-                <ellipse cx="31" cy="27" rx="10.5" ry="13.5" fill="#00E5FF" />
-                <circle cx="28" cy="22" r="4.2" fill="#FFFFFF" />
-                <circle cx="34" cy="32" r="2" fill="#FFFFFF" />
+                <circle cx="28" cy="42" r="11.5" fill="url(#pupilCyanGrad)" />
+                <circle cx="24.5" cy="38" r="3.6" fill="#FFFFFF" opacity="0.95" />
+                <circle cx="31.5" cy="46" r="1.6" fill="#FFFFFF" opacity="0.75" />
 
                 {/* Right Eye */}
-                <ellipse cx="69" cy="27" rx="10.5" ry="13.5" fill="#00E5FF" />
-                <circle cx="66" cy="22" r="4.2" fill="#FFFFFF" />
-                <circle cx="72" cy="32" r="2" fill="#FFFFFF" />
+                <circle cx="72" cy="42" r="11.5" fill="url(#pupilCyanGrad)" />
+                <circle cx="68.5" cy="38" r="3.6" fill="#FFFFFF" opacity="0.95" />
+                <circle cx="75.5" cy="46" r="1.6" fill="#FFFFFF" opacity="0.75" />
               </g>
             )}
 
             {/* CUTE DIGITAL SMILE */}
             <path
-              d="M 44 46 Q 50 52 56 46"
+              d="M 44 55 Q 50 61 56 55"
               stroke="#00E5FF"
               strokeWidth="3.2"
               strokeLinecap="round"
@@ -149,7 +154,7 @@ export const StandingRobotWithEyes: React.FC<StandingRobotWithEyesProps> = ({
       </div>
 
       {/* Floor Soft Contact Shadow */}
-      <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 w-48 h-4 bg-petrol/20 blur-md rounded-full -z-10" />
+      <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-48 h-3.5 bg-petrol/20 blur-md rounded-full -z-10" />
     </div>
   );
 };

@@ -22,7 +22,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-lg overflow-hidden border border-peach/50 bg-[#F1F7F9] shrink-0 p-0.5">
                 <img
-                  src="/assets/robot/eilik-cute-blue-bot-avatar.png"
+                  src="/assets/robot/treo-bot-avatar.png"
                   alt="Treo Bot"
                   className="w-full h-full object-cover"
                 />
