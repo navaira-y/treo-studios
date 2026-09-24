@@ -4,13 +4,6 @@ import {
   ArrowUpRight, 
   CheckCircle2, 
   ShieldCheck, 
-  Building2, 
-  FileCheck2, 
-  Code2, 
-  Database, 
-  Globe2, 
-  Search,
-  MessageCircle,
   ChevronDown
 } from 'lucide-react';
 import { StandingRobotWithEyes } from '../components/StandingRobotWithEyes';
@@ -20,32 +13,35 @@ interface HomePageProps {
   onNavigate: (page: string) => void;
 }
 
-// LineWipe: Reveals text from left to right on scroll
-const LineWipe: React.FC<{
+// Single line reveal: completely invisible until its scroll window starts, then wipes left-to-right
+const ScrollLineReveal: React.FC<{
   text: string;
-  highlightWord?: string;
   progress: number; // 0 to 1
-}> = ({ text, highlightWord, progress }) => {
+  highlightWord?: string;
+}> = ({ text, progress, highlightWord }) => {
+  // If progress is 0, completely invisible
+  if (progress <= 0) {
+    return <div className="h-6 opacity-0 select-none pointer-events-none" aria-hidden="true">{text}</div>;
+  }
+
   const clamped = Math.min(1, Math.max(0, progress));
 
   return (
-    <div className="relative inline-block text-center font-display text-lg sm:text-2xl lg:text-3xl font-extrabold leading-snug">
-      {/* Base Muted Layer */}
-      <span className="text-slate-300">{text}</span>
-
-      {/* Active Layer: Wiped from left to right */}
+    <div className="relative text-center text-sm sm:text-base text-slate-700 font-sans font-medium leading-relaxed h-6 flex items-center justify-center">
+      {/* Container with clip-path wipe from left to right */}
       <span
-        className="absolute inset-0 text-petrol pointer-events-none"
+        className="inline-block text-slate-800 font-semibold"
         style={{
           clipPath: `inset(0 ${(1 - clamped) * 100}% 0 0)`,
           WebkitClipPath: `inset(0 ${(1 - clamped) * 100}% 0 0)`,
+          transition: 'clip-path 0.04s ease-out',
         }}
       >
         {highlightWord ? (
           text.split(highlightWord).map((part, i, arr) => (
             <React.Fragment key={i}>
               {part}
-              {i < arr.length - 1 && <span className="text-[#E28B6D]">{highlightWord}</span>}
+              {i < arr.length - 1 && <span className="text-petrol font-bold">{highlightWord}</span>}
             </React.Fragment>
           ))
         ) : (
@@ -60,7 +56,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
 
-  // Track scroll within the pinned hero container
+  // Measure pinned scroll progress accurately
   useEffect(() => {
     const handleScroll = () => {
       if (!containerRef.current) return;
@@ -68,7 +64,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       const containerHeight = containerRef.current.offsetHeight;
       const windowHeight = window.innerHeight;
 
-      // Distance scrolled through the pinned container
       const scrolled = -rect.top;
       const maxScroll = containerHeight - windowHeight;
 
@@ -82,79 +77,84 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Compute sub-progress for the 3 revealing lines
-  // Line 1: reveals between progress 0.12 and 0.38
-  const line1Progress = Math.min(1, Math.max(0, (scrollProgress - 0.12) / 0.26));
-  // Line 2: reveals between progress 0.38 and 0.64
-  const line2Progress = Math.min(1, Math.max(0, (scrollProgress - 0.38) / 0.26));
-  // Line 3: reveals between progress 0.64 and 0.90
-  const line3Progress = Math.min(1, Math.max(0, (scrollProgress - 0.64) / 0.26));
+  // Phase Calculations:
+  // Phase 1 (0.00 -> 0.15): Heading & Bot shrink slightly to make space
+  const phase1Progress = Math.min(1, Math.max(0, scrollProgress / 0.15));
 
-  // CTA button reveal
-  const ctaProgress = Math.min(1, Math.max(0, (scrollProgress - 0.88) / 0.12));
+  // Phase 2 (0.15 -> 0.85): Line-by-line text reveals sequentially
+  // Line 1: reveals between 0.15 and 0.38
+  const line1Prog = Math.min(1, Math.max(0, (scrollProgress - 0.15) / 0.23));
+  // Line 2: reveals between 0.38 and 0.61
+  const line2Prog = Math.min(1, Math.max(0, (scrollProgress - 0.38) / 0.23));
+  // Line 3: reveals between 0.61 and 0.84
+  const line3Prog = Math.min(1, Math.max(0, (scrollProgress - 0.61) / 0.23));
 
-  // Heading and Robot smooth scales
-  const headlineScale = 1 - scrollProgress * 0.18; // 1.0 down to 0.82
-  const robotScale = 1 - scrollProgress * 0.22;   // 1.0 down to 0.78
+  // Phase 3 (0.85 -> 1.00): Clean buttons appear
+  const buttonsProg = Math.min(1, Math.max(0, (scrollProgress - 0.84) / 0.16));
+
+  // Heading & Robot smooth scales
+  const headingScale = 1 - phase1Progress * 0.14; // from 1.0 to 0.86
+  const robotScale = 1 - phase1Progress * 0.18;  // from 1.0 to 0.82
 
   return (
     <div className="w-full bg-white text-slate-900">
       
-      {/* 1. PINNED SCROLL-REVEAL HERO SECTION (260vh container) */}
-      <div ref={containerRef} className="relative w-full h-[270vh] bg-white">
+      {/* 1. PINNED SCROLL HERO (260vh for smooth choreography) */}
+      <div ref={containerRef} className="relative w-full h-[260vh] bg-white">
         
-        {/* Sticky Viewport (Locks until text reveal completes) */}
-        <div className="sticky top-0 h-screen w-full flex flex-col justify-between items-center py-12 px-4 sm:px-8 overflow-hidden bg-white border-b border-slate-100">
+        {/* Sticky 100vh Viewport */}
+        <div className="sticky top-0 h-screen w-full flex flex-col justify-between items-center pt-24 pb-8 px-4 sm:px-8 bg-white">
           
-          {/* Top: One Clean, Authoritative Tagline */}
+          {/* Top: 2-Line Headline with border below */}
           <div
-            className="text-center max-w-4xl mx-auto pt-6 transition-transform duration-75 ease-out"
+            className="w-full max-w-5xl mx-auto text-center transition-transform duration-75 ease-out"
             style={{
-              transform: `scale(${headlineScale})`,
+              transform: `scale(${headingScale})`,
               transformOrigin: 'top center',
             }}
           >
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#014E62]/10 text-petrol font-mono text-xs font-bold border border-petrol/20 mb-3">
               <span className="w-2 h-2 rounded-full bg-peach" />
-              <span>ENTERPRISE SYSTEMS & SOFTWARE</span>
+              <span>DIGITAL SYSTEMS PARTNER</span>
             </div>
 
-            <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-black text-petrol tracking-tight leading-[1.12]">
-              Treo is your business's digital systems partner.
+            {/* Exactly 2 lines on desktop */}
+            <h1 className="font-display text-3xl sm:text-5xl lg:text-[54px] font-black text-petrol tracking-tight leading-[1.12] pb-5 border-b border-slate-200">
+              Treo is your business's software engineering<br className="hidden sm:inline" /> & digital systems partner.
             </h1>
           </div>
 
-          {/* Middle: Text Reveals Line-by-Line (Left to Right) as you Scroll */}
-          <div className="my-auto py-4 flex flex-col items-center justify-center space-y-3.5 max-w-3xl px-4">
+          {/* Middle: Sequential Line-by-Line Reveal (16px Dark Grey Text) */}
+          <div className="w-full max-w-2xl mx-auto my-auto flex flex-col items-center justify-center min-h-[140px] px-4 space-y-2">
             
             {/* Line 1 */}
-            <LineWipe
-              text="We replace fragmented agencies and brittle tools."
-              highlightWord="fragmented agencies"
-              progress={line1Progress}
+            <ScrollLineReveal
+              text="We replace disconnected agencies, chaotic spreadsheets, and brittle tools."
+              highlightWord="disconnected agencies"
+              progress={line1Prog}
             />
 
             {/* Line 2 */}
-            <LineWipe
-              text="Engineering custom web apps, mobile platforms & bespoke CRMs."
+            <ScrollLineReveal
+              text="Engineering custom web apps, native mobile platforms, and bespoke CRMs."
               highlightWord="custom web apps"
-              progress={line2Progress}
+              progress={line2Prog}
             />
 
             {/* Line 3 */}
-            <LineWipe
-              text="Built to give your business speed, clarity, and sovereign scale."
-              highlightWord="speed, clarity"
-              progress={line3Progress}
+            <ScrollLineReveal
+              text="Built to give your team operational speed, clean data, and scalable revenue."
+              highlightWord="operational speed"
+              progress={line3Prog}
             />
 
-            {/* Revealed CTA buttons (Appear after text completes) */}
+            {/* Clean Professional Buttons (Short, Globally Credible) */}
             <div
-              className="pt-4 flex flex-col sm:flex-row items-center gap-3 transition-all duration-200"
+              className="pt-3 flex items-center justify-center gap-3 transition-all duration-200"
               style={{
-                opacity: ctaProgress,
-                transform: `translateY(${(1 - ctaProgress) * 15}px)`,
-                pointerEvents: ctaProgress > 0.5 ? 'auto' : 'none',
+                opacity: buttonsProg,
+                transform: `translateY(${(1 - buttonsProg) * 12}px)`,
+                pointerEvents: buttonsProg > 0.5 ? 'auto' : 'none',
               }}
             >
               <button
@@ -162,9 +162,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   sounds.playClick();
                   onNavigate('/contact');
                 }}
-                className="px-6 py-2.5 rounded-lg btn-peach text-xs font-bold flex items-center gap-2 shadow-sm"
+                className="px-5 py-2.5 rounded-lg btn-peach text-xs font-bold tracking-wide flex items-center gap-1.5 shadow-sm"
               >
-                <span>Initiate Consultation</span>
+                <span>Talk to us</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
 
@@ -174,24 +174,25 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   const el = document.getElementById('systems');
                   el?.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="px-5 py-2.5 rounded-lg btn-petrol text-xs font-semibold"
+                className="px-5 py-2.5 rounded-lg btn-petrol text-xs font-semibold tracking-wide"
               >
-                Explore Capabilities ↓
+                <span>Our services</span>
               </button>
             </div>
 
           </div>
 
-          {/* Lower Half: Symmetrical Front-Facing Robot Looking Directly at the Camera */}
-          <div className="flex flex-col items-center pb-2">
+          {/* Lower Section: Perfectly Front-Facing Robot Looking Directly at Camera */}
+          <div className="flex flex-col items-center shrink-0">
             <StandingRobotWithEyes
-              width={260}
+              width={200}
               scale={robotScale}
             />
-            {scrollProgress < 0.2 && (
-              <div className="flex items-center gap-1.5 text-slate-400 font-mono text-[11px] animate-pulse mt-1">
-                <span>Scroll down to reveal</span>
-                <ChevronDown className="w-3.5 h-3.5 text-petrol" />
+            
+            {scrollProgress < 0.15 && (
+              <div className="flex items-center gap-1 text-slate-400 font-mono text-[10px] mt-1 animate-bounce">
+                <span>Scroll to explore</span>
+                <ChevronDown className="w-3 h-3 text-petrol" />
               </div>
             )}
           </div>
@@ -200,18 +201,18 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       </div>
 
       {/* 2. THE THREE CORE BOTTLENECKS MODERN BUSINESSES FACE */}
-      <section className="py-24 bg-[#F8FAFC] border-b border-slate-200/80">
+      <section className="py-24 bg-[#F8FAFC] border-y border-slate-200/80">
         <div className="max-w-6xl mx-auto px-4 sm:px-8">
           
-          <div className="max-w-2xl mb-14 space-y-3">
+          <div className="max-w-2xl mb-14 space-y-2">
             <span className="text-xs font-mono font-bold text-[#E28B6D] uppercase tracking-wider">
-              The Reality
+              The Problem
             </span>
             <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-petrol">
               Why scaling businesses outgrow standard agencies
             </h2>
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-              When a company crosses $500k in revenue, template websites and disjointed freelance work become liabilities.
+              When a company scales, template websites and fragmented freelance work become bottlenecks.
             </p>
           </div>
 
@@ -222,10 +223,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 01
               </div>
               <h3 className="font-display font-bold text-lg text-petrol">
-                SaaS Sprawl & Data Fragmentation
+                SaaS Sprawl & Tool Friction
               </h3>
               <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
-                Paying for 6 different monthly subscriptions (HubSpot, Typeform, Zapier, Airtable) that don't sync properly, leaving your team drowning in manual data reconciliations.
+                Paying for 6 different monthly tools that don't sync, leaving your team copying data between WhatsApp, Excel, and disparate dashboards.
               </p>
             </div>
 
@@ -234,10 +235,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 02
               </div>
               <h3 className="font-display font-bold text-lg text-petrol">
-                The Template Speed Trap
+                The Slow Template Trap
               </h3>
               <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
-                Shopify or WordPress templates weighed down by 30 third-party plugins. They crash during ad surges and fail Generative Engine Optimization (GEO) when customers search via AI.
+                Shopify or WordPress stores overloaded with 25 plugins. They lag on mobile checkouts and are invisible to modern AI search engines (GEO).
               </p>
             </div>
 
@@ -246,10 +247,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 03
               </div>
               <h3 className="font-display font-bold text-lg text-petrol">
-                The Regulatory Blindspot
+                The Compliance Blindspot
               </h3>
               <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
-                Growing fast while ignoring SECP statutory registers (Form 29) or FBR sales tax rules until bank accounts get blocked or penalties eat into annual profit margins.
+                Growing digital sales while ignoring corporate tax rules until unexpected FBR notices or missed SECP annual filings create legal exposure.
               </p>
             </div>
 
@@ -258,7 +259,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* 3. CORE ENGINEERING PRACTICE (WHAT WE DELIVER) */}
+      {/* 3. CORE ENGINEERING PRACTICE (WHAT WE BUILD) */}
       <section id="systems" className="py-24 bg-white border-b border-slate-200/80">
         <div className="max-w-6xl mx-auto px-4 sm:px-8">
           
@@ -268,11 +269,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 Engineering Practice
               </span>
               <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-petrol mt-1">
-                Custom Systems Built for Sovereign Scale
+                Custom Systems Built to Scale
               </h2>
             </div>
             <p className="text-slate-500 text-xs sm:text-sm max-w-md font-mono">
-              We engineer production assets you own 100%. No recurring vendor lock-in.
+              Production assets you own 100%. No recurring vendor lock-in.
             </p>
           </div>
 
@@ -288,20 +289,20 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 Custom Web & Mobile Applications
               </h3>
               <p className="text-slate-600 text-sm leading-relaxed">
-                Sub-second edge rendered web applications and 60FPS native mobile apps (iOS & Android). Designed with conversion-first UI/UX and structured with Generative Engine Optimization (GEO) so AI engines cite your brand.
+                Sub-second edge rendered web applications and 60FPS native mobile apps (iOS & Android). Built with conversion-focused UI/UX and structured with Generative Engine Optimization (GEO) so AI engines cite your brand.
               </p>
               <ul className="space-y-1.5 text-xs text-slate-700 font-medium pt-2">
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-petrol" />
-                  <span>Next.js 15 App Router & TypeScript Architecture</span>
+                  <span>Full-stack Next.js & React engineering</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-petrol" />
-                  <span>Cross-platform Flutter mobile deployment</span>
+                  <span>Cross-platform iOS and Android mobile apps via Flutter</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-petrol" />
-                  <span>GEO Schema for Perplexity, ChatGPT & Claude citations</span>
+                  <span>GEO entity schema for Perplexity & ChatGPT recommendations</span>
                 </li>
               </ul>
             </div>
@@ -309,27 +310,27 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             {/* 02 E-Commerce */}
             <div className="editorial-card p-8 rounded-2xl space-y-4 bg-white">
               <div className="flex items-center justify-between font-mono text-xs pb-3 border-b border-slate-100">
-                <span className="text-petrol font-bold">SCALED COMMERCE</span>
+                <span className="text-petrol font-bold">COMMERCE INFRASTRUCTURE</span>
                 <span className="text-slate-400">Shopify Plus • WooCommerce</span>
               </div>
               <h3 className="font-display font-bold text-2xl text-petrol">
-                High-Volume E-Commerce Infrastructure
+                High-Volume E-Commerce Platforms
               </h3>
               <p className="text-slate-600 text-sm leading-relaxed">
-                Bespoke Shopify Plus storefronts and enterprise WooCommerce setups engineered without plugin drag. Instant checkouts, localized payment gateways, and real-time inventory hooks.
+                Custom Shopify Plus stores and enterprise WooCommerce builds engineered without plugin drag. Instant checkouts, localized payment gateways, and automated multi-warehouse stock syncing.
               </p>
               <ul className="space-y-1.5 text-xs text-slate-700 font-medium pt-2">
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-petrol" />
-                  <span>Custom Liquid & Headless Storefront Storefront API</span>
+                  <span>Custom Liquid themes & headless Storefront API</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-petrol" />
-                  <span>Multi-warehouse automated inventory syncing</span>
+                  <span>Automated multi-warehouse inventory syncing</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-petrol" />
-                  <span>Instant checkout with card, COD, and Raast integration</span>
+                  <span>Instant checkout with card, COD, and local payment rails</span>
                 </li>
               </ul>
             </div>
@@ -341,10 +342,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 <span className="text-slate-400">PostgreSQL • Custom APIs • Webhooks</span>
               </div>
               <h3 className="font-display font-bold text-2xl text-petrol">
-                Proprietary CRMs & Internal Client Portals
+                Proprietary CRMs & Client Portals
               </h3>
               <p className="text-slate-600 text-sm leading-relaxed max-w-3xl">
-                Replace fragmented spreadsheets with a bespoke operating console built specifically for your workflow. Includes client extranets for documents and statements, role-based access control, and automated WhatsApp/email alert pipelines.
+                Replace messy spreadsheets with an internal operating system built for your exact workflow. Includes client extranets for document signoffs, role-based staff access, and automated notification pipelines.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs font-mono text-petrol font-semibold">
                 <div className="p-3 bg-slate-50 rounded-lg border border-slate-200">
@@ -416,7 +417,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   }}
                   className="px-6 py-3 rounded-lg btn-peach text-xs font-bold inline-flex items-center gap-2 shadow-sm"
                 >
-                  <span>Inquire About Corporate E-Filing</span>
+                  <span>Inquire about corporate e-filing</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
@@ -473,10 +474,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 sounds.playClick();
                 onNavigate('/contact');
               }}
-              className="px-7 py-3.5 rounded-lg btn-peach text-sm font-bold flex items-center gap-2 shadow-sm"
+              className="px-6 py-3 rounded-lg btn-peach text-xs font-bold tracking-wide flex items-center gap-2 shadow-sm"
             >
-              <span>Schedule Architecture Review</span>
-              <ArrowRight className="w-4 h-4" />
+              <span>Talk to us</span>
+              <ArrowRight className="w-3.5 h-3.5" />
             </button>
 
             <button
@@ -484,9 +485,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 sounds.playClick();
                 onNavigate('/projects');
               }}
-              className="px-6 py-3.5 rounded-lg btn-petrol text-sm font-semibold text-white"
+              className="px-6 py-3 rounded-lg btn-petrol text-xs font-semibold text-white tracking-wide"
             >
-              View Case Studies →
+              <span>View our work</span>
             </button>
           </div>
         </div>
