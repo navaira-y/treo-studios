@@ -102,24 +102,24 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       <div ref={containerRef} className="relative w-full h-[260vh] bg-white">
         
         {/* Sticky 100vh Viewport */}
-        <div className="sticky top-0 h-screen w-full flex flex-col justify-between items-center pt-24 sm:pt-28 pb-14 sm:pb-16 px-2 sm:px-6 bg-white overflow-hidden">
+        <div className="sticky top-0 h-screen w-full flex flex-col justify-between items-center pt-[115px] sm:pt-[130px] pb-16 sm:pb-20 px-2 sm:px-6 bg-white overflow-hidden">
           
-          {/* Top: Broad-width headline with generous breathing room and line spacing */}
+          {/* Top: Broad-width headline with just a bit of line spacing */}
           <div
-            className="w-full max-w-6xl mx-auto text-center transition-transform duration-75 ease-out"
+            className="w-full max-w-5xl mx-auto text-center transition-transform duration-75 ease-out"
             style={{
               transform: `scale(${headingScale})`,
               transformOrigin: 'top center',
             }}
           >
-            {/* Comfortable line-height for effortless readability */}
-            <h1 className="font-display text-2xl sm:text-4xl lg:text-[45px] font-black text-petrol tracking-tight leading-snug sm:leading-[1.28] lg:leading-[1.32]">
+            {/* Just a bit of line spacing (leading-[1.18] sm:leading-[1.20]), tight and punchy */}
+            <h1 className="font-display text-2xl sm:text-4xl lg:text-[44px] font-black text-petrol tracking-tight leading-[1.18] sm:leading-[1.20]">
               Treo is your business's dedicated software<br className="hidden sm:inline" /> & <span className="text-[#E28B6D]">digital systems partner</span>.
             </h1>
           </div>
 
-          {/* Middle: Sequential Line-by-Line Reveal (16px Dark Grey Text) */}
-          <div className="w-full max-w-3xl mx-auto my-auto flex flex-col items-center justify-center min-h-[130px] px-2 space-y-2">
+          {/* Middle: Sequential Line-by-Line Reveal (Compact, does not push robot down) */}
+          <div className="w-full max-w-3xl mx-auto my-auto flex flex-col items-center justify-center min-h-[96px] px-2 space-y-1.5">
             
             {/* Line 1 */}
             <ScrollLineReveal
@@ -176,10 +176,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
           </div>
 
-          {/* Lower Section: Bigger Front-Facing Robot with clean feet clearance */}
-          <div className="flex flex-col items-center shrink-0 mb-6 sm:mb-8 relative -top-2 sm:-top-4">
+          {/* Lower Section: Robot brought UP so feet are 100% visible on all screens */}
+          <div className="flex flex-col items-center shrink-0 mb-6 sm:mb-10 relative -top-6 sm:-top-8">
             <StandingRobotWithEyes
-              width={180}
+              width={150}
               scale={robotScale}
             />
           </div>
