@@ -26,97 +26,89 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Smooth ease-out cubic
+  // Smooth ease-out curve
   const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 
-  // Card 1 height grows from 22% to 100% between 0.02 and 0.32
+  // Card 1 height grows from 24% to 100% between 0.02 and 0.32
   const c1Raw = Math.min(1, Math.max(0, (scrollProgress - 0.02) / 0.30));
   const c1Prog = easeOut(c1Raw);
-  const h1 = 22 + c1Prog * 78;
+  const h1 = 24 + c1Prog * 76;
 
-  // Card 2 height grows from 22% to 100% between 0.32 and 0.62
+  // Card 2 height grows from 24% to 100% between 0.32 and 0.62
   const c2Raw = Math.min(1, Math.max(0, (scrollProgress - 0.32) / 0.30));
   const c2Prog = easeOut(c2Raw);
-  const h2 = 22 + c2Prog * 78;
+  const h2 = 24 + c2Prog * 76;
 
-  // Card 3 height grows from 22% to 100% between 0.62 and 0.90
+  // Card 3 height grows from 24% to 100% between 0.62 and 0.90
   const c3Raw = Math.min(1, Math.max(0, (scrollProgress - 0.62) / 0.28));
   const c3Prog = easeOut(c3Raw);
-  const h3 = 22 + c3Prog * 78;
+  const h3 = 24 + c3Prog * 76;
 
-  // Geometric rolling shape progress across the 3 cards (0.04 to 0.92)
-  const ballProg = Math.min(1, Math.max(0, (scrollProgress - 0.04) / 0.88));
+  // Geometric rolling shape progress across the entire 3-card width (0.04 to 0.94)
+  const ballProg = Math.min(1, Math.max(0, (scrollProgress - 0.04) / 0.90));
   const ballRotation = ballProg * 720;
 
+  // Calculate horizontal position across the entire 3-card row container (from 5% to 95%)
+  const ballLeftPercent = 5 + ballProg * 90;
+
   return (
-    <div className="relative w-full h-[320vh] bg-white border-b border-slate-200/80">
+    <div id="systems" ref={containerRef} className="relative w-full h-[320vh] bg-white border-b border-slate-200/80">
       
-      {/* Sticky 100vh Viewport: Remains completely pinned while cards reveal upwards */}
-      <div className="sticky top-0 h-screen w-full flex flex-col justify-between pt-6 sm:pt-10 pb-8 sm:pb-10 px-4 sm:px-8 bg-white overflow-hidden">
+      {/* Sticky 100vh Viewport: Stays completely pinned while cards reveal upwards */}
+      <div className="sticky top-0 h-screen w-full flex flex-col justify-between pt-6 sm:pt-8 pb-8 sm:pb-10 px-4 sm:px-8 bg-white overflow-hidden">
         
-        {/* Top Process Header Bar (Echoing the exact architectural layout of section3.mp4) */}
-        <div className="w-full max-w-7xl mx-auto flex items-center justify-between border-b border-slate-200/60 pb-4 shrink-0">
-          <div className="flex items-center gap-2">
-            <span className="font-mono text-xs font-bold text-petrol uppercase tracking-wider">
-              TREO SYSTEMS ARCHITECTURE
+        {/* Top Header Area: Section 3 Title + Senior Brand Positioning */}
+        <div className="w-full max-w-7xl mx-auto flex flex-col items-center border-b border-slate-200/60 pb-4 shrink-0 space-y-1">
+          <div className="w-full flex items-center justify-between">
+            <span className="text-[11px] font-mono font-bold text-[#E28B6D] uppercase tracking-wider">
+              HOW TREO SOLVES THIS
             </span>
+
+            <div className="hidden sm:inline-flex items-center px-3.5 py-1 rounded-full border border-petrol/20 text-petrol font-serif italic text-xs tracking-wide">
+              Sovereign Solutions
+            </div>
           </div>
 
-          <div className="text-center px-4">
-            <p className="font-display text-xs sm:text-sm md:text-base font-semibold text-petrol">
-              The operational road gets <span className="font-serif italic text-[#E28B6D]">bumpy</span>. We engineer systems that keep you <span className="font-serif italic text-petrol">scaling</span> regardless.
-            </p>
-          </div>
+          <h2 className="font-display text-2xl sm:text-3xl lg:text-[34px] font-black text-petrol leading-tight text-center">
+            We Turn Operational Drag Into an Unfair Advantage
+          </h2>
 
-          <div className="hidden sm:inline-flex items-center px-4 py-1.5 rounded-full border border-petrol/20 text-petrol font-serif italic text-xs tracking-wide">
-            Sovereign Solutions
-          </div>
+          <p className="font-display text-xs sm:text-sm text-slate-500 text-center max-w-xl">
+            The operational road gets <span className="font-serif italic text-[#E28B6D]">bumpy</span>. We engineer systems that keep you <span className="font-serif italic text-petrol font-semibold">scaling</span> regardless.
+          </p>
         </div>
 
         {/* 3 Peach Cards Container: Anchored to Bottom (items-end), Sharp 90° Corners (rounded-none) */}
         {/* Desktop View (md:flex) */}
-        <div className="hidden md:flex w-full max-w-7xl mx-auto flex-1 items-end justify-between gap-5 pt-4 pb-0 relative h-[68vh] lg:h-[73vh]">
+        <div className="hidden md:flex w-full max-w-7xl mx-auto items-end justify-between gap-5 relative h-[60vh] lg:h-[65vh]">
           
           {/* Card 01: High-Velocity Storefronts & Apps */}
           <div
-            className="flex-1 rounded-none bg-[#FAAA8C] text-petrol border border-[#E28B6D]/50 relative overflow-hidden shadow-sm transition-all duration-75"
-            style={{ height: `${h1}%` }}
+            className="flex-1 rounded-none bg-[#FAAA8C] text-petrol border border-[#E28B6D]/60 relative overflow-hidden shadow-sm transition-all duration-75"
+            style={{
+              height: `${h1}%`,
+              maxHeight: `${h1}%`,
+            }}
           >
-            {/* Inner Fixed Height Container (Anchor bottom-0 so bottom text stays grounded as top reveals upward) */}
-            <div className="absolute bottom-0 left-0 right-0 h-[68vh] lg:h-[73vh] flex flex-col justify-between p-6 sm:p-8">
+            {/* Inner Fixed Height Container: Pinned to bottom-0 so bottom content is visible first */}
+            <div className="absolute bottom-0 left-0 right-0 h-[60vh] lg:h-[65vh] flex flex-col justify-between p-6 sm:p-7">
               
-              {/* Top: 01 (Revealed when card reaches near full height) */}
+              {/* Top: 01 (Revealed as height reaches 100%) */}
               <div className="flex items-center justify-between font-mono shrink-0">
                 <span className="font-display font-black text-3xl lg:text-4xl text-petrol">01</span>
                 <span className="text-[11px] font-bold text-petrol/80 tracking-wider uppercase">SPEED & CONVERSION</span>
               </div>
 
-              {/* Middle: Dashed Horizon Line + Bumpy Scalloped Wave + Rolling Square */}
-              <div className="relative w-full h-28 my-auto flex items-center">
-                {/* Horizontal Dashed Line running across */}
+              {/* Middle: Scalloped Bumpy Road Wave */}
+              <div className="relative w-full h-24 my-auto flex items-center">
                 <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 border-b border-dashed border-white/70 w-full" />
-                
-                {/* Scalloped Bumpy Road Wave */}
-                <svg className="w-full h-14 stroke-white fill-none" viewBox="0 0 300 56" preserveAspectRatio="none">
-                  <path d="M 0 28 Q 25 8 50 28 T 100 28 T 150 28 T 200 28 T 250 28 T 300 28" strokeWidth="2" />
+                <svg className="w-full h-12 stroke-white fill-none" viewBox="0 0 300 48" preserveAspectRatio="none">
+                  <path d="M 0 24 Q 25 6 50 24 T 100 24 T 150 24 T 200 24 T 250 24 T 300 24" strokeWidth="2" />
                 </svg>
-
-                {/* Rolling Square with Center Dot on Card 1 (When ball is here) */}
-                {ballProg <= 0.33 && (
-                  <div
-                    className="absolute top-1/2 -translate-y-1/2 w-14 h-14 border-2 border-white rounded-none flex items-center justify-center transition-transform duration-75 pointer-events-none"
-                    style={{
-                      left: `${(ballProg / 0.33) * 75 + 5}%`,
-                      transform: `translateY(-50%) rotate(${ballRotation}deg)`,
-                    }}
-                  >
-                    <div className="w-2 h-2 bg-white rounded-full" />
-                  </div>
-                )}
               </div>
 
-              {/* Bottom: Title & Real Strategic Problem/System Text (Always visible at bottom) */}
-              <div className="space-y-3 shrink-0">
+              {/* Bottom: Title & Real Strategic Problem/System Text */}
+              <div className="space-y-2 shrink-0">
                 <h3 className="font-display font-black text-2xl lg:text-3xl text-petrol leading-[1.12]">
                   High-Velocity <br />
                   <span className="font-serif italic font-normal text-petrol/90">Storefronts & Apps</span>
@@ -132,11 +124,14 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
 
           {/* Card 02: Proprietary Business CRMs */}
           <div
-            className="flex-1 rounded-none bg-[#FAAA8C] text-petrol border border-[#E28B6D]/50 relative overflow-hidden shadow-sm transition-all duration-75"
-            style={{ height: `${h2}%` }}
+            className="flex-1 rounded-none bg-[#FAAA8C] text-petrol border border-[#E28B6D]/60 relative overflow-hidden shadow-sm transition-all duration-75"
+            style={{
+              height: `${h2}%`,
+              maxHeight: `${h2}%`,
+            }}
           >
             {/* Inner Fixed Height Container */}
-            <div className="absolute bottom-0 left-0 right-0 h-[68vh] lg:h-[73vh] flex flex-col justify-between p-6 sm:p-8">
+            <div className="absolute bottom-0 left-0 right-0 h-[60vh] lg:h-[65vh] flex flex-col justify-between p-6 sm:p-7">
               
               {/* Top: 02 */}
               <div className="flex items-center justify-between font-mono shrink-0">
@@ -144,32 +139,16 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
                 <span className="text-[11px] font-bold text-petrol/80 tracking-wider uppercase">OPERATIONAL OS</span>
               </div>
 
-              {/* Middle: Dashed Horizon Line + Smoothing Wave + Rolling 12-sided Polygon */}
-              <div className="relative w-full h-28 my-auto flex items-center">
-                {/* Horizontal Dashed Line */}
+              {/* Middle: Smoothing Wave */}
+              <div className="relative w-full h-24 my-auto flex items-center">
                 <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 border-b border-dashed border-white/70 w-full" />
-                
-                {/* Smoothing Wave */}
-                <svg className="w-full h-14 stroke-white fill-none" viewBox="0 0 300 56" preserveAspectRatio="none">
-                  <path d="M 0 28 Q 50 18 100 28 T 200 28 T 300 28" strokeWidth="2" />
+                <svg className="w-full h-12 stroke-white fill-none" viewBox="0 0 300 48" preserveAspectRatio="none">
+                  <path d="M 0 24 Q 50 14 100 24 T 200 24 T 300 24" strokeWidth="2" />
                 </svg>
-
-                {/* Rolling Dodecagon (12-sided) with Center Dot on Card 2 */}
-                {ballProg > 0.33 && ballProg <= 0.67 && (
-                  <div
-                    className="absolute top-1/2 -translate-y-1/2 w-14 h-14 border-2 border-white rounded-[18px] flex items-center justify-center transition-transform duration-75 pointer-events-none"
-                    style={{
-                      left: `${((ballProg - 0.33) / 0.34) * 75 + 5}%`,
-                      transform: `translateY(-50%) rotate(${ballRotation}deg)`,
-                    }}
-                  >
-                    <div className="w-2 h-2 bg-white rounded-full" />
-                  </div>
-                )}
               </div>
 
               {/* Bottom: Title & Real Strategic Problem/System Text */}
-              <div className="space-y-3 shrink-0">
+              <div className="space-y-2 shrink-0">
                 <h3 className="font-display font-black text-2xl lg:text-3xl text-petrol leading-[1.12]">
                   Proprietary <br />
                   <span className="font-serif italic font-normal text-petrol/90">Business CRMs</span>
@@ -185,11 +164,14 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
 
           {/* Card 03: Sovereign Code Architecture */}
           <div
-            className="flex-1 rounded-none bg-[#FAAA8C] text-petrol border border-[#E28B6D]/50 relative overflow-hidden shadow-sm transition-all duration-75"
-            style={{ height: `${h3}%` }}
+            className="flex-1 rounded-none bg-[#FAAA8C] text-petrol border border-[#E28B6D]/60 relative overflow-hidden shadow-sm transition-all duration-75"
+            style={{
+              height: `${h3}%`,
+              maxHeight: `${h3}%`,
+            }}
           >
             {/* Inner Fixed Height Container */}
-            <div className="absolute bottom-0 left-0 right-0 h-[68vh] lg:h-[73vh] flex flex-col justify-between p-6 sm:p-8">
+            <div className="absolute bottom-0 left-0 right-0 h-[60vh] lg:h-[65vh] flex flex-col justify-between p-6 sm:p-7">
               
               {/* Top: 03 */}
               <div className="flex items-center justify-between font-mono shrink-0">
@@ -197,30 +179,14 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
                 <span className="text-[11px] font-bold text-petrol/80 tracking-wider uppercase">IP SOVEREIGNTY</span>
               </div>
 
-              {/* Middle: Dashed Horizon Line + Perfectly Smooth Flat Line + Perfect Rolling Circle */}
-              <div className="relative w-full h-28 my-auto flex items-center">
-                {/* Horizontal Dashed Line */}
+              {/* Middle: Perfectly Flat Smooth Horizontal Line */}
+              <div className="relative w-full h-24 my-auto flex items-center">
                 <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 border-b border-dashed border-white/70 w-full" />
-                
-                {/* Perfectly Flat Smooth Horizontal Line */}
                 <div className="w-full h-0.5 bg-white" />
-
-                {/* Perfect Rolling Circle with Center Dot on Card 3 */}
-                {ballProg > 0.67 && (
-                  <div
-                    className="absolute top-1/2 -translate-y-1/2 w-14 h-14 border-2 border-white rounded-full flex items-center justify-center transition-transform duration-75 pointer-events-none"
-                    style={{
-                      left: `${Math.min(80, ((ballProg - 0.67) / 0.33) * 75 + 5)}%`,
-                      transform: `translateY(-50%) rotate(${ballRotation}deg)`,
-                    }}
-                  >
-                    <div className="w-2 h-2 bg-white rounded-full" />
-                  </div>
-                )}
               </div>
 
               {/* Bottom: Title & Real Strategic Problem/System Text */}
-              <div className="space-y-3 shrink-0">
+              <div className="space-y-2 shrink-0">
                 <h3 className="font-display font-black text-2xl lg:text-3xl text-petrol leading-[1.12]">
                   Sovereign <br />
                   <span className="font-serif italic font-normal text-petrol/90">Code Architecture</span>
@@ -234,12 +200,46 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
             </div>
           </div>
 
+          {/* SINGLE CONTINUOUS ROLLING OBJECT: Spans across the entire row container */}
+          <div
+            className="absolute pointer-events-none z-20 flex items-center justify-center transition-transform duration-75"
+            style={{
+              top: '50%',
+              left: `${ballLeftPercent}%`,
+              transform: `translate(-50%, -50%) rotate(${ballRotation}deg)`,
+            }}
+          >
+            {/* Shape Morph: Square in Card 1, Dodecagon in Card 2, Circle in Card 3 */}
+            {ballProg < 0.33 ? (
+              // 1. Square on Card 1
+              <div className="w-14 h-14 border-2 border-white rounded-none flex items-center justify-center shadow-sm">
+                <div className="w-2 h-2 bg-white rounded-full" />
+              </div>
+            ) : ballProg < 0.67 ? (
+              // 2. 12-sided Polygon on Card 2
+              <svg className="w-14 h-14 overflow-visible" viewBox="-30 -30 60 60">
+                <polygon
+                  points="28,0 24.2,14 14,24.2 0,28 -14,24.2 -24.2,14 -28,0 -24.2,-14 -14,-24.2 0,-28 14,-24.2 24.2,-14"
+                  fill="none"
+                  stroke="white"
+                  strokeWidth="2"
+                />
+                <circle cx="0" cy="0" r="3" fill="white" />
+              </svg>
+            ) : (
+              // 3. Perfect Circle on Card 3
+              <div className="w-14 h-14 border-2 border-white rounded-full flex items-center justify-center shadow-sm">
+                <div className="w-2 h-2 bg-white rounded-full" />
+              </div>
+            )}
+          </div>
+
         </div>
 
         {/* Mobile View (< md): Stacked / Responsive Card Display */}
         <div className="md:hidden flex-1 flex flex-col justify-end pb-2 relative">
           {scrollProgress < 0.35 && (
-            <div className="w-full h-[62vh] rounded-none bg-[#FAAA8C] text-petrol p-6 flex flex-col justify-between border border-[#E28B6D]/60 shadow-sm animate-fade-in">
+            <div className="w-full h-[58vh] rounded-none bg-[#FAAA8C] text-petrol p-6 flex flex-col justify-between border border-[#E28B6D]/60 shadow-sm animate-fade-in">
               <div className="flex items-center justify-between font-mono">
                 <span className="font-display font-black text-3xl">01</span>
                 <span className="text-[10px] font-bold uppercase tracking-wider">SPEED & CONVERSION</span>
@@ -258,7 +258,7 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
           )}
 
           {scrollProgress >= 0.35 && scrollProgress < 0.70 && (
-            <div className="w-full h-[62vh] rounded-none bg-[#FAAA8C] text-petrol p-6 flex flex-col justify-between border border-[#E28B6D]/60 shadow-sm animate-fade-in">
+            <div className="w-full h-[58vh] rounded-none bg-[#FAAA8C] text-petrol p-6 flex flex-col justify-between border border-[#E28B6D]/60 shadow-sm animate-fade-in">
               <div className="flex items-center justify-between font-mono">
                 <span className="font-display font-black text-3xl">02</span>
                 <span className="text-[10px] font-bold uppercase tracking-wider">OPERATIONAL OS</span>
@@ -277,7 +277,7 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
           )}
 
           {scrollProgress >= 0.70 && (
-            <div className="w-full h-[62vh] rounded-none bg-[#FAAA8C] text-petrol p-6 flex flex-col justify-between border border-[#E28B6D]/60 shadow-sm animate-fade-in">
+            <div className="w-full h-[58vh] rounded-none bg-[#FAAA8C] text-petrol p-6 flex flex-col justify-between border border-[#E28B6D]/60 shadow-sm animate-fade-in">
               <div className="flex items-center justify-between font-mono">
                 <span className="font-display font-black text-3xl">03</span>
                 <span className="text-[10px] font-bold uppercase tracking-wider">IP SOVEREIGNTY</span>

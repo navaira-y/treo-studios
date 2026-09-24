@@ -264,24 +264,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* 3. HOW TREO SOLVES THIS: SECTION HEADER */}
-      <section id="systems" className="pt-24 pb-10 bg-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="space-y-3">
-            <span className="text-xs font-mono font-bold text-[#E28B6D] uppercase tracking-wider">
-              How Treo Solves This
-            </span>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black text-petrol leading-tight">
-              We Turn Operational Drag Into an Unfair Advantage
-            </h2>
-          </div>
-          <p className="text-slate-500 text-xs sm:text-sm max-w-md font-mono">
-            Bespoke digital revenue engines, private operating CRMs, and sovereign architecture you own 100%.
-          </p>
-        </div>
-      </section>
-
-      {/* 3B. INTERACTIVE 3-CARD SCROLL PINNED REVEAL (Ditto section3.mp4) */}
+      {/* 3. HOW TREO SOLVES THIS: STAGGERED 3 PEACH CARDS PINNED REVEAL (Ditto section3.mp4) */}
       <Section3ScrollCards onNavigate={onNavigate} />
 
       {/* 4. DEDICATED DIVISION: PAKISTAN CORPORATE GOVERNANCE & E-FILING */}
