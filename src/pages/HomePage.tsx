@@ -102,7 +102,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       <div ref={containerRef} className="relative w-full h-[260vh] bg-white">
         
         {/* Sticky 100vh Viewport */}
-        <div className="sticky top-0 h-screen w-full flex flex-col justify-between items-center pt-26 sm:pt-28 pb-4 px-2 sm:px-6 bg-white overflow-hidden">
+        <div className="sticky top-0 h-screen w-full flex flex-col justify-between items-center pt-30 sm:pt-32 pb-4 px-2 sm:px-6 bg-white overflow-hidden">
           
           {/* Top: Broad-width headline (2 to 3 lines max) */}
           <div
@@ -179,7 +179,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           {/* Lower Section: Front-Facing Robot with feet clearly grounded above bottom edge */}
           <div className="flex flex-col items-center shrink-0 mb-3">
             <StandingRobotWithEyes
-              width={195}
+              width={180}
               scale={robotScale}
             />
             

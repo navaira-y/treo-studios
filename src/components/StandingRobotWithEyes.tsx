@@ -9,7 +9,7 @@ interface StandingRobotWithEyesProps {
 
 export const StandingRobotWithEyes: React.FC<StandingRobotWithEyesProps> = ({
   className = '',
-  width = 210,
+  width = 180,
   scale = 1,
 }) => {
   const [mouseOffset, setMouseOffset] = useState({ x: 0, y: 0 });
@@ -17,20 +17,22 @@ export const StandingRobotWithEyes: React.FC<StandingRobotWithEyesProps> = ({
   const [isHappy, setIsHappy] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Real-time mouse tracking across the entire screen (ONLY EYES MOVE, SMILE & BLUSH STAY FIXED)
+  // Real-time mouse tracking across the entire screen
+  // ONLY the dark pupils move inside the white eye area.
+  // Smile & Blush cheeks stay firmly anchored in place!
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
       if (!containerRef.current) return;
       const rect = containerRef.current.getBoundingClientRect();
-      const faceCenterX = rect.left + rect.width * 0.508;
-      const faceCenterY = rect.top + rect.height * 0.269;
+      const faceCenterX = rect.left + rect.width * 0.51;
+      const faceCenterY = rect.top + rect.height * 0.29;
 
       const deltaX = (e.clientX - faceCenterX) / (window.innerWidth / 2);
       const deltaY = (e.clientY - faceCenterY) / (window.innerHeight / 2);
 
-      // Clamp movement smoothly within the OLED screen visor bounds
-      const clampedX = Math.max(-8, Math.min(8, deltaX * 10));
-      const clampedY = Math.max(-5, Math.min(5, deltaY * 7));
+      // Clamp pupil movement smoothly within the white eye sclera
+      const clampedX = Math.max(-5.5, Math.min(5.5, deltaX * 7));
+      const clampedY = Math.max(-4, Math.min(4, deltaY * 5));
 
       setMouseOffset({ x: clampedX, y: clampedY });
     };
@@ -66,95 +68,87 @@ export const StandingRobotWithEyes: React.FC<StandingRobotWithEyesProps> = ({
         transformOrigin: 'bottom center',
       }}
     >
-      {/* Front-Facing Standing 3D Treo Bot (Single Center Antenna, Happy Box Inspired, Long Legs) */}
+      {/* Front-Facing Standing Treo Bot (Tilted Antenna, Full Ear Pods, Transparent Background) */}
       <img
-        src="/assets/robot/treo-bot-happybox-clean.png"
+        src="/assets/robot/treo-bot-happybox-perfect.png"
         alt="Treo Bot Mascot"
         className="w-full h-auto drop-shadow-[0_20px_35px_rgba(1,78,98,0.16)]"
         draggable={false}
       />
 
-      {/* Visor Overlay with Static Fixed Smile/Blush & Dynamic Tracking Circular Eyes */}
+      {/* Visor Screen Overlay */}
       <div
         className="absolute pointer-events-none"
         style={{
-          left: '29.35%',
-          top: '16.78%',
-          width: '42.8%',
-          height: '20.3%',
+          left: '19.44%',
+          top: '18.44%',
+          width: '63.06%',
+          height: '21.13%',
         }}
       >
         <svg
-          viewBox="0 0 100 75"
+          viewBox="0 0 100 66"
           className="w-full h-full overflow-visible"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
         >
-          <defs>
-            <filter id="eyeGlowLight" x="-30%" y="-30%" width="160%" height="160%">
-              <feGaussianBlur stdDeviation="1.8" result="blur" />
-              <feComposite in="SourceGraphic" in2="blur" operator="over" />
-            </filter>
-            <radialGradient id="pupilCyanGrad" cx="35%" cy="35%" r="65%">
-              <stop offset="0%" stopColor="#80F4FF" />
-              <stop offset="60%" stopColor="#00E5FF" />
-              <stop offset="100%" stopColor="#0099B8" />
-            </radialGradient>
-          </defs>
-
           {/* 1. FIXED PEACH BLUSH CHEEKS (In the right place, does NOT track mouse) */}
-          <ellipse cx="14" cy="54" rx="7.5" ry="4" fill="#FAAA8C" opacity="0.85" />
-          <ellipse cx="86" cy="54" rx="7.5" ry="4" fill="#FAAA8C" opacity="0.85" />
+          <ellipse cx="14" cy="46" rx="6.5" ry="3.5" fill="#FAAA8C" opacity="0.85" />
+          <ellipse cx="86" cy="46" rx="6.5" ry="3.5" fill="#FAAA8C" opacity="0.85" />
 
-          {/* 2. FIXED DIGITAL SMILE (Does NOT track mouse, anchored nicely on face) */}
+          {/* 2. FIXED BRAND PEACH SMILE (Does NOT track mouse, anchored cleanly) */}
           <path
-            d={isHappy ? "M 41 53 Q 50 63 59 53" : "M 43 54 Q 50 60 57 54"}
-            stroke="#00E5FF"
-            strokeWidth="3.2"
+            d={isHappy ? "M 43 45 Q 50 53 57 45" : "M 44 46 Q 50 51 56 46"}
+            stroke="#FAAA8C"
+            strokeWidth="2.8"
             strokeLinecap="round"
             fill="none"
-            filter="url(#eyeGlowLight)"
           />
 
-          {/* 3. DYNAMIC TRACKING CIRCULAR EYES (MOVES WITH CURSOR) */}
-          <g
-            style={{
-              transform: `translate(${mouseOffset.x}px, ${mouseOffset.y}px)`,
-              transition: 'transform 0.06s ease-out',
-            }}
-          >
-            {isBlinking ? (
-              // Blink state (flat glowing lines)
-              <g stroke="#00E5FF" strokeWidth="4.5" strokeLinecap="round" filter="url(#eyeGlowLight)">
-                <line x1="18" y1="34" x2="40" y2="34" />
-                <line x1="60" y1="34" x2="82" y2="34" />
-              </g>
-            ) : isHappy ? (
-              // Happy Arc Eyes ^ ^
-              <g stroke="#00E5FF" strokeWidth="4.5" strokeLinecap="round" fill="none" filter="url(#eyeGlowLight)">
-                <path d="M 18 40 Q 29 24 40 40" />
-                <path d="M 60 40 Q 71 24 82 40" />
-              </g>
-            ) : (
-              // Cute Circular Digital Eyes that track cursor and blink
-              <g filter="url(#eyeGlowLight)">
-                {/* Left Eye */}
-                <circle cx="29" cy="34" r="11" fill="url(#pupilCyanGrad)" />
-                <circle cx="26" cy="30.5" r="3.5" fill="#FFFFFF" opacity="0.95" />
-                <circle cx="32" cy="38" r="1.6" fill="#FFFFFF" opacity="0.75" />
+          {/* 3. REAL-STYLE EYES (White Sclera Area + Tracking Dark Pupils) */}
+          {isBlinking ? (
+            // Natural Blink (Eyelids closed)
+            <g stroke="#FAAA8C" strokeWidth="3" strokeLinecap="round">
+              <line x1="22" y1="30" x2="42" y2="30" />
+              <line x1="58" y1="30" x2="78" y2="30" />
+            </g>
+          ) : isHappy ? (
+            // Joyful Happy Eyes ^ ^
+            <g stroke="#00E5FF" strokeWidth="3.6" strokeLinecap="round" fill="none">
+              <path d="M 21 33 Q 32 19 43 33" />
+              <path d="M 57 33 Q 68 19 79 33" />
+            </g>
+          ) : (
+            // Real Eyes: White Area + Moving Pupils
+            <g>
+              {/* White Sclera Area */}
+              <ellipse cx="32" cy="30" rx="11" ry="12.5" fill="#FFFFFF" />
+              <ellipse cx="68" cy="30" rx="11" ry="12.5" fill="#FFFFFF" />
 
-                {/* Right Eye */}
-                <circle cx="71" cy="34" r="11" fill="url(#pupilCyanGrad)" />
-                <circle cx="68" cy="30.5" r="3.5" fill="#FFFFFF" opacity="0.95" />
-                <circle cx="74" cy="38" r="1.6" fill="#FFFFFF" opacity="0.75" />
+              {/* Pupils Group (Moves with mouse cursor inside the white eye area) */}
+              <g
+                style={{
+                  transform: `translate(${mouseOffset.x}px, ${mouseOffset.y}px)`,
+                  transition: 'transform 0.05s ease-out',
+                }}
+              >
+                {/* Left Pupil (Dark Petrol) */}
+                <circle cx="32" cy="30" r="6.2" fill="#012833" />
+                <circle cx="30" cy="28" r="2.2" fill="#FFFFFF" />
+                <circle cx="33.5" cy="32" r="1.1" fill="#FFFFFF" opacity="0.75" />
+
+                {/* Right Pupil (Dark Petrol) */}
+                <circle cx="68" cy="30" r="6.2" fill="#012833" />
+                <circle cx="66" cy="28" r="2.2" fill="#FFFFFF" />
+                <circle cx="69.5" cy="32" r="1.1" fill="#FFFFFF" opacity="0.75" />
               </g>
-            )}
-          </g>
+            </g>
+          )}
         </svg>
       </div>
 
       {/* Floor Soft Contact Shadow */}
-      <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-48 h-3.5 bg-petrol/20 blur-md rounded-full -z-10" />
+      <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-44 h-3.5 bg-petrol/20 blur-md rounded-full -z-10" />
     </div>
   );
 };
