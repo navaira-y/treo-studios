@@ -9,7 +9,7 @@ interface StandingRobotWithEyesProps {
 
 export const StandingRobotWithEyes: React.FC<StandingRobotWithEyesProps> = ({
   className = '',
-  width = 145,
+  width = 180,
   scale = 1,
 }) => {
   const [mouseOffset, setMouseOffset] = useState({ x: 0, y: 0 });

@@ -3,10 +3,10 @@ import {
   ArrowRight, 
   ArrowUpRight, 
   CheckCircle2, 
-  ShieldCheck, 
-  ChevronDown
+  ShieldCheck
 } from 'lucide-react';
 import { StandingRobotWithEyes } from '../components/StandingRobotWithEyes';
+import { Section3ScrollCards } from '../components/Section3ScrollCards';
 import { sounds } from '../utils/sound';
 
 interface HomePageProps {
@@ -92,8 +92,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const buttonsProg = Math.min(1, Math.max(0, (scrollProgress - 0.84) / 0.16));
 
   // Heading & Robot smooth scales on scroll
-  const headingScale = 1 - phase1Progress * 0.14; // from 1.0 to 0.86
-  const robotScale = 1 - phase1Progress * 0.24;  // from 1.0 to 0.76
+  const headingScale = 1 - phase1Progress * 0.12; // from 1.0 to 0.88
+  const robotScale = 1 - phase1Progress * 0.28;   // from 1.0 to 0.72
 
   return (
     <div className="w-full bg-white text-slate-900">
@@ -102,9 +102,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       <div ref={containerRef} className="relative w-full h-[260vh] bg-white">
         
         {/* Sticky 100vh Viewport */}
-        <div className="sticky top-0 h-screen w-full flex flex-col justify-between items-center pt-24 sm:pt-28 pb-16 sm:pb-20 px-2 sm:px-6 bg-white overflow-hidden">
+        <div className="sticky top-0 h-screen w-full flex flex-col justify-between items-center pt-24 sm:pt-28 pb-14 sm:pb-16 px-2 sm:px-6 bg-white overflow-hidden">
           
-          {/* Top: Broad-width headline (2 to 3 lines max) */}
+          {/* Top: Broad-width headline with generous breathing room and line spacing */}
           <div
             className="w-full max-w-6xl mx-auto text-center transition-transform duration-75 ease-out"
             style={{
@@ -112,8 +112,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               transformOrigin: 'top center',
             }}
           >
-            {/* Fits cleanly into 2 or 3 lines max with generous width */}
-            <h1 className="font-display text-2xl sm:text-4xl lg:text-[46px] font-black text-petrol tracking-tight leading-[1.14]">
+            {/* Comfortable line-height for effortless readability */}
+            <h1 className="font-display text-2xl sm:text-4xl lg:text-[45px] font-black text-petrol tracking-tight leading-snug sm:leading-[1.28] lg:leading-[1.32]">
               Treo is your business's dedicated software<br className="hidden sm:inline" /> & <span className="text-[#E28B6D]">digital systems partner</span>.
             </h1>
           </div>
@@ -170,81 +170,92 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 }}
                 className="px-5 py-2.5 rounded-lg btn-petrol text-xs font-semibold tracking-wide"
               >
-                <span>Our services</span>
+                <span>Our systems</span>
               </button>
             </div>
 
           </div>
 
-          {/* Lower Section: Front-Facing Robot with feet clearly lifted and grounded above bottom edge */}
-          <div className="flex flex-col items-center shrink-0 mb-8 sm:mb-12 relative -top-3 sm:-top-5">
+          {/* Lower Section: Bigger Front-Facing Robot with clean feet clearance */}
+          <div className="flex flex-col items-center shrink-0 mb-6 sm:mb-8 relative -top-2 sm:-top-4">
             <StandingRobotWithEyes
-              width={145}
+              width={180}
               scale={robotScale}
             />
-            
-            {scrollProgress < 0.15 && (
-              <div className="flex items-center gap-1 text-slate-400 font-mono text-[10px] mt-1 animate-bounce">
-                <span>Scroll to explore</span>
-                <ChevronDown className="w-3 h-3 text-petrol" />
-              </div>
-            )}
           </div>
 
         </div>
       </div>
 
-      {/* 2. THE THREE CORE BOTTLENECKS MODERN BUSINESSES FACE */}
+      {/* 2. WHERE COMPANIES BLEED TIME & REVENUE (Short, Visceral, 5-Second Scan) */}
       <section className="py-24 bg-[#F8FAFC] border-y border-slate-200/80">
         <div className="max-w-6xl mx-auto px-4 sm:px-8">
           
-          <div className="max-w-3xl mb-14 space-y-3">
+          <div className="max-w-2xl mb-14 space-y-3">
             <span className="text-xs font-mono font-bold text-[#E28B6D] uppercase tracking-wider">
-              The Operational Reality
+              The Operational Choke
             </span>
             <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-petrol leading-tight">
-              Why fast-growing companies stall on standard software & agencies
+              Where does your company bleed time and revenue?
             </h2>
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-              Businesses don't slow down because they lack ambition. They stall when brittle workflows, unmaintainable code, and regulatory blindspots quietly drain executive momentum.
+              Fast-growing brands don't stall from lack of ambition. They stall when three invisible operational drags quietly choke their momentum:
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             
-            <div className="editorial-card p-8 rounded-2xl space-y-3 bg-white">
-              <div className="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-petrol font-mono font-bold text-sm">
-                01
+            {/* Card 01 */}
+            <div className="editorial-card p-7 sm:p-8 rounded-2xl space-y-3 bg-white border border-slate-200/80">
+              <div className="flex items-center justify-between pb-1">
+                <span className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-petrol font-mono font-bold text-xs">
+                  01
+                </span>
+                <span className="text-[11px] font-mono font-bold text-[#E28B6D] bg-[#FAAA8C]/15 px-2.5 py-0.5 rounded-full">
+                  35%+ DROP-OFF
+                </span>
               </div>
               <h3 className="font-display font-bold text-lg text-petrol">
-                The Silent Conversion Bleed
+                Silent Latency Bleed
               </h3>
               <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
-                You invest heavily in customer acquisition, but your store or app takes 4+ seconds to load on mobile. Clashing plugins and sluggish checkouts silently drop 35%+ of buyers before payment clears. You aren't losing to competitors—you're losing to latency.
+                Your store takes 4+ seconds to load on mobile. Clashing plugins and checkout lag quietly bleed high-intent buyers before money ever clears.
               </p>
             </div>
 
-            <div className="editorial-card p-8 rounded-2xl space-y-3 bg-white">
-              <div className="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-petrol font-mono font-bold text-sm">
-                02
+            {/* Card 02 */}
+            <div className="editorial-card p-7 sm:p-8 rounded-2xl space-y-3 bg-white border border-slate-200/80">
+              <div className="flex items-center justify-between pb-1">
+                <span className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-petrol font-mono font-bold text-xs">
+                  02
+                </span>
+                <span className="text-[11px] font-mono font-bold text-[#E28B6D] bg-[#FAAA8C]/15 px-2.5 py-0.5 rounded-full">
+                  20+ HRS / WEEK
+                </span>
               </div>
               <h3 className="font-display font-bold text-lg text-petrol">
-                Hostage Code & Rebuild Carousels
+                The "Human API" Trap
               </h3>
               <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
-                Agencies pitch senior directors, then assign rotating junior freelancers. You receive bloated, undocumented "zombie code" held together by duct tape. Every minor feature request breaks production, trapping you in costly rebuild cycles.
+                Orders, chats, and inventory are glued together by WhatsApp and fragile spreadsheets. Your team wastes days manually retyping data.
               </p>
             </div>
 
-            <div className="editorial-card p-8 rounded-2xl space-y-3 bg-white">
-              <div className="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-petrol font-mono font-bold text-sm">
-                03
+            {/* Card 03 */}
+            <div className="editorial-card p-7 sm:p-8 rounded-2xl space-y-3 bg-white border border-slate-200/80">
+              <div className="flex items-center justify-between pb-1">
+                <span className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-petrol font-mono font-bold text-xs">
+                  03
+                </span>
+                <span className="text-[11px] font-mono font-bold text-[#E28B6D] bg-[#FAAA8C]/15 px-2.5 py-0.5 rounded-full">
+                  ENDLESS REBUILDS
+                </span>
               </div>
               <h3 className="font-display font-bold text-lg text-petrol">
-                Operational Blindness & "Human APIs"
+                Agency Hostage Code
               </h3>
               <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
-                Your sales grew, but internal systems didn't. Order fulfillment and finance are glued together by WhatsApp messages and fragile Google Sheets. Staff wastes 25+ hours a week re-keying data between disconnected dashboards, creating inventory errors.
+                Agencies pitched senior directors, then assigned junior temps. You received undocumented code that breaks on every update.
               </p>
             </div>
 
@@ -253,111 +264,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* 3. HOW TREO HELPS YOU (CORE SYSTEMS & INFRASTRUCTURE) */}
-      <section id="systems" className="py-24 bg-white border-b border-slate-200/80">
-        <div className="max-w-6xl mx-auto px-4 sm:px-8">
-          
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
-            <div>
-              <span className="text-xs font-mono font-bold text-[#E28B6D] uppercase tracking-wider">
-                How Treo Solves This
-              </span>
-              <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-petrol mt-1 leading-tight">
-                We Turn Your Technology Into an Unfair Advantage
-              </h2>
-            </div>
-            <p className="text-slate-500 text-xs sm:text-sm max-w-md font-mono">
-              Bespoke digital revenue engines, private operating CRMs, and legal architecture you own 100%.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
-            
-            {/* 01 Digital Revenue Platforms */}
-            <div className="editorial-card p-8 rounded-2xl space-y-4 bg-white">
-              <div className="flex items-center justify-between font-mono text-xs pb-3 border-b border-slate-100">
-                <span className="text-petrol font-bold">REVENUE PLATFORMS</span>
-                <span className="text-slate-400">Next.js • Flutter • React</span>
-              </div>
-              <h3 className="font-display font-bold text-2xl text-petrol">
-                High-Performance Web & Mobile Applications
-              </h3>
-              <p className="text-slate-600 text-sm leading-relaxed">
-                We replace sluggish templates with sub-second, edge-rendered web platforms and native mobile apps built for rapid conversion. Engineered with Generative Engine Optimization (GEO) so AI engines like ChatGPT and Perplexity actively discover and recommend your brand.
-              </p>
-              <ul className="space-y-1.5 text-xs text-slate-700 font-medium pt-2">
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-petrol" />
-                  <span>Sub-second page speeds that slash mobile bounce rates by up to 40%</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-petrol" />
-                  <span>Native 60FPS mobile apps for iOS and Android via Flutter</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-petrol" />
-                  <span>GEO entity schema turning AI search engines into customer pipelines</span>
-                </li>
-              </ul>
-            </div>
-
-            {/* 02 High-Volume Commerce */}
-            <div className="editorial-card p-8 rounded-2xl space-y-4 bg-white">
-              <div className="flex items-center justify-between font-mono text-xs pb-3 border-b border-slate-100">
-                <span className="text-petrol font-bold">COMMERCE INFRASTRUCTURE</span>
-                <span className="text-slate-400">Headless • Shopify Plus • Custom</span>
-              </div>
-              <h3 className="font-display font-bold text-2xl text-petrol">
-                High-Volume E-Commerce Systems
-              </h3>
-              <p className="text-slate-600 text-sm leading-relaxed">
-                We strip away fragile third-party plugins in favor of custom, headless commerce architecture. Instant 1-click checkouts, automated multi-warehouse inventory syncing, and localized payment gateways that do not crash under peak ad campaigns.
-              </p>
-              <ul className="space-y-1.5 text-xs text-slate-700 font-medium pt-2">
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-petrol" />
-                  <span>Zero plugin drag: fast, lightweight custom storefront code</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-petrol" />
-                  <span>Automated multi-channel stock sync across ERPs and warehouses</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-petrol" />
-                  <span>Frictionless card, COD, and cross-border payment gateway integrations</span>
-                </li>
-              </ul>
-            </div>
-
-            {/* 03 Bespoke CRMs & Operational Machinery */}
-            <div className="editorial-card p-8 rounded-2xl space-y-4 bg-white md:col-span-2">
-              <div className="flex items-center justify-between font-mono text-xs pb-3 border-b border-slate-100">
-                <span className="text-petrol font-bold">OPERATIONAL SOVEREIGNTY</span>
-                <span className="text-slate-400">PostgreSQL • Node • Automated Pipelines</span>
-              </div>
-              <h3 className="font-display font-bold text-2xl text-petrol">
-                Proprietary CRMs & Unified Operating Dashboards
-              </h3>
-              <p className="text-slate-600 text-sm leading-relaxed max-w-3xl">
-                We replace disjointed SaaS subscriptions and messy spreadsheets with a central operating dashboard tailored strictly to your business rules. Give your team single-click fulfillment, automated client onboarding, and live financial metrics with zero monthly per-seat licensing.
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs font-mono text-petrol font-semibold">
-                <div className="p-3 bg-slate-50 rounded-lg border border-slate-200">
-                  ✓ 100% IP ownership & zero per-seat fees
-                </div>
-                <div className="p-3 bg-slate-50 rounded-lg border border-slate-200">
-                  ✓ Automated order routing & customer sync
-                </div>
-                <div className="p-3 bg-slate-50 rounded-lg border border-slate-200">
-                  ✓ Role-based access control with audit trails
-                </div>
-              </div>
-            </div>
-
-          </div>
-
-        </div>
-      </section>
+      {/* 3. HOW TREO SOLVES THIS: STAGGERED PEACH CARDS REVEAL (Ditto section3.mp4) */}
+      <Section3ScrollCards onNavigate={onNavigate} />
 
       {/* 4. DEDICATED DIVISION: PAKISTAN CORPORATE GOVERNANCE & E-FILING */}
       <section className="py-24 bg-[#014E62] text-white">
