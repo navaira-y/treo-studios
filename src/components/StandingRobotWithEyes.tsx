@@ -23,15 +23,15 @@ export const StandingRobotWithEyes: React.FC<StandingRobotWithEyesProps> = ({
     const handleMouseMove = (e: MouseEvent) => {
       if (!containerRef.current) return;
       const rect = containerRef.current.getBoundingClientRect();
-      const faceCenterX = rect.left + rect.width * 0.498;
-      const faceCenterY = rect.top + rect.height * 0.291;
+      const faceCenterX = rect.left + rect.width * 0.476;
+      const faceCenterY = rect.top + rect.height * 0.329;
 
       const deltaX = (e.clientX - faceCenterX) / (window.innerWidth / 2);
       const deltaY = (e.clientY - faceCenterY) / (window.innerHeight / 2);
 
-      // Clamp pupil movement smoothly within the white eye sclera (in 420x705 coordinates)
-      const clampedX = Math.max(-4.5, Math.min(4.5, deltaX * 6.5));
-      const clampedY = Math.max(-3.5, Math.min(3.5, deltaY * 5));
+      // Clamp pupil movement smoothly within the white eye sclera
+      const clampedX = Math.max(-5, Math.min(5, deltaX * 7));
+      const clampedY = Math.max(-4, Math.min(4, deltaY * 5));
 
       setMouseOffset({ x: clampedX, y: clampedY });
     };
@@ -96,11 +96,11 @@ export const StandingRobotWithEyes: React.FC<StandingRobotWithEyesProps> = ({
             </filter>
           </defs>
 
-          {/* 1. FIXED GLOWING BRAND PEACH SMILE: Centered at (209.1, 242.7), exactly matching avatar */}
+          {/* 1. FIXED GLOWING BRAND PEACH SMILE: Centered at (200, 272), below eyes */}
           <path
-            d={isHappy ? "M 195 240 Q 209.1 254 223 240" : "M 196 241 Q 209.1 247.5 222 241"}
+            d={isHappy ? "M 185 268 Q 200 282 215 268" : "M 186 270 Q 200 277 214 270"}
             stroke="#FAAA8C"
-            strokeWidth="3.2"
+            strokeWidth="3.4"
             strokeLinecap="round"
             fill="none"
             filter="url(#luminousPeachGlow)"
@@ -109,25 +109,25 @@ export const StandingRobotWithEyes: React.FC<StandingRobotWithEyesProps> = ({
             }}
           />
 
-          {/* 2. REAL-STYLE EYES: Exactly centered at (167.2, 205.1) and (250.2, 205.1) */}
+          {/* 2. REAL-STYLE EYES: Centered at (160, 232) and (240, 232) */}
           {isBlinking ? (
             // Natural Blink: Closed warm glowing peach line
-            <g stroke="#FAAA8C" strokeWidth="3" strokeLinecap="round" filter="url(#luminousPeachGlow)">
-              <line x1="154" y1="205.1" x2="180" y2="205.1" />
-              <line x1="237" y1="205.1" x2="263" y2="205.1" />
+            <g stroke="#FAAA8C" strokeWidth="3.2" strokeLinecap="round" filter="url(#luminousPeachGlow)">
+              <line x1="146" y1="232" x2="174" y2="232" />
+              <line x1="226" y1="232" x2="254" y2="232" />
             </g>
           ) : isHappy ? (
             // Joyful Happy Arcs ^ ^
-            <g stroke="#FAAA8C" strokeWidth="3.2" strokeLinecap="round" fill="none" filter="url(#luminousPeachGlow)">
-              <path d="M 154 209 Q 167.2 191 180 209" />
-              <path d="M 237 209 Q 250.2 191 263 209" />
+            <g stroke="#FAAA8C" strokeWidth="3.4" strokeLinecap="round" fill="none" filter="url(#luminousPeachGlow)">
+              <path d="M 146 236 Q 160 216 174 236" />
+              <path d="M 226 236 Q 240 216 254 236" />
             </g>
           ) : (
             // Real Eyes: White Sclera Area + Moving Dark Pupils
             <g>
               {/* White Sclera Area */}
-              <ellipse cx="167.2" cy="205.1" rx="13" ry="15" fill="#FFFFFF" />
-              <ellipse cx="250.2" cy="205.1" rx="13" ry="15" fill="#FFFFFF" />
+              <ellipse cx="160" cy="232" rx="14" ry="16" fill="#FFFFFF" />
+              <ellipse cx="240" cy="232" rx="14" ry="16" fill="#FFFFFF" />
 
               {/* Pupils Group (Moves with mouse cursor inside the white eye area) */}
               <g
@@ -137,14 +137,14 @@ export const StandingRobotWithEyes: React.FC<StandingRobotWithEyesProps> = ({
                 }}
               >
                 {/* Left Pupil (Dark Petrol Blue #012833) */}
-                <circle cx="167.2" cy="205.1" r="7.2" fill="#012833" />
-                <circle cx="165" cy="202.8" r="2.4" fill="#FFFFFF" />
-                <circle cx="169" cy="207" r="1.2" fill="#FFFFFF" opacity="0.85" />
+                <circle cx="160" cy="232" r="7.6" fill="#012833" />
+                <circle cx="157.5" cy="229.5" r="2.5" fill="#FFFFFF" />
+                <circle cx="162" cy="234" r="1.2" fill="#FFFFFF" opacity="0.85" />
 
                 {/* Right Pupil (Dark Petrol Blue #012833) */}
-                <circle cx="250.2" cy="205.1" r="7.2" fill="#012833" />
-                <circle cx="248" cy="202.8" r="2.4" fill="#FFFFFF" />
-                <circle cx="252" cy="207" r="1.2" fill="#FFFFFF" opacity="0.85" />
+                <circle cx="240" cy="232" r="7.6" fill="#012833" />
+                <circle cx="237.5" cy="229.5" r="2.5" fill="#FFFFFF" />
+                <circle cx="242" cy="234" r="1.2" fill="#FFFFFF" opacity="0.85" />
               </g>
             </g>
           )}

@@ -91,9 +91,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   // Phase 3 (0.85 -> 1.00): Clean professional buttons appear
   const buttonsProg = Math.min(1, Math.max(0, (scrollProgress - 0.84) / 0.16));
 
-  // Heading smooth scale on scroll; keep robot large & prominent at full size
-  const headingScale = 1 - phase1Progress * 0.08;
-  const robotScale = 1 - phase1Progress * 0.04;
+  // Heading smooth scale on scroll; keep robot large & prominent at full size (no shrinking)
+  const headingScale = 1 - phase1Progress * 0.06;
+  const robotScale = 1;
 
   return (
     <div className="w-full bg-white text-slate-900">
@@ -102,7 +102,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       <div ref={containerRef} className="relative w-full h-[260vh] bg-white">
         
         {/* Sticky 100vh Viewport */}
-        <div className="sticky top-0 h-screen w-full flex flex-col items-center pt-[105px] sm:pt-[120px] px-2 sm:px-6 bg-white overflow-hidden relative">
+        <div className="sticky top-0 h-screen w-full flex flex-col items-center pt-[85px] sm:pt-[98px] px-2 sm:px-6 bg-white overflow-hidden relative">
           
           {/* Top: Broad-width headline with just a bit of line spacing */}
           <div
@@ -119,7 +119,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           </div>
 
           {/* Middle: Sequential Line-by-Line Reveal with distance shortened by half from heading */}
-          <div className="w-full max-w-3xl mx-auto mt-4 sm:mt-5 flex flex-col items-center justify-center min-h-[68px] px-2 space-y-0.5 sm:space-y-1 shrink-0">
+          <div className="w-full max-w-3xl mx-auto mt-2 sm:mt-2.5 flex flex-col items-center justify-center min-h-[64px] px-2 space-y-0.5 shrink-0">
             
             {/* Line 1 */}
             <ScrollLineReveal
@@ -144,7 +144,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
             {/* Clean Professional Buttons (Short, High-Status B2B) */}
             <div
-              className="pt-2 sm:pt-3 flex items-center justify-center gap-3 transition-all duration-200"
+              className="pt-2 sm:pt-2.5 flex items-center justify-center gap-3 transition-all duration-200"
               style={{
                 opacity: buttonsProg,
                 transform: `translateY(${(1 - buttonsProg) * 12}px)`,
@@ -178,16 +178,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
           {/* Lower Section: Large Hero Robot Mascot matching user red oval, feet pinned at bottom: 10px */}
           <div
-            className="absolute bottom-[10px] left-1/2 flex flex-col items-center pointer-events-auto z-10"
-            style={{
-              transform: `translateX(-50%) scale(${robotScale})`,
-              transformOrigin: 'bottom center',
-              transition: 'transform 0.08s ease-out',
-            }}
+            className="absolute bottom-[10px] left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-auto z-10"
           >
             <StandingRobotWithEyes
-              width="clamp(220px, 30vw, 290px)"
-              scale={1}
+              width="clamp(290px, 33vw, 380px)"
+              scale={robotScale}
             />
           </div>
 

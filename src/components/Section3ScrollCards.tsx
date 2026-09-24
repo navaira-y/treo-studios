@@ -63,9 +63,29 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
   const ballRotation = ballProg * 720;
   const ballLeftPercent = 4 + ballProg * 92;
 
-  // The shape's bottom surface sits directly on the road line all the way across:
-  // When road has bumps, shape rides up and down with the bumps; flattens out to 0 on straight line.
+  // Rotation in radians
+  const rad = (ballRotation * Math.PI) / 180;
+
+  // The shape's bottom surface sits directly on top of the road line:
+  // Dynamically compute exact distance from center of shape to its bottom contact surface
+  let shapeCenterHeight = 28;
+  if (ballProg < 0.33) {
+    // Square rolling on flat/bumpy surface: bottom corners and edges stay flush on line
+    shapeCenterHeight = 28 * (Math.abs(Math.sin(rad)) + Math.abs(Math.cos(rad)));
+  } else if (ballProg < 0.67) {
+    // 12-sided polygon rolling on surface
+    const modAngle = ((ballRotation % 30) - 15) * (Math.PI / 180);
+    shapeCenterHeight = 28 / Math.max(0.85, Math.cos(modAngle));
+  } else {
+    // Circle rolling on surface: constant radius 28px
+    shapeCenterHeight = 28;
+  }
+
+  // When road has bumps, shape rides up and down with the bumps; flattens out to 0 on straight line
   const bumpOffset = Math.abs(Math.sin(ballProg * Math.PI * 12)) * (10 * bumpiness);
+
+  // Road line is at: 28px (padding) + 148px (text) + 8px (margin) + 24px (svg center) = 208px from bottom
+  const shapeCenterY = 208 + shapeCenterHeight + bumpOffset;
 
   return (
     <div id="systems" ref={containerRef} className="relative w-full h-[320vh] bg-white border-b border-slate-200/80">
@@ -116,7 +136,7 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
               </div>
 
               {/* Middle: Lowered Road Line (matches user red line right above headings, NO dotted line) */}
-              <div className="relative w-full h-12 mt-auto mb-4 flex items-center">
+              <div className="relative w-full h-12 mt-auto mb-2 flex items-center">
                 {/* The Road: Dynamically smooths out as scroll progresses */}
                 <svg className="w-full h-12 stroke-white fill-none" viewBox="0 0 300 48" preserveAspectRatio="none">
                   <path d={wavePath} strokeWidth="2.5" strokeLinecap="round" />
@@ -156,7 +176,7 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
               </div>
 
               {/* Middle: Lowered Road Line */}
-              <div className="relative w-full h-12 mt-auto mb-4 flex items-center">
+              <div className="relative w-full h-12 mt-auto mb-2 flex items-center">
                 {/* The Road: Dynamically smooths out */}
                 <svg className="w-full h-12 stroke-white fill-none" viewBox="0 0 300 48" preserveAspectRatio="none">
                   <path d={wavePath} strokeWidth="2.5" strokeLinecap="round" />
@@ -196,7 +216,7 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
               </div>
 
               {/* Middle: Lowered Road Line */}
-              <div className="relative w-full h-12 mt-auto mb-4 flex items-center">
+              <div className="relative w-full h-12 mt-auto mb-2 flex items-center">
                 {/* The Road: Dynamically smooths out to flat line */}
                 <svg className="w-full h-12 stroke-white fill-none" viewBox="0 0 300 48" preserveAspectRatio="none">
                   <path d={wavePath} strokeWidth="2.5" strokeLinecap="round" />
@@ -222,10 +242,9 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
           <div
             className="absolute pointer-events-none z-20 transition-transform duration-75"
             style={{
-              // Road line is at: 28px (padding) + 148px (text) + 16px (margin) + 24px (svg center) = 216px from bottom
-              bottom: `calc(216px + ${bumpOffset}px)`,
+              bottom: `${shapeCenterY}px`,
               left: `${ballLeftPercent}%`,
-              transform: 'translate(-50%, 0)', // Sits right on top of the road line
+              transform: 'translate(-50%, 50%)', // Center-anchored so bottom surface stays locked to the road line
             }}
           >
             <div
@@ -237,12 +256,12 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
             >
               {/* Shape Morph: Square in Card 1 (bumpy), Dodecagon in Card 2 (gentler), Circle in Card 3 (flat) */}
               {ballProg < 0.33 ? (
-                // 1. Square on Card 1 with center dot rolling on top of the road line
+                // 1. Square on Card 1: Bottom surface & corners roll directly on the road line
                 <div className="w-14 h-14 border-2 border-white rounded-none flex items-center justify-center shadow-sm">
                   <div className="w-2.5 h-2.5 bg-white rounded-full shadow-sm" />
                 </div>
               ) : ballProg < 0.67 ? (
-                // 2. 12-sided Polygon on Card 2 rolling on top of the road line
+                // 2. 12-sided Polygon on Card 2: Surface rolls on top of the road line
                 <div className="w-14 h-14 relative flex items-center justify-center">
                   <svg className="w-14 h-14 overflow-visible" viewBox="-30 -30 60 60">
                     <polygon
