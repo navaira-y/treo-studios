@@ -9,7 +9,7 @@ interface StandingRobotWithEyesProps {
 
 export const StandingRobotWithEyes: React.FC<StandingRobotWithEyesProps> = ({
   className = '',
-  width = 220,
+  width = 135,
   scale = 1,
 }) => {
   const [mouseOffset, setMouseOffset] = useState({ x: 0, y: 0 });
@@ -22,15 +22,15 @@ export const StandingRobotWithEyes: React.FC<StandingRobotWithEyesProps> = ({
     const handleMouseMove = (e: MouseEvent) => {
       if (!containerRef.current) return;
       const rect = containerRef.current.getBoundingClientRect();
-      const faceCenterX = rect.left + rect.width * 0.508;
-      const faceCenterY = rect.top + rect.height * 0.302;
+      const faceCenterX = rect.left + rect.width * 0.50;
+      const faceCenterY = rect.top + rect.height * 0.203;
 
       const deltaX = (e.clientX - faceCenterX) / (window.innerWidth / 2);
       const deltaY = (e.clientY - faceCenterY) / (window.innerHeight / 2);
 
       // Clamp movement smoothly within the OLED screen visor bounds
-      const clampedX = Math.max(-8, Math.min(8, deltaX * 10));
-      const clampedY = Math.max(-6, Math.min(6, deltaY * 8));
+      const clampedX = Math.max(-7, Math.min(7, deltaX * 8));
+      const clampedY = Math.max(-5, Math.min(5, deltaY * 6));
 
       setMouseOffset({ x: clampedX, y: clampedY });
     };
@@ -66,10 +66,10 @@ export const StandingRobotWithEyes: React.FC<StandingRobotWithEyesProps> = ({
         transformOrigin: 'bottom center',
       }}
     >
-      {/* Front-Facing Standing 3D Robot with Single Center Antenna & Crossed Arms */}
+      {/* Front-Facing Sleek Standing 3D Robot with Single Center Antenna & Crossed Arms */}
       <img
-        src="/assets/robot/treo-bot-single-antenna-clean.png"
-        alt="Cute Treo Bot Mascot with Single Antenna"
+        src="/assets/robot/treo-bot-sleek-clean.png"
+        alt="Sleek Treo Bot Mascot with Single Antenna and Crossed Arms"
         className="w-full h-auto drop-shadow-[0_20px_35px_rgba(1,78,98,0.16)]"
         draggable={false}
       />
@@ -78,14 +78,14 @@ export const StandingRobotWithEyes: React.FC<StandingRobotWithEyesProps> = ({
       <div
         className="absolute pointer-events-none"
         style={{
-          left: '29.5%',
-          top: '18.6%',
-          width: '42.4%',
-          height: '23.2%',
+          left: '26.0%',
+          top: '11.5%',
+          width: '52.0%',
+          height: '19.5%',
         }}
       >
         <svg
-          viewBox="0 0 100 85"
+          viewBox="0 0 100 80"
           className="w-full h-full overflow-visible"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -103,8 +103,8 @@ export const StandingRobotWithEyes: React.FC<StandingRobotWithEyesProps> = ({
           </defs>
 
           {/* PEACH BLUSH CHEEKS (#FAAA8C) */}
-          <ellipse cx="12" cy="62" rx="7" ry="4" fill="#FAAA8C" opacity="0.85" />
-          <ellipse cx="88" cy="62" rx="7" ry="4" fill="#FAAA8C" opacity="0.85" />
+          <ellipse cx="14" cy="62" rx="7" ry="4" fill="#FAAA8C" opacity="0.85" />
+          <ellipse cx="86" cy="62" rx="7" ry="4" fill="#FAAA8C" opacity="0.85" />
 
           {/* DYNAMIC TRACKING CIRCULAR EYES (MOVES WITH CURSOR) */}
           <g
@@ -129,14 +129,14 @@ export const StandingRobotWithEyes: React.FC<StandingRobotWithEyesProps> = ({
               // Cute Circular Digital Eyes that track cursor and blink
               <g filter="url(#eyeGlowLight)">
                 {/* Left Eye */}
-                <circle cx="28" cy="44" r="11.5" fill="url(#pupilCyanGrad)" />
-                <circle cx="24.5" cy="40" r="3.6" fill="#FFFFFF" opacity="0.95" />
-                <circle cx="31.5" cy="48" r="1.6" fill="#FFFFFF" opacity="0.75" />
+                <circle cx="32" cy="44" r="11" fill="url(#pupilCyanGrad)" />
+                <circle cx="28.5" cy="40" r="3.5" fill="#FFFFFF" opacity="0.95" />
+                <circle cx="35" cy="48" r="1.6" fill="#FFFFFF" opacity="0.75" />
 
                 {/* Right Eye */}
-                <circle cx="72" cy="44" r="11.5" fill="url(#pupilCyanGrad)" />
-                <circle cx="68.5" cy="40" r="3.6" fill="#FFFFFF" opacity="0.95" />
-                <circle cx="75.5" cy="48" r="1.6" fill="#FFFFFF" opacity="0.75" />
+                <circle cx="68" cy="44" r="11" fill="url(#pupilCyanGrad)" />
+                <circle cx="64.5" cy="40" r="3.5" fill="#FFFFFF" opacity="0.95" />
+                <circle cx="71" cy="48" r="1.6" fill="#FFFFFF" opacity="0.75" />
               </g>
             )}
 
@@ -154,7 +154,7 @@ export const StandingRobotWithEyes: React.FC<StandingRobotWithEyesProps> = ({
       </div>
 
       {/* Floor Soft Contact Shadow */}
-      <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-44 h-3.5 bg-petrol/20 blur-md rounded-full -z-10" />
+      <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-36 h-3 bg-petrol/20 blur-md rounded-full -z-10" />
     </div>
   );
 };

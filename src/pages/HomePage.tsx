@@ -179,7 +179,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           {/* Lower Section: Front-Facing Robot with feet clearly grounded above bottom edge */}
           <div className="flex flex-col items-center shrink-0 mb-3">
             <StandingRobotWithEyes
-              width={185}
+              width={140}
               scale={robotScale}
             />
             
