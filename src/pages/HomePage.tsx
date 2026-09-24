@@ -19,7 +19,7 @@ const ScrollLineReveal: React.FC<{
   progress: number; // 0 to 1
   highlightWord?: string;
 }> = ({ text, progress, highlightWord }) => {
-  // If progress is 0, completely invisible
+  // Completely invisible until scroll progress begins for this line
   if (progress <= 0) {
     return <div className="h-6 opacity-0 select-none pointer-events-none" aria-hidden="true">{text}</div>;
   }
@@ -27,7 +27,7 @@ const ScrollLineReveal: React.FC<{
   const clamped = Math.min(1, Math.max(0, progress));
 
   return (
-    <div className="relative text-center text-sm sm:text-base text-slate-700 font-sans font-medium leading-relaxed h-6 flex items-center justify-center">
+    <div className="relative text-center text-sm sm:text-base text-slate-800 font-sans font-medium leading-relaxed h-6 flex items-center justify-center">
       {/* Container with clip-path wipe from left to right */}
       <span
         className="inline-block text-slate-800 font-semibold"
@@ -77,11 +77,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Phase Calculations:
-  // Phase 1 (0.00 -> 0.15): Heading & Bot shrink slightly to make space
+  // Phase 1 (0.00 -> 0.15): Heading & Bot shrink slightly to open up space
   const phase1Progress = Math.min(1, Math.max(0, scrollProgress / 0.15));
 
-  // Phase 2 (0.15 -> 0.85): Line-by-line text reveals sequentially
+  // Phase 2 (0.15 -> 0.85): Line-by-line sequential reveals (16px dark grey text)
   // Line 1: reveals between 0.15 and 0.38
   const line1Prog = Math.min(1, Math.max(0, (scrollProgress - 0.15) / 0.23));
   // Line 2: reveals between 0.38 and 0.61
@@ -89,12 +88,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   // Line 3: reveals between 0.61 and 0.84
   const line3Prog = Math.min(1, Math.max(0, (scrollProgress - 0.61) / 0.23));
 
-  // Phase 3 (0.85 -> 1.00): Clean buttons appear
+  // Phase 3 (0.85 -> 1.00): Clean professional buttons appear
   const buttonsProg = Math.min(1, Math.max(0, (scrollProgress - 0.84) / 0.16));
 
-  // Heading & Robot smooth scales
+  // Heading & Robot smooth scales on scroll
   const headingScale = 1 - phase1Progress * 0.14; // from 1.0 to 0.86
-  const robotScale = 1 - phase1Progress * 0.18;  // from 1.0 to 0.82
+  const robotScale = 1 - phase1Progress * 0.24;  // from 1.0 to 0.76
 
   return (
     <div className="w-full bg-white text-slate-900">
@@ -103,29 +102,29 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       <div ref={containerRef} className="relative w-full h-[260vh] bg-white">
         
         {/* Sticky 100vh Viewport */}
-        <div className="sticky top-0 h-screen w-full flex flex-col justify-between items-center pt-24 pb-8 px-4 sm:px-8 bg-white">
+        <div className="sticky top-0 h-screen w-full flex flex-col justify-between items-center pt-20 pb-4 px-2 sm:px-6 bg-white overflow-hidden">
           
-          {/* Top: 2-Line Headline with border below */}
+          {/* Top: Broad-width headline (2 to 3 lines max) with subtle border below */}
           <div
-            className="w-full max-w-5xl mx-auto text-center transition-transform duration-75 ease-out"
+            className="w-full max-w-6xl mx-auto text-center transition-transform duration-75 ease-out"
             style={{
               transform: `scale(${headingScale})`,
               transformOrigin: 'top center',
             }}
           >
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#014E62]/10 text-petrol font-mono text-xs font-bold border border-petrol/20 mb-3">
+            <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-[#014E62]/10 text-petrol font-mono text-[11px] font-bold border border-petrol/20 mb-2">
               <span className="w-2 h-2 rounded-full bg-peach" />
               <span>DIGITAL SYSTEMS PARTNER</span>
             </div>
 
-            {/* Exactly 2 lines on desktop */}
-            <h1 className="font-display text-3xl sm:text-5xl lg:text-[54px] font-black text-petrol tracking-tight leading-[1.12] pb-5 border-b border-slate-200">
-              Treo is your business's software engineering<br className="hidden sm:inline" /> & digital systems partner.
+            {/* Fits cleanly into 2 or 3 lines max with generous width */}
+            <h1 className="font-display text-2xl sm:text-4xl lg:text-[46px] font-black text-petrol tracking-tight leading-[1.14] pb-4 border-b border-slate-200">
+              Treo is your business's dedicated software<br className="hidden sm:inline" /> & digital systems partner.
             </h1>
           </div>
 
           {/* Middle: Sequential Line-by-Line Reveal (16px Dark Grey Text) */}
-          <div className="w-full max-w-2xl mx-auto my-auto flex flex-col items-center justify-center min-h-[140px] px-4 space-y-2">
+          <div className="w-full max-w-3xl mx-auto my-auto flex flex-col items-center justify-center min-h-[130px] px-2 space-y-2">
             
             {/* Line 1 */}
             <ScrollLineReveal
@@ -136,21 +135,21 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
             {/* Line 2 */}
             <ScrollLineReveal
-              text="Engineering custom web apps, native mobile platforms, and bespoke CRMs."
+              text="Engineering custom web apps, e-commerce platforms, and bespoke CRMs."
               highlightWord="custom web apps"
               progress={line2Prog}
             />
 
             {/* Line 3 */}
             <ScrollLineReveal
-              text="Built to give your team operational speed, clean data, and scalable revenue."
+              text="Built to give your business operational speed, clean data, and scalable revenue."
               highlightWord="operational speed"
               progress={line3Prog}
             />
 
-            {/* Clean Professional Buttons (Short, Globally Credible) */}
+            {/* Clean Professional Buttons (Short, High-Status B2B) */}
             <div
-              className="pt-3 flex items-center justify-center gap-3 transition-all duration-200"
+              className="pt-2 flex items-center justify-center gap-3 transition-all duration-200"
               style={{
                 opacity: buttonsProg,
                 transform: `translateY(${(1 - buttonsProg) * 12}px)`,
@@ -182,10 +181,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
           </div>
 
-          {/* Lower Section: Perfectly Front-Facing Robot Looking Directly at Camera */}
-          <div className="flex flex-col items-center shrink-0">
+          {/* Lower Section: Front-Facing Robot with feet clearly grounded above bottom edge */}
+          <div className="flex flex-col items-center shrink-0 mb-3">
             <StandingRobotWithEyes
-              width={200}
+              width={185}
               scale={robotScale}
             />
             
@@ -474,10 +473,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 sounds.playClick();
                 onNavigate('/contact');
               }}
-              className="px-6 py-3 rounded-lg btn-peach text-xs font-bold tracking-wide flex items-center gap-2 shadow-sm"
+              className="px-7 py-3.5 rounded-lg btn-peach text-sm font-bold tracking-wide flex items-center gap-2 shadow-sm"
             >
               <span>Talk to us</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight className="w-4 h-4" />
             </button>
 
             <button
@@ -485,7 +484,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 sounds.playClick();
                 onNavigate('/projects');
               }}
-              className="px-6 py-3 rounded-lg btn-petrol text-xs font-semibold text-white tracking-wide"
+              className="px-6 py-3.5 rounded-lg btn-petrol text-sm font-semibold text-white tracking-wide"
             >
               <span>View our work</span>
             </button>
