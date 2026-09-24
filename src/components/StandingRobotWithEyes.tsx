@@ -9,7 +9,7 @@ interface StandingRobotWithEyesProps {
 
 export const StandingRobotWithEyes: React.FC<StandingRobotWithEyesProps> = ({
   className = '',
-  width = 200,
+  width = 210,
   scale = 1,
 }) => {
   const [mouseOffset, setMouseOffset] = useState({ x: 0, y: 0 });
@@ -17,20 +17,20 @@ export const StandingRobotWithEyes: React.FC<StandingRobotWithEyesProps> = ({
   const [isHappy, setIsHappy] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Real-time mouse tracking across the entire screen
+  // Real-time mouse tracking across the entire screen (ONLY EYES MOVE, SMILE & BLUSH STAY FIXED)
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
       if (!containerRef.current) return;
       const rect = containerRef.current.getBoundingClientRect();
-      const faceCenterX = rect.left + rect.width * 0.458;
-      const faceCenterY = rect.top + rect.height * 0.215;
+      const faceCenterX = rect.left + rect.width * 0.508;
+      const faceCenterY = rect.top + rect.height * 0.269;
 
       const deltaX = (e.clientX - faceCenterX) / (window.innerWidth / 2);
       const deltaY = (e.clientY - faceCenterY) / (window.innerHeight / 2);
 
       // Clamp movement smoothly within the OLED screen visor bounds
       const clampedX = Math.max(-8, Math.min(8, deltaX * 10));
-      const clampedY = Math.max(-6, Math.min(6, deltaY * 8));
+      const clampedY = Math.max(-5, Math.min(5, deltaY * 7));
 
       setMouseOffset({ x: clampedX, y: clampedY });
     };
@@ -66,26 +66,26 @@ export const StandingRobotWithEyes: React.FC<StandingRobotWithEyesProps> = ({
         transformOrigin: 'bottom center',
       }}
     >
-      {/* Front-Facing Standing 3D Treo Bot (Transparent Background, V logo removed) */}
+      {/* Front-Facing Standing 3D Treo Bot (Single Center Antenna, Happy Box Inspired, Long Legs) */}
       <img
-        src="/assets/robot/treo-bot-crossed-arms-clean.png"
+        src="/assets/robot/treo-bot-happybox-clean.png"
         alt="Treo Bot Mascot"
         className="w-full h-auto drop-shadow-[0_20px_35px_rgba(1,78,98,0.16)]"
         draggable={false}
       />
 
-      {/* Dynamic Interactive SVG Circular Eyes Symmetrically Overlaying the OLED Visor */}
+      {/* Visor Overlay with Static Fixed Smile/Blush & Dynamic Tracking Circular Eyes */}
       <div
         className="absolute pointer-events-none"
         style={{
-          left: '24.4%',
-          top: '10.4%',
+          left: '29.35%',
+          top: '16.78%',
           width: '42.8%',
-          height: '22.3%',
+          height: '20.3%',
         }}
       >
         <svg
-          viewBox="0 0 100 80"
+          viewBox="0 0 100 75"
           className="w-full h-full overflow-visible"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -102,11 +102,21 @@ export const StandingRobotWithEyes: React.FC<StandingRobotWithEyesProps> = ({
             </radialGradient>
           </defs>
 
-          {/* PEACH BLUSH CHEEKS (#FAAA8C) */}
-          <ellipse cx="14" cy="58" rx="7" ry="4" fill="#FAAA8C" opacity="0.85" />
-          <ellipse cx="86" cy="58" rx="7" ry="4" fill="#FAAA8C" opacity="0.85" />
+          {/* 1. FIXED PEACH BLUSH CHEEKS (In the right place, does NOT track mouse) */}
+          <ellipse cx="14" cy="54" rx="7.5" ry="4" fill="#FAAA8C" opacity="0.85" />
+          <ellipse cx="86" cy="54" rx="7.5" ry="4" fill="#FAAA8C" opacity="0.85" />
 
-          {/* DYNAMIC TRACKING CIRCULAR EYES (MOVES WITH CURSOR) */}
+          {/* 2. FIXED DIGITAL SMILE (Does NOT track mouse, anchored nicely on face) */}
+          <path
+            d={isHappy ? "M 41 53 Q 50 63 59 53" : "M 43 54 Q 50 60 57 54"}
+            stroke="#00E5FF"
+            strokeWidth="3.2"
+            strokeLinecap="round"
+            fill="none"
+            filter="url(#eyeGlowLight)"
+          />
+
+          {/* 3. DYNAMIC TRACKING CIRCULAR EYES (MOVES WITH CURSOR) */}
           <g
             style={{
               transform: `translate(${mouseOffset.x}px, ${mouseOffset.y}px)`,
@@ -116,39 +126,29 @@ export const StandingRobotWithEyes: React.FC<StandingRobotWithEyesProps> = ({
             {isBlinking ? (
               // Blink state (flat glowing lines)
               <g stroke="#00E5FF" strokeWidth="4.5" strokeLinecap="round" filter="url(#eyeGlowLight)">
-                <line x1="17" y1="42" x2="39" y2="42" />
-                <line x1="61" y1="42" x2="83" y2="42" />
+                <line x1="18" y1="34" x2="40" y2="34" />
+                <line x1="60" y1="34" x2="82" y2="34" />
               </g>
             ) : isHappy ? (
               // Happy Arc Eyes ^ ^
               <g stroke="#00E5FF" strokeWidth="4.5" strokeLinecap="round" fill="none" filter="url(#eyeGlowLight)">
-                <path d="M 17 48 Q 28 30 39 48" />
-                <path d="M 61 48 Q 72 30 83 48" />
+                <path d="M 18 40 Q 29 24 40 40" />
+                <path d="M 60 40 Q 71 24 82 40" />
               </g>
             ) : (
               // Cute Circular Digital Eyes that track cursor and blink
               <g filter="url(#eyeGlowLight)">
                 {/* Left Eye */}
-                <circle cx="28" cy="42" r="11.5" fill="url(#pupilCyanGrad)" />
-                <circle cx="24.5" cy="38" r="3.6" fill="#FFFFFF" opacity="0.95" />
-                <circle cx="31.5" cy="46" r="1.6" fill="#FFFFFF" opacity="0.75" />
+                <circle cx="29" cy="34" r="11" fill="url(#pupilCyanGrad)" />
+                <circle cx="26" cy="30.5" r="3.5" fill="#FFFFFF" opacity="0.95" />
+                <circle cx="32" cy="38" r="1.6" fill="#FFFFFF" opacity="0.75" />
 
                 {/* Right Eye */}
-                <circle cx="72" cy="42" r="11.5" fill="url(#pupilCyanGrad)" />
-                <circle cx="68.5" cy="38" r="3.6" fill="#FFFFFF" opacity="0.95" />
-                <circle cx="75.5" cy="46" r="1.6" fill="#FFFFFF" opacity="0.75" />
+                <circle cx="71" cy="34" r="11" fill="url(#pupilCyanGrad)" />
+                <circle cx="68" cy="30.5" r="3.5" fill="#FFFFFF" opacity="0.95" />
+                <circle cx="74" cy="38" r="1.6" fill="#FFFFFF" opacity="0.75" />
               </g>
             )}
-
-            {/* CUTE DIGITAL SMILE */}
-            <path
-              d="M 44 55 Q 50 61 56 55"
-              stroke="#00E5FF"
-              strokeWidth="3.2"
-              strokeLinecap="round"
-              fill="none"
-              filter="url(#eyeGlowLight)"
-            />
           </g>
         </svg>
       </div>
