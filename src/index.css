@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #ffffff;
+    color: #070b0e;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    cursor: default;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Syne', sans-serif;
+    letter-spacing: -0.025em;
+    color: #014e62;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+/* Crisp scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f8fafc;
+}
+::-webkit-scrollbar-thumb {
+  background: #014e62;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #faaa8c;
+}
+
+/* Clean Editorial Card (Light Background) */
+.editorial-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 20px -2px rgba(1, 78, 98, 0.05);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.editorial-card:hover {
+  border-color: #014e62;
+  box-shadow: 0 10px 30px -4px rgba(1, 78, 98, 0.12);
+  transform: translateY(-2px);
+}
+
+.petrol-card {
+  background-color: #014e62;
+  color: #ffffff;
+  border: 1px solid rgba(250, 170, 140, 0.25);
+  box-shadow: 0 10px 30px -4px rgba(1, 78, 98, 0.15);
+}
+
+/* Primary buttons */
+.btn-peach {
+  background-color: #faaa8c;
+  color: #014e62;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+.btn-peach:hover {
+  background-color: #f89874;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(250, 170, 140, 0.4);
+}
+
+.btn-petrol {
+  background-color: #014e62;
+  color: #ffffff;
+  font-weight: 600;
+  border: 1px solid #014e62;
+  transition: all 0.2s ease;
+}
+.btn-petrol:hover {
+  background-color: #0a637a;
+  border-color: #0a637a;
+  transform: translateY(-1px);
+}
