@@ -26,39 +26,51 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Smooth ease-out curve
+  // Smooth ease-out cubic
   const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 
-  // Card 1 height grows from 24% to 100% between 0.02 and 0.32
-  const c1Raw = Math.min(1, Math.max(0, (scrollProgress - 0.02) / 0.30));
+  // 1. STAGGERED REVEAL: All cards rise in an overlapping cascading wave
+  // Card 1 starts at 0.04, reaches full height at 0.44
+  const c1Raw = Math.min(1, Math.max(0, (scrollProgress - 0.04) / 0.40));
   const c1Prog = easeOut(c1Raw);
-  const h1 = 24 + c1Prog * 76;
+  const h1 = 20 + c1Prog * 80;
 
-  // Card 2 height grows from 24% to 100% between 0.32 and 0.62
-  const c2Raw = Math.min(1, Math.max(0, (scrollProgress - 0.32) / 0.30));
+  // Card 2 starts at 0.16 (while Card 1 is ~30% high!), reaches full height at 0.58
+  const c2Raw = Math.min(1, Math.max(0, (scrollProgress - 0.16) / 0.42));
   const c2Prog = easeOut(c2Raw);
-  const h2 = 24 + c2Prog * 76;
+  const h2 = 20 + c2Prog * 80;
 
-  // Card 3 height grows from 24% to 100% between 0.62 and 0.90
-  const c3Raw = Math.min(1, Math.max(0, (scrollProgress - 0.62) / 0.28));
+  // Card 3 starts at 0.28 (while Card 2 is ~28% and Card 1 is ~60%!), reaches full height at 0.72
+  const c3Raw = Math.min(1, Math.max(0, (scrollProgress - 0.28) / 0.44));
   const c3Prog = easeOut(c3Raw);
-  const h3 = 24 + c3Prog * 76;
+  const h3 = 20 + c3Prog * 80;
 
-  // Geometric rolling shape progress across the entire 3-card width (0.04 to 0.94)
-  const ballProg = Math.min(1, Math.max(0, (scrollProgress - 0.04) / 0.90));
+  // 2. DYNAMIC ROAD BUMPINESS (Synchronized across ALL cards):
+  // At first (0.00 -> 0.15): Road is deeply bumpy across all cards.
+  // Then (0.15 -> 0.68): Bumps smoothly reduce across ALL cards (Card 1 too!).
+  // When rolling shape reaches Card 3 (>= 0.68): Road becomes COMPLETELY STRAIGHT across ALL cards!
+  const bumpiness = Math.max(0, Math.min(1, 1 - (scrollProgress - 0.12) / 0.56));
+
+  // Dynamic SVG path for the road across a 300-unit card:
+  // Control point peak height: 42 - 22 * bumpiness.
+  // When bumpiness = 1: peak is at 20 (deep bumps).
+  // When bumpiness = 0: peak is at 42 (100% straight horizontal line at y=42).
+  const peakY = 42 - 22 * bumpiness;
+  const wavePath = `M 0 42 Q 37.5 ${peakY} 75 42 Q 112.5 ${peakY} 150 42 Q 187.5 ${peakY} 225 42 Q 262.5 ${peakY} 300 42`;
+
+  // 3. ROLLING SHAPE PROGRESS & ROTATION ACROSS THE ROW (from 4% on Card 1 to 96% on Card 3)
+  const ballProg = Math.min(1, Math.max(0, (scrollProgress - 0.05) / 0.88));
   const ballRotation = ballProg * 720;
-
-  // Calculate horizontal position across the entire 3-card row container (from 5% to 95%)
-  const ballLeftPercent = 5 + ballProg * 90;
+  const ballLeftPercent = 4 + ballProg * 92;
 
   return (
     <div id="systems" ref={containerRef} className="relative w-full h-[320vh] bg-white border-b border-slate-200/80">
       
-      {/* Sticky 100vh Viewport: Stays completely pinned while cards reveal upwards */}
+      {/* Sticky 100vh Viewport: Pinned still while cards reveal and road transforms */}
       <div className="sticky top-0 h-screen w-full flex flex-col justify-between pt-6 sm:pt-8 pb-8 sm:pb-10 px-4 sm:px-8 bg-white overflow-hidden">
         
-        {/* Top Header Area: Section 3 Title + Senior Brand Positioning */}
-        <div className="w-full max-w-7xl mx-auto flex flex-col items-center border-b border-slate-200/60 pb-4 shrink-0 space-y-1">
+        {/* Top Header: High-Status Section 3 Title + Senior Brand Positioning */}
+        <div className="w-full max-w-7xl mx-auto flex flex-col items-center border-b border-slate-200/60 pb-3 shrink-0 space-y-1">
           <div className="w-full flex items-center justify-between">
             <span className="text-[11px] font-mono font-bold text-[#E28B6D] uppercase tracking-wider">
               HOW TREO SOLVES THIS
@@ -90,20 +102,23 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
               maxHeight: `${h1}%`,
             }}
           >
-            {/* Inner Fixed Height Container: Pinned to bottom-0 so bottom content is visible first */}
+            {/* Inner Fixed Height Container: Pinned to bottom-0 so bottom text is visible from start */}
             <div className="absolute bottom-0 left-0 right-0 h-[60vh] lg:h-[65vh] flex flex-col justify-between p-6 sm:p-7">
               
-              {/* Top: 01 (Revealed as height reaches 100%) */}
+              {/* Top: 01 */}
               <div className="flex items-center justify-between font-mono shrink-0">
                 <span className="font-display font-black text-3xl lg:text-4xl text-petrol">01</span>
                 <span className="text-[11px] font-bold text-petrol/80 tracking-wider uppercase">SPEED & CONVERSION</span>
               </div>
 
-              {/* Middle: Scalloped Bumpy Road Wave */}
+              {/* Middle: Dotted Horizon Line + Dynamic Road (transforms from bumpy to straight) */}
               <div className="relative w-full h-24 my-auto flex items-center">
-                <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 border-b border-dashed border-white/70 w-full" />
+                {/* Dotted horizontal line that circle's center dot travels along */}
+                <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 border-b-2 border-dotted border-white/70 w-full" />
+                
+                {/* The Road: Dynamically smooths out as scroll progresses */}
                 <svg className="w-full h-12 stroke-white fill-none" viewBox="0 0 300 48" preserveAspectRatio="none">
-                  <path d="M 0 24 Q 25 6 50 24 T 100 24 T 150 24 T 200 24 T 250 24 T 300 24" strokeWidth="2" />
+                  <path d={wavePath} strokeWidth="2.2" strokeLinecap="round" />
                 </svg>
               </div>
 
@@ -139,11 +154,14 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
                 <span className="text-[11px] font-bold text-petrol/80 tracking-wider uppercase">OPERATIONAL OS</span>
               </div>
 
-              {/* Middle: Smoothing Wave */}
+              {/* Middle: Dotted Horizon Line + Dynamic Road */}
               <div className="relative w-full h-24 my-auto flex items-center">
-                <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 border-b border-dashed border-white/70 w-full" />
+                {/* Dotted horizontal line that circle's center dot travels along */}
+                <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 border-b-2 border-dotted border-white/70 w-full" />
+                
+                {/* The Road: Dynamically smooths out */}
                 <svg className="w-full h-12 stroke-white fill-none" viewBox="0 0 300 48" preserveAspectRatio="none">
-                  <path d="M 0 24 Q 50 14 100 24 T 200 24 T 300 24" strokeWidth="2" />
+                  <path d={wavePath} strokeWidth="2.2" strokeLinecap="round" />
                 </svg>
               </div>
 
@@ -179,10 +197,15 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
                 <span className="text-[11px] font-bold text-petrol/80 tracking-wider uppercase">IP SOVEREIGNTY</span>
               </div>
 
-              {/* Middle: Perfectly Flat Smooth Horizontal Line */}
+              {/* Middle: Dotted Horizon Line + Dynamic Road */}
               <div className="relative w-full h-24 my-auto flex items-center">
-                <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 border-b border-dashed border-white/70 w-full" />
-                <div className="w-full h-0.5 bg-white" />
+                {/* Dotted horizontal line that circle's center dot travels along */}
+                <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 border-b-2 border-dotted border-white/70 w-full" />
+                
+                {/* The Road: Dynamically smooths out to flat line */}
+                <svg className="w-full h-12 stroke-white fill-none" viewBox="0 0 300 48" preserveAspectRatio="none">
+                  <path d={wavePath} strokeWidth="2.2" strokeLinecap="round" />
+                </svg>
               </div>
 
               {/* Bottom: Title & Real Strategic Problem/System Text */}
@@ -200,36 +223,39 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
             </div>
           </div>
 
-          {/* SINGLE CONTINUOUS ROLLING OBJECT: Spans across the entire row container */}
+          {/* SINGLE CONTINUOUS ROLLING OBJECT: Center dot travels right along the dotted line */}
           <div
             className="absolute pointer-events-none z-20 flex items-center justify-center transition-transform duration-75"
             style={{
+              // Center dot aligns vertically with the dotted line (at top 50% of the middle zone)
               top: '50%',
               left: `${ballLeftPercent}%`,
               transform: `translate(-50%, -50%) rotate(${ballRotation}deg)`,
             }}
           >
-            {/* Shape Morph: Square in Card 1, Dodecagon in Card 2, Circle in Card 3 */}
+            {/* Shape Morph: Square in Card 1 (bumpy), Dodecagon in Card 2 (gentler), Circle in Card 3 (flat) */}
             {ballProg < 0.33 ? (
-              // 1. Square on Card 1
+              // 1. Square on Card 1 with center dot locked on dotted line
               <div className="w-14 h-14 border-2 border-white rounded-none flex items-center justify-center shadow-sm">
-                <div className="w-2 h-2 bg-white rounded-full" />
+                <div className="w-2.5 h-2.5 bg-white rounded-full shadow-sm" />
               </div>
             ) : ballProg < 0.67 ? (
-              // 2. 12-sided Polygon on Card 2
-              <svg className="w-14 h-14 overflow-visible" viewBox="-30 -30 60 60">
-                <polygon
-                  points="28,0 24.2,14 14,24.2 0,28 -14,24.2 -24.2,14 -28,0 -24.2,-14 -14,-24.2 0,-28 14,-24.2 24.2,-14"
-                  fill="none"
-                  stroke="white"
-                  strokeWidth="2"
-                />
-                <circle cx="0" cy="0" r="3" fill="white" />
-              </svg>
+              // 2. 12-sided Polygon on Card 2 with center dot
+              <div className="w-14 h-14 relative flex items-center justify-center">
+                <svg className="w-14 h-14 overflow-visible" viewBox="-30 -30 60 60">
+                  <polygon
+                    points="26,0 22.5,13 13,22.5 0,26 -13,22.5 -22.5,13 -26,0 -22.5,-13 -13,-22.5 0,-26 13,-22.5 22.5,-13"
+                    fill="none"
+                    stroke="white"
+                    strokeWidth="2.2"
+                  />
+                </svg>
+                <div className="absolute w-2.5 h-2.5 bg-white rounded-full shadow-sm" />
+              </div>
             ) : (
-              // 3. Perfect Circle on Card 3
+              // 3. Perfect Circle on Card 3 with center dot
               <div className="w-14 h-14 border-2 border-white rounded-full flex items-center justify-center shadow-sm">
-                <div className="w-2 h-2 bg-white rounded-full" />
+                <div className="w-2.5 h-2.5 bg-white rounded-full shadow-sm" />
               </div>
             )}
           </div>
