@@ -21,13 +21,13 @@ const ScrollLineReveal: React.FC<{
 }> = ({ text, progress, highlightWord }) => {
   // Completely invisible until scroll progress begins for this line
   if (progress <= 0) {
-    return <div className="h-6 opacity-0 select-none pointer-events-none" aria-hidden="true">{text}</div>;
+    return <div className="h-5 sm:h-[22px] opacity-0 select-none pointer-events-none" aria-hidden="true">{text}</div>;
   }
 
   const clamped = Math.min(1, Math.max(0, progress));
 
   return (
-    <div className="relative text-center text-sm sm:text-base text-slate-800 font-sans font-medium leading-relaxed h-6 flex items-center justify-center">
+    <div className="relative text-center text-xs sm:text-[15px] text-slate-700 font-sans font-medium leading-snug h-5 sm:h-[22px] flex items-center justify-center">
       {/* Container with clip-path wipe from left to right */}
       <span
         className="inline-block text-slate-800 font-semibold"
@@ -102,11 +102,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       <div ref={containerRef} className="relative w-full h-[260vh] bg-white">
         
         {/* Sticky 100vh Viewport */}
-        <div className="sticky top-0 h-screen w-full flex flex-col justify-between items-center pt-[115px] sm:pt-[130px] pb-16 sm:pb-20 px-2 sm:px-6 bg-white overflow-hidden">
+        <div className="sticky top-0 h-screen w-full flex flex-col items-center pt-[115px] sm:pt-[130px] px-2 sm:px-6 bg-white overflow-hidden relative">
           
           {/* Top: Broad-width headline with just a bit of line spacing */}
           <div
-            className="w-full max-w-5xl mx-auto text-center transition-transform duration-75 ease-out"
+            className="w-full max-w-5xl mx-auto text-center transition-transform duration-75 ease-out shrink-0"
             style={{
               transform: `scale(${headingScale})`,
               transformOrigin: 'top center',
@@ -118,8 +118,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             </h1>
           </div>
 
-          {/* Middle: Sequential Line-by-Line Reveal (Compact, does not push robot down) */}
-          <div className="w-full max-w-3xl mx-auto my-auto flex flex-col items-center justify-center min-h-[96px] px-2 space-y-1.5">
+          {/* Middle: Sequential Line-by-Line Reveal with tightened line spacing and generous gap from heading */}
+          <div className="w-full max-w-3xl mx-auto mt-8 sm:mt-12 flex flex-col items-center justify-center min-h-[72px] px-2 space-y-1 sm:space-y-1.5 shrink-0">
             
             {/* Line 1 */}
             <ScrollLineReveal
@@ -144,7 +144,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
             {/* Clean Professional Buttons (Short, High-Status B2B) */}
             <div
-              className="pt-2 flex items-center justify-center gap-3 transition-all duration-200"
+              className="pt-3 sm:pt-4 flex items-center justify-center gap-3 transition-all duration-200"
               style={{
                 opacity: buttonsProg,
                 transform: `translateY(${(1 - buttonsProg) * 12}px)`,
@@ -176,11 +176,18 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
           </div>
 
-          {/* Lower Section: Robot brought UP so feet are 100% visible on all screens */}
-          <div className="flex flex-col items-center shrink-0 mb-6 sm:mb-10 relative -top-6 sm:-top-8">
+          {/* Lower Section: Robot anchored with feet sitting exactly 10px above the bottom of the screen */}
+          <div
+            className="absolute bottom-[10px] left-1/2 flex flex-col items-center pointer-events-auto z-10"
+            style={{
+              transform: `translateX(-50%) scale(${robotScale})`,
+              transformOrigin: 'bottom center',
+              transition: 'transform 0.08s ease-out',
+            }}
+          >
             <StandingRobotWithEyes
-              width={150}
-              scale={robotScale}
+              width={145}
+              scale={1}
             />
           </div>
 

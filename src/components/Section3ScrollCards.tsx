@@ -52,16 +52,20 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
   const bumpiness = Math.max(0, Math.min(1, 1 - (scrollProgress - 0.12) / 0.56));
 
   // Dynamic SVG path for the road across a 300-unit card:
-  // Control point peak height: 42 - 22 * bumpiness.
-  // When bumpiness = 1: peak is at 20 (deep bumps).
-  // When bumpiness = 0: peak is at 42 (100% straight horizontal line at y=42).
-  const peakY = 42 - 22 * bumpiness;
-  const wavePath = `M 0 42 Q 37.5 ${peakY} 75 42 Q 112.5 ${peakY} 150 42 Q 187.5 ${peakY} 225 42 Q 262.5 ${peakY} 300 42`;
+  // Baseline is at exact vertical center (y=24) of the 48-unit SVG.
+  // Peak bump goes up to 24 - 18 * bumpiness.
+  // When bumpiness = 0: peak is at 24 (100% straight horizontal line at y=24).
+  const peakY = 24 - 18 * bumpiness;
+  const wavePath = `M 0 24 Q 37.5 ${peakY} 75 24 Q 112.5 ${peakY} 150 24 Q 187.5 ${peakY} 225 24 Q 262.5 ${peakY} 300 24`;
 
   // 3. ROLLING SHAPE PROGRESS & ROTATION ACROSS THE ROW (from 4% on Card 1 to 96% on Card 3)
   const ballProg = Math.min(1, Math.max(0, (scrollProgress - 0.05) / 0.88));
   const ballRotation = ballProg * 720;
   const ballLeftPercent = 4 + ballProg * 92;
+
+  // The inner dot rides directly on the road line all the way:
+  // It follows the road bumps smoothly, then glides flat when the road straightens
+  const bumpOffset = -Math.abs(Math.sin(ballProg * Math.PI * 12)) * (9 * bumpiness);
 
   return (
     <div id="systems" ref={containerRef} className="relative w-full h-[320vh] bg-white border-b border-slate-200/80">
@@ -111,14 +115,11 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
                 <span className="text-[11px] font-bold text-petrol/80 tracking-wider uppercase">SPEED & CONVERSION</span>
               </div>
 
-              {/* Middle: Dotted Horizon Line + Dynamic Road (transforms from bumpy to straight) */}
+              {/* Middle: Dynamic Road (transforms from bumpy to straight, NO dotted line) */}
               <div className="relative w-full h-24 my-auto flex items-center">
-                {/* Dotted horizontal line that circle's center dot travels along */}
-                <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 border-b-2 border-dotted border-white/70 w-full" />
-                
                 {/* The Road: Dynamically smooths out as scroll progresses */}
                 <svg className="w-full h-12 stroke-white fill-none" viewBox="0 0 300 48" preserveAspectRatio="none">
-                  <path d={wavePath} strokeWidth="2.2" strokeLinecap="round" />
+                  <path d={wavePath} strokeWidth="2.4" strokeLinecap="round" />
                 </svg>
               </div>
 
@@ -154,14 +155,11 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
                 <span className="text-[11px] font-bold text-petrol/80 tracking-wider uppercase">OPERATIONAL OS</span>
               </div>
 
-              {/* Middle: Dotted Horizon Line + Dynamic Road */}
+              {/* Middle: Dynamic Road (transforms from bumpy to straight, NO dotted line) */}
               <div className="relative w-full h-24 my-auto flex items-center">
-                {/* Dotted horizontal line that circle's center dot travels along */}
-                <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 border-b-2 border-dotted border-white/70 w-full" />
-                
                 {/* The Road: Dynamically smooths out */}
                 <svg className="w-full h-12 stroke-white fill-none" viewBox="0 0 300 48" preserveAspectRatio="none">
-                  <path d={wavePath} strokeWidth="2.2" strokeLinecap="round" />
+                  <path d={wavePath} strokeWidth="2.4" strokeLinecap="round" />
                 </svg>
               </div>
 
@@ -197,14 +195,11 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
                 <span className="text-[11px] font-bold text-petrol/80 tracking-wider uppercase">IP SOVEREIGNTY</span>
               </div>
 
-              {/* Middle: Dotted Horizon Line + Dynamic Road */}
+              {/* Middle: Dynamic Road (transforms from bumpy to straight, NO dotted line) */}
               <div className="relative w-full h-24 my-auto flex items-center">
-                {/* Dotted horizontal line that circle's center dot travels along */}
-                <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 border-b-2 border-dotted border-white/70 w-full" />
-                
                 {/* The Road: Dynamically smooths out to flat line */}
                 <svg className="w-full h-12 stroke-white fill-none" viewBox="0 0 300 48" preserveAspectRatio="none">
-                  <path d={wavePath} strokeWidth="2.2" strokeLinecap="round" />
+                  <path d={wavePath} strokeWidth="2.4" strokeLinecap="round" />
                 </svg>
               </div>
 
@@ -223,24 +218,24 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
             </div>
           </div>
 
-          {/* SINGLE CONTINUOUS ROLLING OBJECT: Center dot travels right along the dotted line */}
+          {/* SINGLE CONTINUOUS ROLLING OBJECT: Inner circle/dot touches and rides directly on the road line */}
           <div
             className="absolute pointer-events-none z-20 flex items-center justify-center transition-transform duration-75"
             style={{
-              // Center dot aligns vertically with the dotted line (at top 50% of the middle zone)
-              top: '50%',
+              // Center dot rides directly on the road line all the way
+              top: `calc(50% + ${bumpOffset}px)`,
               left: `${ballLeftPercent}%`,
               transform: `translate(-50%, -50%) rotate(${ballRotation}deg)`,
             }}
           >
             {/* Shape Morph: Square in Card 1 (bumpy), Dodecagon in Card 2 (gentler), Circle in Card 3 (flat) */}
             {ballProg < 0.33 ? (
-              // 1. Square on Card 1 with center dot locked on dotted line
+              // 1. Square on Card 1 with center dot riding road line
               <div className="w-14 h-14 border-2 border-white rounded-none flex items-center justify-center shadow-sm">
                 <div className="w-2.5 h-2.5 bg-white rounded-full shadow-sm" />
               </div>
             ) : ballProg < 0.67 ? (
-              // 2. 12-sided Polygon on Card 2 with center dot
+              // 2. 12-sided Polygon on Card 2 with center dot riding road line
               <div className="w-14 h-14 relative flex items-center justify-center">
                 <svg className="w-14 h-14 overflow-visible" viewBox="-30 -30 60 60">
                   <polygon
@@ -253,7 +248,7 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
                 <div className="absolute w-2.5 h-2.5 bg-white rounded-full shadow-sm" />
               </div>
             ) : (
-              // 3. Perfect Circle on Card 3 with center dot
+              // 3. Perfect Circle on Card 3 with center dot riding road line
               <div className="w-14 h-14 border-2 border-white rounded-full flex items-center justify-center shadow-sm">
                 <div className="w-2.5 h-2.5 bg-white rounded-full shadow-sm" />
               </div>
@@ -271,7 +266,6 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
                 <span className="text-[10px] font-bold uppercase tracking-wider">SPEED & CONVERSION</span>
               </div>
               <div className="my-auto py-2">
-                <div className="border-b border-dashed border-white/60 mb-2" />
                 <p className="font-display font-black text-2xl leading-tight">
                   High-Velocity <br />
                   <span className="font-serif italic font-normal">Storefronts & Apps</span>
@@ -290,7 +284,6 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
                 <span className="text-[10px] font-bold uppercase tracking-wider">OPERATIONAL OS</span>
               </div>
               <div className="my-auto py-2">
-                <div className="border-b border-dashed border-white/60 mb-2" />
                 <p className="font-display font-black text-2xl leading-tight">
                   Proprietary <br />
                   <span className="font-serif italic font-normal">Business CRMs</span>
@@ -309,7 +302,6 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
                 <span className="text-[10px] font-bold uppercase tracking-wider">IP SOVEREIGNTY</span>
               </div>
               <div className="my-auto py-2">
-                <div className="border-b border-dashed border-white/60 mb-2" />
                 <p className="font-display font-black text-2xl leading-tight">
                   Sovereign <br />
                   <span className="font-serif italic font-normal">Code Architecture</span>
