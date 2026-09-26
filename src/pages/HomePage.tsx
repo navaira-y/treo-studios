@@ -54,7 +54,9 @@ const ScrollLineReveal: React.FC<{
 
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const containerRef = useRef<HTMLDivElement>(null);
+  const headingRef = useRef<HTMLDivElement>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [botHeight, setBotHeight] = useState<number>(0);
 
   // Measure pinned scroll progress accurately
   useEffect(() => {
@@ -75,6 +77,34 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Dynamically analyze where heading ends: bot starts 30px after heading and ends 5px before bottom of screen
+  useEffect(() => {
+    const measureHeadingAndBot = () => {
+      if (!headingRef.current) return;
+      const headingRect = headingRef.current.getBoundingClientRect();
+      const headingEnd = headingRect.bottom;
+      const windowHeight = window.innerHeight;
+
+      // Top starts 30px after heading ends; bottom ends 5px before screen ending
+      const availableHeight = windowHeight - 5 - (headingEnd + 30);
+      setBotHeight(Math.max(140, Math.floor(availableHeight)));
+    };
+
+    measureHeadingAndBot();
+    window.addEventListener('resize', measureHeadingAndBot);
+
+    let observer: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined' && headingRef.current) {
+      observer = new ResizeObserver(measureHeadingAndBot);
+      observer.observe(headingRef.current);
+    }
+
+    return () => {
+      window.removeEventListener('resize', measureHeadingAndBot);
+      observer?.disconnect();
+    };
   }, []);
 
   // Phase 1 (0.00 -> 0.15): Heading & Bot shrink slightly to open up space
@@ -106,6 +136,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           
           {/* Top: Broad-width headline with just a bit of line spacing */}
           <div
+            ref={headingRef}
             className="w-full max-w-5xl mx-auto text-center transition-transform duration-75 ease-out shrink-0"
             style={{
               transform: `scale(${headingScale})`,
@@ -119,7 +150,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           </div>
 
           {/* Middle: Sequential Line-by-Line Reveal with distance shortened by half from heading */}
-          <div className="w-full max-w-3xl mx-auto mt-2 sm:mt-2.5 flex flex-col items-center justify-center min-h-[64px] px-2 space-y-0.5 shrink-0">
+          <div className="w-full max-w-3xl mx-auto mt-2 sm:mt-2.5 flex flex-col items-center justify-center min-h-[64px] px-2 space-y-0.5 shrink-0 z-20">
             
             {/* Line 1 */}
             <ScrollLineReveal
@@ -176,12 +207,16 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
           </div>
 
-          {/* Lower Section: Large Hero Robot Mascot matching user red oval, feet pinned at bottom: 10px */}
+          {/* Lower Section: Robot mascot starts 30px after heading ends, ends 5px before screen ending */}
           <div
-            className="absolute bottom-[10px] left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-auto z-10"
+            className="absolute bottom-[5px] left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-auto z-10"
+            style={{
+              height: botHeight ? `${botHeight}px` : 'calc(100vh - 220px)',
+              maxHeight: 'calc(100vh - 5px - 30px - 140px)',
+            }}
           >
             <StandingRobotWithEyes
-              width="clamp(290px, 33vw, 380px)"
+              height={botHeight ? `${botHeight}px` : 'calc(100vh - 220px)'}
               scale={robotScale}
             />
           </div>

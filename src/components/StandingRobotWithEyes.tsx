@@ -4,12 +4,14 @@ import { sounds } from '../utils/sound';
 interface StandingRobotWithEyesProps {
   className?: string;
   width?: number | string;
+  height?: number | string;
   scale?: number;
 }
 
 export const StandingRobotWithEyes: React.FC<StandingRobotWithEyesProps> = ({
   className = '',
-  width = 180,
+  width,
+  height,
   scale = 1,
 }) => {
   const [mouseOffset, setMouseOffset] = useState({ x: 0, y: 0 });
@@ -62,7 +64,9 @@ export const StandingRobotWithEyes: React.FC<StandingRobotWithEyesProps> = ({
       onMouseEnter={() => sounds.playHover()}
       className={`relative inline-block select-none cursor-pointer group transition-transform duration-300 ${className}`}
       style={{
-        width,
+        height: height || undefined,
+        width: width || (height ? undefined : 180),
+        aspectRatio: '420 / 705',
         transform: `scale(${scale})`,
         transformOrigin: 'bottom center',
       }}
@@ -71,7 +75,7 @@ export const StandingRobotWithEyes: React.FC<StandingRobotWithEyesProps> = ({
       <img
         src="/assets/robot/treo-bot-happybox-perfect.png"
         alt="Treo Bot Mascot"
-        className="w-full h-auto drop-shadow-[0_20px_35px_rgba(1,78,98,0.16)]"
+        className="w-full h-full object-contain drop-shadow-[0_20px_35px_rgba(1,78,98,0.16)]"
         draggable={false}
       />
 
