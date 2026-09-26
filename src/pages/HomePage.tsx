@@ -55,8 +55,10 @@ const ScrollLineReveal: React.FC<{
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLDivElement>(null);
+  const buttonsWrapperRef = useRef<HTMLDivElement>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [botHeight, setBotHeight] = useState<number>(0);
+  const [targetBotScale, setTargetBotScale] = useState<number>(0.75);
 
   // Measure pinned scroll progress accurately
   useEffect(() => {
@@ -79,35 +81,66 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Dynamically analyze where heading ends: bot starts 30px after heading and ends 5px before bottom of screen
+  // Dynamically analyze where heading and buttons end:
+  // At scroll = 0: Robot starts 30px after heading ends and ends 5px before screen ending (bottom: 5px).
+  // On scroll: Robot shrinks down so its top starts 10px after buttons end (top = buttonsEnd + 10px),
+  // while feet remain pinned at bottom: 5px.
   useEffect(() => {
-    const measureHeadingAndBot = () => {
+    const measurePositions = () => {
       if (!headingRef.current) return;
       const headingRect = headingRef.current.getBoundingClientRect();
       const headingEnd = headingRect.bottom;
       const windowHeight = window.innerHeight;
 
+      // 1. Initial State (at scroll = 0):
       // Top starts 30px after heading ends; bottom ends 5px before screen ending
-      const availableHeight = windowHeight - 5 - (headingEnd + 30);
-      setBotHeight(Math.max(140, Math.floor(availableHeight)));
+      const availableInitialHeight = windowHeight - 5 - (headingEnd + 30);
+      const initialHeight = Math.max(140, Math.floor(availableInitialHeight));
+      setBotHeight(initialHeight);
+
+      // 2. Shrunk State (on scroll, as buttons appear):
+      // Top starts 10px after buttons end; bottom ends 5px before screen ending
+      if (buttonsWrapperRef.current) {
+        const buttonsRect = buttonsWrapperRef.current.getBoundingClientRect();
+        const buttonsEnd = buttonsRect.bottom;
+        const availableShrunkHeight = windowHeight - 5 - (buttonsEnd + 10);
+        const shrunkHeight = Math.max(100, Math.floor(availableShrunkHeight));
+
+        const computedTargetScale = Math.min(1, Math.max(0.35, shrunkHeight / initialHeight));
+        setTargetBotScale(computedTargetScale);
+      }
     };
 
-    measureHeadingAndBot();
-    window.addEventListener('resize', measureHeadingAndBot);
+    measurePositions();
 
-    let observer: ResizeObserver | null = null;
-    if (typeof ResizeObserver !== 'undefined' && headingRef.current) {
-      observer = new ResizeObserver(measureHeadingAndBot);
-      observer.observe(headingRef.current);
+    // Re-measure after fonts load to avoid text reflow discrepancies
+    if (typeof document !== 'undefined' && 'fonts' in document) {
+      document.fonts.ready.then(measurePositions);
+    }
+
+    window.addEventListener('resize', measurePositions);
+
+    let headingObserver: ResizeObserver | null = null;
+    let buttonsObserver: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      if (headingRef.current) {
+        headingObserver = new ResizeObserver(measurePositions);
+        headingObserver.observe(headingRef.current);
+      }
+      if (buttonsWrapperRef.current) {
+        buttonsObserver = new ResizeObserver(measurePositions);
+        buttonsObserver.observe(buttonsWrapperRef.current);
+      }
     }
 
     return () => {
-      window.removeEventListener('resize', measureHeadingAndBot);
-      observer?.disconnect();
+      window.removeEventListener('resize', measurePositions);
+      headingObserver?.disconnect();
+      buttonsObserver?.disconnect();
     };
   }, []);
 
-  // Phase 1 (0.00 -> 0.15): Heading & Bot shrink slightly to open up space
+  // Phase 1 (0.00 -> 0.15): Heading shrinks slightly to open up space
   const phase1Progress = Math.min(1, Math.max(0, scrollProgress / 0.15));
 
   // Phase 2 (0.15 -> 0.85): Line-by-line sequential reveals (16px dark grey text)
@@ -121,9 +154,17 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   // Phase 3 (0.85 -> 1.00): Clean professional buttons appear
   const buttonsProg = Math.min(1, Math.max(0, (scrollProgress - 0.84) / 0.16));
 
-  // Heading smooth scale on scroll; keep robot large & prominent at full size (no shrinking)
+  // Heading smooth scale on scroll
   const headingScale = 1 - phase1Progress * 0.06;
-  const robotScale = 1;
+
+  // Hero Robot Scroll Shrink:
+  // Active on scroll as sequential reveals and buttons appear.
+  // Reaches targetBotScale (top 10px after buttons, feet locked at bottom 5px) by scrollProgress = 0.90
+  const shrinkProgress = Math.min(1, Math.max(0, scrollProgress / 0.90));
+  const robotScale = 1 - shrinkProgress * (1 - targetBotScale);
+
+  // Exact 420 / 705 aspect ratio locked width
+  const botWidth = botHeight ? Math.round(botHeight * (420 / 705)) : 0;
 
   return (
     <div className="w-full bg-white text-slate-900">
@@ -174,49 +215,53 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             />
 
             {/* Clean Professional Buttons (Short, High-Status B2B) */}
-            <div
-              className="pt-2 sm:pt-2.5 flex items-center justify-center gap-3 transition-all duration-200"
-              style={{
-                opacity: buttonsProg,
-                transform: `translateY(${(1 - buttonsProg) * 12}px)`,
-                pointerEvents: buttonsProg > 0.5 ? 'auto' : 'none',
-              }}
-            >
-              <button
-                onClick={() => {
-                  sounds.playClick();
-                  onNavigate('/contact');
+            <div ref={buttonsWrapperRef} className="pt-2 sm:pt-2.5">
+              <div
+                className="flex items-center justify-center gap-3 transition-all duration-200"
+                style={{
+                  opacity: buttonsProg,
+                  transform: `translateY(${(1 - buttonsProg) * 12}px)`,
+                  pointerEvents: buttonsProg > 0.5 ? 'auto' : 'none',
                 }}
-                className="px-5 py-2.5 rounded-lg btn-peach text-xs font-bold tracking-wide flex items-center gap-1.5 shadow-sm"
               >
-                <span>Talk to us</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
+                <button
+                  onClick={() => {
+                    sounds.playClick();
+                    onNavigate('/contact');
+                  }}
+                  className="px-5 py-2.5 rounded-lg btn-peach text-xs font-bold tracking-wide flex items-center gap-1.5 shadow-sm"
+                >
+                  <span>Talk to us</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
 
-              <button
-                onClick={() => {
-                  sounds.playClick();
-                  const el = document.getElementById('systems');
-                  el?.scrollIntoView({ behavior: 'smooth' });
-                }}
-                className="px-5 py-2.5 rounded-lg btn-petrol text-xs font-semibold tracking-wide"
-              >
-                <span>Our systems</span>
-              </button>
+                <button
+                  onClick={() => {
+                    sounds.playClick();
+                    const el = document.getElementById('systems');
+                    el?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  className="px-5 py-2.5 rounded-lg btn-petrol text-xs font-semibold tracking-wide"
+                >
+                  <span>Our systems</span>
+                </button>
+              </div>
             </div>
 
           </div>
 
           {/* Lower Section: Robot mascot starts 30px after heading ends, ends 5px before screen ending */}
           <div
-            className="absolute bottom-[5px] left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-auto z-10"
+            className={`absolute bottom-[5px] left-1/2 -translate-x-1/2 flex items-center justify-center pointer-events-none z-10 transition-opacity duration-150 ${botHeight ? 'opacity-100' : 'opacity-0'}`}
             style={{
+              width: botWidth ? `${botWidth}px` : undefined,
               height: botHeight ? `${botHeight}px` : 'calc(100vh - 220px)',
-              maxHeight: 'calc(100vh - 5px - 30px - 140px)',
+              transformOrigin: 'bottom center',
             }}
           >
             <StandingRobotWithEyes
-              height={botHeight ? `${botHeight}px` : 'calc(100vh - 220px)'}
+              width={botWidth || undefined}
+              height={botHeight || undefined}
               scale={robotScale}
             />
           </div>

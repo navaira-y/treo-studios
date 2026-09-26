@@ -19,14 +19,31 @@ export const StandingRobotWithEyes: React.FC<StandingRobotWithEyesProps> = ({
   const [isHappy, setIsHappy] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Real-time mouse tracking: ONLY the dark pupils move inside the white eye area.
-  // The luminous peach smile stays firmly anchored in place!
+  // Exact numeric pixel calculation ensuring 420 / 705 aspect ratio lock
+  const parseDimension = (val?: number | string): number | undefined => {
+    if (typeof val === 'number') return val;
+    if (typeof val === 'string') {
+      const parsed = parseFloat(val);
+      return isNaN(parsed) ? undefined : parsed;
+    }
+    return undefined;
+  };
+
+  const parsedHeight = parseDimension(height);
+  const parsedWidth = parseDimension(width);
+
+  // If height is provided, width is calculated from 420/705; if width is provided, height is calculated
+  const computedHeight = parsedHeight ?? (parsedWidth ? Math.round(parsedWidth * (705 / 420)) : 302);
+  const computedWidth = parsedWidth ?? Math.round(computedHeight * (420 / 705));
+
+  // Real-time mouse tracking: dark pupils move inside white eye sclera
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
       if (!containerRef.current) return;
       const rect = containerRef.current.getBoundingClientRect();
-      const faceCenterX = rect.left + rect.width * 0.476;
-      const faceCenterY = rect.top + rect.height * 0.329;
+      // Visor center coordinates in 420x705 coordinate space: X ~ 200, Y ~ 244.5
+      const faceCenterX = rect.left + rect.width * (200 / 420);
+      const faceCenterY = rect.top + rect.height * (244.5 / 705);
 
       const deltaX = (e.clientX - faceCenterX) / (window.innerWidth / 2);
       const deltaY = (e.clientY - faceCenterY) / (window.innerHeight / 2);
@@ -62,27 +79,31 @@ export const StandingRobotWithEyes: React.FC<StandingRobotWithEyesProps> = ({
       ref={containerRef}
       onClick={handleClick}
       onMouseEnter={() => sounds.playHover()}
-      className={`relative inline-block select-none cursor-pointer group transition-transform duration-300 ${className}`}
+      className={`relative inline-block select-none cursor-pointer group pointer-events-auto ${className}`}
       style={{
-        height: height || undefined,
-        width: width || (height ? undefined : 180),
+        width: `${computedWidth}px`,
+        height: `${computedHeight}px`,
         aspectRatio: '420 / 705',
         transform: `scale(${scale})`,
         transformOrigin: 'bottom center',
+        willChange: 'transform',
       }}
     >
       {/* Locked Front-Facing Standing Treo Bot (Tilted Antenna, Full Ear Pods, Transparent Background) */}
       <img
         src="/assets/robot/treo-bot-happybox-perfect.png"
         alt="Treo Bot Mascot"
-        className="w-full h-full object-contain drop-shadow-[0_20px_35px_rgba(1,78,98,0.16)]"
+        width={420}
+        height={705}
+        className="w-full h-full block object-fill select-none pointer-events-none drop-shadow-[0_20px_35px_rgba(1,78,98,0.16)]"
         draggable={false}
       />
 
-      {/* Visor Screen Overlay: 1-to-1 exact 420x705 coordinate space matching treo-bot-avatar.png */}
+      {/* Visor Screen Overlay: 1-to-1 exact 420x705 coordinate space matching treo-bot-happybox-perfect.png */}
       <div className="absolute inset-0 w-full h-full pointer-events-none">
         <svg
           viewBox="0 0 420 705"
+          preserveAspectRatio="none"
           className="w-full h-full overflow-visible"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -134,12 +155,7 @@ export const StandingRobotWithEyes: React.FC<StandingRobotWithEyesProps> = ({
               <ellipse cx="240" cy="232" rx="14" ry="16" fill="#FFFFFF" />
 
               {/* Pupils Group (Moves with mouse cursor inside the white eye area) */}
-              <g
-                style={{
-                  transform: `translate(${mouseOffset.x}px, ${mouseOffset.y}px)`,
-                  transition: 'transform 0.05s ease-out',
-                }}
-              >
+              <g transform={`translate(${mouseOffset.x}, ${mouseOffset.y})`}>
                 {/* Left Pupil (Dark Petrol Blue #012833) */}
                 <circle cx="160" cy="232" r="7.6" fill="#012833" />
                 <circle cx="157.5" cy="229.5" r="2.5" fill="#FFFFFF" />
