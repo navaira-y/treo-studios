@@ -26,7 +26,7 @@ export const TreoBotCompanion: React.FC<TreoBotCompanionProps> = ({ onNavigate }
   ];
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end">
       {/* Speech Bubble */}
       {!isOpen && !bubbleDismissed && (
         <div
@@ -34,7 +34,7 @@ export const TreoBotCompanion: React.FC<TreoBotCompanionProps> = ({ onNavigate }
             sounds.playClick();
             setIsOpen(true);
           }}
-          className="mb-3 max-w-xs bg-white border border-slate-200 p-3 rounded-xl shadow-xl text-left cursor-pointer hover:border-petrol transition-all"
+          className="mb-3 max-w-[280px] sm:max-w-xs bg-white border border-slate-200 p-3 rounded-xl shadow-xl text-left cursor-pointer hover:border-petrol transition-all"
         >
           <div className="flex items-start justify-between gap-2">
             <span className="text-petrol text-xs font-mono font-bold">

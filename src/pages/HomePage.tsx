@@ -89,7 +89,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
     const measurePositions = () => {
       if (!headingRef.current) return;
       const headingRect = headingRef.current.getBoundingClientRect();
-      const headingEnd = headingRect.bottom;
+      // Unscaled heading bottom (in sticky 100vh viewport):
+      const headingEnd = headingRect.top + headingRef.current.offsetHeight;
       const windowHeight = window.innerHeight;
 
       // 1. Initial State (at scroll = 0):
@@ -252,7 +253,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
           {/* Lower Section: Robot mascot starts 30px after heading ends, ends 5px before screen ending */}
           <div
-            className={`absolute bottom-[5px] left-1/2 -translate-x-1/2 flex items-center justify-center pointer-events-none z-10 transition-opacity duration-150 ${botHeight ? 'opacity-100' : 'opacity-0'}`}
+            className={`absolute bottom-[5px] left-1/2 -translate-x-1/2 flex items-end justify-center pointer-events-none z-10 transition-opacity duration-150 ${botHeight ? 'opacity-100' : 'opacity-0'}`}
             style={{
               width: botWidth ? `${botWidth}px` : undefined,
               height: botHeight ? `${botHeight}px` : 'calc(100vh - 220px)',

@@ -41,16 +41,16 @@ export const StandingRobotWithEyes: React.FC<StandingRobotWithEyesProps> = ({
     const handleMouseMove = (e: MouseEvent) => {
       if (!containerRef.current) return;
       const rect = containerRef.current.getBoundingClientRect();
-      // Visor center coordinates in 420x705 coordinate space: X ~ 200, Y ~ 244.5
-      const faceCenterX = rect.left + rect.width * (200 / 420);
-      const faceCenterY = rect.top + rect.height * (244.5 / 705);
+      // Visor eye center in 420x705 space: X ~ 208.5, Y ~ 205
+      const faceCenterX = rect.left + rect.width * (208.5 / 420);
+      const faceCenterY = rect.top + rect.height * (205 / 705);
 
       const deltaX = (e.clientX - faceCenterX) / (window.innerWidth / 2);
       const deltaY = (e.clientY - faceCenterY) / (window.innerHeight / 2);
 
       // Clamp pupil movement smoothly within the white eye sclera
-      const clampedX = Math.max(-5, Math.min(5, deltaX * 7));
-      const clampedY = Math.max(-4, Math.min(4, deltaY * 5));
+      const clampedX = Math.max(-4.5, Math.min(4.5, deltaX * 6.5));
+      const clampedY = Math.max(-5.5, Math.min(5.5, deltaY * 6));
 
       setMouseOffset({ x: clampedX, y: clampedY });
     };
@@ -64,7 +64,7 @@ export const StandingRobotWithEyes: React.FC<StandingRobotWithEyesProps> = ({
     const blinkInterval = setInterval(() => {
       setIsBlinking(true);
       setTimeout(() => setIsBlinking(false), 160);
-    }, 3600);
+    }, 3800);
     return () => clearInterval(blinkInterval);
   }, []);
 
@@ -89,7 +89,7 @@ export const StandingRobotWithEyes: React.FC<StandingRobotWithEyesProps> = ({
         willChange: 'transform',
       }}
     >
-      {/* Locked Front-Facing Standing Treo Bot (Tilted Antenna, Full Ear Pods, Transparent Background) */}
+      {/* Locked Front-Facing Standing Treo Bot (Transparent Background) */}
       <img
         src="/assets/robot/treo-bot-happybox-perfect.png"
         alt="Treo Bot Mascot"
@@ -99,7 +99,7 @@ export const StandingRobotWithEyes: React.FC<StandingRobotWithEyesProps> = ({
         draggable={false}
       />
 
-      {/* Visor Screen Overlay: 1-to-1 exact 420x705 coordinate space matching treo-bot-happybox-perfect.png */}
+      {/* Visor Screen Overlay: 1-to-1 exact 420x705 coordinate space matching treo-bot-avatar.png */}
       <div className="absolute inset-0 w-full h-full pointer-events-none">
         <svg
           viewBox="0 0 420 705"
@@ -111,8 +111,8 @@ export const StandingRobotWithEyes: React.FC<StandingRobotWithEyesProps> = ({
           <defs>
             {/* Multi-tier Luminous Peach Glow Filter */}
             <filter id="luminousPeachGlow" x="-50%" y="-50%" width="200%" height="200%">
-              <feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="blur1" />
-              <feGaussianBlur in="SourceGraphic" stdDeviation="5.0" result="blur2" />
+              <feGaussianBlur in="SourceGraphic" stdDeviation="2.2" result="blur1" />
+              <feGaussianBlur in="SourceGraphic" stdDeviation="4.5" result="blur2" />
               <feMerge>
                 <feMergeNode in="blur2" />
                 <feMergeNode in="blur1" />
@@ -121,11 +121,11 @@ export const StandingRobotWithEyes: React.FC<StandingRobotWithEyesProps> = ({
             </filter>
           </defs>
 
-          {/* 1. FIXED GLOWING BRAND PEACH SMILE: Centered at (200, 272), below eyes */}
+          {/* 1. BRAND PEACH SMILE: Centered at (208, 245), perfectly placed between visor center and chin */}
           <path
-            d={isHappy ? "M 185 268 Q 200 282 215 268" : "M 186 270 Q 200 277 214 270"}
+            d={isHappy ? "M 192 240 Q 208 256 224 240" : "M 194 242 Q 208 249 222 242"}
             stroke="#FAAA8C"
-            strokeWidth="3.4"
+            strokeWidth={isHappy ? "3.8" : "3.4"}
             strokeLinecap="round"
             fill="none"
             filter="url(#luminousPeachGlow)"
@@ -134,37 +134,41 @@ export const StandingRobotWithEyes: React.FC<StandingRobotWithEyesProps> = ({
             }}
           />
 
-          {/* 2. REAL-STYLE EYES: Centered at (160, 232) and (240, 232) */}
+          {/* 2. REAL-STYLE EYES: Centered at (167, 205) and (250, 205) */}
           {isBlinking ? (
             // Natural Blink: Closed warm glowing peach line
-            <g stroke="#FAAA8C" strokeWidth="3.2" strokeLinecap="round" filter="url(#luminousPeachGlow)">
-              <line x1="146" y1="232" x2="174" y2="232" />
-              <line x1="226" y1="232" x2="254" y2="232" />
+            <g stroke="#FAAA8C" strokeWidth="3.4" strokeLinecap="round" filter="url(#luminousPeachGlow)">
+              <line x1="151" y1="205" x2="183" y2="205" />
+              <line x1="234" y1="205" x2="266" y2="205" />
             </g>
           ) : isHappy ? (
             // Joyful Happy Arcs ^ ^
-            <g stroke="#FAAA8C" strokeWidth="3.4" strokeLinecap="round" fill="none" filter="url(#luminousPeachGlow)">
-              <path d="M 146 236 Q 160 216 174 236" />
-              <path d="M 226 236 Q 240 216 254 236" />
+            <g stroke="#FAAA8C" strokeWidth="3.6" strokeLinecap="round" fill="none" filter="url(#luminousPeachGlow)">
+              <path d="M 152 209 Q 167 191 182 209" />
+              <path d="M 235 209 Q 250 191 265 209" />
             </g>
           ) : (
-            // Real Eyes: White Sclera Area + Moving Dark Pupils
+            // Real Eyes: Expressive White Oval Sclera (32x40) + Moving Dark Pupils with Catchlights
             <g>
-              {/* White Sclera Area */}
-              <ellipse cx="160" cy="232" rx="14" ry="16" fill="#FFFFFF" />
-              <ellipse cx="240" cy="232" rx="14" ry="16" fill="#FFFFFF" />
+              {/* White Sclera Area: Tall expressive rounded oval */}
+              <ellipse cx="167" cy="205" rx="16" ry="20" fill="#FFFFFF" />
+              <ellipse cx="250" cy="205" rx="16" ry="20" fill="#FFFFFF" />
 
               {/* Pupils Group (Moves with mouse cursor inside the white eye area) */}
               <g transform={`translate(${mouseOffset.x}, ${mouseOffset.y})`}>
                 {/* Left Pupil (Dark Petrol Blue #012833) */}
-                <circle cx="160" cy="232" r="7.6" fill="#012833" />
-                <circle cx="157.5" cy="229.5" r="2.5" fill="#FFFFFF" />
-                <circle cx="162" cy="234" r="1.2" fill="#FFFFFF" opacity="0.85" />
+                <circle cx="167" cy="205" r="9" fill="#012833" />
+                {/* Primary upper-left catchlight */}
+                <circle cx="165" cy="203" r="3.2" fill="#FFFFFF" />
+                {/* Secondary lower-right catchlight */}
+                <circle cx="169.5" cy="207" r="1.4" fill="#FFFFFF" opacity="0.9" />
 
                 {/* Right Pupil (Dark Petrol Blue #012833) */}
-                <circle cx="240" cy="232" r="7.6" fill="#012833" />
-                <circle cx="237.5" cy="229.5" r="2.5" fill="#FFFFFF" />
-                <circle cx="242" cy="234" r="1.2" fill="#FFFFFF" opacity="0.85" />
+                <circle cx="250" cy="205" r="9" fill="#012833" />
+                {/* Primary upper-left catchlight */}
+                <circle cx="248" cy="203" r="3.2" fill="#FFFFFF" />
+                {/* Secondary lower-right catchlight */}
+                <circle cx="252.5" cy="207" r="1.4" fill="#FFFFFF" opacity="0.9" />
               </g>
             </g>
           )}
