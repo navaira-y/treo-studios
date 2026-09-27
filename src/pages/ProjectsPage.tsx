@@ -1,111 +1,48 @@
 import React, { useRef, useState, useEffect } from 'react';
-import { ArrowRight, ArrowUpRight, CheckCircle2, ExternalLink, ShieldCheck, Sparkles, Layers, Code2, Globe } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, CheckCircle2, Sparkles, ExternalLink, ShieldCheck, Smartphone, Monitor, Database, FileCode2, ShoppingBag } from 'lucide-react';
 import { sounds } from '../utils/sound';
 
 interface ProjectsPageProps {
   onNavigate: (page: string) => void;
 }
 
-interface ProjectItem {
+interface ScreenPreview {
   id: string;
-  num: string;
   title: string;
   client: string;
-  domain: string;
   category: string;
-  summary: string;
-  metrics: string[];
-  tags: string[];
-  accentColor: string;
-  previewType: 'ecommerce' | 'fintech' | 'mobility' | 'health' | 'export';
+  domain: string;
+  aspect: 'desktop' | 'mobile' | 'square';
+  theme?: 'dark' | 'light' | 'peach';
+  width: number;
+  height: number;
+  orbitRadiusX: number; // Percentage or pixels multiplier
+  orbitRadiusY: number;
+  baseAngle: number; // In degrees (0 to 360)
+  highlightStat: string;
+  uiType: 'storefront' | 'extranet' | 'mobileApp' | 'analytics' | 'dispatch' | 'taxEngine' | 'customPortal' | 'checkout' | 'codeAudit' | 'lims';
 }
 
 export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [activeIdx, setActiveIdx] = useState(0);
-  const [mouseTilt, setMouseTilt] = useState({ x: 0, y: 0 });
-  const [isMobile, setIsMobile] = useState(false);
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [mouseOffset, setMouseOffset] = useState({ x: 0, y: 0 });
+  const [windowSize, setWindowSize] = useState({
+    w: typeof window !== 'undefined' ? window.innerWidth : 1200,
+    h: typeof window !== 'undefined' ? window.innerHeight : 800,
+  });
 
-  const projects: ProjectItem[] = [
-    {
-      id: 'aura',
-      num: '01',
-      title: 'Aura Logistics & Retail',
-      client: 'Multichannel Fashion & Lifestyle Brand',
-      domain: 'aura-retail.com',
-      category: 'Headless E-Commerce + Order Dispatch CRM',
-      summary: 'Replaced a slow template storefront with a sub-second Next.js headless platform, custom warehouse order dispatch dashboard, and automated FBR sales tax digital invoicing.',
-      metrics: ['0.3s Page Load', '+54% Checkout Conversion', '100% Automated FBR Invoices'],
-      tags: ['Next.js', 'Shopify Plus API', 'PostgreSQL', 'Tailwind CSS', 'FBR Iris'],
-      accentColor: '#FAAA8C',
-      previewType: 'ecommerce',
-    },
-    {
-      id: 'apex',
-      num: '02',
-      title: 'Apex Capital Holdings',
-      client: 'Private Investment Holding Group',
-      domain: 'apex-capital.internal',
-      category: 'Enterprise Client Portal + SECP Governance',
-      summary: 'Engineered an encrypted investor extranet portal for an investment holding firm, automated annual SECP Form 29 & Form A statutory returns, and structured digital board resolution tracking.',
-      metrics: ['Zero SECP Audit Risk', '3x Faster Investor Signoffs', 'Encrypted Document Vault'],
-      tags: ['React Enterprise', 'Encrypted S3', 'SECP Statutory Vault', 'TypeScript', 'Node.js'],
-      accentColor: '#014E62',
-      previewType: 'fintech',
-    },
-    {
-      id: 'volt',
-      num: '03',
-      title: 'Volt Mobility App',
-      client: 'Commercial Fleet & Ride Operations',
-      domain: 'volt-mobility.app',
-      category: 'Native Mobile App + Driver CRM + Withholding Tax',
-      summary: 'Built a 60FPS native mobile app on iOS & Android for on-demand fleet booking, backed by an automated driver payout engine with FBR Section 153 tax withholding calculation.',
-      metrics: ['180,000+ Completed Rides', '99.98% System Uptime', 'Instant Tax Certificates'],
-      tags: ['Flutter', 'iOS & Android', 'Go Backend', 'Redis', 'FBR Sec 153'],
-      accentColor: '#E28B6D',
-      previewType: 'mobility',
-    },
-    {
-      id: 'kite',
-      num: '04',
-      title: 'Kite Diagnostics & Health',
-      client: 'Clinical Laboratory Network',
-      domain: 'kite-health.io',
-      category: 'Patient Portal + Lab Order Management CRM',
-      summary: 'Designed an automated lab operating system that delivers diagnostic reports via secure WhatsApp links and SMS within 3 minutes of test completion, replacing manual staff dispatch.',
-      metrics: ['Delivery Time: 3 Mins', '14,000+ Monthly Patients', 'Zero Duplicate Records'],
-      tags: ['Next.js', 'FastAPI', 'PostgreSQL', 'AWS Lambda', 'WhatsApp Cloud API'],
-      accentColor: '#014E62',
-      previewType: 'health',
-    },
-    {
-      id: 'nisa',
-      num: '05',
-      title: 'Nisa Artisans Global',
-      client: 'Heritage Craft & Export Brand',
-      domain: 'nisa-artisans.com',
-      category: 'Global Storefront + Multi-Currency Checkout',
-      summary: 'Engineered a cross-border e-commerce storefront supporting real-time currency conversion (USD/GBP/AED/PKR), automated international customs air bills, and global payment routing.',
-      metrics: ['3.2x Global Revenue', '62 Countries Shipped', 'Sub-400ms Worldwide Edge'],
-      tags: ['Remix', 'Hydrogen', 'Stripe Elements', 'DHL API', 'Cloudflare Workers'],
-      accentColor: '#FAAA8C',
-      previewType: 'export',
-    },
-  ];
-
-  // Window resize & mobile detection
+  // Track window size for responsive orbital sizing
   useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768);
+    const handleResize = () => {
+      setWindowSize({ w: window.innerWidth, h: window.innerHeight });
     };
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  // Measure pinned scroll progress for the 360-degree spin
+  // Measure pinned scroll progress: exactly ONE full 360-degree spin across the pinned scroll height
   useEffect(() => {
     const handleScroll = () => {
       if (!containerRef.current) return;
@@ -115,100 +52,277 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
       if (totalScrollable <= 0) return;
 
       const scrolled = -rect.top;
-      const raw = scrolled / totalScrollable;
-      const clamped = Math.min(1, Math.max(0, raw));
-      setScrollProgress(clamped);
-
-      // Determine active project facing front (5 projects, so intervals of 0.20)
-      const currentAngle = clamped * 360;
-      const projectStep = 360 / projects.length;
-      const currentIdx = Math.round(currentAngle / projectStep) % projects.length;
-      setActiveIdx(currentIdx);
+      const progress = Math.min(1, Math.max(0, scrolled / totalScrollable));
+      setScrollProgress(progress);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [projects.length]);
+  }, []);
 
-  // Subtle mouse tilt parallax for high-end dimensional depth
+  // Mouse parallax
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const { clientX, clientY } = e;
-    const { innerWidth, innerHeight } = window;
-    const tiltX = (clientY / innerHeight - 0.5) * 8; // Max 4 deg X tilt
-    const tiltY = (clientX / innerWidth - 0.5) * -12; // Max 6 deg Y tilt
-    setMouseTilt({ x: tiltX, y: tiltY });
+    const normX = (clientX / windowSize.w - 0.5) * 20;
+    const normY = (clientY / windowSize.h - 0.5) * 16;
+    setMouseOffset({ x: normX, y: normY });
   };
 
-  // Cylinder math: 5 cards arranged in a circle
-  // Exactly ONE 360-degree spin across the pinned scroll height
-  const spinRotation = scrollProgress * 360;
-  const cylinderRadius = isMobile ? 260 : 440;
-  const cardAngleStep = 360 / projects.length;
+  const isMobile = windowSize.w < 768;
 
-  const handleCardClick = (idx: number) => {
+  // 12 Authentic Screen Previews arranged in an elliptical orbit constellation around the center
+  const screenPreviews: ScreenPreview[] = [
+    {
+      id: 'aura-store',
+      title: 'Aura Headless Storefront',
+      client: 'Aura Fashion & Retail',
+      category: 'Headless E-Commerce',
+      domain: 'aura-retail.com',
+      aspect: 'desktop',
+      theme: 'light',
+      width: isMobile ? 180 : 250,
+      height: isMobile ? 120 : 160,
+      orbitRadiusX: isMobile ? 140 : 430,
+      orbitRadiusY: isMobile ? 120 : 280,
+      baseAngle: 0,
+      highlightStat: '0.3s Mobile Speed',
+      uiType: 'storefront',
+    },
+    {
+      id: 'apex-vault',
+      title: 'Apex Investor Extranet',
+      client: 'Apex Capital Holdings',
+      category: 'Fintech Portal',
+      domain: 'apex-capital.internal',
+      aspect: 'desktop',
+      theme: 'dark',
+      width: isMobile ? 175 : 240,
+      height: isMobile ? 125 : 165,
+      orbitRadiusX: isMobile ? 145 : 440,
+      orbitRadiusY: isMobile ? 125 : 290,
+      baseAngle: 30,
+      highlightStat: 'Encrypted Vault',
+      uiType: 'extranet',
+    },
+    {
+      id: 'volt-driver',
+      title: 'Volt Fleet Mobile App',
+      client: 'Volt Mobility',
+      category: 'Native iOS & Android',
+      domain: 'volt-mobility.app',
+      aspect: 'mobile',
+      width: isMobile ? 110 : 140,
+      height: isMobile ? 170 : 220,
+      orbitRadiusX: isMobile ? 135 : 380,
+      orbitRadiusY: isMobile ? 130 : 270,
+      baseAngle: 60,
+      highlightStat: '60FPS Native Flutter',
+      uiType: 'mobileApp',
+    },
+    {
+      id: 'kite-lims',
+      title: 'Kite Lab Diagnostics OS',
+      client: 'Kite Health',
+      category: 'Clinical LIMS CRM',
+      domain: 'kite-health.io',
+      aspect: 'desktop',
+      theme: 'light',
+      width: isMobile ? 170 : 230,
+      height: isMobile ? 120 : 155,
+      orbitRadiusX: isMobile ? 140 : 420,
+      orbitRadiusY: isMobile ? 120 : 280,
+      baseAngle: 90,
+      highlightStat: '3-Min Report Dispatch',
+      uiType: 'lims',
+    },
+    {
+      id: 'fbr-tax',
+      title: 'Automated FBR Iris Engine',
+      client: 'Pakistan Tax Operations',
+      category: 'Tax Compliance & POS',
+      domain: 'iris.compliance.internal',
+      aspect: 'square',
+      theme: 'peach',
+      width: isMobile ? 140 : 185,
+      height: isMobile ? 140 : 185,
+      orbitRadiusX: isMobile ? 130 : 360,
+      orbitRadiusY: isMobile ? 115 : 240,
+      baseAngle: 120,
+      highlightStat: '100% Tax Auto-Filed',
+      uiType: 'taxEngine',
+    },
+    {
+      id: 'nisa-global',
+      title: 'Nisa Cross-Border Store',
+      client: 'Nisa Artisans Global',
+      category: 'Multi-Currency Commerce',
+      domain: 'nisa-artisans.com',
+      aspect: 'desktop',
+      theme: 'light',
+      width: isMobile ? 180 : 250,
+      height: isMobile ? 120 : 160,
+      orbitRadiusX: isMobile ? 140 : 440,
+      orbitRadiusY: isMobile ? 125 : 290,
+      baseAngle: 150,
+      highlightStat: '3.2x Global Sales',
+      uiType: 'storefront',
+    },
+    {
+      id: 'warehouse-crm',
+      title: 'Omnichannel Dispatch CRM',
+      client: 'Aura Retail Group',
+      category: 'Internal Logistics CRM',
+      domain: 'dispatch.aura.internal',
+      aspect: 'desktop',
+      theme: 'dark',
+      width: isMobile ? 175 : 240,
+      height: isMobile ? 125 : 165,
+      orbitRadiusX: isMobile ? 145 : 430,
+      orbitRadiusY: isMobile ? 120 : 280,
+      baseAngle: 180,
+      highlightStat: '0 Sync Latency',
+      uiType: 'dispatch',
+    },
+    {
+      id: 'secp-governance',
+      title: 'SECP Statutory Return Vault',
+      client: 'Apex Corporate Advisory',
+      category: 'SECP Form 29 & A',
+      domain: 'secp.vault.internal',
+      aspect: 'square',
+      theme: 'peach',
+      width: isMobile ? 140 : 185,
+      height: isMobile ? 140 : 185,
+      orbitRadiusX: isMobile ? 135 : 370,
+      orbitRadiusY: isMobile ? 115 : 250,
+      baseAngle: 210,
+      highlightStat: 'Zero Audit Risk',
+      uiType: 'customPortal',
+    },
+    {
+      id: 'volt-telematics',
+      title: 'Fleet Telematics Dashboard',
+      client: 'Volt Operations',
+      category: 'Real-time Map Dispatch',
+      domain: 'fleet.volt-mobility.app',
+      aspect: 'desktop',
+      theme: 'dark',
+      width: isMobile ? 180 : 250,
+      height: isMobile ? 120 : 160,
+      orbitRadiusX: isMobile ? 140 : 440,
+      orbitRadiusY: isMobile ? 125 : 290,
+      baseAngle: 240,
+      highlightStat: '180,000+ Completed Rides',
+      uiType: 'dispatch',
+    },
+    {
+      id: 'edge-checkout',
+      title: 'High-Conversion Checkout Flow',
+      client: 'Nisa Global Store',
+      category: 'Edge Checkout API',
+      domain: 'checkout.nisa.com',
+      aspect: 'mobile',
+      width: isMobile ? 110 : 140,
+      height: isMobile ? 170 : 220,
+      orbitRadiusX: isMobile ? 130 : 390,
+      orbitRadiusY: isMobile ? 125 : 260,
+      baseAngle: 270,
+      highlightStat: '+54% Checkout Rate',
+      uiType: 'checkout',
+    },
+    {
+      id: 'revenue-os',
+      title: 'Executive Revenue OS',
+      client: 'Treo Partner Suite',
+      category: 'Analytics Dashboard',
+      domain: 'analytics.treo.internal',
+      aspect: 'desktop',
+      theme: 'light',
+      width: isMobile ? 175 : 240,
+      height: isMobile ? 125 : 165,
+      orbitRadiusX: isMobile ? 140 : 430,
+      orbitRadiusY: isMobile ? 120 : 280,
+      baseAngle: 300,
+      highlightStat: 'Clean Database Models',
+      uiType: 'analytics',
+    },
+    {
+      id: 'code-audit',
+      title: 'Clean Code Pipeline & Testing',
+      client: 'Kite Healthcare Group',
+      category: 'Automated CI/CD',
+      domain: 'pipeline.kite.io',
+      aspect: 'square',
+      theme: 'light',
+      width: isMobile ? 140 : 190,
+      height: isMobile ? 135 : 180,
+      orbitRadiusX: isMobile ? 135 : 360,
+      orbitRadiusY: isMobile ? 115 : 240,
+      baseAngle: 330,
+      highlightStat: '100% Code Ownership',
+      uiType: 'codeAudit',
+    },
+  ];
+
+  // Exactly ONE full 360-degree spin across the scroll progression
+  const spinAngle = scrollProgress * 360;
+
+  // Active central project index (changes smoothly as the wheel spins)
+  const centralProjectIdx = Math.floor(scrollProgress * 5) % 5;
+  const centralProject = screenPreviews[centralProjectIdx];
+
+  const handlePreviewClick = (item: ScreenPreview) => {
     sounds.playClick();
-    setActiveIdx(idx);
-    // Ready for modal popup in future iterations
+    // Modal popup trigger ready for expansion
   };
 
   return (
     <div className="w-full bg-white text-slate-900 selection:bg-peach selection:text-petrol">
       
-      {/* 1. TOP HEADER SECTION */}
-      <section className="pt-28 sm:pt-36 pb-12 sm:pb-16 max-w-6xl mx-auto px-4 sm:px-8 border-b border-slate-200/80">
-        <div className="max-w-3xl space-y-3.5">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAAA8C]/15 border border-[#FAAA8C]/40 text-[#E28B6D] font-mono text-xs font-bold uppercase tracking-wider">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>SELECTED CLIENT SYSTEMS (2024 — 2026)</span>
-          </div>
+      {/* 1. HERO TITLE HEADER */}
+      <section className="pt-28 sm:pt-36 pb-8 sm:pb-12 max-w-6xl mx-auto px-4 sm:px-8 text-center space-y-3">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAAA8C]/15 border border-[#FAAA8C]/40 text-[#E28B6D] font-mono text-xs font-bold uppercase tracking-wider">
+          <Sparkles className="w-3.5 h-3.5" />
+          <span>PRODUCTION SYSTEMS & SCREEN PREVIEWS</span>
+        </div>
 
-          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-black text-petrol tracking-tight leading-[1.08]">
-            Systems Engineered <br />
-            for <span className="text-[#E28B6D]">Real Operational Speed</span>.
-          </h1>
+        <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-black text-petrol tracking-tight leading-[1.08]">
+          Software & Systems <br className="hidden sm:inline" />
+          <span className="text-[#E28B6D]">We've Engineered</span>.
+        </h1>
 
-          <p className="text-slate-600 text-sm sm:text-base leading-relaxed max-w-2xl">
-            A portfolio of custom web applications, e-commerce platforms, bespoke internal CRMs, and automated Pakistan compliance engines. Built with clean code, direct founder communication, and 100% client IP custody.
-          </p>
+        <p className="text-slate-600 text-xs sm:text-base max-w-2xl mx-auto leading-relaxed">
+          Scroll through live system previews across our client engagements. Custom web applications, mobile platforms, internal business CRMs, and automated Pakistan tax e-filing.
+        </p>
 
-          <div className="pt-2 flex items-center gap-6 font-mono text-xs text-slate-500">
-            <span className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              5 Featured Case Previews
-            </span>
-            <span className="hidden sm:inline text-slate-300">•</span>
-            <span className="hidden sm:inline">Scroll to spin 3D showcase</span>
-          </div>
+        <div className="pt-2 flex items-center justify-center gap-2 font-mono text-xs text-slate-500">
+          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+          <span>Scroll down to spin through screen previews</span>
         </div>
       </section>
 
-      {/* 2. AWWWARDS-STYLE PINNED 3D CYLINDRICAL SPIN SHOWCASE (300vh scroll track) */}
+      {/* 2. THE ORBITAL ROTATING CONSTELATION (MATCHING project section.mp4) */}
       <div
         ref={containerRef}
         onMouseMove={handleMouseMove}
-        className="relative w-full h-[320vh] bg-[#F8FAFC] border-b border-slate-200"
+        className="relative w-full h-[320vh] bg-white border-b border-slate-200 overflow-visible"
       >
         {/* Sticky 100vh Viewport */}
-        <div className="sticky top-0 h-screen w-full flex flex-col justify-between py-6 sm:py-8 px-4 sm:px-8 overflow-hidden select-none">
+        <div className="sticky top-0 h-screen w-full flex flex-col justify-between py-6 px-4 sm:px-8 overflow-hidden select-none bg-white">
           
-          {/* Top Status Bar in Sticky Viewport */}
-          <div className="w-full max-w-6xl mx-auto flex items-center justify-between z-20 shrink-0">
-            <div className="flex items-center gap-3">
-              <span className="font-mono text-xs font-bold text-petrol uppercase bg-white border border-slate-200 px-3 py-1 rounded-lg shadow-sm">
-                PROJECT {projects[activeIdx].num} / 0{projects.length}
-              </span>
-              <span className="hidden sm:inline font-display font-bold text-sm text-petrol">
-                {projects[activeIdx].title}
-              </span>
+          {/* Top Status Bar: Matching project section.mp4 clean minimalistic header */}
+          <div className="w-full max-w-6xl mx-auto flex items-center justify-between z-30 shrink-0">
+            <div className="flex items-center gap-2.5 font-mono text-xs">
+              <span className="font-bold text-petrol uppercase">SCREEN PREVIEWS</span>
+              <span className="text-slate-300">•</span>
+              <span className="text-[#E28B6D] font-bold">12 ACTIVE SYSTEMS</span>
             </div>
 
-            {/* Scroll Spin Progress Indicator */}
+            {/* Spin Progress Bar */}
             <div className="flex items-center gap-3 font-mono text-xs text-slate-500">
-              <span className="hidden md:inline text-[11px] uppercase tracking-wider text-slate-400">
-                SCROLL TO REVOLVE
-              </span>
-              <div className="w-24 sm:w-32 h-1.5 bg-slate-200 rounded-full overflow-hidden">
+              <span className="hidden sm:inline text-[11px] text-slate-400">ONE FULL SPIN:</span>
+              <div className="w-24 sm:w-36 h-1.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
                 <div
                   className="h-full bg-petrol transition-all duration-75"
                   style={{ width: `${Math.round(scrollProgress * 100)}%` }}
@@ -218,345 +332,207 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
             </div>
           </div>
 
-          {/* 3D Perspective Stage */}
-          <div
-            className="flex-1 w-full flex items-center justify-center relative"
-            style={{
-              perspective: '1400px',
-              perspectiveOrigin: 'center center',
-            }}
-          >
-            {/* 3D Revolving Cylinder Container */}
+          {/* Central Orbital Stage: All preview cards rotate in an orbit around the center */}
+          <div className="flex-1 w-full relative flex items-center justify-center">
+            
+            {/* Center Focal Card: Prominent screen preview in the center of the orbital ring */}
             <div
-              className="relative flex items-center justify-center will-change-transform"
+              onClick={() => handlePreviewClick(centralProject)}
+              className="absolute z-20 rounded-2xl bg-white border-2 border-slate-200 shadow-2xl overflow-hidden cursor-pointer hover:border-peach transition-all group"
               style={{
-                width: isMobile ? '280px' : '440px',
-                height: isMobile ? '380px' : '420px',
-                transformStyle: 'preserve-3d',
-                transform: `rotateX(${mouseTilt.x}deg) rotateY(${mouseTilt.y - spinRotation}deg)`,
-                transition: 'transform 0.08s ease-out',
+                width: isMobile ? '230px' : '330px',
+                height: isMobile ? '160px' : '220px',
+                transform: `translate(-50%, -50%) translate(${mouseOffset.x * 0.4}px, ${mouseOffset.y * 0.4}px)`,
+                left: '50%',
+                top: '50%',
+                transition: 'transform 0.1s ease-out, box-shadow 0.2s',
               }}
             >
-              {projects.map((project, idx) => {
-                const cardAngle = idx * cardAngleStep;
-                // Calculate distance from front (0 deg)
-                const currentAngle = (cardAngle - spinRotation) % 360;
-                const normalizedAngle = ((currentAngle % 360) + 360) % 360;
-                const diffFromFront = Math.min(normalizedAngle, 360 - normalizedAngle);
-                const isFrontFacing = diffFromFront < 36;
-                const opacity = Math.max(0.25, 1 - diffFromFront / 140);
-                const isCurrent = idx === activeIdx;
+              {/* Chrome bar */}
+              <div className="h-7 bg-[#F1F5F9] border-b border-slate-200 px-3 flex items-center justify-between">
+                <div className="flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-red-400" />
+                  <span className="w-2 h-2 rounded-full bg-amber-400" />
+                  <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                </div>
+                <span className="text-[10px] font-mono text-slate-600 font-semibold">{centralProject.domain}</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              </div>
 
-                return (
-                  <div
-                    key={project.id}
-                    onClick={() => handleCardClick(idx)}
-                    className={`absolute inset-0 rounded-2xl bg-white border cursor-pointer transition-all duration-200 overflow-hidden flex flex-col justify-between ${
-                      isCurrent
-                        ? 'border-peach ring-2 ring-peach/40 shadow-2xl z-30'
-                        : 'border-slate-200/90 shadow-lg'
-                    }`}
-                    style={{
-                      transform: `rotateY(${cardAngle}deg) translateZ(${cylinderRadius}px)`,
-                      opacity: opacity,
-                      backfaceVisibility: 'hidden',
-                      transformStyle: 'preserve-3d',
-                    }}
-                  >
-                    {/* Browser / App Chrome Bar */}
-                    <div className="h-9 bg-[#F1F5F9] border-b border-slate-200 px-3.5 flex items-center justify-between shrink-0">
-                      <div className="flex items-center gap-1.5">
-                        <span className="w-2.5 h-2.5 rounded-full bg-red-400" />
-                        <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
-                        <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
-                      </div>
-
-                      {/* Domain Pill */}
-                      <div className="px-2.5 py-0.5 rounded bg-white border border-slate-200 text-[10px] font-mono text-slate-600 flex items-center gap-1">
-                        <span className="text-slate-400">https://</span>
-                        <span className="font-semibold text-petrol">{project.domain}</span>
-                      </div>
-
-                      <div className="w-2 h-2 rounded-full bg-emerald-500" />
-                    </div>
-
-                    {/* Interactive UI Mockup Preview Body */}
-                    <div className="flex-1 p-4 sm:p-5 flex flex-col justify-between bg-gradient-to-b from-white to-[#F8FAFC] overflow-hidden">
-                      
-                      {/* Project Meta Pill */}
-                      <div className="flex items-center justify-between">
-                        <span className="font-mono text-xs font-bold text-[#E28B6D] bg-[#FAAA8C]/15 px-2 py-0.5 rounded">
-                          {project.num} // {project.category.split('+')[0].trim()}
-                        </span>
-
-                        <span className="font-mono text-[11px] font-bold text-petrol flex items-center gap-1">
-                          <span>Case Preview</span>
-                          <ArrowUpRight className="w-3 h-3 text-[#E28B6D]" />
-                        </span>
-                      </div>
-
-                      {/* Mockup UI Graphic depending on project type */}
-                      <div className="my-2 p-3.5 rounded-xl bg-white border border-slate-200/80 shadow-sm space-y-2.5">
-                        {project.previewType === 'ecommerce' && (
-                          <>
-                            <div className="flex items-center justify-between pb-1 border-b border-slate-100">
-                              <span className="font-mono text-[11px] font-bold text-petrol">LIVE STORE PERFORMANCE</span>
-                              <span className="font-mono text-[10px] text-emerald-600 font-bold bg-emerald-50 px-1.5 py-0.5 rounded">+54% CONV</span>
-                            </div>
-                            <div className="grid grid-cols-2 gap-2 text-left">
-                              <div className="p-2 bg-[#F8FAFC] rounded border border-slate-100">
-                                <span className="text-[10px] text-slate-400 block font-mono">Mobile Speed</span>
-                                <span className="font-display font-bold text-sm text-petrol">0.32s Edge</span>
-                              </div>
-                              <div className="p-2 bg-[#F8FAFC] rounded border border-slate-100">
-                                <span className="text-[10px] text-slate-400 block font-mono">FBR Tax E-Invoice</span>
-                                <span className="font-display font-bold text-sm text-emerald-600">Auto-Filed</span>
-                              </div>
-                            </div>
-                          </>
-                        )}
-
-                        {project.previewType === 'fintech' && (
-                          <>
-                            <div className="flex items-center justify-between pb-1 border-b border-slate-100">
-                              <span className="font-mono text-[11px] font-bold text-petrol">INVESTOR EXTRANET & SECP</span>
-                              <span className="font-mono text-[10px] text-petrol font-bold bg-petrol/10 px-1.5 py-0.5 rounded">ENCRYPTED</span>
-                            </div>
-                            <div className="space-y-1.5 font-mono text-[11px]">
-                              <div className="flex justify-between text-slate-600">
-                                <span>SECP Form 29 Filing:</span>
-                                <span className="text-emerald-600 font-bold">100% Compliant</span>
-                              </div>
-                              <div className="flex justify-between text-slate-600">
-                                <span>Signoff Turnaround:</span>
-                                <span className="text-petrol font-bold">3x Acceleration</span>
-                              </div>
-                            </div>
-                          </>
-                        )}
-
-                        {project.previewType === 'mobility' && (
-                          <>
-                            <div className="flex items-center justify-between pb-1 border-b border-slate-100">
-                              <span className="font-mono text-[11px] font-bold text-petrol">FLEET DISPATCH & PAYOUTS</span>
-                              <span className="font-mono text-[10px] text-emerald-600 font-bold bg-emerald-50 px-1.5 py-0.5 rounded">60FPS NATIVE</span>
-                            </div>
-                            <div className="grid grid-cols-2 gap-2 text-left">
-                              <div className="p-2 bg-[#F8FAFC] rounded border border-slate-100">
-                                <span className="text-[10px] text-slate-400 block font-mono">Completed Rides</span>
-                                <span className="font-display font-bold text-sm text-petrol">180,000+</span>
-                              </div>
-                              <div className="p-2 bg-[#F8FAFC] rounded border border-slate-100">
-                                <span className="text-[10px] text-slate-400 block font-mono">Tax Withholding</span>
-                                <span className="font-display font-bold text-sm text-petrol">Instant Sec 153</span>
-                              </div>
-                            </div>
-                          </>
-                        )}
-
-                        {project.previewType === 'health' && (
-                          <>
-                            <div className="flex items-center justify-between pb-1 border-b border-slate-100">
-                              <span className="font-mono text-[11px] font-bold text-petrol">DIAGNOSTIC REPORT ENGINE</span>
-                              <span className="font-mono text-[10px] text-emerald-600 font-bold bg-emerald-50 px-1.5 py-0.5 rounded">2.4 MIN DELIVERY</span>
-                            </div>
-                            <div className="space-y-1.5 font-mono text-[11px]">
-                              <div className="flex justify-between text-slate-600">
-                                <span>Monthly Patients:</span>
-                                <span className="text-petrol font-bold">14,000+ Active</span>
-                              </div>
-                              <div className="flex justify-between text-slate-600">
-                                <span>WhatsApp Verification:</span>
-                                <span className="text-emerald-600 font-bold">Automated 2FA</span>
-                              </div>
-                            </div>
-                          </>
-                        )}
-
-                        {project.previewType === 'export' && (
-                          <>
-                            <div className="flex items-center justify-between pb-1 border-b border-slate-100">
-                              <span className="font-mono text-[11px] font-bold text-petrol">CROSS-BORDER CHECKOUT</span>
-                              <span className="font-mono text-[10px] text-emerald-600 font-bold bg-emerald-50 px-1.5 py-0.5 rounded">62 COUNTRIES</span>
-                            </div>
-                            <div className="grid grid-cols-2 gap-2 text-left">
-                              <div className="p-2 bg-[#F8FAFC] rounded border border-slate-100">
-                                <span className="text-[10px] text-slate-400 block font-mono">Export Revenue</span>
-                                <span className="font-display font-bold text-sm text-petrol">3.2x Growth</span>
-                              </div>
-                              <div className="p-2 bg-[#F8FAFC] rounded border border-slate-100">
-                                <span className="text-[10px] text-slate-400 block font-mono">Currencies</span>
-                                <span className="font-display font-bold text-sm text-petrol">Multi-Routing</span>
-                              </div>
-                            </div>
-                          </>
-                        )}
-                      </div>
-
-                      {/* Title & Client */}
-                      <div className="space-y-1">
-                        <h3 className="font-display font-bold text-lg text-petrol leading-tight">
-                          {project.title}
-                        </h3>
-                        <p className="text-slate-500 text-xs line-clamp-2">
-                          {project.summary}
-                        </p>
-                      </div>
-
-                      {/* Tech Tags */}
-                      <div className="flex flex-wrap gap-1.5 pt-2 border-t border-slate-100">
-                        {project.tags.slice(0, 3).map((t, tIdx) => (
-                          <span
-                            key={tIdx}
-                            className="text-[10px] font-mono text-slate-600 bg-slate-100 px-2 py-0.5 rounded"
-                          >
-                            {t}
-                          </span>
-                        ))}
-                      </div>
-
-                    </div>
+              {/* Preview Body */}
+              <div className="p-4 flex flex-col justify-between h-[calc(100%-28px)] bg-gradient-to-b from-white to-[#F8FAFC]">
+                <div>
+                  <div className="flex items-center justify-between pb-1">
+                    <span className="text-[10px] font-mono font-bold text-[#E28B6D] uppercase">{centralProject.category}</span>
+                    <span className="text-[10px] font-mono font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">{centralProject.highlightStat}</span>
                   </div>
-                );
-              })}
+                  <h4 className="font-display font-bold text-base text-petrol leading-tight mt-1">{centralProject.title}</h4>
+                  <p className="text-[11px] text-slate-500 font-medium">{centralProject.client}</p>
+                </div>
+
+                <div className="pt-2 border-t border-slate-100 flex items-center justify-between">
+                  <span className="text-[10px] font-mono text-slate-400">Click to view details</span>
+                  <div className="w-6 h-6 rounded-full bg-[#FAAA8C]/20 flex items-center justify-center text-[#E28B6D] group-hover:scale-110 transition-transform">
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </div>
+                </div>
+              </div>
             </div>
+
+            {/* Orbiting Constellation of Screen Previews: Exactly matching project section.mp4 motion */}
+            {screenPreviews.map((item) => {
+              // Current orbital angle: baseAngle + spinAngle
+              const currentAngleRad = ((item.baseAngle + spinAngle) * Math.PI) / 180;
+              const posX = Math.cos(currentAngleRad) * item.orbitRadiusX + mouseOffset.x;
+              const posY = Math.sin(currentAngleRad) * item.orbitRadiusY + mouseOffset.y;
+
+              const isHovered = hoveredId === item.id;
+
+              return (
+                <div
+                  key={item.id}
+                  onClick={() => handlePreviewClick(item)}
+                  onMouseEnter={() => {
+                    sounds.playHover();
+                    setHoveredId(item.id);
+                  }}
+                  onMouseLeave={() => setHoveredId(null)}
+                  className={`absolute rounded-xl overflow-hidden cursor-pointer transition-all duration-75 select-none ${
+                    item.theme === 'dark'
+                      ? 'bg-[#012833] text-white border border-slate-800'
+                      : item.theme === 'peach'
+                      ? 'bg-[#FAAA8C] text-petrol border border-[#E28B6D]/60'
+                      : 'bg-white text-slate-900 border border-slate-200'
+                  } ${
+                    isHovered
+                      ? 'z-40 scale-110 shadow-2xl ring-2 ring-peach'
+                      : 'z-10 shadow-md hover:shadow-xl'
+                  }`}
+                  style={{
+                    width: `${item.width}px`,
+                    height: `${item.height}px`,
+                    left: `calc(50% + ${posX}px)`,
+                    top: `calc(50% + ${posY}px)`,
+                    transform: 'translate(-50%, -50%)',
+                    willChange: 'left, top',
+                  }}
+                >
+                  {/* Miniature Browser / App Chrome Bar */}
+                  <div
+                    className={`h-6 px-2.5 flex items-center justify-between text-[9px] font-mono shrink-0 border-b ${
+                      item.theme === 'dark'
+                        ? 'bg-[#001D24] border-slate-800/80 text-slate-400'
+                        : item.theme === 'peach'
+                        ? 'bg-[#F29F80] border-[#E28B6D]/60 text-petrol font-semibold'
+                        : 'bg-[#F1F5F9] border-slate-200 text-slate-500'
+                    }`}
+                  >
+                    <div className="flex items-center gap-1">
+                      <span className="w-1.5 h-1.5 rounded-full bg-red-400" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                    </div>
+                    <span className="truncate max-w-[110px]">{item.domain}</span>
+                    <div className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                  </div>
+
+                  {/* UI Screen Content Mockup */}
+                  <div className="p-2.5 h-[calc(100%-24px)] flex flex-col justify-between text-left overflow-hidden">
+                    
+                    {/* Header info inside screen */}
+                    <div className="space-y-0.5">
+                      <div className="flex items-center justify-between">
+                        <span className="text-[8px] font-mono font-bold uppercase tracking-wider opacity-75">
+                          {item.category}
+                        </span>
+                        <span
+                          className={`text-[8px] font-mono font-bold px-1 py-0.2 rounded ${
+                            item.theme === 'dark'
+                              ? 'bg-peach/20 text-peach'
+                              : item.theme === 'peach'
+                              ? 'bg-petrol text-white'
+                              : 'bg-emerald-50 text-emerald-700'
+                          }`}
+                        >
+                          {item.highlightStat}
+                        </span>
+                      </div>
+
+                      <h5 className="font-display font-bold text-xs truncate leading-snug">
+                        {item.title}
+                      </h5>
+                    </div>
+
+                    {/* Visual UI Graphics per Screen Type */}
+                    <div
+                      className={`p-1.5 rounded-lg border my-auto ${
+                        item.theme === 'dark'
+                          ? 'bg-white/5 border-white/10'
+                          : item.theme === 'peach'
+                          ? 'bg-white/20 border-white/20'
+                          : 'bg-[#F8FAFC] border-slate-100'
+                      }`}
+                    >
+                      {item.uiType === 'mobileApp' ? (
+                        <div className="flex items-center gap-2">
+                          <Smartphone className="w-4 h-4 text-peach shrink-0" />
+                          <div className="space-y-0.5 flex-1">
+                            <div className="h-1 bg-current opacity-30 rounded w-full" />
+                            <div className="h-1 bg-current opacity-20 rounded w-2/3" />
+                          </div>
+                        </div>
+                      ) : item.uiType === 'storefront' ? (
+                        <div className="flex items-center gap-2">
+                          <ShoppingBag className="w-4 h-4 text-[#E28B6D] shrink-0" />
+                          <div className="space-y-0.5 flex-1">
+                            <div className="h-1 bg-current opacity-30 rounded w-full" />
+                            <div className="h-1 bg-current opacity-20 rounded w-3/4" />
+                          </div>
+                        </div>
+                      ) : item.uiType === 'taxEngine' || item.uiType === 'customPortal' ? (
+                        <div className="flex items-center gap-2">
+                          <ShieldCheck className="w-4 h-4 text-petrol shrink-0" />
+                          <div className="space-y-0.5 flex-1">
+                            <div className="h-1 bg-current opacity-40 rounded w-full" />
+                            <div className="h-1 bg-current opacity-25 rounded w-1/2" />
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="flex items-center gap-2">
+                          <Database className="w-4 h-4 text-petrol shrink-0" />
+                          <div className="space-y-0.5 flex-1">
+                            <div className="h-1 bg-current opacity-30 rounded w-full" />
+                            <div className="h-1 bg-current opacity-20 rounded w-4/5" />
+                          </div>
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Client footer pill */}
+                    <div className="flex items-center justify-between text-[8px] font-mono opacity-80 pt-1 border-t border-current/10">
+                      <span className="truncate max-w-[120px]">{item.client}</span>
+                      <ArrowUpRight className="w-2.5 h-2.5 shrink-0" />
+                    </div>
+
+                  </div>
+                </div>
+              );
+            })}
+
           </div>
 
-          {/* Bottom HUD: Dynamic Live Project Details & Controls */}
-          <div className="w-full max-w-4xl mx-auto z-20 shrink-0">
-            <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/90 shadow-xl flex flex-col md:flex-row items-center justify-between gap-4">
-              
-              {/* Active Project Highlight */}
-              <div className="space-y-1 text-center md:text-left">
-                <div className="flex items-center justify-center md:justify-start gap-2">
-                  <span className="w-2 h-2 rounded-full bg-[#E28B6D]" />
-                  <span className="font-mono text-xs font-bold text-petrol">
-                    {projects[activeIdx].client}
-                  </span>
-                </div>
-                <p className="font-display font-bold text-base sm:text-lg text-petrol">
-                  {projects[activeIdx].title}
-                </p>
-              </div>
-
-              {/* Quick Metrics Badges */}
-              <div className="flex flex-wrap items-center justify-center gap-2 font-mono text-xs">
-                {projects[activeIdx].metrics.map((m, mIdx) => (
-                  <span
-                    key={mIdx}
-                    className="px-2.5 py-1 rounded bg-[#F8FAFC] border border-slate-200 text-petrol font-bold text-[11px]"
-                  >
-                    {m}
-                  </span>
-                ))}
-              </div>
-
-              {/* Direct Pagination Dots / Selectors */}
-              <div className="flex items-center gap-1.5 shrink-0">
-                {projects.map((p, pIdx) => (
-                  <button
-                    key={p.id}
-                    onClick={() => {
-                      sounds.playClick();
-                      setActiveIdx(pIdx);
-                    }}
-                    className={`w-7 h-7 rounded-lg font-mono text-xs font-bold transition-all ${
-                      pIdx === activeIdx
-                        ? 'bg-petrol text-white shadow-sm'
-                        : 'bg-slate-100 text-slate-500 hover:bg-slate-200'
-                    }`}
-                  >
-                    {p.num}
-                  </button>
-                ))}
-              </div>
-
+          {/* Bottom Controls / Instruction: Matches project section.mp4 minimal aesthetic */}
+          <div className="w-full max-w-4xl mx-auto z-30 shrink-0 text-center pb-2">
+            <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-white/95 border border-slate-200 shadow-md font-mono text-xs text-slate-600">
+              <span className="w-2 h-2 rounded-full bg-[#E28B6D]" />
+              <span>Scroll down to complete 360° rotation • Click any screen preview to inspect</span>
             </div>
           </div>
 
         </div>
       </div>
 
-      {/* 3. FULL PROJECT DIRECTORY & CASE SPECIFICATIONS */}
-      <section className="py-24 bg-white border-b border-slate-200">
-        <div className="max-w-6xl mx-auto px-4 sm:px-8 space-y-12">
-          
-          <div className="max-w-2xl space-y-2">
-            <span className="text-xs font-mono font-bold text-[#E28B6D] uppercase tracking-wider">
-              Directory & Architecture
-            </span>
-            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-petrol">
-              Complete Project Breakdown
-            </h2>
-            <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-              Every build is designed around clean database models, sub-second latency, and verified legal standing.
-            </p>
-          </div>
-
-          <div className="space-y-6">
-            {projects.map((proj) => (
-              <div
-                key={proj.id}
-                className="editorial-card p-6 sm:p-8 rounded-2xl bg-white border border-slate-200 hover:border-peach/80 transition-all flex flex-col lg:flex-row justify-between gap-6"
-              >
-                <div className="space-y-3 max-w-2xl">
-                  <div className="flex items-center gap-3 font-mono text-xs">
-                    <span className="text-petrol font-bold">PROJECT {proj.num}</span>
-                    <span className="text-slate-300">•</span>
-                    <span className="text-slate-500">{proj.category}</span>
-                  </div>
-
-                  <h3 className="font-display text-2xl sm:text-3xl font-bold text-petrol">
-                    {proj.title}
-                  </h3>
-
-                  <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
-                    {proj.summary}
-                  </p>
-
-                  <div className="flex flex-wrap gap-2 pt-2">
-                    {proj.metrics.map((m, mIdx) => (
-                      <span
-                        key={mIdx}
-                        className="px-2.5 py-1 rounded bg-[#F8FAFC] border border-slate-200 text-xs font-mono font-bold text-petrol"
-                      >
-                        {m}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="flex flex-wrap gap-1.5 pt-1">
-                    {proj.tags.map((t, tIdx) => (
-                      <span
-                        key={tIdx}
-                        className="text-[11px] font-mono text-slate-500 bg-slate-100 px-2 py-0.5 rounded"
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="lg:self-center shrink-0">
-                  <button
-                    onClick={() => {
-                      sounds.playClick();
-                      onNavigate('/contact');
-                    }}
-                    className="px-5 py-2.5 rounded-lg btn-petrol text-xs font-mono font-bold inline-flex items-center gap-2"
-                  >
-                    <span>Build a system like this</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-peach" />
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-
-        </div>
-      </section>
-
-      {/* 4. CALL TO ACTION: "LET'S TALK ABOUT YOUR BUSINESS" */}
+      {/* 3. CALL TO ACTION SECTION: "HAVE A PROJECT IN MIND? LET'S TALK" */}
       <section className="py-24 bg-[#014E62] text-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-8 text-center space-y-6">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-peach/30 text-peach font-mono text-xs font-bold uppercase tracking-wider">
