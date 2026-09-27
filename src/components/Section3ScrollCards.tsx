@@ -117,7 +117,7 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
       {/* Sticky 100vh Viewport: Pinned still while cards reveal and road transforms */}
       <div className="sticky top-0 h-screen w-full flex flex-col justify-between pt-6 sm:pt-8 pb-6 sm:pb-10 px-4 sm:px-8 bg-white overflow-hidden">
         
-        {/* Top Header: Section 3 Title + Senior Brand Positioning */}
+        {/* Top Header: Section 3 Title + Clear Studio Positioning */}
         <div className="w-full max-w-7xl mx-auto flex flex-col items-center border-b border-slate-200/60 pb-3 shrink-0 space-y-1">
           <div className="w-full flex items-center justify-between">
             <span className="text-[11px] font-mono font-bold text-[#E28B6D] uppercase tracking-wider">
@@ -125,16 +125,16 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
             </span>
 
             <div className="hidden sm:inline-flex items-center px-3.5 py-1 rounded-full border border-petrol/20 text-petrol font-serif italic text-xs tracking-wide">
-              Sovereign Solutions
+              Our Core Systems
             </div>
           </div>
 
           <h2 className="font-display text-xl sm:text-3xl lg:text-[34px] font-black text-petrol leading-tight text-center">
-            We Turn Operational Drag Into an Unfair Advantage
+            How We Solve These Bottlenecks
           </h2>
 
           <p className="font-display text-xs sm:text-sm text-slate-500 text-center max-w-xl">
-            The operational road gets <span className="font-serif italic text-[#E28B6D]">bumpy</span>. We engineer systems that keep you <span className="font-serif italic text-petrol font-semibold">scaling</span> regardless.
+            We replace slow, fragile tools with custom software built for <span className="font-serif italic text-petrol font-semibold">speed</span>, <span className="font-serif italic text-[#E28B6D]">clean data</span>, and reliability.
           </p>
         </div>
 
@@ -207,7 +207,7 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
             </div>
           </div>
 
-          {/* Card 03: Sovereign Code Architecture */}
+          {/* Card 03: Clean Architecture & Full IP Ownership */}
           <div
             className="flex-1 rounded-none bg-[#FAAA8C] text-petrol border border-[#E28B6D]/60 relative overflow-hidden shadow-sm transition-all duration-75"
             style={{
@@ -218,7 +218,7 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
             <div className="absolute bottom-0 left-0 right-0 h-[60vh] lg:h-[65vh] flex flex-col justify-between p-6 sm:p-7">
               <div className="flex items-center justify-between font-mono shrink-0">
                 <span className="font-display font-black text-3xl lg:text-4xl text-petrol">03</span>
-                <span className="text-[11px] font-bold text-petrol/80 tracking-wider uppercase">IP SOVEREIGNTY</span>
+                <span className="text-[11px] font-bold text-petrol/80 tracking-wider uppercase">CLEAN CODE & IP</span>
               </div>
 
               <div className="relative w-full h-12 mt-auto mb-2 flex items-center">
@@ -229,12 +229,12 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
 
               <div className="space-y-2 shrink-0 h-[148px] flex flex-col justify-start">
                 <h3 className="font-display font-black text-2xl lg:text-3xl text-petrol leading-[1.12]">
-                  Sovereign <br />
-                  <span className="font-serif italic font-normal text-petrol/90">Code Architecture</span>
+                  Clean Architecture <br />
+                  <span className="font-serif italic font-normal text-petrol/90">& Full IP Ownership</span>
                 </h3>
 
                 <p className="text-xs lg:text-[13px] text-petrol/90 font-medium leading-relaxed">
-                  We rescue fragile agency zombie code through forensic audits, automated testing pipelines, and technical documentation—giving you 100% IP ownership.
+                  We audit and refactor fragile codebases with automated testing pipelines and complete documentation—giving you 100% ownership of your software.
                 </p>
               </div>
             </div>
@@ -370,7 +370,7 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
             >
               <div className="flex items-center justify-between font-mono shrink-0">
                 <span className="font-display font-black text-2xl text-petrol">03</span>
-                <span className="text-[10px] font-bold text-petrol/80 tracking-wider uppercase">IP SOVEREIGNTY</span>
+                <span className="text-[10px] font-bold text-petrol/80 tracking-wider uppercase">CLEAN CODE & IP</span>
               </div>
 
               {/* Road SVG */}
@@ -383,11 +383,11 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
               {/* Bottom text */}
               <div className="space-y-1.5 shrink-0 h-[135px] flex flex-col justify-start">
                 <h3 className="font-display font-black text-xl text-petrol leading-[1.12]">
-                  Sovereign <br />
-                  <span className="font-serif italic font-normal text-petrol/90">Code Architecture</span>
+                  Clean Architecture <br />
+                  <span className="font-serif italic font-normal text-petrol/90">& Full IP Ownership</span>
                 </h3>
                 <p className="text-[11px] text-petrol/90 font-medium leading-relaxed">
-                  Forensic refactoring, automated testing pipelines, and complete technical documentation so you own 100% of your IP.
+                  Automated testing pipelines, clear documentation, and full code handoff so you own 100% of your software.
                 </p>
               </div>
             </div>

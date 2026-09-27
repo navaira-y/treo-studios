@@ -270,19 +270,19 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       </div>
 
-      {/* 2. WHERE COMPANIES BLEED TIME & REVENUE (Short, Visceral, 5-Second Scan) */}
+      {/* 2. WHERE COMPANIES LOSE TIME & REVENUE */}
       <section className="py-24 bg-[#F8FAFC] border-y border-slate-200/80">
         <div className="max-w-6xl mx-auto px-4 sm:px-8">
           
           <div className="max-w-2xl mb-14 space-y-3">
             <span className="text-xs font-mono font-bold text-[#E28B6D] uppercase tracking-wider">
-              The Operational Choke
+              Common Bottlenecks
             </span>
             <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-petrol leading-tight">
-              Where does your company bleed time and revenue?
+              Where fast-growing businesses lose time and revenue
             </h2>
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-              Fast-growing brands don't stall from lack of ambition. They stall when three invisible operational drags quietly choke their momentum:
+              Most companies face the same three operational problems as they scale:
             </p>
           </div>
 
@@ -299,10 +299,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 </span>
               </div>
               <h3 className="font-display font-bold text-lg text-petrol">
-                Silent Latency Bleed
+                Slow Mobile Load Times
               </h3>
               <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
-                Your store takes 4+ seconds to load on mobile. Clashing plugins and checkout lag quietly bleed high-intent buyers before money ever clears.
+                When your store or web app takes 4+ seconds to load, high-intent customers drop off before checkout ever completes.
               </p>
             </div>
 
@@ -317,10 +317,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 </span>
               </div>
               <h3 className="font-display font-bold text-lg text-petrol">
-                The "Human API" Trap
+                Manual Data Entry & Spreadsheets
               </h3>
               <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
-                Orders, chats, and inventory are glued together by WhatsApp and fragile spreadsheets. Your team wastes days manually retyping data.
+                Managing orders, inventory, and customer chats across spreadsheets and WhatsApp wastes hours of valuable team time every week.
               </p>
             </div>
 
@@ -331,14 +331,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   03
                 </span>
                 <span className="text-[11px] font-mono font-bold text-[#E28B6D] bg-[#FAAA8C]/15 px-2.5 py-0.5 rounded-full">
-                  ENDLESS REBUILDS
+                  HIGH REBUILD COSTS
                 </span>
               </div>
               <h3 className="font-display font-bold text-lg text-petrol">
-                Agency Hostage Code
+                Fragile, Undocumented Code
               </h3>
               <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
-                Agencies pitched senior directors, then assigned junior temps. You received undocumented code that breaks on every update.
+                Software built quickly without clean architecture or tests breaks whenever you try to add new features or scale.
               </p>
             </div>
 
@@ -347,7 +347,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* 3. HOW TREO SOLVES THIS: STAGGERED 3 PEACH CARDS PINNED REVEAL (Ditto section3.mp4) */}
+      {/* 3. HOW TREO SOLVES THIS: STAGGERED 3 PEACH CARDS PINNED REVEAL */}
       <Section3ScrollCards onNavigate={onNavigate} />
 
       {/* 4. DEDICATED DIVISION: PAKISTAN CORPORATE GOVERNANCE & E-FILING */}
@@ -359,11 +359,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             <div className="lg:col-span-7 space-y-5">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/10 text-peach font-mono text-xs font-bold border border-peach/30">
                 <ShieldCheck className="w-4 h-4 text-peach" />
-                <span>DEDICATED REGULATORY DESK</span>
+                <span>CORPORATE FILINGS & TAX COMPLIANCE</span>
               </div>
 
               <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black leading-tight text-white">
-                Corporate Infrastructure & E-Filing for Pakistan
+                Corporate Governance & Tax E-Filing for Pakistan
               </h2>
 
               <p className="text-slate-200 text-sm sm:text-base leading-relaxed">
@@ -388,7 +388,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   <div className="font-mono text-xs text-peach font-bold">FBR IRIS TAX DESK</div>
                   <h4 className="font-bold text-white text-base">Corporate Tax & Sales Tax</h4>
                   <p className="text-xs text-slate-300 leading-relaxed">
-                    Monthly Sales Tax (Annexure-C & STRN), annual corporate income tax returns, withholding reconciliation, and FBR POS/digital invoicing.
+                    Monthly Sales Tax (Annexure-C & STRN), annual corporate income tax returns, withholding reconciliation, and digital invoicing.
                   </p>
                 </div>
 
@@ -411,7 +411,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             {/* Right Side: Trust & Certification Proof Box */}
             <div className="lg:col-span-5 bg-[#003847] p-8 rounded-2xl border border-white/10 space-y-5">
               <h3 className="font-display font-bold text-xl text-white">
-                The Sovereign Standard
+                What You Can Expect
               </h3>
 
               <div className="space-y-3 font-mono text-xs">
@@ -424,11 +424,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   <span className="text-peach font-bold">ACTIVE</span>
                 </div>
                 <div className="p-3 bg-white/5 rounded-lg border border-white/5 flex items-center justify-between">
-                  <span className="text-slate-300">Statutory Fine Risk:</span>
-                  <span className="text-emerald-400 font-bold">0.00%</span>
+                  <span className="text-slate-300">Penalty & Audit Risk:</span>
+                  <span className="text-emerald-400 font-bold">MINIMIZED</span>
                 </div>
                 <div className="p-3 bg-white/5 rounded-lg border border-white/5 flex items-center justify-between">
-                  <span className="text-slate-300">Code & Data Custody:</span>
+                  <span className="text-slate-300">Code & Data Ownership:</span>
                   <span className="text-white font-bold">100% Client Owned</span>
                 </div>
               </div>
