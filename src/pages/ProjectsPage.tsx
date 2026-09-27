@@ -268,10 +268,6 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
   // Exactly ONE full 360-degree spin across the scroll progression
   const spinAngle = scrollProgress * 360;
 
-  // Active central project index (changes smoothly as the wheel spins)
-  const centralProjectIdx = Math.floor(scrollProgress * 5) % 5;
-  const centralProject = screenPreviews[centralProjectIdx];
-
   const handlePreviewClick = (item: ScreenPreview) => {
     sounds.playClick();
     // Modal popup trigger ready for expansion
@@ -281,28 +277,22 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
     <div className="w-full bg-white text-slate-900 selection:bg-peach selection:text-petrol">
       
       {/* 1. HERO TITLE HEADER */}
-      <section className="pt-28 sm:pt-36 pb-8 sm:pb-12 max-w-6xl mx-auto px-4 sm:px-8 text-center space-y-3">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAAA8C]/15 border border-[#FAAA8C]/40 text-[#E28B6D] font-mono text-xs font-bold uppercase tracking-wider">
-          <Sparkles className="w-3.5 h-3.5" />
-          <span>PRODUCTION SYSTEMS & SCREEN PREVIEWS</span>
-        </div>
+      <section className="pt-32 sm:pt-40 pb-10 sm:pb-14 max-w-5xl mx-auto px-4 sm:px-8 text-center space-y-4">
+        <span className="text-xs font-mono font-bold text-[#E28B6D] uppercase tracking-wider">
+          Selected Work
+        </span>
 
-        <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-black text-petrol tracking-tight leading-[1.08]">
-          Software & Systems <br className="hidden sm:inline" />
-          <span className="text-[#E28B6D]">We've Engineered</span>.
+        <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-black text-petrol tracking-tight leading-[1.08]">
+          Software & systems engineered <br className="hidden sm:inline" />
+          for <span className="text-[#E28B6D]">real operational speed</span>.
         </h1>
 
-        <p className="text-slate-600 text-xs sm:text-base max-w-2xl mx-auto leading-relaxed">
-          Scroll through live system previews across our client engagements. Custom web applications, mobile platforms, internal business CRMs, and automated Pakistan tax e-filing.
+        <p className="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+          Custom web applications, mobile platforms, bespoke internal CRMs, and automated corporate tax e-filing.
         </p>
-
-        <div className="pt-2 flex items-center justify-center gap-2 font-mono text-xs text-slate-500">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-          <span>Scroll down to spin through screen previews</span>
-        </div>
       </section>
 
-      {/* 2. THE ORBITAL ROTATING CONSTELATION (MATCHING project section.mp4) */}
+      {/* 2. THE ORBITAL ROTATING CONSTELLATION (MATCHING project section.mp4) */}
       <div
         ref={containerRef}
         onMouseMove={handleMouseMove}
@@ -311,74 +301,19 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
         {/* Sticky 100vh Viewport */}
         <div className="sticky top-0 h-screen w-full flex flex-col justify-between py-6 px-4 sm:px-8 overflow-hidden select-none bg-white">
           
-          {/* Top Status Bar: Matching project section.mp4 clean minimalistic header */}
-          <div className="w-full max-w-6xl mx-auto flex items-center justify-between z-30 shrink-0">
-            <div className="flex items-center gap-2.5 font-mono text-xs">
-              <span className="font-bold text-petrol uppercase">SCREEN PREVIEWS</span>
-              <span className="text-slate-300">•</span>
-              <span className="text-[#E28B6D] font-bold">12 ACTIVE SYSTEMS</span>
-            </div>
-
-            {/* Spin Progress Bar */}
-            <div className="flex items-center gap-3 font-mono text-xs text-slate-500">
-              <span className="hidden sm:inline text-[11px] text-slate-400">ONE FULL SPIN:</span>
-              <div className="w-24 sm:w-36 h-1.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
-                <div
-                  className="h-full bg-petrol transition-all duration-75"
-                  style={{ width: `${Math.round(scrollProgress * 100)}%` }}
-                />
-              </div>
-              <span className="font-bold text-petrol">{Math.round(scrollProgress * 100)}%</span>
-            </div>
+          {/* Subtle Top Bar: Minimal and clean */}
+          <div className="w-full max-w-6xl mx-auto flex items-center justify-between z-30 shrink-0 px-2">
+            <span className="text-xs font-mono font-bold text-petrol tracking-wide">
+              PROJECT ARCHIVE
+            </span>
+            <span className="text-xs font-mono text-slate-400">
+              2024 — 2026
+            </span>
           </div>
 
-          {/* Central Orbital Stage: All preview cards rotate in an orbit around the center */}
+          {/* Central Orbital Stage: Preview cards rotate in an orbit around the center */}
           <div className="flex-1 w-full relative flex items-center justify-center">
             
-            {/* Center Focal Card: Prominent screen preview in the center of the orbital ring */}
-            <div
-              onClick={() => handlePreviewClick(centralProject)}
-              className="absolute z-20 rounded-2xl bg-white border-2 border-slate-200 shadow-2xl overflow-hidden cursor-pointer hover:border-peach transition-all group"
-              style={{
-                width: isMobile ? '230px' : '330px',
-                height: isMobile ? '160px' : '220px',
-                transform: `translate(-50%, -50%) translate(${mouseOffset.x * 0.4}px, ${mouseOffset.y * 0.4}px)`,
-                left: '50%',
-                top: '50%',
-                transition: 'transform 0.1s ease-out, box-shadow 0.2s',
-              }}
-            >
-              {/* Chrome bar */}
-              <div className="h-7 bg-[#F1F5F9] border-b border-slate-200 px-3 flex items-center justify-between">
-                <div className="flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-red-400" />
-                  <span className="w-2 h-2 rounded-full bg-amber-400" />
-                  <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                </div>
-                <span className="text-[10px] font-mono text-slate-600 font-semibold">{centralProject.domain}</span>
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              </div>
-
-              {/* Preview Body */}
-              <div className="p-4 flex flex-col justify-between h-[calc(100%-28px)] bg-gradient-to-b from-white to-[#F8FAFC]">
-                <div>
-                  <div className="flex items-center justify-between pb-1">
-                    <span className="text-[10px] font-mono font-bold text-[#E28B6D] uppercase">{centralProject.category}</span>
-                    <span className="text-[10px] font-mono font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">{centralProject.highlightStat}</span>
-                  </div>
-                  <h4 className="font-display font-bold text-base text-petrol leading-tight mt-1">{centralProject.title}</h4>
-                  <p className="text-[11px] text-slate-500 font-medium">{centralProject.client}</p>
-                </div>
-
-                <div className="pt-2 border-t border-slate-100 flex items-center justify-between">
-                  <span className="text-[10px] font-mono text-slate-400">Click to view details</span>
-                  <div className="w-6 h-6 rounded-full bg-[#FAAA8C]/20 flex items-center justify-center text-[#E28B6D] group-hover:scale-110 transition-transform">
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </div>
-                </div>
-              </div>
-            </div>
-
             {/* Orbiting Constellation of Screen Previews: Exactly matching project section.mp4 motion */}
             {screenPreviews.map((item) => {
               // Current orbital angle: baseAngle + spinAngle
@@ -521,12 +456,11 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
 
           </div>
 
-          {/* Bottom Controls / Instruction: Matches project section.mp4 minimal aesthetic */}
-          <div className="w-full max-w-4xl mx-auto z-30 shrink-0 text-center pb-2">
-            <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-white/95 border border-slate-200 shadow-md font-mono text-xs text-slate-600">
-              <span className="w-2 h-2 rounded-full bg-[#E28B6D]" />
-              <span>Scroll down to complete 360° rotation • Click any screen preview to inspect</span>
-            </div>
+          {/* Bottom subtle indicator */}
+          <div className="w-full max-w-6xl mx-auto z-30 shrink-0 flex items-center justify-center pb-2">
+            <span className="text-[11px] font-mono text-slate-400">
+              Click any project to view details
+            </span>
           </div>
 
         </div>
