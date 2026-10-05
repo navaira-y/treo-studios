@@ -186,8 +186,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             }}
           >
             {/* Just a bit of line spacing (leading-[1.18] sm:leading-[1.20]), tight and punchy */}
-            <h1 className="font-display text-2xl sm:text-4xl lg:text-[44px] font-black text-petrol tracking-tight leading-[1.18] sm:leading-[1.20]">
-              Treo is your business's dedicated software<br className="hidden sm:inline" /> & <span className="text-[#E28B6D]">digital systems partner</span>.
+            <h1 className="font-display font-serif text-2xl sm:text-4xl lg:text-[44px] font-normal text-petrol tracking-tight leading-[1.18] sm:leading-[1.20]">
+              Treo is your business's dedicated software<br className="hidden sm:inline" /> & <span className="italic text-[#E28B6D]">digital systems partner</span>.
             </h1>
           </div>
 
@@ -278,8 +278,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             <span className="text-xs font-mono font-bold text-[#E28B6D] uppercase tracking-wider">
               Common Bottlenecks
             </span>
-            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-petrol leading-tight">
-              Where fast-growing businesses lose time and revenue
+            <h2 className="font-display font-serif text-3xl sm:text-4xl font-normal text-petrol leading-tight">
+              Where fast-growing businesses lose <span className="italic">time and revenue</span>
             </h2>
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
               Most companies face the same three operational problems as they scale:
@@ -362,8 +362,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 <span>CORPORATE FILINGS & TAX COMPLIANCE</span>
               </div>
 
-              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black leading-tight text-white">
-                Corporate Governance & Tax E-Filing for Pakistan
+              <h2 className="font-display font-serif text-3xl sm:text-4xl lg:text-5xl font-normal leading-tight text-white">
+                Corporate Governance & <span className="italic">Tax E-Filing</span> for Pakistan
               </h2>
 
               <p className="text-slate-200 text-sm sm:text-base leading-relaxed">
@@ -446,8 +446,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       {/* 5. DIRECT ENGAGEMENT CALL TO ACTION */}
       <section className="py-24 bg-white text-center">
         <div className="max-w-3xl mx-auto px-4 sm:px-8 space-y-6">
-          <h2 className="font-display text-3xl sm:text-5xl font-black text-petrol">
-            Ready to upgrade your infrastructure?
+          <h2 className="font-display font-serif text-3xl sm:text-5xl font-normal text-petrol">
+            Ready to upgrade your <span className="italic">infrastructure</span>?
           </h2>
           <p className="text-slate-600 text-base max-w-xl mx-auto leading-relaxed">
             Schedule a direct 20-minute architecture discussion. We will analyze your software stack and evaluate your corporate compliance standing.

@@ -29,8 +29,9 @@ export default {
         }
       },
       fontFamily: {
-        display: ['Syne', 'sans-serif'],
-        sans: ['Plus Jakarta Sans', 'sans-serif'],
+        display: ['"Times New Roman"', 'Times', 'Newsreader', 'Georgia', 'serif'],
+        serif: ['"Times New Roman"', 'Times', 'Newsreader', 'Georgia', 'serif'],
+        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
         mono: ['JetBrains Mono', 'monospace'],
       },
       animation: {

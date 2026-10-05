@@ -44,8 +44,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
           <span className="text-xs font-mono font-bold text-[#E28B6D] uppercase tracking-wider">
             Contact Us
           </span>
-          <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-petrol">
-            Let’s Talk About Your Business
+          <h1 className="font-display font-serif text-4xl sm:text-5xl font-normal text-petrol">
+            Let’s Talk About Your <span className="italic">Business</span>
           </h1>
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
             Whether you need a custom web or mobile app, an internal CRM to clean up operations, or corporate SECP & FBR tax e-filing in Pakistan—we respond within 24 hours.

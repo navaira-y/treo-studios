@@ -82,8 +82,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           <span className="text-xs font-mono font-bold text-[#E28B6D] uppercase tracking-wider">
             About Treo Studios
           </span>
-          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-black text-petrol tracking-tight leading-[1.08]">
-            We engineer reliable software & digital operations for growing businesses.
+          <h1 className="font-display font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-petrol tracking-tight leading-[1.08]">
+            We engineer reliable software & <span className="italic">digital operations</span> for growing businesses.
           </h1>
           <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
             Treo Studios is an independent software engineering and digital systems studio. We partner with individual founders launching high-growth products and established companies modernizing their operational workflows.
@@ -96,7 +96,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             <span className="text-xs font-mono font-bold text-[#E28B6D] uppercase tracking-wider">
               Client Engagements
             </span>
-            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-petrol mt-1">
+            <h2 className="font-display font-serif text-2xl sm:text-3xl font-normal text-petrol mt-1">
               Who We Work With
             </h2>
             <p className="text-slate-600 text-sm mt-1">
@@ -114,7 +114,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                   <span className="text-[11px] font-mono text-petrol font-bold uppercase bg-petrol/10 px-2.5 py-0.5 rounded">
                     {item.tag}
                   </span>
-                  <h3 className="font-display font-bold text-xl text-petrol">
+                  <h3 className="font-display font-serif font-bold text-xl text-petrol">
                     {item.title}
                   </h3>
                   <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
@@ -142,8 +142,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
               <Eye className="w-3.5 h-3.5" />
               <span>THE TRANSPARENCY STANDARD</span>
             </div>
-            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-petrol">
-              How We Make It Easy to Deal With Us
+            <h2 className="font-display font-serif text-3xl sm:text-4xl font-normal text-petrol">
+              How We Make It <span className="italic">Easy to Deal</span> With Us
             </h2>
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
               We built our studio to eliminate the friction, confusing invoices, and vague promises common in traditional agency relationships. Here is our direct commitment to every client:
@@ -219,8 +219,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
 
         {/* 5. CALL TO ACTION */}
         <div className="petrol-card p-8 sm:p-12 rounded-3xl text-center space-y-6">
-          <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white">
-            Ready to discuss your project?
+          <h2 className="font-display font-serif text-3xl sm:text-4xl font-normal text-white">
+            Ready to discuss your <span className="italic text-peach">project</span>?
           </h2>
           <p className="text-slate-200 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
             Send us an overview of your requirements. We evaluate your scope, identify technical trade-offs, and provide a clear, transparent quote within 24 hours.

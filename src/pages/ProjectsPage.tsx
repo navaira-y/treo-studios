@@ -1,6 +1,16 @@
 import React, { useRef, useState, useEffect } from 'react';
-import { ArrowRight, ArrowUpRight, CheckCircle2, Smartphone, Database, BarChart3, Activity, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, CheckCircle2, X } from 'lucide-react';
 import { sounds } from '../utils/sound';
+import {
+  AceltMobileScreen,
+  AceltSupervisorScreen,
+  VantageRevenueScreen,
+  TalentPulseScreen,
+  BeanPointDemandScreen,
+  MedixPharmacyScreen,
+  PropValValuationScreen,
+  EndoScanClinicalScreen,
+} from '../components/ProjectScreens';
 
 interface ProjectsPageProps {
   onNavigate: (page: string) => void;
@@ -84,11 +94,11 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
       domain: 'acelt.app',
       aspect: 'mobile',
       theme: 'light',
-      width: isMobile ? 120 : 155,
-      height: isMobile ? 180 : 230,
+      width: isMobile ? 140 : 185,
+      height: isMobile ? 210 : 270,
       baseAngle: 0,
-      orbitRadiusX: isMobile ? 140 : 420,
-      orbitRadiusY: isMobile ? 120 : 270,
+      orbitRadiusX: isMobile ? 140 : 430,
+      orbitRadiusY: isMobile ? 120 : 275,
       highlightStat: '10,000+ Completed Exams',
       businessRequirements: 'Engineer a scalable, low-latency mobile testing and learning ecosystem supporting timed examinations, secure offline question caching, student progress metrics, and automated score normalization without downtime.',
       coreDeliverables: [
@@ -108,11 +118,11 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
       domain: 'admin.acelt.app',
       aspect: 'desktop',
       theme: 'dark',
-      width: isMobile ? 180 : 255,
-      height: isMobile ? 125 : 165,
+      width: isMobile ? 200 : 290,
+      height: isMobile ? 140 : 195,
       baseAngle: 45,
-      orbitRadiusX: isMobile ? 145 : 440,
-      orbitRadiusY: isMobile ? 125 : 285,
+      orbitRadiusX: isMobile ? 145 : 450,
+      orbitRadiusY: isMobile ? 125 : 290,
       highlightStat: 'Real-Time Session Monitoring',
       businessRequirements: 'A unified administrative back-office to author multi-tiered question banks, monitor real-time test completion velocities across active candidates, and enforce role-based access control.',
       coreDeliverables: [
@@ -132,11 +142,11 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
       domain: 'vantage.analytics.io',
       aspect: 'desktop',
       theme: 'dark',
-      width: isMobile ? 180 : 255,
-      height: isMobile ? 125 : 165,
+      width: isMobile ? 200 : 290,
+      height: isMobile ? 140 : 195,
       baseAngle: 90,
-      orbitRadiusX: isMobile ? 140 : 430,
-      orbitRadiusY: isMobile ? 120 : 275,
+      orbitRadiusX: isMobile ? 140 : 440,
+      orbitRadiusY: isMobile ? 120 : 280,
       highlightStat: '+32% Forecast Accuracy',
       businessRequirements: 'Replace slow, fragmented spreadsheet sales reports with an executive real-time business intelligence suite that models product SKU velocities, tracks regional gross margins, and forecasts quarterly revenue with statistical confidence.',
       coreDeliverables: [
@@ -156,11 +166,11 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
       domain: 'talentpulse.internal',
       aspect: 'desktop',
       theme: 'light',
-      width: isMobile ? 180 : 255,
-      height: isMobile ? 125 : 165,
+      width: isMobile ? 200 : 290,
+      height: isMobile ? 140 : 195,
       baseAngle: 135,
-      orbitRadiusX: isMobile ? 145 : 440,
-      orbitRadiusY: isMobile ? 125 : 285,
+      orbitRadiusX: isMobile ? 145 : 450,
+      orbitRadiusY: isMobile ? 125 : 290,
       highlightStat: '18% Attrition Reduction',
       businessRequirements: 'Detect early organizational attrition warning signs before key talent departs, analyze cross-departmental promotion velocity, and optimize recruitment funnel performance.',
       coreDeliverables: [
@@ -180,11 +190,11 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
       domain: 'beanpoint.operations.internal',
       aspect: 'square',
       theme: 'peach',
-      width: isMobile ? 140 : 185,
-      height: isMobile ? 140 : 185,
+      width: isMobile ? 160 : 230,
+      height: isMobile ? 150 : 210,
       baseAngle: 180,
-      orbitRadiusX: isMobile ? 135 : 390,
-      orbitRadiusY: isMobile ? 115 : 250,
+      orbitRadiusX: isMobile ? 135 : 410,
+      orbitRadiusY: isMobile ? 115 : 260,
       highlightStat: '14% Waste Reduction',
       businessRequirements: 'Prevent costly perishable inventory spoilage while avoiding mid-day stockouts by analyzing transaction-level POS receipts, basket affinity patterns, and peak footfall hours.',
       coreDeliverables: [
@@ -204,11 +214,11 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
       domain: 'medix.health.internal',
       aspect: 'desktop',
       theme: 'light',
-      width: isMobile ? 180 : 255,
-      height: isMobile ? 125 : 165,
+      width: isMobile ? 200 : 290,
+      height: isMobile ? 140 : 195,
       baseAngle: 225,
-      orbitRadiusX: isMobile ? 145 : 440,
-      orbitRadiusY: isMobile ? 125 : 285,
+      orbitRadiusX: isMobile ? 145 : 450,
+      orbitRadiusY: isMobile ? 125 : 290,
       highlightStat: 'Zero Expiration Waste',
       businessRequirements: 'Build a compliant pharmacy operations system that automates prescription fulfillment, tracks batch expiry dates via FIFO queues, and maintains regulatory audit compliance.',
       coreDeliverables: [
@@ -228,11 +238,11 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
       domain: 'propval.analytics.io',
       aspect: 'desktop',
       theme: 'dark',
-      width: isMobile ? 180 : 255,
-      height: isMobile ? 125 : 165,
+      width: isMobile ? 200 : 290,
+      height: isMobile ? 140 : 195,
       baseAngle: 270,
-      orbitRadiusX: isMobile ? 140 : 430,
-      orbitRadiusY: isMobile ? 120 : 275,
+      orbitRadiusX: isMobile ? 140 : 440,
+      orbitRadiusY: isMobile ? 120 : 280,
       highlightStat: '<3.8% Valuation MAPE',
       businessRequirements: 'Replace slow, subjective manual property appraisals with an automated machine learning valuation engine evaluating structural square footage, location amenities, and historical price comps.',
       coreDeliverables: [
@@ -252,11 +262,11 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
       domain: 'endoscan.diagnostics.io',
       aspect: 'square',
       theme: 'peach',
-      width: isMobile ? 140 : 185,
-      height: isMobile ? 140 : 185,
+      width: isMobile ? 160 : 230,
+      height: isMobile ? 150 : 210,
       baseAngle: 315,
-      orbitRadiusX: isMobile ? 135 : 390,
-      orbitRadiusY: isMobile ? 115 : 250,
+      orbitRadiusX: isMobile ? 135 : 410,
+      orbitRadiusY: isMobile ? 115 : 260,
       highlightStat: '98.4% Classification Recall',
       businessRequirements: 'Assist clinical pathologists in screening and prioritizing high-risk diagnostic blood assays and biomarker panels with high sensitivity and zero data loss.',
       coreDeliverables: [
@@ -277,21 +287,45 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
     setSelectedProject(item);
   };
 
+  // Helper to render distinct UI dashboard per project
+  const renderProjectDashboard = (id: string, mini: boolean) => {
+    switch (id) {
+      case 'acelt-app':
+        return <AceltMobileScreen mini={mini} />;
+      case 'acelt-admin':
+        return <AceltSupervisorScreen mini={mini} />;
+      case 'vantage-sales':
+        return <VantageRevenueScreen mini={mini} />;
+      case 'talentpulse-hr':
+        return <TalentPulseScreen mini={mini} />;
+      case 'beanpoint-demand':
+        return <BeanPointDemandScreen mini={mini} />;
+      case 'medix-pharmacy':
+        return <MedixPharmacyScreen mini={mini} />;
+      case 'propval-engine':
+        return <PropValValuationScreen mini={mini} />;
+      case 'endoscan-clinical':
+        return <EndoScanClinicalScreen mini={mini} />;
+      default:
+        return null;
+    }
+  };
+
   return (
     <div className="w-full bg-white text-slate-900 selection:bg-peach selection:text-petrol">
       
       {/* 1. HERO TITLE HEADER */}
       <section className="pt-32 sm:pt-40 pb-10 sm:pb-14 max-w-5xl mx-auto px-4 sm:px-8 text-center space-y-4">
         <span className="text-xs font-mono font-bold text-[#E28B6D] uppercase tracking-wider">
-          Selected Work
+          Selected Production Systems
         </span>
 
-        <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-black text-petrol tracking-tight leading-[1.08]">
+        <h1 className="font-display font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-petrol tracking-tight leading-[1.08]">
           Software & systems engineered <br className="hidden sm:inline" />
-          for <span className="text-[#E28B6D]">real operational speed</span>.
+          for <span className="italic text-[#E28B6D]">real operational speed</span>.
         </h1>
 
-        <p className="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+        <p className="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed font-sans">
           Custom web applications, cross-platform mobile products, internal operational CRMs, and predictive data systems.
         </p>
       </section>
@@ -306,11 +340,11 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
         <div className="sticky top-0 h-screen w-full flex flex-col justify-between py-6 px-4 sm:px-8 overflow-hidden select-none bg-white">
           
           {/* Subtle Top Bar: Minimal and clean */}
-          <div className="w-full max-w-6xl mx-auto flex items-center justify-between z-30 shrink-0 px-2">
-            <span className="text-xs font-mono font-bold text-petrol tracking-wide">
-              PROJECT ARCHIVE
+          <div className="w-full max-w-6xl mx-auto flex items-center justify-between z-30 shrink-0 px-2 font-mono">
+            <span className="text-xs font-bold text-petrol tracking-wide">
+              SYSTEM CONSTELLATION ARCHIVE
             </span>
-            <span className="text-xs font-mono text-slate-400">
+            <span className="text-xs text-slate-400">
               2024 — 2026
             </span>
           </div>
@@ -358,7 +392,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
                 >
                   {/* Miniature Browser / App Chrome Bar */}
                   <div
-                    className={`h-6 px-2.5 flex items-center justify-between text-[9px] font-mono shrink-0 border-b ${
+                    className={`h-5 px-2 flex items-center justify-between text-[8px] font-mono shrink-0 border-b ${
                       item.theme === 'dark'
                         ? 'bg-[#001D24] border-slate-800/80 text-slate-400'
                         : item.theme === 'peach'
@@ -371,88 +405,13 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
                       <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                     </div>
-                    <span className="truncate max-w-[110px]">{item.domain}</span>
+                    <span className="truncate max-w-[120px]">{item.domain}</span>
                     <div className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                   </div>
 
-                  {/* UI Screen Content Mockup */}
-                  <div className="p-2.5 h-[calc(100%-24px)] flex flex-col justify-between text-left overflow-hidden">
-                    
-                    {/* Header info inside screen */}
-                    <div className="space-y-0.5">
-                      <div className="flex items-center justify-between">
-                        <span className="text-[8px] font-mono font-bold uppercase tracking-wider opacity-75 truncate max-w-[100px]">
-                          {item.category}
-                        </span>
-                        <span
-                          className={`text-[8px] font-mono font-bold px-1 py-0.2 rounded shrink-0 ${
-                            item.theme === 'dark'
-                              ? 'bg-peach/20 text-peach'
-                              : item.theme === 'peach'
-                              ? 'bg-petrol text-white'
-                              : 'bg-emerald-50 text-emerald-700'
-                          }`}
-                        >
-                          {item.highlightStat}
-                        </span>
-                      </div>
-
-                      <h5 className="font-display font-bold text-xs truncate leading-snug">
-                        {item.title}
-                      </h5>
-                    </div>
-
-                    {/* Visual UI Graphics per Screen Type */}
-                    <div
-                      className={`p-1.5 rounded-lg border my-auto ${
-                        item.theme === 'dark'
-                          ? 'bg-white/5 border-white/10'
-                          : item.theme === 'peach'
-                          ? 'bg-white/20 border-white/20'
-                          : 'bg-[#F8FAFC] border-slate-100'
-                      }`}
-                    >
-                      {item.aspect === 'mobile' ? (
-                        <div className="flex items-center gap-2">
-                          <Smartphone className="w-4 h-4 text-peach shrink-0" />
-                          <div className="space-y-0.5 flex-1">
-                            <div className="h-1 bg-current opacity-30 rounded w-full" />
-                            <div className="h-1 bg-current opacity-20 rounded w-2/3" />
-                          </div>
-                        </div>
-                      ) : item.category.includes('Analytics') || item.category.includes('Revenue') ? (
-                        <div className="flex items-center gap-2">
-                          <BarChart3 className="w-4 h-4 text-[#E28B6D] shrink-0" />
-                          <div className="space-y-0.5 flex-1">
-                            <div className="h-1 bg-current opacity-30 rounded w-full" />
-                            <div className="h-1 bg-current opacity-20 rounded w-3/4" />
-                          </div>
-                        </div>
-                      ) : item.category.includes('Diagnostic') ? (
-                        <div className="flex items-center gap-2">
-                          <Activity className="w-4 h-4 text-emerald-500 shrink-0" />
-                          <div className="space-y-0.5 flex-1">
-                            <div className="h-1 bg-current opacity-30 rounded w-full" />
-                            <div className="h-1 bg-current opacity-20 rounded w-3/4" />
-                          </div>
-                        </div>
-                      ) : (
-                        <div className="flex items-center gap-2">
-                          <Database className="w-4 h-4 text-petrol shrink-0" />
-                          <div className="space-y-0.5 flex-1">
-                            <div className="h-1 bg-current opacity-30 rounded w-full" />
-                            <div className="h-1 bg-current opacity-20 rounded w-4/5" />
-                          </div>
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Client footer pill */}
-                    <div className="flex items-center justify-between text-[8px] font-mono opacity-80 pt-1 border-t border-current/10">
-                      <span className="truncate max-w-[120px]">{item.client}</span>
-                      <ArrowUpRight className="w-2.5 h-2.5 shrink-0" />
-                    </div>
-
+                  {/* Render Distinct Real Dashboard / UI Screen */}
+                  <div className="w-full h-[calc(100%-20px)] overflow-hidden">
+                    {renderProjectDashboard(item.id, true)}
                   </div>
                 </div>
               );
@@ -463,21 +422,21 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
           {/* Bottom subtle indicator */}
           <div className="w-full max-w-6xl mx-auto z-30 shrink-0 flex items-center justify-center pb-2">
             <span className="text-[11px] font-mono text-slate-400">
-              Click any project to view requirements and deliverables
+              Click any system preview to inspect full business requirements, deliverables & live dashboard
             </span>
           </div>
 
         </div>
       </div>
 
-      {/* 3. MODAL FOR INSPECTING DETAILED BUSINESS REQUIREMENTS & DELIVERABLES */}
+      {/* 3. MODAL FOR INSPECTING DETAILED BUSINESS REQUIREMENTS, DELIVERABLES & HIGH-RES DASHBOARD */}
       {selectedProject && (
         <div
-          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
           onClick={() => setSelectedProject(null)}
         >
           <div
-            className="bg-white rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative max-h-[90vh] overflow-y-auto"
+            className="bg-white rounded-2xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative my-8 max-h-[92vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Close Button */}
@@ -503,19 +462,34 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
                 </span>
               </div>
 
-              <h3 className="font-display text-2xl sm:text-3xl font-black text-petrol leading-snug">
+              <h3 className="font-display font-serif text-2xl sm:text-3xl font-normal text-petrol leading-snug">
                 {selectedProject.title}
               </h3>
 
               <div className="inline-block mt-1 px-2.5 py-1 rounded bg-[#014E62]/10 text-petrol text-xs font-mono font-bold">
-                Impact Metric: {selectedProject.highlightStat}
+                Operational Metric: {selectedProject.highlightStat}
+              </div>
+            </div>
+
+            {/* HIGH-FIDELITY DASHBOARD / UI MOCKUP PREVIEW */}
+            <div className="mt-6">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-xs font-mono font-bold text-petrol uppercase tracking-wider">
+                  Interactive System Dashboard Preview
+                </span>
+                <span className="text-[11px] font-mono text-slate-400">
+                  {selectedProject.domain}
+                </span>
+              </div>
+              <div className="w-full rounded-xl overflow-hidden shadow-lg border border-slate-200">
+                {renderProjectDashboard(selectedProject.id, false)}
               </div>
             </div>
 
             {/* Business Requirements */}
-            <div className="mt-6 pt-6 border-t border-slate-200 space-y-2">
+            <div className="mt-6 pt-6 border-t border-slate-200 space-y-2 font-sans">
               <h4 className="text-xs font-mono font-bold text-petrol uppercase tracking-wider">
-                Business Requirements & Objectives
+                Business Requirements & Operational Objectives
               </h4>
               <p className="text-slate-700 text-sm leading-relaxed">
                 {selectedProject.businessRequirements}
@@ -523,7 +497,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
             </div>
 
             {/* Core Deliverables */}
-            <div className="mt-6 space-y-3">
+            <div className="mt-6 space-y-3 font-sans">
               <h4 className="text-xs font-mono font-bold text-petrol uppercase tracking-wider">
                 Concrete Engineering Deliverables
               </h4>
@@ -538,15 +512,15 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
             </div>
 
             {/* Tech Stack */}
-            <div className="mt-6 pt-6 border-t border-slate-200 space-y-2">
-              <h4 className="text-xs font-mono font-bold text-slate-500 uppercase tracking-wider">
+            <div className="mt-6 pt-6 border-t border-slate-200 space-y-2 font-mono">
+              <h4 className="text-xs font-bold text-slate-500 uppercase tracking-wider">
                 Production Technology Stack
               </h4>
               <div className="flex flex-wrap gap-2">
                 {selectedProject.techStack.map((tech, idx) => (
                   <span
                     key={idx}
-                    className="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-mono font-medium"
+                    className="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-medium"
                   >
                     {tech}
                   </span>
@@ -555,9 +529,9 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
             </div>
 
             {/* CTA in Modal */}
-            <div className="mt-8 pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+            <div className="mt-8 pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4 font-sans">
               <span className="text-xs font-mono text-slate-500">
-                100% Client Code Ownership Guaranteed
+                100% Client Code & Asset Ownership Handover
               </span>
 
               <button
@@ -585,15 +559,15 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
             <span>DIRECT FOUNDER COMMUNICATION</span>
           </div>
 
-          <h2 className="font-display text-3xl sm:text-5xl font-black text-white leading-tight">
+          <h2 className="font-display font-serif text-3xl sm:text-5xl font-normal text-white leading-tight">
             Have a project in mind? Let's talk.
           </h2>
 
-          <p className="text-slate-200 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+          <p className="text-slate-200 text-sm sm:text-base max-w-xl mx-auto leading-relaxed font-sans">
             Whether you need a custom web application, an internal CRM to clean up operations, or corporate SECP & FBR tax e-filing in Pakistan—we respond within 24 hours.
           </p>
 
-          <div className="flex flex-wrap justify-center gap-4 pt-4">
+          <div className="flex flex-wrap justify-center gap-4 pt-4 font-sans">
             <button
               onClick={() => {
                 sounds.playClick();
