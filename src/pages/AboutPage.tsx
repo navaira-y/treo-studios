@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, CheckCircle2, ShieldCheck, Eye, Clock, Users, Code, Lock, HelpCircle } from 'lucide-react';
 import { sounds } from '../utils/sound';
 
 interface AboutPageProps {
@@ -7,141 +7,247 @@ interface AboutPageProps {
 }
 
 export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
-  const team = [
+  const transparencyPrinciples = [
     {
-      role: "Engineering & Architecture",
-      title: "Senior Systems & Full-Stack Lead",
-      focus: "Next.js, Flutter, React, PostgreSQL & Custom CRM Pipelines",
-      bio: "10+ years engineering high-concurrency web platforms, mobile applications, and custom internal portals. Focuses on sub-second load speeds, clean database schemas, and zero SaaS bloat.",
+      icon: Eye,
+      title: "Fixed Scope & Upfront Pricing",
+      desc: "We scope every project down to the feature, database schema, and delivery milestone before work begins. You get a clear, fixed price with defined deadlines. No surprise hourly billing, no scope creep fees, and no hidden maintenance contracts.",
     },
     {
-      role: "Product & UI/UX Design",
-      title: "Senior Product Designer",
-      focus: "Figma Design Systems, Conversion UX & Mobile Interfaces",
-      bio: "Crafts clean, intuitive user interfaces that convert visitors into paying customers. Replaces confusing templates with bespoke design systems built specifically for your brand.",
+      icon: Users,
+      title: "Direct Access to Senior Engineers",
+      desc: "You communicate directly with the software engineers and product designers building your application. There are no account managers, sales reps, or junior middlemen relaying messages back and forth.",
     },
     {
-      role: "Corporate Compliance & E-Filing",
-      title: "SECP & FBR Corporate Partner",
-      focus: "Statutory Filings (Form A/29), FBR Iris, Sales Tax & Corporate Law",
-      bio: "Licensed corporate advisory specialist with extensive experience across Pakistan's regulatory landscape. Ensures your enterprise maintains flawless legal standing and zero tax penalties.",
+      icon: Code,
+      title: "100% Client Code & IP Ownership",
+      desc: "Every line of code, design asset, database schema, and cloud deployment configuration belongs entirely to your business from day one. Zero proprietary vendor lock-in. You can take your codebase to an internal team whenever you choose.",
+    },
+    {
+      icon: Clock,
+      title: "Weekly Working Builds on Staging",
+      desc: "We don't disappear for weeks to work in private. Every Friday, you receive an updated working build on a private staging link with a clear walkthrough of what was completed, tested, and shipped.",
+    },
+    {
+      icon: Lock,
+      title: "Straightforward Business Language",
+      desc: "We explain architecture, database choices, and technical trade-offs in plain, factual language. We help you make informed decisions about your budget, timeline, and infrastructure without technical fog.",
+    },
+    {
+      icon: ShieldCheck,
+      title: "Regulatory & Tax Accuracy",
+      desc: "When software interfaces with corporate compliance in Pakistan (SECP statutory filings, FBR Iris, Sales Tax e-invoicing), our advisory specialists verify that your systems meet official statutory requirements with zero penalty risk.",
+    },
+  ];
+
+  const clientTypes = [
+    {
+      tag: "FOR INDIVIDUAL FOUNDERS",
+      title: "Launching New Products & Stores",
+      desc: "You have a validated concept or high-growth consumer brand. We design and engineer your custom web app, mobile application, or headless e-commerce storefront so it loads under 800ms, converts visitors, and handles traffic spikes without breaking.",
+      points: [
+        "Modern tech stacks (Next.js, Flutter, React)",
+        "Sub-second load speeds & mobile optimization",
+        "Direct founder-to-engineer communication",
+      ],
+    },
+    {
+      tag: "FOR GROWING BUSINESSES",
+      title: "Modernizing Operational Systems",
+      desc: "Your business has outgrown messy spreadsheets, manual WhatsApp order dispatching, and disconnected off-the-shelf software. We engineer custom internal CRMs and inventory management pipelines that save hours of manual busywork every week.",
+      points: [
+        "Central operational dashboards & dispatch tools",
+        "Automated multi-channel inventory sync",
+        "Zero per-seat software license fees",
+      ],
+    },
+    {
+      tag: "FOR ENTERPRISES & CORPORATES",
+      title: "Compliance & Corporate Governance",
+      desc: "You need robust software combined with verified corporate legal standing in Pakistan. We build systems that integrate automated FBR sales tax e-invoicing and manage annual SECP statutory return filings (Form A & Form 29) seamlessly.",
+      points: [
+        "SECP statutory filings & digital board registers",
+        "Monthly FBR Iris tax e-filing & reconciliation",
+        "Audit-ready documentation and verified records",
+      ],
     },
   ];
 
   return (
-    <div className="w-full bg-white min-h-screen pt-28 pb-24 text-slate-900">
-      <div className="max-w-6xl mx-auto px-4 sm:px-8">
+    <div className="w-full bg-white min-h-screen pt-28 sm:pt-36 pb-24 text-slate-900 selection:bg-peach selection:text-petrol">
+      <div className="max-w-6xl mx-auto px-4 sm:px-8 space-y-20">
         
-        {/* Header */}
-        <div className="max-w-2xl mb-12 space-y-3">
+        {/* 1. HERO HEADER */}
+        <div className="max-w-3xl space-y-4">
           <span className="text-xs font-mono font-bold text-[#E28B6D] uppercase tracking-wider">
-            About Us
+            About Treo Studios
           </span>
-          <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-petrol">
-            Why We Built Treo Studios
+          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-black text-petrol tracking-tight leading-[1.08]">
+            We engineer reliable software & digital operations for growing businesses.
           </h1>
-          <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-            We saw a huge gap in the market: traditional web agencies don't understand business operations, and traditional corporate consultants don't understand software. We brought them together.
+          <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
+            Treo Studios is an independent software engineering and digital systems studio. We partner with individual founders launching high-growth products and established companies modernizing their operational workflows.
           </p>
         </div>
 
-        {/* The Short Story / Philosophy */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-16">
-          <div className="lg:col-span-8 editorial-card p-8 rounded-2xl space-y-4 bg-white border border-slate-200">
-            <h2 className="font-display text-2xl font-bold text-petrol">
-              Built by operators who hate friction
-            </h2>
-            <p className="text-slate-600 text-sm leading-relaxed">
-              Most businesses we spoke with were tired of the runaround. They paid an agency for a Shopify store or a WordPress site, but their inventory was a mess on Excel. They had leads coming in, but nobody followed up because they didn't have a CRM. And their corporate tax filings were six months late because their accountant had no idea how online revenue worked.
-            </p>
-            <p className="text-slate-600 text-sm leading-relaxed">
-              Treo Studios fixes that completely. When you work with us, your customer-facing website, your internal operational systems, and your corporate compliance (SECP and FBR e-filings) talk to each other seamlessly.
-            </p>
-
-            <div className="pt-2 flex flex-wrap gap-4 text-xs font-mono text-petrol font-semibold">
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-petrol" /> No junior outsourcing
-              </span>
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-petrol" /> 100% Code ownership
-              </span>
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-petrol" /> Direct founder communication
-              </span>
-            </div>
-          </div>
-
-          {/* Treo Bot Companion Feature */}
-          <div className="lg:col-span-4 petrol-card p-6 rounded-2xl text-center flex flex-col items-center">
-            <div className="w-28 h-28 rounded-xl overflow-hidden bg-white/10 border border-peach/40 mb-3 p-1">
-              <img
-                src="/assets/robot/treo-bot-avatar.png"
-                alt="Treo Bot Mascot"
-                className="w-full h-full object-cover rounded-lg"
-              />
-            </div>
-            <h3 className="font-display font-bold text-lg text-white">Treo-Bot</h3>
-            <p className="text-slate-200 text-xs mt-1 leading-relaxed">
-              Our studio companion mascot. A reminder that serious enterprise software can still be friendly, clean, and enjoyable to use.
-            </p>
-          </div>
-        </div>
-
-        {/* The Core Team Structure */}
-        <div className="space-y-6">
-          <div className="border-b border-slate-200 pb-4">
+        {/* 2. WHO WE WORK WITH (FOUNDERS & ENTERPRISES) */}
+        <div className="space-y-8">
+          <div className="border-b border-slate-200 pb-4 max-w-2xl">
             <span className="text-xs font-mono font-bold text-[#E28B6D] uppercase tracking-wider">
-              Leadership & Craft
+              Client Engagements
             </span>
             <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-petrol mt-1">
-              Who Actually Works on Your Project
+              Who We Work With
             </h2>
+            <p className="text-slate-600 text-sm mt-1">
+              We structure our engineering and advisory services around the exact stage of your business:
+            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {team.map((member, idx) => (
+            {clientTypes.map((item, idx) => (
               <div
                 key={idx}
-                className="editorial-card p-6 rounded-xl flex flex-col justify-between space-y-4 bg-white border border-slate-200"
+                className="editorial-card p-7 sm:p-8 rounded-2xl bg-white border border-slate-200 flex flex-col justify-between space-y-5"
               >
                 <div className="space-y-3">
-                  <span className="text-[11px] font-mono text-petrol font-bold uppercase bg-petrol/10 px-2 py-0.5 rounded">
-                    {member.role}
+                  <span className="text-[11px] font-mono text-petrol font-bold uppercase bg-petrol/10 px-2.5 py-0.5 rounded">
+                    {item.tag}
                   </span>
-                  <h3 className="font-display font-bold text-lg text-petrol">
-                    {member.title}
+                  <h3 className="font-display font-bold text-xl text-petrol">
+                    {item.title}
                   </h3>
-                  <div className="text-xs font-mono text-slate-500">
-                    Focus: {member.focus}
-                  </div>
                   <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
-                    {member.bio}
+                    {item.desc}
                   </p>
+                </div>
+
+                <div className="space-y-2 pt-3 border-t border-slate-100 font-mono text-xs text-slate-700">
+                  {item.points.map((p, pIdx) => (
+                    <div key={pIdx} className="flex items-start gap-2">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-petrol shrink-0 mt-0.5" />
+                      <span>{p}</span>
+                    </div>
+                  ))}
                 </div>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Call to Action */}
-        <div className="mt-16 text-center space-y-4">
-          <h3 className="font-display text-2xl sm:text-3xl font-bold text-petrol">
-            Want to see how we can help your business?
-          </h3>
-          <p className="text-slate-600 text-sm max-w-md mx-auto">
-            Let’s jump on a quick 15-minute call. No pitch decks, just honest advice.
+        {/* 3. RADICAL TRANSPARENCY: MAKING IT EASY TO DEAL WITH US */}
+        <div className="bg-[#F8FAFC] border border-slate-200/90 rounded-3xl p-8 sm:p-12 space-y-10">
+          <div className="max-w-2xl space-y-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAAA8C]/20 border border-[#FAAA8C]/40 text-[#E28B6D] font-mono text-xs font-bold uppercase tracking-wider">
+              <Eye className="w-3.5 h-3.5" />
+              <span>THE TRANSPARENCY STANDARD</span>
+            </div>
+            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-petrol">
+              How We Make It Easy to Deal With Us
+            </h2>
+            <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+              We built our studio to eliminate the friction, confusing invoices, and vague promises common in traditional agency relationships. Here is our direct commitment to every client:
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {transparencyPrinciples.map((item, idx) => {
+              const IconComp = item.icon;
+              return (
+                <div
+                  key={idx}
+                  className="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-sm space-y-3"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-petrol/10 flex items-center justify-center text-petrol">
+                    <IconComp className="w-5 h-5" />
+                  </div>
+                  <h3 className="font-display font-bold text-lg text-petrol">
+                    {item.title}
+                  </h3>
+                  <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* 4. STUDIO CRAFT & HOW WE BUILD */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-8 editorial-card p-8 rounded-2xl space-y-4 bg-white border border-slate-200">
+            <span className="text-xs font-mono font-bold text-[#E28B6D] uppercase tracking-wider">
+              Engineering Rigor
+            </span>
+            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-petrol">
+              Direct Senior Execution. Zero Outsourcing.
+            </h2>
+            <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+              Many agencies sell you with senior founders and then quietly outsource your code to junior contractors. At Treo Studios, the senior engineers and product designers you speak with during scoping are the exact individuals writing your production code and designing your database schemas.
+            </p>
+            <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+              We focus on high-performance frameworks, clean relational architectures, and verified compliance standards. Whether you are scaling an on-demand mobile app or filing annual corporate tax returns, you receive senior-level execution at every stage.
+            </p>
+
+            <div className="pt-2 flex flex-wrap gap-4 text-xs font-mono text-petrol font-semibold">
+              <span className="flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 text-petrol" /> Sub-800ms performance benchmarks
+              </span>
+              <span className="flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 text-petrol" /> Automated test coverage
+              </span>
+              <span className="flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 text-petrol" /> Direct founder availability
+              </span>
+            </div>
+          </div>
+
+          <div className="lg:col-span-4 petrol-card p-7 rounded-2xl text-center flex flex-col items-center">
+            <div className="w-24 h-24 rounded-2xl overflow-hidden bg-white/10 border border-peach/40 mb-3 p-1">
+              <img
+                src="/assets/robot/treo-bot-avatar.png"
+                alt="Treo Bot"
+                className="w-full h-full object-cover rounded-xl"
+              />
+            </div>
+            <h3 className="font-display font-bold text-lg text-white">Treo-Bot</h3>
+            <p className="text-slate-200 text-xs mt-1 leading-relaxed">
+              Our studio mascot. A visual symbol of our philosophy: enterprise-grade software should still be approachable, responsive, and a pleasure to use.
+            </p>
+          </div>
+        </div>
+
+        {/* 5. CALL TO ACTION */}
+        <div className="petrol-card p-8 sm:p-12 rounded-3xl text-center space-y-6">
+          <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white">
+            Ready to discuss your project?
+          </h2>
+          <p className="text-slate-200 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+            Send us an overview of your requirements. We evaluate your scope, identify technical trade-offs, and provide a clear, transparent quote within 24 hours.
           </p>
-          <div className="pt-2">
+
+          <div className="flex flex-wrap justify-center gap-4 pt-2">
             <button
               onClick={() => {
                 sounds.playClick();
                 onNavigate('/contact');
               }}
-              className="px-6 py-3 rounded-lg btn-peach text-sm font-bold shadow-sm inline-flex items-center gap-2"
+              className="px-7 py-3.5 rounded-lg btn-peach text-xs font-bold tracking-wide flex items-center gap-2 shadow-sm"
             >
-              <span>Get in Touch with the Team</span>
-              <ArrowRight className="w-4 h-4" />
+              <span>Talk to us</span>
+              <ArrowRight className="w-3.5 h-3.5" />
             </button>
+
+            <a
+              href="https://wa.me/?text=Hi%20Treo%20Studios,%20I'd%20like%20to%20discuss%20a%20project%20for%20my%20business."
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => sounds.playClick()}
+              className="px-6 py-3.5 rounded-lg bg-white/10 hover:bg-white/15 border border-white/20 text-xs font-semibold text-white tracking-wide flex items-center gap-2 transition-all"
+            >
+              <span>Chat on WhatsApp</span>
+              <ArrowUpRight className="w-3.5 h-3.5 text-peach" />
+            </a>
           </div>
         </div>
 
