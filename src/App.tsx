@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { TreoBotCompanion } from './components/TreoBotCompanion';
+import { WhatsAppModal } from './components/WhatsAppModal';
 import { HomePage } from './pages/HomePage';
 import { ProjectsPage } from './pages/ProjectsPage';
 import { ProjectJourneyPage } from './pages/ProjectJourneyPage';
@@ -18,12 +19,22 @@ export const App: React.FC = () => {
     return '/';
   });
 
+  const [whatsappOpen, setWhatsappOpen] = useState(false);
+
   useEffect(() => {
     const handlePopState = () => {
       setCurrentPage(window.location.pathname || '/');
     };
+    const handleOpenWhatsApp = () => {
+      setWhatsappOpen(true);
+    };
+
     window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
+    window.addEventListener('open-whatsapp-modal', handleOpenWhatsApp);
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+      window.removeEventListener('open-whatsapp-modal', handleOpenWhatsApp);
+    };
   }, []);
 
   const navigateTo = (path: string) => {
@@ -58,6 +69,9 @@ export const App: React.FC = () => {
 
       {/* Treo Bot Floating Desktop Companion */}
       <TreoBotCompanion onNavigate={navigateTo} />
+
+      {/* WhatsApp Route Selection Modal */}
+      <WhatsAppModal isOpen={whatsappOpen} onClose={() => setWhatsappOpen(false)} />
 
       {/* Footer */}
       <Footer onNavigate={navigateTo} />

@@ -1,14 +1,13 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { ArrowRight, ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { sounds } from '../utils/sound';
+import { openWhatsAppModal } from '../utils/whatsapp';
 import {
+  ValeryResidencesScreen,
   AceltMobileScreen,
   AceltSupervisorScreen,
   PharmaCoreScreen,
   BeanPointDemandScreen,
-  PropValValuationScreen,
-  ThyroScanScreen,
-  OncoClassScreen,
   SpamShieldScreen,
 } from '../components/ProjectScreens';
 
@@ -22,7 +21,6 @@ export interface ProjectSystem {
   title: string;
   client: string;
   category: string;
-  domain: string;
   aspect: 'desktop' | 'mobile' | 'square';
   width: number;
   height: number;
@@ -78,128 +76,91 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
 
   const isMobile = windowSize.w < 768;
 
-  // 8 High-End Industry Projects calibrated to orbit comfortably without cutting off at top or bottom
-  // orbitRadiusX: 330px, orbitRadiusY: 155px (Desktop)
-  // orbitRadiusX: 125px, orbitRadiusY: 90px (Mobile)
+  // 6 Verified Production Systems evenly spaced at 60 degree intervals (360 / 6)
+  // Orbit calibrated so no clipping occurs on top or bottom
   const projects: ProjectSystem[] = [
     {
-      id: 'acelt-app',
+      id: 'valery-residences',
       num: '01',
+      title: 'Valery Residences Luxury Real Estate',
+      client: 'Valery Collection (New York)',
+      category: 'Interactive Web Platform (React / GSAP)',
+      aspect: 'desktop',
+      width: isMobile ? 160 : 230,
+      height: isMobile ? 110 : 150,
+      baseAngle: 0,
+      orbitRadiusX: isMobile ? 120 : 320,
+      orbitRadiusY: isMobile ? 85 : 155,
+      highlightStat: 'Sub-800ms Paint',
+    },
+    {
+      id: 'acelt-app',
+      num: '02',
       title: 'ACELT English & IELTS Test Prep Mobile App',
       client: 'EdTech Candidates & Language Academies',
       category: 'Cross-Platform Mobile App (Flutter)',
-      domain: 'acelt.app',
       aspect: 'mobile',
-      width: isMobile ? 120 : 160,
-      height: isMobile ? 140 : 185,
-      baseAngle: 0,
-      orbitRadiusX: isMobile ? 125 : 330,
-      orbitRadiusY: isMobile ? 90 : 155,
+      width: isMobile ? 115 : 155,
+      height: isMobile ? 135 : 180,
+      baseAngle: 60,
+      orbitRadiusX: isMobile ? 120 : 320,
+      orbitRadiusY: isMobile ? 85 : 155,
       highlightStat: 'Band 7.5 Average',
     },
     {
       id: 'acelt-admin',
-      num: '02',
+      num: '03',
       title: 'ACELT Admin Mock Test & Curriculum CMS',
       client: 'Course Instructors & Academic Operations',
       category: 'Back-Office Portal (Flutter Web)',
-      domain: 'admin.acelt.app',
       aspect: 'desktop',
       width: isMobile ? 150 : 225,
       height: isMobile ? 105 : 142,
-      baseAngle: 45,
-      orbitRadiusX: isMobile ? 125 : 330,
-      orbitRadiusY: isMobile ? 90 : 155,
+      baseAngle: 120,
+      orbitRadiusX: isMobile ? 120 : 320,
+      orbitRadiusY: isMobile ? 85 : 155,
       highlightStat: '24 Tests Live',
     },
     {
       id: 'pharmacore-pos',
-      num: '03',
+      num: '04',
       title: 'PharmaCore Pharmacy Billing & POS System',
       client: 'Retail Pharmacies & Medical Dispensaries',
       category: 'Desktop Operations (Java / MySQL)',
-      domain: 'pos.pharmacore.local',
-      aspect: 'desktop',
-      width: isMobile ? 150 : 225,
-      height: isMobile ? 105 : 142,
-      baseAngle: 90,
-      orbitRadiusX: isMobile ? 125 : 330,
-      orbitRadiusY: isMobile ? 90 : 155,
-      highlightStat: '< 2s Medicine Search',
-    },
-    {
-      id: 'beanpoint-sales',
-      num: '04',
-      title: 'BeanPoint Sales & Profit Optimization Engine',
-      client: 'Specialty Cafes & Retail F&B Chains',
-      category: 'Sales Analytics & Profit Optimization',
-      domain: 'analytics.beanpoint.io',
-      aspect: 'desktop',
-      width: isMobile ? 150 : 225,
-      height: isMobile ? 105 : 142,
-      baseAngle: 135,
-      orbitRadiusX: isMobile ? 125 : 330,
-      orbitRadiusY: isMobile ? 90 : 155,
-      highlightStat: '33.1% Gross Margin',
-    },
-    {
-      id: 'propval-engine',
-      num: '05',
-      title: 'PropVal Automated Real Estate Valuation Engine',
-      client: 'Property Investors & Real Estate Buyers',
-      category: 'Machine Learning Price Prediction',
-      domain: 'valuation.propval.io',
       aspect: 'desktop',
       width: isMobile ? 150 : 225,
       height: isMobile ? 105 : 142,
       baseAngle: 180,
-      orbitRadiusX: isMobile ? 125 : 330,
-      orbitRadiusY: isMobile ? 90 : 155,
-      highlightStat: 'R² = 0.89 Accuracy',
+      orbitRadiusX: isMobile ? 120 : 320,
+      orbitRadiusY: isMobile ? 85 : 155,
+      highlightStat: '< 2s Medicine Search',
     },
     {
-      id: 'thyroscan-ai',
-      num: '06',
-      title: 'ThyroScan Clinical Diagnostic Decision Support',
-      client: 'Diagnostic Pathology Clinics & Endocrine Labs',
-      category: 'Clinical Decision Support (Python / ML)',
-      domain: 'api.thyroscan.org',
-      aspect: 'square',
-      width: isMobile ? 140 : 180,
-      height: isMobile ? 115 : 145,
-      baseAngle: 225,
-      orbitRadiusX: isMobile ? 125 : 330,
-      orbitRadiusY: isMobile ? 90 : 155,
-      highlightStat: '97.4% Recall',
-    },
-    {
-      id: 'oncoclass-ai',
-      num: '07',
-      title: 'OncoClass FNA Tumor Malignancy Classifier',
-      client: 'Pathology Labs & Oncology Research',
-      category: 'Biopsy Malignancy Classifier (Python / ML)',
-      domain: 'oncoclass.pathology.io',
+      id: 'beanpoint-sales',
+      num: '05',
+      title: 'BeanPoint Sales & Profit Optimization Engine',
+      client: 'Specialty Cafes & Retail F&B Chains',
+      category: 'Sales Analytics & Profit Optimization',
       aspect: 'desktop',
       width: isMobile ? 150 : 225,
       height: isMobile ? 105 : 142,
-      baseAngle: 270,
-      orbitRadiusX: isMobile ? 125 : 330,
-      orbitRadiusY: isMobile ? 90 : 155,
-      highlightStat: '0.988 ROC-AUC',
+      baseAngle: 240,
+      orbitRadiusX: isMobile ? 120 : 320,
+      orbitRadiusY: isMobile ? 85 : 155,
+      highlightStat: '33.1% Gross Margin',
     },
     {
       id: 'spamshield-nlp',
-      num: '08',
+      num: '06',
       title: 'SpamShield NLP Email & Phishing Classifier',
       client: 'Enterprise Mail Gateways & Telecoms',
       category: 'Natural Language Processing (Python / NLP)',
-      domain: 'filter.spamshield.net',
       aspect: 'desktop',
       width: isMobile ? 150 : 225,
       height: isMobile ? 105 : 142,
-      baseAngle: 315,
-      orbitRadiusX: isMobile ? 125 : 330,
-      orbitRadiusY: isMobile ? 90 : 155,
+      baseAngle: 300,
+      orbitRadiusX: isMobile ? 120 : 320,
+      orbitRadiusY: isMobile ? 85 : 155,
       highlightStat: '99.4% Precision',
     },
   ];
@@ -216,6 +177,8 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
   // Helper to render distinct UI dashboard per project
   const renderProjectDashboard = (id: string, mini: boolean) => {
     switch (id) {
+      case 'valery-residences':
+        return <ValeryResidencesScreen mini={mini} />;
       case 'acelt-app':
         return <AceltMobileScreen mini={mini} />;
       case 'acelt-admin':
@@ -224,12 +187,6 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
         return <PharmaCoreScreen mini={mini} />;
       case 'beanpoint-sales':
         return <BeanPointDemandScreen mini={mini} />;
-      case 'propval-engine':
-        return <PropValValuationScreen mini={mini} />;
-      case 'thyroscan-ai':
-        return <ThyroScanScreen mini={mini} />;
-      case 'oncoclass-ai':
-        return <OncoClassScreen mini={mini} />;
       case 'spamshield-nlp':
         return <SpamShieldScreen mini={mini} />;
       default:
@@ -238,40 +195,40 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
   };
 
   return (
-    <div className="w-full bg-white text-slate-900 selection:bg-peach selection:text-petrol">
+    <div className="w-full bg-white text-slate-900 selection:bg-[#2563EB] selection:text-white font-sans">
       
       {/* 1. HERO TITLE HEADER */}
       <section className="pt-32 sm:pt-40 pb-8 sm:pb-12 max-w-5xl mx-auto px-4 sm:px-8 text-center space-y-4">
-        <span className="text-xs font-mono font-bold text-[#E28B6D] uppercase tracking-wider">
+        <span className="text-xs font-mono font-bold text-[#2563EB] uppercase tracking-wider">
           Production Systems Portfolio
         </span>
 
-        <h1 className="font-display font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-petrol tracking-tight leading-[1.08]">
-          Software & systems engineered <br className="hidden sm:inline" />
-          for <span className="italic text-[#E28B6D]">real operational speed</span>.
+        <h1 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[#061838] tracking-tight leading-[1.12]">
+          Software, platforms & systems engineered <br className="hidden sm:inline" />
+          for <span className="text-[#2563EB]">real business performance</span>.
         </h1>
 
         <p className="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed font-sans">
-          Custom web applications, cross-platform mobile products, internal operational CRMs, and predictive data systems.
+          Custom web applications, cross-platform mobile products, operational point-of-sale systems, and predictive data pipelines.
         </p>
 
         <div className="pt-2 flex flex-wrap justify-center gap-3 text-xs font-mono text-slate-600">
-          <span className="px-3.5 py-1 rounded-full bg-slate-100 border border-slate-200">
+          <span className="px-3.5 py-1 rounded-full bg-slate-100 border border-slate-200 font-medium">
+            Interactive Web
+          </span>
+          <span className="px-3.5 py-1 rounded-full bg-slate-100 border border-slate-200 font-medium">
             Cross-Platform Mobile
           </span>
-          <span className="px-3.5 py-1 rounded-full bg-slate-100 border border-slate-200">
-            Operational CRMs
+          <span className="px-3.5 py-1 rounded-full bg-slate-100 border border-slate-200 font-medium">
+            Operational POS
           </span>
-          <span className="px-3.5 py-1 rounded-full bg-slate-100 border border-slate-200">
-            Revenue Intelligence
-          </span>
-          <span className="px-3.5 py-1 rounded-full bg-slate-100 border border-slate-200">
-            Algorithmic Models
+          <span className="px-3.5 py-1 rounded-full bg-slate-100 border border-slate-200 font-medium">
+            Data Science & NLP
           </span>
         </div>
       </section>
 
-      {/* 2. THE ORBITAL ROTATING CONSTELLATION (MATCHING project section.mp4) */}
+      {/* 2. THE ORBITAL ROTATING CONSTELLATION */}
       <div
         ref={containerRef}
         onMouseMove={handleMouseMove}
@@ -282,11 +239,11 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
           
           {/* Subtle Top Bar */}
           <div className="w-full max-w-6xl mx-auto flex items-center justify-between z-30 shrink-0 px-2 font-mono">
-            <span className="text-xs font-bold text-petrol tracking-wide">
+            <span className="text-xs font-bold text-[#061838] tracking-wide">
               SYSTEM CONSTELLATION ARCHIVE
             </span>
             <span className="text-xs text-slate-400">
-              2024 — 2026
+              6 Verified Systems
             </span>
           </div>
 
@@ -295,15 +252,15 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
             
             {/* Center Callout: High-status product language */}
             <div className="absolute z-0 pointer-events-none text-center space-y-1.5 max-w-xs px-4">
-              <span className="text-[11px] font-mono uppercase tracking-widest text-slate-400 font-semibold">
+              <span className="text-[11px] font-mono uppercase tracking-widest text-[#2563EB] font-bold">
                 OUR ENGINEERING
               </span>
-              <p className="text-xs sm:text-sm font-serif italic text-petrol font-medium leading-snug">
+              <p className="text-xs sm:text-sm font-display font-medium text-[#061838] leading-snug">
                 Select any system to inspect how it was built
               </p>
             </div>
 
-            {/* Orbiting Constellation of 8 Screen Previews */}
+            {/* Orbiting Constellation of 6 Screen Previews - CLEAN WITHOUT FAKE CHROME BARS */}
             {projects.map((item) => {
               const currentAngleRad = ((item.baseAngle + spinAngle) * Math.PI) / 180;
               const posX = Math.cos(currentAngleRad) * item.orbitRadiusX + mouseOffset.x;
@@ -320,9 +277,9 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
                     setHoveredId(item.id);
                   }}
                   onMouseLeave={() => setHoveredId(null)}
-                  className={`absolute rounded-xl overflow-hidden cursor-pointer transition-all duration-75 select-none bg-white border border-slate-200 shadow-md ${
+                  className={`absolute rounded-xl overflow-hidden cursor-pointer transition-all duration-75 select-none bg-white border border-slate-200/90 shadow-md ${
                     isHovered
-                      ? 'z-40 scale-105 shadow-2xl ring-2 ring-petrol'
+                      ? 'z-40 scale-105 shadow-2xl ring-2 ring-[#2563EB]'
                       : 'z-10 hover:shadow-xl'
                   }`}
                   style={{
@@ -334,19 +291,8 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
                     willChange: 'left, top',
                   }}
                 >
-                  {/* Miniature Browser / App Chrome Bar */}
-                  <div className="h-5 px-2 flex items-center justify-between text-[8px] font-mono shrink-0 border-b bg-[#F8FAFC] border-slate-200 text-slate-600">
-                    <div className="flex items-center gap-1">
-                      <span className="w-1.5 h-1.5 rounded-full bg-red-400" />
-                      <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                    </div>
-                    <span className="truncate max-w-[100px]">{item.domain}</span>
-                    <div className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                  </div>
-
-                  {/* Render Distinct Real Dashboard / UI Screen */}
-                  <div className="w-full h-[calc(100%-20px)] overflow-hidden">
+                  {/* Clean Authentic Screen View without fake URL chrome */}
+                  <div className="w-full h-full overflow-hidden">
                     {renderProjectDashboard(item.id, true)}
                   </div>
                 </div>
@@ -358,9 +304,9 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
           {/* Bottom subtle indicator */}
           <div className="w-full max-w-6xl mx-auto z-30 shrink-0 flex items-center justify-between pb-1 font-mono text-xs">
             <span className="text-[11px] text-slate-400">
-              8 Production Architectures
+              6 Production Architectures
             </span>
-            <span className="text-[11px] text-petrol font-semibold">
+            <span className="text-[11px] text-[#2563EB] font-semibold">
               Select any system to view dedicated workflow
             </span>
           </div>
@@ -369,19 +315,19 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
       </div>
 
       {/* 3. CALL TO ACTION SECTION: "HAVE A PROJECT IN MIND? LET'S TALK" */}
-      <section className="py-24 bg-[#014E62] text-white">
+      <section className="py-24 bg-[#061838] text-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-8 text-center space-y-6">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-peach/30 text-peach font-mono text-xs font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-[#2563EB]/40 text-blue-300 font-mono text-xs font-bold uppercase tracking-wider">
             <CheckCircle2 className="w-3.5 h-3.5" />
             <span>DIRECT FOUNDER COMMUNICATION</span>
           </div>
 
-          <h2 className="font-display font-serif text-3xl sm:text-5xl font-normal text-white leading-tight">
+          <h2 className="font-display font-bold text-3xl sm:text-5xl text-white leading-tight">
             Have a project in mind? Let's talk.
           </h2>
 
           <p className="text-slate-200 text-sm sm:text-base max-w-xl mx-auto leading-relaxed font-sans">
-            Whether you need a custom web application, an internal CRM to clean up operations, or corporate SECP & FBR tax e-filing in Pakistan—we respond within 24 hours.
+            Whether you need an interactive web platform, a mobile application, or corporate SECP & FBR tax e-filing in Pakistan—we respond within 24 hours.
           </p>
 
           <div className="flex flex-wrap justify-center gap-4 pt-4 font-sans">
@@ -390,22 +336,23 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
                 sounds.playClick();
                 onNavigate('/contact');
               }}
-              className="px-7 py-3.5 rounded-lg btn-peach text-xs font-bold tracking-wide flex items-center gap-2 shadow-sm"
+              className="px-7 py-3.5 rounded-lg btn-peach text-xs font-bold tracking-wide flex items-center gap-2 shadow-sm cursor-pointer"
             >
               <span>Talk to us</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
 
-            <a
-              href="https://wa.me/?text=Hi%20Treo%20Studios,%20I'd%20like%20to%20discuss%20a%20project%20for%20my%20business."
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => sounds.playClick()}
-              className="px-6 py-3.5 rounded-lg bg-white/10 hover:bg-white/15 border border-white/20 text-xs font-semibold text-white tracking-wide flex items-center gap-2 transition-all"
+            <button
+              type="button"
+              onClick={() => {
+                sounds.playClick();
+                openWhatsAppModal();
+              }}
+              className="px-6 py-3.5 rounded-lg bg-white/10 hover:bg-white/15 border border-white/20 text-xs font-semibold text-white tracking-wide flex items-center gap-2 transition-all cursor-pointer"
             >
               <span>Chat on WhatsApp</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-peach" />
-            </a>
+              <ArrowUpRight className="w-3.5 h-3.5 text-blue-300" />
+            </button>
           </div>
 
           <div className="pt-6 font-mono text-xs text-slate-300 flex flex-wrap justify-center gap-6">

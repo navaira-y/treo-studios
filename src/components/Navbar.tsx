@@ -54,21 +54,22 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
             : 'bg-white/90 border-slate-200/80'
         }`}
       >
-        {/* Brand Logo with Eilik Bot icon */}
+        {/* Brand Logo with Mascot icon */}
         <button
           onClick={() => handleNav('/')}
-          className="flex items-center gap-3 text-left focus:outline-none group"
+          className="flex items-center gap-2.5 text-left focus:outline-none group cursor-pointer"
         >
-          <div className="w-9 h-9 rounded-xl overflow-hidden border border-peach/50 bg-[#F1F7F9] shrink-0 p-0.5">
+          <div className="w-9 h-9 rounded-xl overflow-hidden border border-[#2563EB]/40 bg-[#F1F7F9] shrink-0 p-0.5">
             <img
               src="/assets/robot/treo-bot-avatar.png"
               alt="Treo Bot"
               className="w-full h-full object-cover group-hover:scale-105 transition-transform"
             />
           </div>
-          <div className="flex items-center gap-1.5 font-display font-black text-lg tracking-tight text-petrol">
-            <span>TREO</span>
-            <span className="text-peach text-xs font-mono font-bold bg-petrol px-1.5 py-0.5 rounded">STUDIOS</span>
+          <div className="flex items-center">
+            <span className="font-serif font-black tracking-[0.18em] text-[#061838] text-base sm:text-lg">
+              TREO STUDIOS
+            </span>
           </div>
         </button>
 

@@ -3,11 +3,13 @@ import {
   ArrowRight, 
   ArrowUpRight, 
   CheckCircle2, 
-  ShieldCheck
+  ShieldCheck,
+  MessageCircle
 } from 'lucide-react';
 import { StandingRobotWithEyes } from '../components/StandingRobotWithEyes';
 import { Section3ScrollCards } from '../components/Section3ScrollCards';
 import { sounds } from '../utils/sound';
+import { openWhatsAppModal } from '../utils/whatsapp';
 
 interface HomePageProps {
   onNavigate: (page: string) => void;
@@ -186,8 +188,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             }}
           >
             {/* Just a bit of line spacing (leading-[1.18] sm:leading-[1.20]), tight and punchy */}
-            <h1 className="font-display font-serif text-2xl sm:text-4xl lg:text-[44px] font-normal text-petrol tracking-tight leading-[1.18] sm:leading-[1.20]">
-              Treo is your business's dedicated software<br className="hidden sm:inline" /> & <span className="italic text-[#E28B6D]">digital systems partner</span>.
+            <h1 className="font-display font-bold text-2xl sm:text-4xl lg:text-[44px] text-[#061838] tracking-tight leading-[1.18] sm:leading-[1.20]">
+              Treo is your business's dedicated software<br className="hidden sm:inline" /> & <span className="text-[#2563EB]">digital systems partner</span>.
             </h1>
           </div>
 
@@ -230,7 +232,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                     sounds.playClick();
                     onNavigate('/contact');
                   }}
-                  className="px-5 py-2.5 rounded-lg btn-peach text-xs font-bold tracking-wide flex items-center gap-1.5 shadow-sm"
+                  className="px-5 py-2.5 rounded-lg btn-peach text-xs font-bold tracking-wide flex items-center gap-1.5 shadow-sm cursor-pointer"
                 >
                   <span>Talk to us</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -242,7 +244,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                     const el = document.getElementById('systems');
                     el?.scrollIntoView({ behavior: 'smooth' });
                   }}
-                  className="px-5 py-2.5 rounded-lg btn-petrol text-xs font-semibold tracking-wide"
+                  className="px-5 py-2.5 rounded-lg btn-petrol text-xs font-semibold tracking-wide cursor-pointer"
                 >
                   <span>Our systems</span>
                 </button>
@@ -275,30 +277,30 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         <div className="max-w-6xl mx-auto px-4 sm:px-8">
           
           <div className="max-w-2xl mb-14 space-y-3">
-            <span className="text-xs font-mono font-bold text-[#E28B6D] uppercase tracking-wider">
+            <span className="text-xs font-mono font-bold text-[#2563EB] uppercase tracking-wider">
               Common Bottlenecks
             </span>
-            <h2 className="font-display font-serif text-3xl sm:text-4xl font-normal text-petrol leading-tight">
-              Where fast-growing businesses lose <span className="italic">time and revenue</span>
+            <h2 className="font-display font-bold text-3xl sm:text-4xl text-[#061838] leading-tight">
+              Where fast-growing businesses lose <span className="text-[#2563EB]">time and revenue</span>
             </h2>
-            <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+            <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-sans">
               Most companies face the same three operational problems as they scale:
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 font-sans">
             
             {/* Card 01 */}
             <div className="editorial-card p-7 sm:p-8 rounded-2xl space-y-3 bg-white border border-slate-200/80">
               <div className="flex items-center justify-between pb-1">
-                <span className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-petrol font-mono font-bold text-xs">
+                <span className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-[#061838] font-mono font-bold text-xs">
                   01
                 </span>
-                <span className="text-[11px] font-mono font-bold text-[#E28B6D] bg-[#FAAA8C]/15 px-2.5 py-0.5 rounded-full">
+                <span className="text-[11px] font-mono font-bold text-[#2563EB] bg-blue-50 px-2.5 py-0.5 rounded-full">
                   35%+ DROP-OFF
                 </span>
               </div>
-              <h3 className="font-display font-bold text-lg text-petrol">
+              <h3 className="font-display font-bold text-lg text-[#061838]">
                 Slow Mobile Load Times
               </h3>
               <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
@@ -309,14 +311,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             {/* Card 02 */}
             <div className="editorial-card p-7 sm:p-8 rounded-2xl space-y-3 bg-white border border-slate-200/80">
               <div className="flex items-center justify-between pb-1">
-                <span className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-petrol font-mono font-bold text-xs">
+                <span className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-[#061838] font-mono font-bold text-xs">
                   02
                 </span>
-                <span className="text-[11px] font-mono font-bold text-[#E28B6D] bg-[#FAAA8C]/15 px-2.5 py-0.5 rounded-full">
+                <span className="text-[11px] font-mono font-bold text-[#2563EB] bg-blue-50 px-2.5 py-0.5 rounded-full">
                   20+ HRS / WEEK
                 </span>
               </div>
-              <h3 className="font-display font-bold text-lg text-petrol">
+              <h3 className="font-display font-bold text-lg text-[#061838]">
                 Manual Data Entry & Spreadsheets
               </h3>
               <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
@@ -327,14 +329,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             {/* Card 03 */}
             <div className="editorial-card p-7 sm:p-8 rounded-2xl space-y-3 bg-white border border-slate-200/80">
               <div className="flex items-center justify-between pb-1">
-                <span className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-petrol font-mono font-bold text-xs">
+                <span className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-[#061838] font-mono font-bold text-xs">
                   03
                 </span>
-                <span className="text-[11px] font-mono font-bold text-[#E28B6D] bg-[#FAAA8C]/15 px-2.5 py-0.5 rounded-full">
+                <span className="text-[11px] font-mono font-bold text-[#2563EB] bg-blue-50 px-2.5 py-0.5 rounded-full">
                   HIGH REBUILD COSTS
                 </span>
               </div>
-              <h3 className="font-display font-bold text-lg text-petrol">
+              <h3 className="font-display font-bold text-lg text-[#061838]">
                 Fragile, Undocumented Code
               </h3>
               <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
@@ -347,16 +349,24 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* 3. HOW TREO SOLVES THIS: STAGGERED 3 PEACH CARDS PINNED REVEAL */}
+      {/* 3. HOW TREO SOLVES THIS: STAGGERED 3 BLUE CARDS PINNED REVEAL */}
       <Section3ScrollCards onNavigate={onNavigate} />
 
       {/* 4. DEDICATED DIVISION: PAKISTAN CORPORATE GOVERNANCE & E-FILING */}
-      <section className="py-24 bg-[#014E62] text-white">
+      <section className="py-24 bg-[#061838] text-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-8">
           
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             
             <div className="lg:col-span-7 space-y-5">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/10 text-blue-300 font-mono text-xs font-bold border border-blue-400/30">
+                <ShieldCheck className="w-4 h-4 text-blue-300" />
+                <span>CORPORATE FILINGS & TAX COMPLIANCE</span>
+              </div>
+
+              <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl leading-tight text-white">
+                Corporate Governance & <span className="text-[#2563EB]">Tax E-Filing</span> for Pakistan
+              </h2>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/10 text-peach font-mono text-xs font-bold border border-peach/30">
                 <ShieldCheck className="w-4 h-4 text-peach" />
                 <span>CORPORATE FILINGS & TAX COMPLIANCE</span>
@@ -394,22 +404,34 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
               </div>
 
-              <div className="pt-2">
+              <div className="pt-2 flex flex-wrap gap-3">
                 <button
                   onClick={() => {
                     sounds.playClick();
                     onNavigate('/contact');
                   }}
-                  className="px-6 py-3 rounded-lg btn-peach text-xs font-bold inline-flex items-center gap-2 shadow-sm"
+                  className="px-6 py-3 rounded-lg btn-peach text-xs font-bold inline-flex items-center gap-2 shadow-sm cursor-pointer"
                 >
                   <span>Inquire about corporate e-filing</span>
                   <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    sounds.playClick();
+                    openWhatsAppModal();
+                  }}
+                  className="px-5 py-3 rounded-lg bg-white/10 hover:bg-white/15 border border-white/20 text-xs font-semibold text-white inline-flex items-center gap-2 transition-all cursor-pointer"
+                >
+                  <MessageCircle className="w-3.5 h-3.5 text-blue-300" />
+                  <span>Chat on WhatsApp</span>
                 </button>
               </div>
             </div>
 
             {/* Right Side: Trust & Certification Proof Box */}
-            <div className="lg:col-span-5 bg-[#003847] p-8 rounded-2xl border border-white/10 space-y-5">
+            <div className="lg:col-span-5 bg-[#030D20] p-8 rounded-2xl border border-white/10 space-y-5">
               <h3 className="font-display font-bold text-xl text-white">
                 What You Can Expect
               </h3>
@@ -417,11 +439,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               <div className="space-y-3 font-mono text-xs">
                 <div className="p-3 bg-white/5 rounded-lg border border-white/5 flex items-center justify-between">
                   <span className="text-slate-300">SECP eServices Standing:</span>
-                  <span className="text-peach font-bold">VERIFIED</span>
+                  <span className="text-blue-300 font-bold">VERIFIED</span>
                 </div>
                 <div className="p-3 bg-white/5 rounded-lg border border-white/5 flex items-center justify-between">
                   <span className="text-slate-300">FBR Iris Integration:</span>
-                  <span className="text-peach font-bold">ACTIVE</span>
+                  <span className="text-blue-300 font-bold">ACTIVE</span>
                 </div>
                 <div className="p-3 bg-white/5 rounded-lg border border-white/5 flex items-center justify-between">
                   <span className="text-slate-300">Penalty & Audit Risk:</span>
@@ -446,10 +468,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       {/* 5. DIRECT ENGAGEMENT CALL TO ACTION */}
       <section className="py-24 bg-white text-center">
         <div className="max-w-3xl mx-auto px-4 sm:px-8 space-y-6">
-          <h2 className="font-display font-serif text-3xl sm:text-5xl font-normal text-petrol">
-            Ready to upgrade your <span className="italic">infrastructure</span>?
+          <h2 className="font-display font-bold text-3xl sm:text-5xl text-[#061838]">
+            Ready to upgrade your <span className="text-[#2563EB]">infrastructure</span>?
           </h2>
-          <p className="text-slate-600 text-base max-w-xl mx-auto leading-relaxed">
+          <p className="text-slate-600 text-base max-w-xl mx-auto leading-relaxed font-sans">
             Schedule a direct 20-minute architecture discussion. We will analyze your software stack and evaluate your corporate compliance standing.
           </p>
 
@@ -459,7 +481,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 sounds.playClick();
                 onNavigate('/contact');
               }}
-              className="px-7 py-3.5 rounded-lg btn-peach text-sm font-bold tracking-wide flex items-center gap-2 shadow-sm"
+              className="px-7 py-3.5 rounded-lg btn-peach text-sm font-bold tracking-wide flex items-center gap-2 shadow-sm cursor-pointer"
             >
               <span>Talk to us</span>
               <ArrowRight className="w-4 h-4" />
@@ -470,7 +492,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 sounds.playClick();
                 onNavigate('/projects');
               }}
-              className="px-6 py-3.5 rounded-lg btn-petrol text-sm font-semibold text-white tracking-wide"
+              className="px-6 py-3.5 rounded-lg btn-petrol text-sm font-semibold text-white tracking-wide cursor-pointer"
             >
               <span>View our work</span>
             </button>

@@ -1,6 +1,7 @@
 import React from 'react';
-import { ArrowRight, ArrowUpRight, CheckCircle2, ShieldCheck, Sparkles, HeartHandshake, Award, Code2, Clock, Users2 } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, CheckCircle2, Sparkles, Award, Code2, Clock } from 'lucide-react';
 import { sounds } from '../utils/sound';
+import { openWhatsAppModal } from '../utils/whatsapp';
 
 interface AboutPageProps {
   onNavigate: (page: string) => void;
@@ -8,31 +9,31 @@ interface AboutPageProps {
 
 export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
   return (
-    <div className="w-full bg-white min-h-screen pt-28 sm:pt-36 pb-24 text-slate-900 selection:bg-peach selection:text-petrol">
+    <div className="w-full bg-white min-h-screen pt-28 sm:pt-36 pb-24 text-slate-900 selection:bg-[#2563EB] selection:text-white font-sans">
       <div className="max-w-5xl mx-auto px-4 sm:px-8 space-y-16 sm:space-y-20">
         
-        {/* 1. HERO HEADER - CONFIDENT, CONCISE, AND HUMBLE */}
+        {/* 1. HERO HEADER */}
         <div className="max-w-3xl space-y-4">
-          <span className="text-xs font-mono font-bold text-[#E28B6D] uppercase tracking-wider">
+          <span className="text-xs font-mono font-bold text-[#2563EB] uppercase tracking-wider">
             About Treo Studios
           </span>
-          <h1 className="font-display font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-petrol tracking-tight leading-[1.08]">
-            We build digital systems that help <span className="italic text-[#E28B6D]">ambitious businesses</span> grow.
+          <h1 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[#061838] tracking-tight leading-[1.12]">
+            We build digital systems that help <span className="text-[#2563EB]">ambitious businesses</span> grow.
           </h1>
           <p className="text-slate-600 text-base sm:text-lg leading-relaxed font-sans">
             Treo Studios is an independent software engineering studio. We partner with founders and growing teams to build high-performance web applications, mobile products, and custom operational tools.
           </p>
         </div>
 
-        {/* 2. OUR PROMISE: THE BEST RESULTS GUARANTEE (PROMINENT & CONFIDENT) */}
-        <div className="rounded-3xl bg-[#FAF8F5] border border-[#FAAA8C]/40 p-8 sm:p-12 space-y-8">
+        {/* 2. OUR PROMISE: THE BEST RESULTS GUARANTEE */}
+        <div className="rounded-3xl bg-[#F8FAFC] border border-blue-200/80 p-8 sm:p-12 space-y-8">
           <div className="max-w-2xl space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#FAAA8C]/60 text-[#E28B6D] font-mono text-xs font-bold uppercase tracking-wider shadow-sm">
-              <Award className="w-3.5 h-3.5 text-[#E28B6D]" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-blue-200 text-[#2563EB] font-mono text-xs font-bold uppercase tracking-wider shadow-sm">
+              <Award className="w-3.5 h-3.5 text-[#2563EB]" />
               <span>OUR CLIENT PROMISE</span>
             </div>
-            <h2 className="font-display font-serif text-3xl sm:text-4xl font-normal text-petrol">
-              We promise you the <span className="italic text-[#E28B6D]">best results</span>.
+            <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#061838]">
+              We promise you the <span className="text-[#2563EB]">best results</span>.
             </h2>
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-sans">
               We treat your product like our own. When you partner with us, we commit fully to delivering measurable value, robust engineering, and a smooth, enjoyable process from day one.
@@ -42,10 +43,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 font-sans">
             
             <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-petrol/10 text-petrol flex items-center justify-center font-bold">
-                <Sparkles className="w-5 h-5 text-petrol" />
+              <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#2563EB] flex items-center justify-center font-bold">
+                <Sparkles className="w-5 h-5 text-[#2563EB]" />
               </div>
-              <h3 className="font-display font-serif text-xl font-normal text-petrol">
+              <h3 className="font-display font-bold text-lg text-[#061838]">
                 High-Performance Build
               </h3>
               <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
@@ -54,10 +55,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             </div>
 
             <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-petrol/10 text-petrol flex items-center justify-center font-bold">
-                <Clock className="w-5 h-5 text-petrol" />
+              <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#2563EB] flex items-center justify-center font-bold">
+                <Clock className="w-5 h-5 text-[#2563EB]" />
               </div>
-              <h3 className="font-display font-serif text-xl font-normal text-petrol">
+              <h3 className="font-display font-bold text-lg text-[#061838]">
                 Delivered on Schedule
               </h3>
               <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
@@ -66,10 +67,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             </div>
 
             <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-petrol/10 text-petrol flex items-center justify-center font-bold">
-                <Code2 className="w-5 h-5 text-petrol" />
+              <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#2563EB] flex items-center justify-center font-bold">
+                <Code2 className="w-5 h-5 text-[#2563EB]" />
               </div>
-              <h3 className="font-display font-serif text-xl font-normal text-petrol">
+              <h3 className="font-display font-bold text-lg text-[#061838]">
                 100% Code Ownership
               </h3>
               <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
@@ -80,13 +81,13 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           </div>
         </div>
 
-        {/* 3. WHO WE HELP (SHORT, SCANNABLE) */}
+        {/* 3. WHO WE HELP */}
         <div className="space-y-6">
           <div className="border-b border-slate-200 pb-3 max-w-xl">
-            <span className="text-xs font-mono font-bold text-[#E28B6D] uppercase tracking-wider">
+            <span className="text-xs font-mono font-bold text-[#2563EB] uppercase tracking-wider">
               Partnerships
             </span>
-            <h2 className="font-display font-serif text-2xl sm:text-3xl font-normal text-petrol mt-1">
+            <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#061838] mt-1">
               Who We Work With
             </h2>
           </div>
@@ -94,32 +95,32 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 font-sans">
             
             <div className="p-6 rounded-2xl bg-white border border-slate-200 space-y-3">
-              <span className="text-[11px] font-mono text-petrol font-bold uppercase bg-petrol/10 px-2 py-0.5 rounded">
+              <span className="text-[11px] font-mono text-[#2563EB] font-bold uppercase bg-blue-50 px-2 py-0.5 rounded">
                 Founders & Startups
               </span>
-              <h3 className="font-display font-serif text-lg font-normal text-petrol">
+              <h3 className="font-display font-bold text-lg text-[#061838]">
                 Launching New Products
               </h3>
               <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
-                Turning validated concepts into fast, scalable web apps, mobile apps, and e-commerce platforms ready for market.
+                Turning validated concepts into fast, scalable web apps, mobile apps, and interactive digital experiences ready for market.
               </p>
               <div className="pt-2 text-xs font-mono text-slate-500 space-y-1">
                 <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-petrol" />
-                  <span>Next.js, Flutter, React</span>
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#2563EB]" />
+                  <span>React, Next.js, Flutter</span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-petrol" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#2563EB]" />
                   <span>Fast go-to-market pace</span>
                 </div>
               </div>
             </div>
 
             <div className="p-6 rounded-2xl bg-white border border-slate-200 space-y-3">
-              <span className="text-[11px] font-mono text-petrol font-bold uppercase bg-petrol/10 px-2 py-0.5 rounded">
+              <span className="text-[11px] font-mono text-[#2563EB] font-bold uppercase bg-blue-50 px-2 py-0.5 rounded">
                 Growing Businesses
               </span>
-              <h3 className="font-display font-serif text-lg font-normal text-petrol">
+              <h3 className="font-display font-bold text-lg text-[#061838]">
                 Modernizing Operations
               </h3>
               <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
@@ -127,21 +128,21 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
               </p>
               <div className="pt-2 text-xs font-mono text-slate-500 space-y-1">
                 <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-petrol" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#2563EB]" />
                   <span>Custom CRMs & portals</span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-petrol" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#2563EB]" />
                   <span>Zero per-seat software fees</span>
                 </div>
               </div>
             </div>
 
             <div className="p-6 rounded-2xl bg-white border border-slate-200 space-y-3">
-              <span className="text-[11px] font-mono text-petrol font-bold uppercase bg-petrol/10 px-2 py-0.5 rounded">
+              <span className="text-[11px] font-mono text-[#2563EB] font-bold uppercase bg-blue-50 px-2 py-0.5 rounded">
                 Enterprises in Pakistan
               </span>
-              <h3 className="font-display font-serif text-lg font-normal text-petrol">
+              <h3 className="font-display font-bold text-lg text-[#061838]">
                 Compliance & Governance
               </h3>
               <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
@@ -149,11 +150,11 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
               </p>
               <div className="pt-2 text-xs font-mono text-slate-500 space-y-1">
                 <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-petrol" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#2563EB]" />
                   <span>SECP & FBR e-filing desk</span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-petrol" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#2563EB]" />
                   <span>Audit-ready digital records</span>
                 </div>
               </div>
@@ -162,13 +163,13 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           </div>
         </div>
 
-        {/* 4. HOW WE WORK (CONCISE PRINCIPLES) */}
+        {/* 4. HOW WE WORK */}
         <div className="p-8 sm:p-10 rounded-3xl bg-[#F8FAFC] border border-slate-200 space-y-6">
           <div className="max-w-xl space-y-1">
-            <span className="text-xs font-mono font-bold text-[#E28B6D] uppercase tracking-wider">
+            <span className="text-xs font-mono font-bold text-[#2563EB] uppercase tracking-wider">
               Working Together
             </span>
-            <h2 className="font-display font-serif text-2xl sm:text-3xl font-normal text-petrol">
+            <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#061838]">
               Simple, Honest Collaboration
             </h2>
             <p className="text-slate-600 text-xs sm:text-sm font-sans">
@@ -178,28 +179,28 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 font-sans text-xs">
             <div className="p-5 rounded-xl bg-white border border-slate-200 space-y-2">
-              <span className="font-mono font-bold text-petrol">01 / DIRECT ACCESS</span>
+              <span className="font-mono font-bold text-[#2563EB]">01 / DIRECT ACCESS</span>
               <p className="text-slate-600 leading-relaxed">
                 You communicate directly with the engineers building your software, not account managers.
               </p>
             </div>
 
             <div className="p-5 rounded-xl bg-white border border-slate-200 space-y-2">
-              <span className="font-mono font-bold text-petrol">02 / FIXED PRICING</span>
+              <span className="font-mono font-bold text-[#2563EB]">02 / FIXED PRICING</span>
               <p className="text-slate-600 leading-relaxed">
                 Clear milestones and agreed scopes before work begins. No hidden charges or surprise invoices.
               </p>
             </div>
 
             <div className="p-5 rounded-xl bg-white border border-slate-200 space-y-2">
-              <span className="font-mono font-bold text-petrol">03 / WEEKLY DEMOS</span>
+              <span className="font-mono font-bold text-[#2563EB]">03 / WEEKLY DEMOS</span>
               <p className="text-slate-600 leading-relaxed">
                 Every Friday, test an updated build on private staging to give feedback as features are built.
               </p>
             </div>
 
             <div className="p-5 rounded-xl bg-white border border-slate-200 space-y-2">
-              <span className="font-mono font-bold text-petrol">04 / PLAIN LANGUAGE</span>
+              <span className="font-mono font-bold text-[#2563EB]">04 / PLAIN LANGUAGE</span>
               <p className="text-slate-600 leading-relaxed">
                 We explain architecture and trade-offs in plain, simple business terms without technical jargon.
               </p>
@@ -207,9 +208,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           </div>
         </div>
 
-        {/* 5. MASCOT & STUDIO SPIRIT (COMPACT & CHARMING) */}
+        {/* 5. MASCOT & STUDIO SPIRIT */}
         <div className="p-6 sm:p-8 rounded-2xl bg-white border border-slate-200 flex flex-col sm:flex-row items-center gap-6">
-          <div className="w-20 h-20 rounded-2xl overflow-hidden bg-[#F1F7F9] border border-peach/50 shrink-0 p-1">
+          <div className="w-20 h-20 rounded-2xl overflow-hidden bg-[#F1F7F9] border border-blue-200 shrink-0 p-1">
             <img
               src="/assets/robot/treo-bot-avatar.png"
               alt="Treo Bot Mascot"
@@ -218,10 +219,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           </div>
           <div className="space-y-1 text-center sm:text-left">
             <div className="flex items-center justify-center sm:justify-start gap-2">
-              <h3 className="font-display font-serif text-xl font-normal text-petrol">
+              <h3 className="font-display font-bold text-xl text-[#061838]">
                 Meet Treo-Bot
               </h3>
-              <span className="text-[10px] font-mono font-bold text-peach bg-petrol px-2 py-0.5 rounded-full">
+              <span className="text-[10px] font-mono font-bold text-white bg-[#061838] px-2 py-0.5 rounded-full">
                 OFFICIAL MASCOT
               </span>
             </div>
@@ -232,9 +233,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
         </div>
 
         {/* 6. CALL TO ACTION */}
-        <div className="petrol-card p-8 sm:p-12 rounded-3xl text-center space-y-5">
-          <h2 className="font-display font-serif text-3xl sm:text-4xl font-normal text-white">
-            Have a project in mind? <span className="italic text-peach">Let's build together</span>.
+        <div className="petrol-card p-8 sm:p-12 rounded-3xl text-center space-y-5 bg-[#061838]">
+          <h2 className="font-display font-bold text-3xl sm:text-4xl text-white">
+            Have a project in mind? <span className="text-blue-300">Let's build together</span>.
           </h2>
           <p className="text-slate-200 text-sm sm:text-base max-w-lg mx-auto leading-relaxed font-sans">
             Tell us what you want to achieve. We'll outline the technical path, answer your questions, and provide a clear quote within 24 hours.
@@ -246,22 +247,23 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                 sounds.playClick();
                 onNavigate('/contact');
               }}
-              className="px-7 py-3.5 rounded-lg btn-peach text-xs font-bold tracking-wide flex items-center gap-2 shadow-sm"
+              className="px-7 py-3.5 rounded-lg btn-peach text-xs font-bold tracking-wide flex items-center gap-2 shadow-sm cursor-pointer"
             >
               <span>Talk to us</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
 
-            <a
-              href="https://wa.me/?text=Hi%20Treo%20Studios,%20I'd%20like%20to%20discuss%20a%20project%20for%20my%20business."
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => sounds.playClick()}
-              className="px-6 py-3.5 rounded-lg bg-white/10 hover:bg-white/15 border border-white/20 text-xs font-semibold text-white tracking-wide flex items-center gap-2 transition-all"
+            <button
+              type="button"
+              onClick={() => {
+                sounds.playClick();
+                openWhatsAppModal();
+              }}
+              className="px-6 py-3.5 rounded-lg bg-white/10 hover:bg-white/15 border border-white/20 text-xs font-semibold text-white tracking-wide flex items-center gap-2 transition-all cursor-pointer"
             >
               <span>Chat on WhatsApp</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-peach" />
-            </a>
+              <ArrowUpRight className="w-3.5 h-3.5 text-blue-300" />
+            </button>
           </div>
         </div>
 

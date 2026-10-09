@@ -3,13 +3,11 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, ShieldCheck, Databas
 import { DEDICATED_PROJECTS, DedicatedProject } from '../content/projectJourneys';
 import { sounds } from '../utils/sound';
 import {
+  ValeryResidencesScreen,
   AceltMobileScreen,
   AceltSupervisorScreen,
   PharmaCoreScreen,
   BeanPointDemandScreen,
-  PropValValuationScreen,
-  ThyroScanScreen,
-  OncoClassScreen,
   SpamShieldScreen,
 } from '../components/ProjectScreens';
 
@@ -202,6 +200,8 @@ export const ProjectJourneyPage: React.FC<ProjectJourneyPageProps> = ({ projectI
 
   const renderDashboardScreen = (id: string) => {
     switch (id) {
+      case 'valery-residences':
+        return <ValeryResidencesScreen />;
       case 'acelt-app':
         return <AceltMobileScreen />;
       case 'acelt-admin':
@@ -210,12 +210,6 @@ export const ProjectJourneyPage: React.FC<ProjectJourneyPageProps> = ({ projectI
         return <PharmaCoreScreen />;
       case 'beanpoint-sales':
         return <BeanPointDemandScreen />;
-      case 'propval-engine':
-        return <PropValValuationScreen />;
-      case 'thyroscan-ai':
-        return <ThyroScanScreen />;
-      case 'oncoclass-ai':
-        return <OncoClassScreen />;
       case 'spamshield-nlp':
         return <SpamShieldScreen />;
       default:

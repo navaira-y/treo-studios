@@ -8,17 +8,30 @@ export default {
   theme: {
     extend: {
       colors: {
+        // Deep blue (authoritative, deeper than old petrol)
         petrol: {
-          DEFAULT: '#014E62',
-          deep: '#003340',
-          light: '#0A637A',
-          border: 'rgba(1, 78, 98, 0.35)',
+          DEFAULT: '#061838',
+          deep: '#030D20',
+          light: '#0A2554',
+          border: 'rgba(6, 24, 56, 0.25)',
         },
+        deepBlue: {
+          DEFAULT: '#061838',
+          dark: '#030D20',
+          light: '#0A2554',
+        },
+        // Accent blue: #2563EB (replaces old peach/orange)
         peach: {
-          DEFAULT: '#FAAA8C',
-          soft: '#FDE1D7',
-          dark: '#E28B6D',
-          hover: '#F89874',
+          DEFAULT: '#2563EB',
+          soft: '#DBEAFE',
+          dark: '#1D4ED8',
+          hover: '#1E40AF',
+        },
+        blueAccent: {
+          DEFAULT: '#2563EB',
+          hover: '#1D4ED8',
+          subtle: '#EFF6FF',
+          border: 'rgba(37, 99, 235, 0.3)',
         },
         dark: {
           DEFAULT: '#060A0D',
@@ -29,8 +42,9 @@ export default {
         }
       },
       fontFamily: {
-        display: ['"Times New Roman"', 'Times', 'Newsreader', 'Georgia', 'serif'],
-        serif: ['"Times New Roman"', 'Times', 'Newsreader', 'Georgia', 'serif'],
+        display: ['Montserrat', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        heading: ['Montserrat', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        serif: ['Montserrat', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
         sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
         mono: ['JetBrains Mono', 'monospace'],
       },

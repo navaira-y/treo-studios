@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ArrowRight, CheckCircle2, MessageCircle, ShieldCheck, Send } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { sounds } from '../utils/sound';
+import { openWhatsAppModal } from '../utils/whatsapp';
 
 interface ContactPageProps {
   onNavigate: (page: string) => void;
@@ -71,16 +72,17 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
               <p className="text-slate-200 text-xs sm:text-sm leading-relaxed">
                 Message us directly. A senior lead will review your message and reply promptly.
               </p>
-              <a
-                href="https://wa.me/?text=Hi%20Treo%20Studios,%20I'd%20like%20to%20discuss%20a%20project%20for%20my%20business."
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => sounds.playClick()}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg btn-peach text-xs font-bold tracking-wide"
+              <button
+                type="button"
+                onClick={() => {
+                  sounds.playClick();
+                  openWhatsAppModal();
+                }}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg btn-peach text-xs font-bold tracking-wide cursor-pointer"
               >
                 <span>Chat on WhatsApp</span>
                 <ArrowRight className="w-3.5 h-3.5" />
-              </a>
+              </button>
             </div>
 
             {/* Details & SLA */}
