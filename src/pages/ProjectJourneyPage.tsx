@@ -53,7 +53,7 @@ export const ProjectJourneyPage: React.FC<ProjectJourneyPageProps> = ({ projectI
     ];
     const wide = fraction(layout.centre);
     const units = 1 + stopCount + 1.6;
-    const targetZoom = window.innerWidth < 1024 ? 2.4 : 1.95;
+    const targetZoom = window.innerWidth < 1024 ? 1.45 : 1.95;
 
     let frame = 0;
     let active = true;
@@ -267,26 +267,26 @@ export const ProjectJourneyPage: React.FC<ProjectJourneyPageProps> = ({ projectI
         ref={sectionRef}
         className="relative w-full h-[320vh] bg-[#FAF8F5] select-none"
       >
-        {/* Pinned 100vh Stage */}
-        <div className="sticky top-0 h-screen w-full flex items-center justify-center py-6 px-4 sm:px-8 overflow-hidden">
+        {/* Pinned 100vh Stage - Ultra-Responsive on Mobile */}
+        <div className="sticky top-0 h-screen w-full flex items-center justify-center py-2 sm:py-6 px-3 sm:px-8 overflow-hidden">
           
-          <div className="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-2 sm:gap-6 lg:gap-12 items-center">
             
             {/* LEFT SIDE: THE GLASS WORKFLOW MAP CARD */}
             <div className="lg:col-span-7 flex flex-col justify-center">
               
-              <figure className="relative w-full p-5 sm:p-7 rounded-[26px] border border-white/90 bg-gradient-to-br from-white/90 via-[#F6FAFA]/50 to-white/70 backdrop-blur-xl shadow-2xl">
+              <figure className="relative w-full p-2.5 sm:p-6 rounded-2xl sm:rounded-[26px] border border-white/90 bg-gradient-to-br from-white/95 via-[#F6FAFA]/80 to-white/90 backdrop-blur-xl shadow-xl">
                 
                 {/* Map Header Chrome */}
-                <div className="flex items-center justify-between pb-3 border-b border-slate-200/60 font-mono text-[10px] text-slate-500 uppercase tracking-widest font-semibold">
+                <div className="flex items-center justify-between pb-1.5 sm:pb-3 border-b border-slate-200/60 font-mono text-[9px] sm:text-[10px] text-slate-500 uppercase tracking-widest font-semibold">
                   <span className="text-petrol font-bold">{layout.caption}</span>
                   <span data-flow-counter className="text-[#E28B6D] font-bold">
                     01 / {String(stopCount).padStart(2, '0')}
                   </span>
                 </div>
 
-                {/* SVG Map Canvas Viewport with Grid */}
-                <div className="relative w-full aspect-[640/460] my-2 overflow-hidden rounded-xl bg-white border border-slate-200/60 shadow-inner">
+                {/* SVG Map Canvas Viewport with Grid - Capped height on mobile to leave room for text card */}
+                <div className="relative w-full aspect-[640/400] max-h-[30vh] sm:max-h-[38vh] lg:max-h-none my-1 sm:my-2 overflow-hidden rounded-lg sm:rounded-xl bg-white border border-slate-200/60 shadow-inner">
                   
                   {/* Subtle Grid Backdrop */}
                   <div
@@ -515,22 +515,22 @@ export const ProjectJourneyPage: React.FC<ProjectJourneyPageProps> = ({ projectI
             </div>
 
             {/* RIGHT SIDE: PINNED EXPLANATION PANELS (CROSSFADES WITH SCROLL) */}
-            <div className="lg:col-span-5 flex flex-col justify-center min-h-[440px]">
+            <div className="lg:col-span-5 flex flex-col justify-center min-h-[160px] sm:min-h-[260px] lg:min-h-[440px]">
               
               {/* Project Headline & Label */}
-              <div className="space-y-2 pb-4">
-                <div className="flex items-center gap-2 font-mono text-xs font-bold text-[#E28B6D]">
+              <div className="space-y-1 sm:space-y-2 pb-2 sm:pb-4">
+                <div className="flex items-center gap-1.5 sm:gap-2 font-mono text-[10px] sm:text-xs font-bold text-[#E28B6D]">
                   <span>{project.number}</span>
                   <span className="text-slate-300">•</span>
                   <span>{project.label}</span>
                 </div>
-                <h2 className="font-display font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-petrol leading-[1.05]">
+                <h2 className="font-display font-bold text-base sm:text-3xl lg:text-4xl text-petrol leading-tight">
                   {project.title}
                 </h2>
               </div>
 
               {/* Crossfading Panels Container */}
-              <div className="relative min-h-[220px] mt-4">
+              <div className="relative min-h-[130px] sm:min-h-[190px] mt-1 sm:mt-4">
                 
                 {/* Intro Panel (Visible at start) */}
                 <div
@@ -542,7 +542,7 @@ export const ProjectJourneyPage: React.FC<ProjectJourneyPageProps> = ({ projectI
                     pointerEvents: 'none',
                   }}
                 >
-                  <p className="text-slate-700 text-sm sm:text-base leading-relaxed font-sans">
+                  <p className="text-slate-700 text-xs sm:text-sm lg:text-base leading-snug sm:leading-relaxed font-sans line-clamp-4 sm:line-clamp-none">
                     {project.lede}
                   </p>
                 </div>
@@ -553,31 +553,31 @@ export const ProjectJourneyPage: React.FC<ProjectJourneyPageProps> = ({ projectI
                     key={stop.id}
                     data-panel="stop"
                     data-index={i}
-                    className="absolute inset-0 transition-all duration-150 space-y-3"
+                    className="absolute inset-0 transition-all duration-150 space-y-1.5 sm:space-y-3"
                     style={{
                       opacity: 'var(--panel-focus, 0)',
                       transform: 'translateY(calc((1 - var(--panel-focus, 0)) * 14px))',
                       pointerEvents: 'none',
                     }}
                   >
-                    <div className="flex items-center justify-between font-mono text-xs font-bold">
+                    <div className="flex items-center justify-between font-mono text-[10px] sm:text-xs font-bold">
                       <span className="text-[#E28B6D]">0{i + 1} / 0{stopCount} · {stop.node}</span>
-                      <span className="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                      <span className="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 text-[10px] sm:text-xs">
                         {stop.metric}
                       </span>
                     </div>
 
-                    <h3 className="font-display font-serif text-2xl font-normal text-petrol">
+                    <h3 className="font-display font-bold text-sm sm:text-xl text-petrol leading-snug">
                       {stop.title}
                     </h3>
 
-                    <p className="text-slate-700 text-sm leading-relaxed font-sans">
+                    <p className="text-slate-700 text-xs sm:text-sm leading-snug sm:leading-relaxed font-sans line-clamp-3 sm:line-clamp-none">
                       {stop.body}
                     </p>
 
-                    <div className="pt-2 flex items-center gap-2 text-xs font-mono text-petrol bg-white p-2.5 rounded-lg border border-slate-200 shadow-sm">
-                      <ShieldCheck className="w-4 h-4 text-[#E28B6D] shrink-0" />
-                      <span>{stop.guard}</span>
+                    <div className="pt-1 flex items-center gap-2 text-[10px] sm:text-xs font-mono text-petrol bg-white p-1.5 sm:p-2.5 rounded-lg border border-slate-200 shadow-sm">
+                      <ShieldCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#E28B6D] shrink-0" />
+                      <span className="truncate">{stop.guard}</span>
                     </div>
                   </div>
                 ))}

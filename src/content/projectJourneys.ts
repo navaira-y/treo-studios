@@ -59,7 +59,7 @@ export const DEDICATED_PROJECTS: Record<string, DedicatedProject> = {
       height: 460,
       originX: 10,
       originY: 40,
-      accentColor: '#2563EB',
+      accentColor: '#014E62',
       nodes: [
         { x: 35, y: 100, w: 165, h: 68 },
         { x: 235, y: 100, w: 170, h: 68 },
@@ -609,7 +609,7 @@ export const DEDICATED_PROJECTS: Record<string, DedicatedProject> = {
       height: 460,
       originX: 10,
       originY: 40,
-      accentColor: '#2563EB',
+      accentColor: '#014E62',
       nodes: [
         { x: 35, y: 90, w: 165, h: 68 },
         { x: 240, y: 90, w: 165, h: 68 },

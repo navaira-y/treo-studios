@@ -54,23 +54,23 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
             : 'bg-white/90 border-slate-200/80'
         }`}
       >
-        {/* Brand Logo with Mascot icon */}
+        {/* Brand Logo with Official TREO STUDIOS Logo Image */}
         <button
           onClick={() => handleNav('/')}
           className="flex items-center gap-2.5 text-left focus:outline-none group cursor-pointer"
         >
-          <div className="w-9 h-9 rounded-xl overflow-hidden border border-[#2563EB]/40 bg-[#F1F7F9] shrink-0 p-0.5">
+          <div className="w-8 h-8 rounded-lg overflow-hidden border border-peach/50 bg-[#F1F7F9] shrink-0 p-0.5">
             <img
               src="/assets/robot/treo-bot-avatar.png"
               alt="Treo Bot"
               className="w-full h-full object-cover group-hover:scale-105 transition-transform"
             />
           </div>
-          <div className="flex items-center">
-            <span className="font-serif font-black tracking-[0.18em] text-[#061838] text-base sm:text-lg">
-              TREO STUDIOS
-            </span>
-          </div>
+          <img
+            src="/assets/logo/treo-logo-dark.png"
+            alt="TREO STUDIOS"
+            className="h-5 sm:h-6 w-auto object-contain"
+          />
         </button>
 
         {/* Desktop Links */}

@@ -95,23 +95,23 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({ isOpen, onClose })
             target="_blank"
             rel="noopener noreferrer"
             onClick={handleLinkClick}
-            className="group block p-4 sm:p-5 rounded-xl border border-slate-200 hover:border-[#2563EB] bg-[#F8FAFC] hover:bg-blue-50/40 transition-all shadow-sm space-y-2"
+            className="group block p-4 sm:p-5 rounded-xl border border-slate-200 hover:border-petrol bg-[#F8FAFC] hover:bg-petrol/5 transition-all shadow-sm space-y-2"
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-lg bg-blue-100 text-[#2563EB] flex items-center justify-center font-bold">
+                <div className="w-9 h-9 rounded-lg bg-petrol/10 text-petrol flex items-center justify-center font-bold">
                   <Code2 className="w-5 h-5" />
                 </div>
                 <div>
-                  <div className="text-[11px] font-mono font-bold text-[#2563EB] uppercase tracking-wide">
+                  <div className="text-[11px] font-mono font-bold text-petrol uppercase tracking-wide">
                     GLOBAL & ENGINEERING DESK
                   </div>
-                  <h4 className="font-display font-bold text-base text-[#061838] group-hover:text-[#2563EB] transition-colors">
+                  <h4 className="font-display font-bold text-base text-petrol group-hover:text-petrol transition-colors">
                     Web, Mobile & Custom Software
                   </h4>
                 </div>
               </div>
-              <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-[#2563EB] transition-colors" />
+              <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-petrol transition-colors" />
             </div>
 
             <p className="text-slate-600 text-xs leading-relaxed pl-11">
@@ -119,8 +119,8 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({ isOpen, onClose })
             </p>
 
             <div className="flex items-center justify-between pt-1 pl-11 font-mono text-[11px] text-slate-500">
-              <span className="font-semibold text-[#2563EB]">+61 478 509 964</span>
-              <span className="text-[#2563EB] font-bold group-hover:underline">Open WhatsApp →</span>
+              <span className="font-semibold text-petrol">+61 478 509 964</span>
+              <span className="text-petrol font-bold group-hover:underline">Open WhatsApp →</span>
             </div>
           </a>
 

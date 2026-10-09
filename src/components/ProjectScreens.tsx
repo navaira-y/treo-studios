@@ -50,14 +50,14 @@ export const ValeryResidencesScreen: React.FC<ScreenProps> = ({ mini = false }) 
       {/* Top Brand Bar */}
       <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-[#F8FAFC]">
         <div className="flex items-center gap-3">
-          <Building2 className="w-5 h-5 text-[#2563EB]" />
+          <Building2 className="w-5 h-5 text-[#014E62]" />
           <div>
-            <div className="font-serif font-bold text-base text-[#061838] tracking-wider">VALERY RESIDENCES</div>
+            <div className="font-serif font-bold text-base text-[#014E62] tracking-wider">VALERY RESIDENCES</div>
             <div className="text-xs text-slate-500">The Hudson Valley Collection · New York Concept</div>
           </div>
         </div>
         <div className="flex items-center gap-2 font-mono text-xs">
-          <span className="px-3 py-1 rounded-full bg-blue-50 text-[#2563EB] font-semibold border border-blue-200">
+          <span className="px-3 py-1 rounded-full bg-[#014E62]/10 text-[#014E62] font-semibold border border-[#014E62]/20">
             GSAP ScrollTrigger Pinned
           </span>
           <span className="px-3 py-1 rounded-full bg-slate-100 text-slate-600 font-medium">
@@ -78,8 +78,8 @@ export const ValeryResidencesScreen: React.FC<ScreenProps> = ({ mini = false }) 
       {/* Highlights bar */}
       <div className="p-6 bg-white border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-sans">
         <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200 space-y-1">
-          <div className="font-bold text-[#061838] flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-[#2563EB]" />
+          <div className="font-bold text-[#014E62] flex items-center gap-2">
+            <Sparkles className="w-4 h-4 text-[#014E62]" />
             <span>Interactive Scroll Animation</span>
           </div>
           <p className="text-slate-600 leading-relaxed">
@@ -88,8 +88,8 @@ export const ValeryResidencesScreen: React.FC<ScreenProps> = ({ mini = false }) 
         </div>
 
         <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200 space-y-1">
-          <div className="font-bold text-[#061838] flex items-center gap-2">
-            <Building2 className="w-4 h-4 text-[#2563EB]" />
+          <div className="font-bold text-[#014E62] flex items-center gap-2">
+            <Building2 className="w-4 h-4 text-[#014E62]" />
             <span>Architectural Showcase</span>
           </div>
           <p className="text-slate-600 leading-relaxed">
@@ -98,8 +98,8 @@ export const ValeryResidencesScreen: React.FC<ScreenProps> = ({ mini = false }) 
         </div>
 
         <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200 space-y-1">
-          <div className="font-bold text-[#061838] flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-[#2563EB]" />
+          <div className="font-bold text-[#014E62] flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 text-[#014E62]" />
             <span>Private Booking Flow</span>
           </div>
           <p className="text-slate-600 leading-relaxed">
@@ -483,14 +483,14 @@ export const BeanPointDemandScreen: React.FC<ScreenProps> = ({ mini = false }) =
 
 // =========================================================================
 // 06: SpamShield NLP - Email Spam & Phishing Classifier (Python / NLP)
-// Clean white / indigo security theme
+// Clean white / petrol security theme
 // =========================================================================
 export const SpamShieldScreen: React.FC<ScreenProps> = ({ mini = false }) => {
   if (mini) {
     return (
       <div className="w-full h-full bg-white flex flex-col justify-between p-2 select-none font-sans text-[8.5px] border border-slate-200">
         <div className="flex items-center justify-between border-b border-slate-200 pb-1 text-[7.5px] font-mono">
-          <span className="text-[#2563EB] font-bold flex items-center gap-1">
+          <span className="text-[#014E62] font-bold flex items-center gap-1">
             <Mail className="w-2.5 h-2.5" />
             SPAMSHIELD NLP
           </span>
@@ -500,11 +500,11 @@ export const SpamShieldScreen: React.FC<ScreenProps> = ({ mini = false }) => {
         <div className="space-y-1 my-auto font-mono text-[7px]">
           <div className="bg-slate-50 p-1 rounded border border-slate-200 flex justify-between">
             <span className="text-slate-600">TF-IDF Words:</span>
-            <span className="text-[#061838] font-bold">5,572 Vectors</span>
+            <span className="text-[#014E62] font-bold">5,572 Vectors</span>
           </div>
           <div className="bg-slate-50 p-1 rounded border border-slate-200 flex justify-between">
             <span className="text-slate-600">Algorithm:</span>
-            <span className="text-[#2563EB] font-bold">Multinomial NB</span>
+            <span className="text-[#014E62] font-bold">Multinomial NB</span>
           </div>
           <div className="bg-slate-50 p-1 rounded border border-slate-200 flex justify-between">
             <span className="text-slate-600">False Positives:</span>
@@ -513,7 +513,7 @@ export const SpamShieldScreen: React.FC<ScreenProps> = ({ mini = false }) => {
         </div>
 
         <div className="h-1 bg-slate-100 rounded-full overflow-hidden">
-          <div className="h-full bg-[#2563EB] w-full" />
+          <div className="h-full bg-[#014E62] w-full" />
         </div>
       </div>
     );
@@ -523,13 +523,13 @@ export const SpamShieldScreen: React.FC<ScreenProps> = ({ mini = false }) => {
     <div className="w-full bg-white text-slate-900 font-sans border border-slate-200 rounded-xl overflow-hidden shadow-lg p-6 sm:p-8 space-y-6">
       <div className="flex items-center justify-between border-b border-slate-100 pb-4">
         <div className="flex items-center gap-3">
-          <Mail className="w-5 h-5 text-[#2563EB]" />
+          <Mail className="w-5 h-5 text-[#014E62]" />
           <div>
-            <div className="font-bold text-base text-[#061838]">SpamShield NLP Email Classification Gateway</div>
+            <div className="font-bold text-base text-[#014E62]">SpamShield NLP Email Classification Gateway</div>
             <div className="text-xs text-slate-500">TF-IDF Vectorization & Multinomial Naive Bayes Detection (Python / NLTK)</div>
           </div>
         </div>
-        <div className="font-mono text-xs px-3 py-1 rounded-full bg-blue-50 text-[#2563EB] font-semibold border border-blue-200">
+        <div className="font-mono text-xs px-3 py-1 rounded-full bg-[#014E62]/10 text-[#014E62] font-semibold border border-[#014E62]/20">
           99.4% Precision
         </div>
       </div>
@@ -537,12 +537,12 @@ export const SpamShieldScreen: React.FC<ScreenProps> = ({ mini = false }) => {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 font-mono text-xs">
         <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
           <span className="text-slate-500">Processing Latency:</span>
-          <div className="text-2xl font-bold text-[#061838]">&lt; 18ms</div>
+          <div className="text-2xl font-bold text-[#014E62]">&lt; 18ms</div>
           <span className="text-[11px] text-slate-600">Fast inline gateway proxy</span>
         </div>
         <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
           <span className="text-slate-500">Stemming & Stopwords:</span>
-          <div className="text-2xl font-bold text-[#2563EB]">Porter Stemmer</div>
+          <div className="text-2xl font-bold text-[#014E62]">Porter Stemmer</div>
           <span className="text-[11px] text-slate-600">NLTK text normalization</span>
         </div>
         <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">

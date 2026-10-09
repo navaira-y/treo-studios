@@ -92,7 +92,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
               <div className="space-y-2 text-slate-600">
                 <div className="flex justify-between py-1.5 border-b border-slate-100">
                   <span className="text-slate-400">EMAIL:</span>
-                  <span className="text-petrol font-semibold">partners@treostudios.com</span>
+                  <a href="mailto:treostudios@gmail.com" className="text-petrol font-semibold hover:underline">treostudios@gmail.com</a>
                 </div>
                 <div className="flex justify-between py-1.5 border-b border-slate-100">
                   <span className="text-slate-400">JURISDICTION:</span>
