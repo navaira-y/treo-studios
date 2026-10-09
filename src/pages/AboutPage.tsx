@@ -208,31 +208,34 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           </div>
         </div>
 
-        {/* 5. OFFICIAL BRAND IDENTITY */}
+        {/* 5. OFFICIAL BRAND IDENTITY & ECOSYSTEM */}
         <div className="p-6 sm:p-10 rounded-2xl sm:rounded-3xl bg-[#F8FAFC] border border-slate-200 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <span className="text-xs font-mono font-bold text-[#E28B6D] uppercase tracking-wider">
-                Brand Identity
+                Official Brand Identity
               </span>
               <h3 className="font-display font-bold text-xl sm:text-2xl text-petrol mt-1">
-                Official Studio Mark & Architecture
+                Treo Studios Identity & Core Disciplines
               </h3>
             </div>
             <span className="text-[11px] font-mono font-bold text-petrol bg-peach/20 border border-peach/40 px-3 py-1 rounded-full self-start sm:self-auto">
-              OFFICIAL TREO STUDIOS EMBLEM
+              OFFICIAL STUDIO LOGO MARK
             </span>
           </div>
 
-          <div className="rounded-2xl overflow-hidden bg-white border border-slate-200/90 shadow-sm p-6 sm:p-10 flex flex-col items-center space-y-6">
-            <div className="max-w-[280px] w-full p-6 bg-slate-50 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-center">
+          <div className="rounded-2xl overflow-hidden bg-white border border-slate-200/90 shadow-sm p-6 sm:p-8 flex flex-col items-center">
+            <div className="w-48 sm:w-64 h-auto p-4 bg-white rounded-2xl border border-slate-100 shadow-sm mb-4">
               <img
-                src="/assets/logo/treo-logo.svg"
-                alt="Treo Studios Official Brand Logo"
+                src="/assets/logo/treo-official-logo.png"
+                alt="Treo Studios Official Logo"
                 className="w-full h-auto object-contain"
               />
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 w-full text-center font-mono text-xs">
+            <p className="text-slate-600 text-xs sm:text-sm text-center max-w-lg leading-relaxed font-sans">
+              The Treo circuit monogram represents interconnected digital architecture: high-speed web platforms, mobile engineering, and automated enterprise data systems.
+            </p>
+            <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 pt-6 w-full text-center font-mono text-xs">
               <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 font-semibold">Web Design & Dev</div>
               <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 font-semibold">Advertising</div>
               <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 font-semibold">Marketing</div>
