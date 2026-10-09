@@ -39,7 +39,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
             {/* Creative, friendly tagline under the logo */}
             <p className="text-xs sm:text-sm text-slate-200 leading-relaxed max-w-sm font-sans">
-              Crafting high-speed web platforms, bespoke software, and peaceful corporate compliance — engineered with serious craft and delivered with a genuinely friendly touch.
+              Engineered for speed. Built to scale.
             </p>
 
             <div className="pt-1 flex flex-wrap gap-2.5">
