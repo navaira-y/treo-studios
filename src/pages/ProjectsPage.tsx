@@ -24,7 +24,6 @@ export interface ProjectSystem {
   category: string;
   domain: string;
   aspect: 'desktop' | 'mobile' | 'square';
-  theme: 'dark' | 'light' | 'peach';
   width: number;
   height: number;
   baseAngle: number; // 0 to 360
@@ -72,9 +71,8 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const { clientX, clientY } = e;
-    // Mild parallax offset
-    const normX = (clientX / windowSize.w - 0.5) * 14;
-    const normY = (clientY / windowSize.h - 0.5) * 10;
+    const normX = (clientX / windowSize.w - 0.5) * 12;
+    const normY = (clientY / windowSize.h - 0.5) * 8;
     setMouseOffset({ x: normX, y: normY });
   };
 
@@ -92,7 +90,6 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
       category: 'Cross-Platform Mobile Suite',
       domain: 'acelt.app',
       aspect: 'mobile',
-      theme: 'light',
       width: isMobile ? 120 : 160,
       height: isMobile ? 140 : 185,
       baseAngle: 0,
@@ -108,7 +105,6 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
       category: 'Administrative Operations CRM',
       domain: 'admin.acelt.app',
       aspect: 'desktop',
-      theme: 'dark',
       width: isMobile ? 150 : 225,
       height: isMobile ? 105 : 142,
       baseAngle: 45,
@@ -124,7 +120,6 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
       category: 'Revenue & Sales Analytics',
       domain: 'vantage.analytics.io',
       aspect: 'desktop',
-      theme: 'dark',
       width: isMobile ? 150 : 225,
       height: isMobile ? 105 : 142,
       baseAngle: 90,
@@ -140,7 +135,6 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
       category: 'Workforce Intelligence OS',
       domain: 'talentpulse.internal',
       aspect: 'desktop',
-      theme: 'light',
       width: isMobile ? 150 : 225,
       height: isMobile ? 105 : 142,
       baseAngle: 135,
@@ -156,7 +150,6 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
       category: 'Demand Forecasting & Yield',
       domain: 'beanpoint.operations.internal',
       aspect: 'square',
-      theme: 'peach',
       width: isMobile ? 140 : 180,
       height: isMobile ? 115 : 145,
       baseAngle: 180,
@@ -172,7 +165,6 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
       category: 'Healthcare Operations OS',
       domain: 'medix.health.internal',
       aspect: 'desktop',
-      theme: 'light',
       width: isMobile ? 150 : 225,
       height: isMobile ? 105 : 142,
       baseAngle: 225,
@@ -188,7 +180,6 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
       category: 'Algorithmic Valuation Model',
       domain: 'propval.analytics.io',
       aspect: 'desktop',
-      theme: 'dark',
       width: isMobile ? 150 : 225,
       height: isMobile ? 105 : 142,
       baseAngle: 270,
@@ -204,7 +195,6 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
       category: 'Diagnostic Decision Support',
       domain: 'endoscan.diagnostics.io',
       aspect: 'square',
-      theme: 'peach',
       width: isMobile ? 140 : 180,
       height: isMobile ? 115 : 145,
       baseAngle: 315,
@@ -217,7 +207,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
   // Exactly ONE full 360-degree spin across the scroll progression
   const spinAngle = scrollProgress * 360;
 
-  // Direct navigation to dedicated page - NO POP UP
+  // Direct navigation to dedicated page - ZERO POP-UP
   const handlePreviewClick = (item: ProjectSystem) => {
     sounds.playClick();
     onNavigate(`/project/${item.id}`);
@@ -265,15 +255,18 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
           Custom web applications, cross-platform mobile products, internal operational CRMs, and predictive data systems.
         </p>
 
-        <div className="pt-2 flex flex-wrap justify-center gap-4 text-xs font-mono text-petrol font-semibold">
-          <span className="px-3 py-1 rounded-full bg-slate-100 border border-slate-200">
-            8 Production Architectures
+        <div className="pt-2 flex flex-wrap justify-center gap-3 text-xs font-mono text-slate-600">
+          <span className="px-3.5 py-1 rounded-full bg-slate-100 border border-slate-200">
+            Cross-Platform Mobile
           </span>
-          <span className="px-3 py-1 rounded-full bg-slate-100 border border-slate-200">
-            Scroll 360° to Rotate
+          <span className="px-3.5 py-1 rounded-full bg-slate-100 border border-slate-200">
+            Operational CRMs
           </span>
-          <span className="px-3 py-1 rounded-full bg-peach/20 border border-peach text-petrol font-bold">
-            Click Any Project to Open Dedicated Workflow Page
+          <span className="px-3.5 py-1 rounded-full bg-slate-100 border border-slate-200">
+            Revenue Intelligence
+          </span>
+          <span className="px-3.5 py-1 rounded-full bg-slate-100 border border-slate-200">
+            Algorithmic Models
           </span>
         </div>
       </section>
@@ -287,7 +280,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
         {/* Sticky 100vh Viewport */}
         <div className="sticky top-0 h-screen w-full flex flex-col justify-between py-5 px-4 sm:px-8 overflow-hidden select-none bg-white">
           
-          {/* Subtle Top Bar: Minimal and clean */}
+          {/* Subtle Top Bar */}
           <div className="w-full max-w-6xl mx-auto flex items-center justify-between z-30 shrink-0 px-2 font-mono">
             <span className="text-xs font-bold text-petrol tracking-wide">
               SYSTEM CONSTELLATION ARCHIVE
@@ -297,22 +290,21 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
             </span>
           </div>
 
-          {/* Central Orbital Stage: Preview cards rotate in an orbit around the open center */}
+          {/* Central Orbital Stage */}
           <div className="flex-1 w-full relative flex items-center justify-center">
             
-            {/* Center Callout Indicator */}
-            <div className="absolute z-0 pointer-events-none text-center space-y-1 opacity-60">
-              <span className="text-[10px] font-mono uppercase tracking-widest text-slate-400">
-                ACTIVE CONSTELLATION
+            {/* Center Callout: High-status product language */}
+            <div className="absolute z-0 pointer-events-none text-center space-y-1.5 max-w-xs px-4">
+              <span className="text-[11px] font-mono uppercase tracking-widest text-slate-400 font-semibold">
+                OUR ENGINEERING
               </span>
-              <div className="text-xs font-mono text-petrol font-bold">
-                8 PRODUCTION SYSTEMS
-              </div>
+              <p className="text-xs sm:text-sm font-serif italic text-petrol font-medium leading-snug">
+                Select any system to inspect how it was built
+              </p>
             </div>
 
             {/* Orbiting Constellation of 8 Screen Previews */}
             {projects.map((item) => {
-              // Current orbital angle: baseAngle + spinAngle
               const currentAngleRad = ((item.baseAngle + spinAngle) * Math.PI) / 180;
               const posX = Math.cos(currentAngleRad) * item.orbitRadiusX + mouseOffset.x;
               const posY = Math.sin(currentAngleRad) * item.orbitRadiusY + mouseOffset.y;
@@ -328,16 +320,10 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
                     setHoveredId(item.id);
                   }}
                   onMouseLeave={() => setHoveredId(null)}
-                  className={`absolute rounded-xl overflow-hidden cursor-pointer transition-all duration-75 select-none ${
-                    item.theme === 'dark'
-                      ? 'bg-[#012833] text-white border border-slate-800'
-                      : item.theme === 'peach'
-                      ? 'bg-[#FAAA8C] text-petrol border border-[#E28B6D]/60'
-                      : 'bg-white text-slate-900 border border-slate-200'
-                  } ${
+                  className={`absolute rounded-xl overflow-hidden cursor-pointer transition-all duration-75 select-none bg-white border border-slate-200 shadow-md ${
                     isHovered
-                      ? 'z-40 scale-105 shadow-2xl ring-2 ring-peach'
-                      : 'z-10 shadow-md hover:shadow-xl'
+                      ? 'z-40 scale-105 shadow-2xl ring-2 ring-petrol'
+                      : 'z-10 hover:shadow-xl'
                   }`}
                   style={{
                     width: `${item.width}px`,
@@ -349,15 +335,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
                   }}
                 >
                   {/* Miniature Browser / App Chrome Bar */}
-                  <div
-                    className={`h-5 px-2 flex items-center justify-between text-[8px] font-mono shrink-0 border-b ${
-                      item.theme === 'dark'
-                        ? 'bg-[#001D24] border-slate-800/80 text-slate-400'
-                        : item.theme === 'peach'
-                        ? 'bg-[#F29F80] border-[#E28B6D]/60 text-petrol font-semibold'
-                        : 'bg-[#F1F5F9] border-slate-200 text-slate-500'
-                    }`}
-                  >
+                  <div className="h-5 px-2 flex items-center justify-between text-[8px] font-mono shrink-0 border-b bg-[#F8FAFC] border-slate-200 text-slate-600">
                     <div className="flex items-center gap-1">
                       <span className="w-1.5 h-1.5 rounded-full bg-red-400" />
                       <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
@@ -380,10 +358,10 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
           {/* Bottom subtle indicator */}
           <div className="w-full max-w-6xl mx-auto z-30 shrink-0 flex items-center justify-between pb-1 font-mono text-xs">
             <span className="text-[11px] text-slate-400">
-              Spinning 360° across 8 production platforms
+              8 Production Architectures
             </span>
-            <span className="text-[11px] text-petrol font-bold">
-              Click any system to open its dedicated scroll page
+            <span className="text-[11px] text-petrol font-semibold">
+              Select any system to view dedicated workflow
             </span>
           </div>
 
@@ -433,7 +411,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
           <div className="pt-6 font-mono text-xs text-slate-300 flex flex-wrap justify-center gap-6">
             <span>Direct SLA: Reply within 24 Hours</span>
             <span className="hidden sm:inline text-white/20">•</span>
-            <span>Zero Junior Outsourcing</span>
+            <span>Fixed Milestone Scoping</span>
             <span className="hidden sm:inline text-white/20">•</span>
             <span>100% Client Code Ownership</span>
           </div>

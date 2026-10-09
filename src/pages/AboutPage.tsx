@@ -177,13 +177,13 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-8 editorial-card p-8 rounded-2xl space-y-4 bg-white border border-slate-200">
             <span className="text-xs font-mono font-bold text-[#E28B6D] uppercase tracking-wider">
-              Engineering Rigor
+              Engineering Craftsmanship
             </span>
-            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-petrol">
-              Direct Senior Execution. Zero Outsourcing.
+            <h2 className="font-display font-serif text-2xl sm:text-3xl font-normal text-petrol">
+              Direct Senior Product Engineering
             </h2>
-            <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-              Many agencies sell you with senior founders and then quietly outsource your code to junior contractors. At Treo Studios, the senior engineers and product designers you speak with during scoping are the exact individuals writing your production code and designing your database schemas.
+            <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-sans">
+              At Treo Studios, the senior product engineers and designers you collaborate with during technical scoping are the exact individuals writing your production applications, structuring your database schemas, and deploying your cloud infrastructure.
             </p>
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
               We focus on high-performance frameworks, clean relational architectures, and verified compliance standards. Whether you are scaling an on-demand mobile app or filing annual corporate tax returns, you receive senior-level execution at every stage.

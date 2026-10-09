@@ -1,5 +1,5 @@
-import React, { useLayoutEffect, useRef, useState, useEffect } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, Lock, ShieldCheck, Database, Smartphone, Compass } from 'lucide-react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, ShieldCheck, Database, Smartphone } from 'lucide-react';
 import { DEDICATED_PROJECTS, DedicatedProject } from '../content/projectJourneys';
 import { sounds } from '../utils/sound';
 import {
@@ -35,7 +35,7 @@ export const ProjectJourneyPage: React.FC<ProjectJourneyPageProps> = ({ projectI
   const stopCount = stops.length;
   const allProjectKeys = Object.keys(DEDICATED_PROJECTS);
 
-  // Pinned timeline scroll logic matching clauseandcode / Recording 2026-10-09 125201.mp4
+  // Pinned timeline scroll logic: Zoom in on first scroll, pan stop-by-stop, zoom out on finish
   useLayoutEffect(() => {
     const section = sectionRef.current;
     if (!section || !layout) return;
@@ -54,8 +54,8 @@ export const ProjectJourneyPage: React.FC<ProjectJourneyPageProps> = ({ projectI
       (y - layout.originY) / layout.height,
     ];
     const wide = fraction(layout.centre);
-    const units = 1 + stopCount + 1.4;
-    const zoom = window.innerWidth < 1024 ? 2.2 : 1.7;
+    const units = 1 + stopCount + 1.6;
+    const targetZoom = window.innerWidth < 1024 ? 2.4 : 1.95;
 
     let frame = 0;
     let active = true;
@@ -72,20 +72,24 @@ export const ProjectJourneyPage: React.FC<ProjectJourneyPageProps> = ({ projectI
     };
 
     const draw = (t: number) => {
-      // Timeline: open wide → zoom to first stop → scrub through stops → pull back to overview
-      const zoomIn = smoothstep((t - 0.4) / 0.6);
+      // 1. ZOOM LOGIC:
+      // When t < 0.5: overview mode (wideBlend = 1, zoom = 1.0)
+      // When t moves 0.5 -> 1.0: zooms IN dramatically onto Stop 1 (wideBlend goes 1 -> 0, zoom -> targetZoom)
+      // When 1.0 <= t < 1.0 + stopCount: zoomed IN, panning node to node following the traveling light
+      // When t passes 1.0 + stopCount: after moves > 0 -> wideBlend goes 0 -> 1 -> zooms OUT back to overview!
+      const zoomIn = smoothstep((t - 0.35) / 0.65);
       const after = Math.max(0, t - (1 + stopCount));
-      const wideBlend = t < 0.9 ? 1 - zoomIn : smoothstep((after - 0.25) / 0.85);
+      const wideBlend = t < 1 ? 1 - zoomIn : smoothstep((after - 0.25) / 0.85);
 
       let focusIndex = 0;
       let travel = 0;
-      if (t >= 0.9 && t < 0.9 + stopCount) {
-        const local = t - 0.9;
+      if (t >= 1 && t < 1 + stopCount) {
+        const local = t - 1;
         const current = Math.min(stopCount - 1, Math.floor(local));
         const within = local - current;
         travel = current >= stopCount - 1 ? 0 : smoothstep((within - 0.65) / 0.35);
         focusIndex = current + travel;
-      } else if (t >= 0.9 + stopCount) {
+      } else if (t >= 1 + stopCount) {
         focusIndex = stopCount - 1;
       }
 
@@ -105,18 +109,20 @@ export const ProjectJourneyPage: React.FC<ProjectJourneyPageProps> = ({ projectI
 
       canvas.style.setProperty('--fx', fx.toFixed(4));
       canvas.style.setProperty('--fy', fy.toFixed(4));
-      canvas.style.setProperty('--zoom', ((1 + (zoom - 1) * (1 - wideBlend)) * (1 - Math.sin(Math.PI * travel) * 0.05)).toFixed(4));
+      // Zoom formula: 1.0 at wide overview, targetZoom when focused
+      const computedZoom = 1 + (targetZoom - 1) * (1 - wideBlend);
+      canvas.style.setProperty('--zoom', (computedZoom * (1 - Math.sin(Math.PI * travel) * 0.05)).toFixed(4));
 
-      // Nodes focus & glow
+      // Nodes focus & halo glow
       nodes.forEach((node, i) => {
         const dist = Math.abs(i - focusIndex);
-        const prominence = Math.max(wideBlend * 0.7, clamp01(1 - dist * 0.8));
+        const prominence = Math.max(wideBlend * 0.4, clamp01(1 - dist * 0.85));
         node.style.setProperty('--node-focus', prominence.toFixed(3));
       });
 
       // Wires lighting up with trace and traveling spark
       wires.forEach((wire, k) => {
-        const local = t - 0.9 - k;
+        const local = t - 1 - k;
         const lit = local >= 1 ? 1 : clamp01(smoothstep((local - 0.45) / 0.45));
         const trace = wire.querySelector<SVGPathElement>('[data-wire-trace]');
         const spark = wire.querySelector<SVGPathElement>('[data-wire-spark]');
@@ -132,12 +138,12 @@ export const ProjectJourneyPage: React.FC<ProjectJourneyPageProps> = ({ projectI
         const kind = panel.dataset.panel;
         let pFocus: number;
         if (kind === 'intro') {
-          pFocus = 1 - smoothstep((t - 0.5) / 0.6);
+          pFocus = 1 - smoothstep((t - 0.45) / 0.55);
         } else if (kind === 'result') {
-          pFocus = smoothstep((t - (0.9 + stopCount)) / 0.5);
+          pFocus = smoothstep((t - (1 + stopCount)) / 0.55);
         } else {
           const idx = Number(panel.dataset.index);
-          const distance = Math.abs(t - (0.9 + idx + 0.42));
+          const distance = Math.abs(t - (1 + idx + 0.42));
           pFocus = 1 - smoothstep((distance - 0.28) / 0.5);
         }
         panel.style.setProperty('--panel-focus', clamp01(pFocus * pFocus).toFixed(3));
@@ -193,17 +199,6 @@ export const ProjectJourneyPage: React.FC<ProjectJourneyPageProps> = ({ projectI
       window.removeEventListener('resize', schedule);
     };
   }, [layout, stopCount]);
-
-  // Jump smoothly to a specific stop by scrolling
-  const jumpToStop = (idx: number) => {
-    sounds.playClick();
-    if (!sectionRef.current) return;
-    const rect = sectionRef.current.getBoundingClientRect();
-    const scrollTop = window.scrollY + rect.top;
-    const scrollable = sectionRef.current.offsetHeight - window.innerHeight;
-    const target = scrollTop + ((0.9 + idx + 0.4) / (1 + stopCount + 1.4)) * scrollable;
-    window.scrollTo({ top: target, behavior: 'smooth' });
-  };
 
   const renderDashboardScreen = (id: string) => {
     switch (id) {
@@ -308,7 +303,7 @@ export const ProjectJourneyPage: React.FC<ProjectJourneyPageProps> = ({ projectI
                     }}
                   />
 
-                  {/* Dynamic Scaling & Panning Canvas */}
+                  {/* Dynamic Scaling & Panning Canvas (Zooms in on scroll, pans node to node, zooms out at end) */}
                   <div
                     data-flow-canvas
                     className="absolute inset-0 w-full h-full transition-transform duration-75"
@@ -325,7 +320,7 @@ export const ProjectJourneyPage: React.FC<ProjectJourneyPageProps> = ({ projectI
                       <defs>
                         <linearGradient id="flow-wire-grad" x1="0" y1="0" x2="1" y2="1">
                           <stop offset="0%" stopColor="#014E62" />
-                          <stop offset="50%" stopColor="#FAAA8C" />
+                          <stop offset="50%" stopColor={layout.accentColor} />
                           <stop offset="100%" stopColor="#014E62" />
                         </linearGradient>
 
@@ -341,18 +336,28 @@ export const ProjectJourneyPage: React.FC<ProjectJourneyPageProps> = ({ projectI
                       {/* Access Boundary Dividing Line */}
                       <g className="font-mono text-[9px] uppercase tracking-wider text-slate-400 font-semibold select-none">
                         <line
-                          x1={layout.lane.from}
-                          y1={layout.lane.at}
-                          x2={layout.lane.to}
-                          y2={layout.lane.at}
+                          x1={layout.lane.axis === 'y' ? layout.lane.from : layout.lane.at}
+                          y1={layout.lane.axis === 'y' ? layout.lane.at : layout.lane.from}
+                          x2={layout.lane.axis === 'y' ? layout.lane.to : layout.lane.at}
+                          y2={layout.lane.axis === 'y' ? layout.lane.at : layout.lane.to}
                           stroke="#CBD5E1"
                           strokeWidth="1.5"
                           strokeDasharray="4 6"
                         />
-                        <text x={layout.lane.from + 10} y={layout.lane.at - 12} fill="#014E62">
+                        <text
+                          x={layout.lane.axis === 'y' ? layout.lane.from + 10 : layout.lane.at - 10}
+                          y={layout.lane.axis === 'y' ? layout.lane.at - 12 : layout.lane.from + 15}
+                          textAnchor={layout.lane.axis === 'x' ? 'end' : 'start'}
+                          fill="#014E62"
+                        >
                           {layout.lane.near}
                         </text>
-                        <text x={layout.lane.from + 10} y={layout.lane.at + 20} fill="#64748B">
+                        <text
+                          x={layout.lane.axis === 'y' ? layout.lane.from + 10 : layout.lane.at + 10}
+                          y={layout.lane.axis === 'y' ? layout.lane.at + 20 : layout.lane.from + 15}
+                          textAnchor="start"
+                          fill="#64748B"
+                        >
                           {layout.lane.far}
                         </text>
                       </g>
@@ -384,7 +389,7 @@ export const ProjectJourneyPage: React.FC<ProjectJourneyPageProps> = ({ projectI
                             data-wire-spark
                             d={d}
                             pathLength={100}
-                            stroke="#FAAA8C"
+                            stroke={layout.accentColor}
                             strokeWidth="6"
                             strokeLinecap="round"
                             strokeDasharray="8 1000"
@@ -395,7 +400,7 @@ export const ProjectJourneyPage: React.FC<ProjectJourneyPageProps> = ({ projectI
                         </g>
                       ))}
 
-                      {/* 5 Distinct Workflow Nodes */}
+                      {/* Distinct Workflow Nodes that pop out */}
                       {layout.nodes.map((node, index) => {
                         const stop = stops[index];
                         return (
@@ -403,8 +408,6 @@ export const ProjectJourneyPage: React.FC<ProjectJourneyPageProps> = ({ projectI
                             key={stop.id}
                             data-map-node={index}
                             transform={`translate(${node.x} ${node.y})`}
-                            onClick={() => jumpToStop(index)}
-                            className="cursor-pointer"
                           >
                             {/* Glowing Active Halo (controlled by CSS var --node-focus) */}
                             <rect
@@ -413,7 +416,7 @@ export const ProjectJourneyPage: React.FC<ProjectJourneyPageProps> = ({ projectI
                               width={node.w + 16}
                               height={node.h + 16}
                               rx="16"
-                              fill="#FAAA8C"
+                              fill={layout.accentColor}
                               opacity="calc(var(--node-focus, 0) * 0.35)"
                               className="transition-all duration-100"
                             />
@@ -548,10 +551,6 @@ export const ProjectJourneyPage: React.FC<ProjectJourneyPageProps> = ({ projectI
                   <p className="text-slate-700 text-sm sm:text-base leading-relaxed font-sans">
                     {project.lede}
                   </p>
-                  <div className="mt-4 inline-flex items-center gap-2 font-mono text-xs text-[#E28B6D] font-bold">
-                    <span>Scroll down to walk the flow</span>
-                    <span className="animate-bounce">↓</span>
-                  </div>
                 </div>
 
                 {/* 5 Sequential Step Panels */}
@@ -612,19 +611,17 @@ export const ProjectJourneyPage: React.FC<ProjectJourneyPageProps> = ({ projectI
 
               </div>
 
-              {/* Step indicator buttons */}
+              {/* Step indicator ticks */}
               <div className="flex items-center gap-2 pt-6 border-t border-slate-200 mt-6">
-                <span className="text-xs font-mono text-slate-400 mr-2">STEPS:</span>
+                <span className="text-xs font-mono text-slate-400 mr-2">FLOW PROGRESS:</span>
                 {stops.map((_, i) => (
-                  <button
+                  <div
                     key={i}
-                    onClick={() => jumpToStop(i)}
                     className={`h-2 rounded-full transition-all ${
                       i === activeStepIndex
                         ? 'bg-petrol w-8'
-                        : 'bg-slate-300 w-2 hover:bg-slate-400'
+                        : 'bg-slate-300 w-2'
                     }`}
-                    title={`Jump to Step ${i + 1}`}
                   />
                 ))}
               </div>

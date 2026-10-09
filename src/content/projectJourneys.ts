@@ -23,6 +23,7 @@ export interface ProjectLayout {
   centre: [number, number];
   caption: string;
   note: string;
+  accentColor: string;
 }
 
 export interface DedicatedProject {
@@ -41,41 +42,8 @@ export interface DedicatedProject {
   techStack: string[];
 }
 
-// 5-node serpentine workflow circuit for all 8 enterprise systems
-const DEFAULT_LAYOUT: ProjectLayout = {
-  viewBox: '10 40 640 460',
-  width: 640,
-  height: 460,
-  originX: 10,
-  originY: 40,
-  nodes: [
-    { x: 40, y: 140, w: 165, h: 72 },   // Node 01 (Top Left - Near)
-    { x: 235, y: 140, w: 170, h: 72 },  // Node 02 (Top Middle - Near)
-    { x: 435, y: 140, w: 165, h: 72 },  // Node 03 (Top Right - Near)
-    { x: 435, y: 320, w: 165, h: 72 },  // Node 04 (Bottom Right - Far)
-    { x: 235, y: 320, w: 170, h: 72 },  // Node 05 (Bottom Middle - Far)
-  ],
-  wires: [
-    'M205 176 H235',                    // 01 to 02
-    'M405 176 H435',                    // 02 to 03
-    'M517.5 212 V320',                  // 03 to 04 (crosses boundary down)
-    'M435 356 H405',                    // 04 to 05
-  ],
-  lane: {
-    axis: 'y',
-    at: 265,
-    from: 25,
-    to: 625,
-    near: 'Client Workspace · Frontend App',
-    far: 'Automation Engine · Cloud Core',
-  },
-  lock: [517.5, 265],
-  centre: [320, 265],
-  caption: 'Automated System Architecture',
-  note: '100% Client Code & Infrastructure Ownership.',
-};
-
 export const DEDICATED_PROJECTS: Record<string, DedicatedProject> = {
+  // 01: ACELT MOBILE (Vertical mobile-to-cloud split)
   'acelt-app': {
     id: 'acelt-app',
     number: '01',
@@ -86,12 +54,35 @@ export const DEDICATED_PROJECTS: Record<string, DedicatedProject> = {
     lede: 'Students take high-stakes exams in areas with unstable internet. We engineered an offline-first Flutter mobile suite that caches the test encrypted on device so no student ever loses work mid-exam.',
     result: 'Over 10,000 students completed timed exams with zero exam session loss, even across rural 3G drops.',
     layout: {
-      ...DEFAULT_LAYOUT,
+      viewBox: '10 40 640 460',
+      width: 640,
+      height: 460,
+      originX: 10,
+      originY: 40,
+      accentColor: '#6366F1', // Indigo
+      nodes: [
+        { x: 45, y: 70, w: 175, h: 68 },    // 01: Top Left
+        { x: 45, y: 190, w: 175, h: 68 },   // 02: Mid Left
+        { x: 45, y: 310, w: 175, h: 68 },   // 03: Bottom Left
+        { x: 380, y: 260, w: 185, h: 70 },  // 04: Mid-Low Right
+        { x: 380, y: 100, w: 185, h: 70 },  // 05: Top Right
+      ],
+      wires: [
+        'M132.5 138 V190',
+        'M132.5 258 V310',
+        'M220 344 H290 Q380 344 380 295',
+        'M472.5 260 V170',
+      ],
       lane: {
-        ...DEFAULT_LAYOUT.lane,
-        near: 'Student Mobile Device (Offline-First)',
-        far: 'Examination Cloud & Scoring Cluster',
+        axis: 'x',
+        at: 295,
+        from: 50,
+        to: 420,
+        near: 'Student Mobile Device (Offline)',
+        far: 'Examination Cloud Cluster',
       },
+      lock: [295, 230],
+      centre: [295, 220],
       caption: 'Offline-First Examination Flow',
       note: 'Encrypted on-device SQLite storage with automated background sync.',
     },
@@ -162,6 +153,7 @@ export const DEDICATED_PROJECTS: Record<string, DedicatedProject> = {
     techStack: ['Flutter', 'Dart', 'Firebase', 'Cloud Firestore', 'Provider'],
   },
 
+  // 02: ACELT ADMIN (Command-and-control horizontal proctor grid)
   'acelt-admin': {
     id: 'acelt-admin',
     number: '02',
@@ -172,12 +164,35 @@ export const DEDICATED_PROJECTS: Record<string, DedicatedProject> = {
     lede: 'Large certification exams require strict invigilation. We built a central back-office operations console allowing proctors to manage question banks and monitor candidate streams in real time.',
     result: '1,420 simultaneous exam takers supervised with 99.4% integrity and zero proctor blind spots.',
     layout: {
-      ...DEFAULT_LAYOUT,
+      viewBox: '10 40 640 460',
+      width: 640,
+      height: 460,
+      originX: 10,
+      originY: 40,
+      accentColor: '#0284C7', // Sky Blue
+      nodes: [
+        { x: 35, y: 110, w: 165, h: 70 },   // 01: Top Left
+        { x: 235, y: 110, w: 170, h: 70 },  // 02: Top Mid
+        { x: 440, y: 110, w: 165, h: 70 },  // 03: Top Right
+        { x: 440, y: 290, w: 165, h: 70 },  // 04: Bottom Right
+        { x: 235, y: 290, w: 170, h: 70 },  // 05: Bottom Mid
+      ],
+      wires: [
+        'M200 145 H235',
+        'M405 145 H440',
+        'M522.5 180 V290',
+        'M440 325 H405',
+      ],
       lane: {
-        ...DEFAULT_LAYOUT.lane,
+        axis: 'y',
+        at: 235,
+        from: 25,
+        to: 625,
         near: 'Proctor & Administrator Workspace',
         far: 'Telemetry Ingestion & Telemetry Bus',
       },
+      lock: [522.5, 235],
+      centre: [320, 235],
       caption: 'Real-Time Proctor Supervision Flow',
       note: 'Role-based access control with live telemetry streams.',
     },
@@ -248,6 +263,7 @@ export const DEDICATED_PROJECTS: Record<string, DedicatedProject> = {
     techStack: ['Flutter Web', 'Firebase Auth', 'Realtime DB', 'Cloud Functions'],
   },
 
+  // 03: VANTAGE REVENUE (Multi-source funnel convergence pipeline)
   'vantage-sales': {
     id: 'vantage-sales',
     number: '03',
@@ -258,12 +274,35 @@ export const DEDICATED_PROJECTS: Record<string, DedicatedProject> = {
     lede: 'Fast-moving wholesale distributors lose thousands every month to unauthorized discounts and late reporting. We engineered a real-time Power BI revenue intelligence OS that forecasts billings with statistical confidence.',
     result: '+32% improvement in quarterly forecasting accuracy and $128,400 in prevented margin leakage.',
     layout: {
-      ...DEFAULT_LAYOUT,
+      viewBox: '10 40 640 460',
+      width: 640,
+      height: 460,
+      originX: 10,
+      originY: 40,
+      accentColor: '#10B981', // Emerald
+      nodes: [
+        { x: 35, y: 90, w: 165, h: 68 },    // 01: Top Left Feed
+        { x: 35, y: 280, w: 165, h: 68 },   // 02: Bottom Left Feed
+        { x: 240, y: 185, w: 175, h: 72 },  // 03: Central Convergence Engine
+        { x: 440, y: 90, w: 165, h: 68 },   // 04: Top Right (Forecast)
+        { x: 440, y: 280, w: 165, h: 68 },  // 05: Bottom Right (Executive Dispatch)
+      ],
+      wires: [
+        'M200 124 H220 Q240 124 240 185',
+        'M200 314 H220 Q240 314 240 257',
+        'M415 200 H430 Q440 200 440 124',
+        'M522.5 158 V280',
+      ],
       lane: {
-        ...DEFAULT_LAYOUT.lane,
-        near: 'Executive Leadership Dashboard',
-        far: 'Automated ETL & DAX Data Models',
+        axis: 'x',
+        at: 220,
+        from: 50,
+        to: 420,
+        near: 'Raw Enterprise Feeds',
+        far: 'DAX Tabular Analytical Core',
       },
+      lock: [220, 220],
+      centre: [320, 220],
       caption: 'Revenue Intelligence Pipeline',
       note: 'Direct ETL connector with automated margin defense rules.',
     },
@@ -334,6 +373,7 @@ export const DEDICATED_PROJECTS: Record<string, DedicatedProject> = {
     techStack: ['Power BI', 'DAX', 'Python ETL', 'SQL Data Warehouse'],
   },
 
+  // 04: TALENTPULSE HR (Branching matrix flow)
   'talentpulse-hr': {
     id: 'talentpulse-hr',
     number: '04',
@@ -344,12 +384,35 @@ export const DEDICATED_PROJECTS: Record<string, DedicatedProject> = {
     lede: 'Replacing senior team members costs thousands in recruiter fees and lost momentum. We engineered an attrition predictive model that detects retention risks 90 days before employees depart.',
     result: '18% drop in quarterly employee turnover and 8 critical senior engineering leaders retained.',
     layout: {
-      ...DEFAULT_LAYOUT,
+      viewBox: '10 40 640 460',
+      width: 640,
+      height: 460,
+      originX: 10,
+      originY: 40,
+      accentColor: '#9333EA', // Purple
+      nodes: [
+        { x: 35, y: 195, w: 165, h: 70 },   // 01: Mid Left Intake
+        { x: 235, y: 90, w: 170, h: 68 },   // 02: Top Mid Tenure
+        { x: 235, y: 290, w: 170, h: 68 },  // 03: Bottom Mid Comp
+        { x: 440, y: 110, w: 165, h: 68 },  // 04: Top Right Risk
+        { x: 440, y: 270, w: 165, h: 68 },  // 05: Bottom Right Retention Plan
+      ],
+      wires: [
+        'M200 215 H215 Q235 215 235 158',
+        'M235 158 V290',
+        'M405 124 H440',
+        'M522.5 178 V270',
+      ],
       lane: {
-        ...DEFAULT_LAYOUT.lane,
-        near: 'People Ops & Leadership Portal',
-        far: 'Anonymized Machine Learning Core',
+        axis: 'x',
+        at: 215,
+        from: 50,
+        to: 420,
+        near: 'People Ops Workspace',
+        far: 'Anonymized Workforce ML Core',
       },
+      lock: [215, 230],
+      centre: [320, 230],
       caption: 'Workforce Retention Pipeline',
       note: 'Strict employee data privacy and compensation equity modeling.',
     },
@@ -420,6 +483,7 @@ export const DEDICATED_PROJECTS: Record<string, DedicatedProject> = {
     techStack: ['Advanced Power BI', 'Python (Scikit-Learn)', 'SQL', 'Data Modeling'],
   },
 
+  // 05: BEANPOINT DEMAND (Circular feedback loop)
   'beanpoint-demand': {
     id: 'beanpoint-demand',
     number: '05',
@@ -430,12 +494,35 @@ export const DEDICATED_PROJECTS: Record<string, DedicatedProject> = {
     lede: 'Perishable retail food loses margin every day to throwaways and afternoon stockouts. We engineered a machine learning demand engine forecasting footfall by the hour to optimize baking and staffing.',
     result: 'Perishable waste slashed to 1.8% and zero peak-hour stockouts across all retail stores.',
     layout: {
-      ...DEFAULT_LAYOUT,
+      viewBox: '10 40 640 460',
+      width: 640,
+      height: 460,
+      originX: 10,
+      originY: 40,
+      accentColor: '#D97706', // Warm Amber / Terracotta
+      nodes: [
+        { x: 45, y: 90, w: 165, h: 68 },    // 01: Top Left
+        { x: 240, y: 90, w: 165, h: 68 },   // 02: Top Mid
+        { x: 435, y: 170, w: 165, h: 68 },  // 03: Mid Right
+        { x: 240, y: 290, w: 165, h: 68 },  // 04: Bottom Mid
+        { x: 45, y: 290, w: 165, h: 68 },   // 05: Bottom Left
+      ],
+      wires: [
+        'M210 124 H240',
+        'M405 124 H420 Q435 124 435 170',
+        'M435 238 V250 Q435 290 405 290',
+        'M240 324 H210',
+      ],
       lane: {
-        ...DEFAULT_LAYOUT.lane,
-        near: 'Store Register & Kitchen Display',
-        far: 'Demand Modeling & EDI Supplier Bus',
+        axis: 'y',
+        at: 230,
+        from: 25,
+        to: 625,
+        near: 'Kitchen Display & Counter Terminal',
+        far: 'Demand Forecaster & Wholesaler EDI',
       },
+      lock: [435, 230],
+      centre: [320, 230],
       caption: 'Dynamic Perishable Inventory Pipeline',
       note: 'Real-time POS webhook streaming with automated reorder thresholds.',
     },
@@ -506,6 +593,7 @@ export const DEDICATED_PROJECTS: Record<string, DedicatedProject> = {
     techStack: ['Python', 'Pandas', 'Time-Series ML', 'Relational SQL'],
   },
 
+  // 06: MEDIX PHARMACY (Dual verification sequential chain)
   'medix-pharmacy': {
     id: 'medix-pharmacy',
     number: '06',
@@ -516,12 +604,35 @@ export const DEDICATED_PROJECTS: Record<string, DedicatedProject> = {
     lede: 'Pharmacies lose inventory write-offs when newer medicine batches are sold ahead of older ones. We engineered a compliant dispensary management system enforcing strict FIFO queue expiration tracking.',
     result: 'Zero expired medicine waste and 100% statutory compliance during government health inspections.',
     layout: {
-      ...DEFAULT_LAYOUT,
+      viewBox: '10 40 640 460',
+      width: 640,
+      height: 460,
+      originX: 10,
+      originY: 40,
+      accentColor: '#0D9488', // Teal
+      nodes: [
+        { x: 35, y: 80, w: 165, h: 68 },    // 01: Top Left
+        { x: 235, y: 80, w: 170, h: 68 },   // 02: Top Mid
+        { x: 440, y: 80, w: 165, h: 68 },   // 03: Top Right
+        { x: 440, y: 280, w: 165, h: 68 },  // 04: Bottom Right
+        { x: 235, y: 280, w: 170, h: 68 },  // 05: Bottom Mid
+      ],
+      wires: [
+        'M200 114 H235',
+        'M405 114 H440',
+        'M522.5 148 V280',
+        'M440 314 H405',
+      ],
       lane: {
-        ...DEFAULT_LAYOUT.lane,
+        axis: 'y',
+        at: 210,
+        from: 25,
+        to: 625,
         near: 'Pharmacist Terminal & Barcode Scanner',
         far: 'FIFO Queue & Regulatory Audit Ledger',
       },
+      lock: [522.5, 210],
+      centre: [320, 210],
       caption: 'Clinical Dispensary & FIFO Workflow',
       note: 'Strict regulatory validation compliant with healthcare authorities.',
     },
@@ -592,6 +703,7 @@ export const DEDICATED_PROJECTS: Record<string, DedicatedProject> = {
     techStack: ['Java', 'JavaFX Modern UI', 'MySQL Relational Database', 'JasperReports'],
   },
 
+  // 07: PROPVAL AVM (GIS radius & hedonic value pipeline)
   'propval-engine': {
     id: 'propval-engine',
     number: '07',
@@ -602,12 +714,35 @@ export const DEDICATED_PROJECTS: Record<string, DedicatedProject> = {
     lede: 'Manual property appraisals take weeks and are prone to human bias. We engineered an automated valuation model (AVM) evaluating square footage, neighborhood amenities, and sales comps for loan underwriting.',
     result: '<3.8% Mean Absolute Percentage Error (MAPE) across 5,000+ evaluated real estate assets.',
     layout: {
-      ...DEFAULT_LAYOUT,
+      viewBox: '10 40 640 460',
+      width: 640,
+      height: 460,
+      originX: 10,
+      originY: 40,
+      accentColor: '#D97706', // Gold / Bronze
+      nodes: [
+        { x: 35, y: 120, w: 165, h: 68 },   // 01: Top Left
+        { x: 235, y: 120, w: 170, h: 68 },  // 02: Top Mid
+        { x: 440, y: 120, w: 165, h: 68 },  // 03: Top Right
+        { x: 440, y: 300, w: 165, h: 68 },  // 04: Bottom Right
+        { x: 235, y: 300, w: 170, h: 68 },  // 05: Bottom Mid
+      ],
+      wires: [
+        'M200 154 H235',
+        'M405 154 H440',
+        'M522.5 188 V300',
+        'M440 334 H405',
+      ],
       lane: {
-        ...DEFAULT_LAYOUT.lane,
-        near: 'Underwriter Intake & Loan Committee',
-        far: 'Ensemble ML Core & Spatial GIS Engine',
+        axis: 'y',
+        at: 240,
+        from: 25,
+        to: 625,
+        near: 'Underwriter Committee Portal',
+        far: 'Quantitative Machine Learning Core',
       },
+      lock: [522.5, 240],
+      centre: [320, 240],
       caption: 'Algorithmic Valuation Engine',
       note: 'Multi-algorithm ensemble valuation with SHAP feature explainability.',
     },
@@ -678,6 +813,7 @@ export const DEDICATED_PROJECTS: Record<string, DedicatedProject> = {
     techStack: ['Python', 'XGBoost', 'Scikit-Learn', 'FastAPI', 'React'],
   },
 
+  // 08: ENDOSCAN CLINICAL (High-precision clinical diagnostic triage)
   'endoscan-clinical': {
     id: 'endoscan-clinical',
     number: '08',
@@ -688,12 +824,35 @@ export const DEDICATED_PROJECTS: Record<string, DedicatedProject> = {
     lede: 'Pathologists review hundreds of patient blood assays daily. We built an AI clinical decision support platform screening endocrine biomarkers to prioritize high-risk thyroid anomalies with zero false negatives.',
     result: '98.4% diagnostic sensitivity with zero missed critical anomalies across 4,200 clinical lab cases.',
     layout: {
-      ...DEFAULT_LAYOUT,
+      viewBox: '10 40 640 460',
+      width: 640,
+      height: 460,
+      originX: 10,
+      originY: 40,
+      accentColor: '#0284C7', // Clinical Cobalt
+      nodes: [
+        { x: 35, y: 90, w: 165, h: 68 },    // 01: Top Left
+        { x: 235, y: 90, w: 170, h: 68 },   // 02: Top Mid
+        { x: 440, y: 150, w: 165, h: 68 },  // 03: Mid Right
+        { x: 235, y: 280, w: 170, h: 68 },  // 04: Bottom Mid
+        { x: 35, y: 280, w: 165, h: 68 },   // 05: Bottom Left
+      ],
+      wires: [
+        'M200 124 H235',
+        'M405 124 H420 Q440 124 440 150',
+        'M440 218 V230 Q440 280 405 280',
+        'M235 314 H200',
+      ],
       lane: {
-        ...DEFAULT_LAYOUT.lane,
-        near: 'Pathologist Clinical Workstation',
-        far: 'Inference Engine & LIMS Bridge',
+        axis: 'y',
+        at: 220,
+        from: 25,
+        to: 625,
+        near: 'Pathologist Workstation & LIMS',
+        far: 'Diagnostic Inference Engine',
       },
+      lock: [440, 220],
+      centre: [320, 220],
       caption: 'Clinical Diagnostic Decision Flow',
       note: 'High-sensitivity classifier with certified electronic medical sign-off.',
     },
