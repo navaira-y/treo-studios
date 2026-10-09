@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <g fill="none" stroke="#FFFFFF" stroke-width="16" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="10">
+    <path d="M 202,80 L 114,80 L 114,176 L 202,176 L 298,80 L 386,80 L 386,176 L 298,176 L 202,272 L 202,352 L 298,352 L 298,260" />
+  </g>
+  <circle cx="202" cy="80" r="14" fill="#FFFFFF" />
+  <circle cx="298" cy="260" r="14" fill="#FFFFFF" />
+  <text x="114" y="422" textLength="272" lengthAdjust="spacing" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" fill="#FFFFFF">TREO STUDIOS</text>
+</svg>

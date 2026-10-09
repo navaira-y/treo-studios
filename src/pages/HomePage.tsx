@@ -364,12 +364,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             </p>
           </div>
 
-          <div className="rounded-2xl sm:rounded-3xl overflow-hidden bg-[#FAF8F5] border border-slate-200/90 shadow-sm p-4 sm:p-8 flex flex-col items-center space-y-6">
-            <img
-              src="/Treo.jpg.jpeg"
-              alt="Treo Studios Core Disciplines & Official Logo"
-              className="w-full max-w-4xl h-auto object-contain rounded-xl shadow-xs"
-            />
+          <div className="rounded-2xl sm:rounded-3xl overflow-hidden bg-[#FAF8F5] border border-slate-200/90 shadow-sm p-6 sm:p-10 flex flex-col items-center space-y-8">
+            <div className="max-w-[260px] w-full p-6 bg-white rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-center">
+              <img
+                src="/assets/logo/treo-logo.svg"
+                alt="Treo Studios Official Brand Logo"
+                className="w-full h-auto object-contain"
+              />
+            </div>
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 w-full text-center font-mono text-xs">
               <div className="p-3 rounded-xl bg-white border border-slate-200/80 shadow-xs">
                 <div className="font-bold text-petrol">Web Design & Dev</div>

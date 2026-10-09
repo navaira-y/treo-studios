@@ -54,17 +54,22 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
             : 'bg-white/90 border-slate-200/80'
         }`}
       >
-        {/* Official TREO STUDIOS Brand Logo from Treo.jpg.jpeg */}
+        {/* Official TREO STUDIOS Brand Logo */}
         <button
           onClick={() => handleNav('/')}
-          className="flex items-center text-left focus:outline-none group cursor-pointer"
+          className="flex items-center gap-2.5 sm:gap-3 text-left focus:outline-none group cursor-pointer"
           aria-label="Treo Studios Home"
         >
-          <img
-            src="/Treo.jpg.jpeg"
-            alt="TREO STUDIOS"
-            className="h-10 sm:h-12 w-auto object-contain rounded-lg border border-slate-200/80 shadow-xs group-hover:shadow-sm transition-all"
-          />
+          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-50 border border-slate-200/90 flex items-center justify-center p-1.5 shrink-0 shadow-xs group-hover:border-petrol transition-colors">
+            <img
+              src="/assets/logo/treo-monogram.svg"
+              alt="Treo Studios Monogram"
+              className="w-full h-full object-contain"
+            />
+          </div>
+          <span className="font-display font-extrabold text-sm sm:text-base tracking-[0.22em] text-[#051126] group-hover:text-petrol transition-colors">
+            TREO STUDIOS
+          </span>
         </button>
 
         {/* Desktop Links */}

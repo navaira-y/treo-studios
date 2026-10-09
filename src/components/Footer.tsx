@@ -21,12 +21,17 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           
           {/* Official Treo Studios Logo & Creative Friendly Tagline */}
           <div className="md:col-span-5 space-y-4">
-            <div className="rounded-2xl overflow-hidden bg-white p-2.5 inline-block border border-white/20 shadow-xl max-w-[280px] sm:max-w-[320px]">
-              <img
-                src="/Treo.jpg.jpeg"
-                alt="TREO STUDIOS"
-                className="w-full h-auto object-contain rounded-lg"
-              />
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center p-2 shrink-0 shadow-sm">
+                <img
+                  src="/assets/logo/treo-monogram-white.svg"
+                  alt="Treo Studios Logo Mark"
+                  className="w-full h-full object-contain"
+                />
+              </div>
+              <span className="font-display font-extrabold text-lg sm:text-xl tracking-[0.24em] text-white">
+                TREO STUDIOS
+              </span>
             </div>
 
             {/* Creative, friendly tagline under the logo */}
