@@ -4,12 +4,12 @@ import { sounds } from '../utils/sound';
 import {
   AceltMobileScreen,
   AceltSupervisorScreen,
-  VantageRevenueScreen,
-  TalentPulseScreen,
+  PharmaCoreScreen,
   BeanPointDemandScreen,
-  MedixPharmacyScreen,
   PropValValuationScreen,
-  EndoScanClinicalScreen,
+  ThyroScanScreen,
+  OncoClassScreen,
+  SpamShieldScreen,
 } from '../components/ProjectScreens';
 
 interface ProjectsPageProps {
@@ -85,9 +85,9 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
     {
       id: 'acelt-app',
       num: '01',
-      title: 'Acelt Adaptive Learning & Examination OS',
-      client: 'Academic Certification & EdTech Board',
-      category: 'Cross-Platform Mobile Suite',
+      title: 'ACELT English & IELTS Test Prep Mobile App',
+      client: 'EdTech Candidates & Language Academies',
+      category: 'Cross-Platform Mobile App (Flutter)',
       domain: 'acelt.app',
       aspect: 'mobile',
       width: isMobile ? 120 : 160,
@@ -95,14 +95,14 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
       baseAngle: 0,
       orbitRadiusX: isMobile ? 125 : 330,
       orbitRadiusY: isMobile ? 90 : 155,
-      highlightStat: '10,000+ Completed Exams',
+      highlightStat: 'Band 7.5 Average',
     },
     {
       id: 'acelt-admin',
       num: '02',
-      title: 'Acelt Central Operations & Supervisor Suite',
-      client: 'Academic Operations & Examination Supervisors',
-      category: 'Administrative Operations CRM',
+      title: 'ACELT Admin Mock Test & Curriculum CMS',
+      client: 'Course Instructors & Academic Operations',
+      category: 'Back-Office Portal (Flutter Web)',
       domain: 'admin.acelt.app',
       aspect: 'desktop',
       width: isMobile ? 150 : 225,
@@ -110,97 +110,97 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
       baseAngle: 45,
       orbitRadiusX: isMobile ? 125 : 330,
       orbitRadiusY: isMobile ? 90 : 155,
-      highlightStat: 'Real-Time Session Monitoring',
+      highlightStat: '24 Tests Live',
     },
     {
-      id: 'vantage-sales',
+      id: 'pharmacore-pos',
       num: '03',
-      title: 'Vantage Commercial Revenue Intelligence OS',
-      client: 'Multi-Region B2B & Wholesale Enterprise',
-      category: 'Revenue & Sales Analytics',
-      domain: 'vantage.analytics.io',
+      title: 'PharmaCore Pharmacy Billing & POS System',
+      client: 'Retail Pharmacies & Medical Dispensaries',
+      category: 'Desktop Operations (Java / MySQL)',
+      domain: 'pos.pharmacore.local',
       aspect: 'desktop',
       width: isMobile ? 150 : 225,
       height: isMobile ? 105 : 142,
       baseAngle: 90,
       orbitRadiusX: isMobile ? 125 : 330,
       orbitRadiusY: isMobile ? 90 : 155,
-      highlightStat: '+32% Forecast Accuracy',
+      highlightStat: '< 2s Medicine Search',
     },
     {
-      id: 'talentpulse-hr',
+      id: 'beanpoint-sales',
       num: '04',
-      title: 'TalentPulse Enterprise Workforce Analytics',
-      client: 'Scaling Technology Enterprise (500+ Staff)',
-      category: 'Workforce Intelligence OS',
-      domain: 'talentpulse.internal',
+      title: 'BeanPoint Sales & Profit Optimization Engine',
+      client: 'Specialty Cafes & Retail F&B Chains',
+      category: 'Sales Analytics & Profit Optimization',
+      domain: 'analytics.beanpoint.io',
       aspect: 'desktop',
       width: isMobile ? 150 : 225,
       height: isMobile ? 105 : 142,
       baseAngle: 135,
       orbitRadiusX: isMobile ? 125 : 330,
       orbitRadiusY: isMobile ? 90 : 155,
-      highlightStat: '18% Attrition Reduction',
-    },
-    {
-      id: 'beanpoint-demand',
-      num: '05',
-      title: 'BeanPoint Retail Demand & Yield Engine',
-      client: 'Multi-Unit Specialty Retail & F&B Chain',
-      category: 'Demand Forecasting & Yield',
-      domain: 'beanpoint.operations.internal',
-      aspect: 'square',
-      width: isMobile ? 140 : 180,
-      height: isMobile ? 115 : 145,
-      baseAngle: 180,
-      orbitRadiusX: isMobile ? 125 : 330,
-      orbitRadiusY: isMobile ? 90 : 155,
-      highlightStat: '14% Waste Reduction',
-    },
-    {
-      id: 'medix-pharmacy',
-      num: '06',
-      title: 'Medix Dispensary Management & Batch Ledger',
-      client: 'Clinical Dispensary & Retail Pharmacy Group',
-      category: 'Healthcare Operations OS',
-      domain: 'medix.health.internal',
-      aspect: 'desktop',
-      width: isMobile ? 150 : 225,
-      height: isMobile ? 105 : 142,
-      baseAngle: 225,
-      orbitRadiusX: isMobile ? 125 : 330,
-      orbitRadiusY: isMobile ? 90 : 155,
-      highlightStat: 'Zero Expiration Waste',
+      highlightStat: '33.1% Gross Margin',
     },
     {
       id: 'propval-engine',
+      num: '05',
+      title: 'PropVal Automated Real Estate Valuation Engine',
+      client: 'Property Investors & Real Estate Buyers',
+      category: 'Machine Learning Price Prediction',
+      domain: 'valuation.propval.io',
+      aspect: 'desktop',
+      width: isMobile ? 150 : 225,
+      height: isMobile ? 105 : 142,
+      baseAngle: 180,
+      orbitRadiusX: isMobile ? 125 : 330,
+      orbitRadiusY: isMobile ? 90 : 155,
+      highlightStat: 'R² = 0.89 Accuracy',
+    },
+    {
+      id: 'thyroscan-ai',
+      num: '06',
+      title: 'ThyroScan Clinical Diagnostic Decision Support',
+      client: 'Diagnostic Pathology Clinics & Endocrine Labs',
+      category: 'Clinical Decision Support (Python / ML)',
+      domain: 'api.thyroscan.org',
+      aspect: 'square',
+      width: isMobile ? 140 : 180,
+      height: isMobile ? 115 : 145,
+      baseAngle: 225,
+      orbitRadiusX: isMobile ? 125 : 330,
+      orbitRadiusY: isMobile ? 90 : 155,
+      highlightStat: '97.4% Recall',
+    },
+    {
+      id: 'oncoclass-ai',
       num: '07',
-      title: 'PropVal Automated Valuation & Real Estate Analytics',
-      client: 'Property Asset Fund & Underwriters',
-      category: 'Algorithmic Valuation Model',
-      domain: 'propval.analytics.io',
+      title: 'OncoClass FNA Tumor Malignancy Classifier',
+      client: 'Pathology Labs & Oncology Research',
+      category: 'Biopsy Malignancy Classifier (Python / ML)',
+      domain: 'oncoclass.pathology.io',
       aspect: 'desktop',
       width: isMobile ? 150 : 225,
       height: isMobile ? 105 : 142,
       baseAngle: 270,
       orbitRadiusX: isMobile ? 125 : 330,
       orbitRadiusY: isMobile ? 90 : 155,
-      highlightStat: '<3.8% Valuation MAPE',
+      highlightStat: '0.988 ROC-AUC',
     },
     {
-      id: 'endoscan-clinical',
+      id: 'spamshield-nlp',
       num: '08',
-      title: 'EndoScan Clinical Diagnostic Decision Platform',
-      client: 'Pathology Network & Diagnostic Labs',
-      category: 'Diagnostic Decision Support',
-      domain: 'endoscan.diagnostics.io',
-      aspect: 'square',
-      width: isMobile ? 140 : 180,
-      height: isMobile ? 115 : 145,
+      title: 'SpamShield NLP Email & Phishing Classifier',
+      client: 'Enterprise Mail Gateways & Telecoms',
+      category: 'Natural Language Processing (Python / NLP)',
+      domain: 'filter.spamshield.net',
+      aspect: 'desktop',
+      width: isMobile ? 150 : 225,
+      height: isMobile ? 105 : 142,
       baseAngle: 315,
       orbitRadiusX: isMobile ? 125 : 330,
       orbitRadiusY: isMobile ? 90 : 155,
-      highlightStat: '98.4% Classification Recall',
+      highlightStat: '99.4% Precision',
     },
   ];
 
@@ -220,18 +220,18 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
         return <AceltMobileScreen mini={mini} />;
       case 'acelt-admin':
         return <AceltSupervisorScreen mini={mini} />;
-      case 'vantage-sales':
-        return <VantageRevenueScreen mini={mini} />;
-      case 'talentpulse-hr':
-        return <TalentPulseScreen mini={mini} />;
-      case 'beanpoint-demand':
+      case 'pharmacore-pos':
+        return <PharmaCoreScreen mini={mini} />;
+      case 'beanpoint-sales':
         return <BeanPointDemandScreen mini={mini} />;
-      case 'medix-pharmacy':
-        return <MedixPharmacyScreen mini={mini} />;
       case 'propval-engine':
         return <PropValValuationScreen mini={mini} />;
-      case 'endoscan-clinical':
-        return <EndoScanClinicalScreen mini={mini} />;
+      case 'thyroscan-ai':
+        return <ThyroScanScreen mini={mini} />;
+      case 'oncoclass-ai':
+        return <OncoClassScreen mini={mini} />;
+      case 'spamshield-nlp':
+        return <SpamShieldScreen mini={mini} />;
       default:
         return null;
     }

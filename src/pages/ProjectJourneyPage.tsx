@@ -5,12 +5,12 @@ import { sounds } from '../utils/sound';
 import {
   AceltMobileScreen,
   AceltSupervisorScreen,
-  VantageRevenueScreen,
-  TalentPulseScreen,
+  PharmaCoreScreen,
   BeanPointDemandScreen,
-  MedixPharmacyScreen,
   PropValValuationScreen,
-  EndoScanClinicalScreen,
+  ThyroScanScreen,
+  OncoClassScreen,
+  SpamShieldScreen,
 } from '../components/ProjectScreens';
 
 const clamp01 = (value: number) => Math.max(0, Math.min(1, value));
@@ -206,18 +206,18 @@ export const ProjectJourneyPage: React.FC<ProjectJourneyPageProps> = ({ projectI
         return <AceltMobileScreen />;
       case 'acelt-admin':
         return <AceltSupervisorScreen />;
-      case 'vantage-sales':
-        return <VantageRevenueScreen />;
-      case 'talentpulse-hr':
-        return <TalentPulseScreen />;
-      case 'beanpoint-demand':
+      case 'pharmacore-pos':
+        return <PharmaCoreScreen />;
+      case 'beanpoint-sales':
         return <BeanPointDemandScreen />;
-      case 'medix-pharmacy':
-        return <MedixPharmacyScreen />;
       case 'propval-engine':
         return <PropValValuationScreen />;
-      case 'endoscan-clinical':
-        return <EndoScanClinicalScreen />;
+      case 'thyroscan-ai':
+        return <ThyroScanScreen />;
+      case 'oncoclass-ai':
+        return <OncoClassScreen />;
+      case 'spamshield-nlp':
+        return <SpamShieldScreen />;
       default:
         return null;
     }
