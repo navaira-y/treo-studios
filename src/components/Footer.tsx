@@ -17,7 +17,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   return (
     <footer className="border-t border-white/10 bg-[#014E62] text-white font-sans py-14">
       <div className="max-w-6xl mx-auto px-4 sm:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/10">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10 pb-10 border-b border-white/10">
           
           {/* Official Treo Studios Logo & Creative Friendly Tagline */}
           <div className="md:col-span-5 space-y-4">
@@ -28,7 +28,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 className="h-10 sm:h-12 w-auto object-contain shrink-0"
               />
               <div>
-                <span className="font-display font-black text-lg sm:text-xl text-white tracking-[0.25em] block leading-tight">
+                <span className="font-display font-medium text-sm sm:text-base text-white tracking-[0.12em] sm:tracking-[0.16em] block leading-tight whitespace-nowrap">
                   TREO STUDIOS
                 </span>
                 <span className="text-[10px] font-mono text-peach tracking-wider uppercase">
@@ -38,8 +38,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </div>
 
             {/* Creative, friendly tagline under the logo */}
-            <p className="text-xs sm:text-sm text-slate-200 leading-relaxed max-w-sm font-sans">
-              Engineered for speed. Built to scale.
+            <p className="text-sm sm:text-base text-white/90 leading-relaxed max-w-sm font-sans">
+              Make work flow.
             </p>
 
             <div className="pt-1 flex flex-wrap gap-2.5">
@@ -71,7 +71,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <div className="text-peach font-bold uppercase tracking-wider mb-2">
               Navigation
             </div>
-            <ul className="space-y-1.5">
+            <ul className="space-y-2.5 sm:space-y-1.5">
               <li>
                 <button onClick={() => handleNav('/')} className="hover:text-peach text-slate-200 transition-colors">
                   Home
@@ -104,14 +104,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               SECP eServices and FBR Iris corporate compliance desk (Form A, Form 29, NTN/STRN, sales tax e-invoicing declarations, and tax advisory).
             </p>
             <div className="pt-1 text-peach font-bold text-xs flex items-center gap-1.5">
-              <Mail className="w-3.5 h-3.5" />
-              <span>treostudios@gmail.com</span>
+              <Mail className="w-3.5 h-3.5 shrink-0" />
+              <span className="break-all">treostudios@gmail.com</span>
             </div>
           </div>
 
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-slate-400">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left text-xs font-mono text-slate-400">
           <div>
             © {new Date().getFullYear()} Treo Studios. All rights reserved.
           </div>

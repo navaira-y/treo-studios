@@ -76,6 +76,11 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
 
   const isMobile = windowSize.w < 768;
 
+  // On phones the orbit has to shrink with the viewport, otherwise the outer
+  // cards get clipped by the edges of the pinned stage.
+  const mobileOrbitRadiusX = Math.max(60, Math.min(110, (windowSize.w - 24) / 2 - 82));
+  const mobileOrbitRadiusY = Math.max(48, Math.min(70, windowSize.h / 2 - 150));
+
   // 6 Verified Production Systems evenly spaced at 60 degree intervals (360 / 6)
   const projects: ProjectSystem[] = [
     {
@@ -88,8 +93,8 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
       width: isMobile ? 135 : 230,
       height: isMobile ? 90 : 150,
       baseAngle: 0,
-      orbitRadiusX: isMobile ? 110 : 320,
-      orbitRadiusY: isMobile ? 70 : 155,
+      orbitRadiusX: isMobile ? mobileOrbitRadiusX : 320,
+      orbitRadiusY: isMobile ? mobileOrbitRadiusY : 155,
       highlightStat: 'Sub-800ms Paint',
     },
     {
@@ -102,8 +107,8 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
       width: isMobile ? 95 : 155,
       height: isMobile ? 120 : 180,
       baseAngle: 60,
-      orbitRadiusX: isMobile ? 110 : 320,
-      orbitRadiusY: isMobile ? 70 : 155,
+      orbitRadiusX: isMobile ? mobileOrbitRadiusX : 320,
+      orbitRadiusY: isMobile ? mobileOrbitRadiusY : 155,
       highlightStat: 'Band 7.5 Average',
     },
     {
@@ -116,8 +121,8 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
       width: isMobile ? 135 : 225,
       height: isMobile ? 90 : 142,
       baseAngle: 120,
-      orbitRadiusX: isMobile ? 110 : 320,
-      orbitRadiusY: isMobile ? 70 : 155,
+      orbitRadiusX: isMobile ? mobileOrbitRadiusX : 320,
+      orbitRadiusY: isMobile ? mobileOrbitRadiusY : 155,
       highlightStat: '24 Tests Live',
     },
     {
@@ -130,8 +135,8 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
       width: isMobile ? 135 : 225,
       height: isMobile ? 90 : 142,
       baseAngle: 180,
-      orbitRadiusX: isMobile ? 110 : 320,
-      orbitRadiusY: isMobile ? 70 : 155,
+      orbitRadiusX: isMobile ? mobileOrbitRadiusX : 320,
+      orbitRadiusY: isMobile ? mobileOrbitRadiusY : 155,
       highlightStat: '< 2s Medicine Search',
     },
     {
@@ -144,8 +149,8 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
       width: isMobile ? 135 : 225,
       height: isMobile ? 90 : 142,
       baseAngle: 240,
-      orbitRadiusX: isMobile ? 110 : 320,
-      orbitRadiusY: isMobile ? 70 : 155,
+      orbitRadiusX: isMobile ? mobileOrbitRadiusX : 320,
+      orbitRadiusY: isMobile ? mobileOrbitRadiusY : 155,
       highlightStat: '33.1% Gross Margin',
     },
     {
@@ -158,8 +163,8 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
       width: isMobile ? 135 : 225,
       height: isMobile ? 90 : 142,
       baseAngle: 300,
-      orbitRadiusX: isMobile ? 110 : 320,
-      orbitRadiusY: isMobile ? 70 : 155,
+      orbitRadiusX: isMobile ? mobileOrbitRadiusX : 320,
+      orbitRadiusY: isMobile ? mobileOrbitRadiusY : 155,
       highlightStat: '99.4% Precision',
     },
   ];

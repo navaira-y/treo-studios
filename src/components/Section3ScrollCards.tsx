@@ -6,10 +6,15 @@ interface Section3ScrollCardsProps {
 
 export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
   const containerRef = useRef<HTMLDivElement>(null);
+  const stickyRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLDivElement>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [windowWidth, setWindowWidth] = useState(
     typeof window !== 'undefined' ? window.innerWidth : 1200
   );
+  // Height of the mobile cards, measured so the cards sit ~20px under the
+  // heading instead of being pushed apart by `justify-between`.
+  const [mobileCardHeight, setMobileCardHeight] = useState(380);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -35,6 +40,56 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
     return () => {
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleResize);
+    };
+  }, []);
+
+  // Size the mobile cards to the leftover space in the pinned viewport:
+  // heading block -> 20px gap -> cards -> comfortable gap that keeps the
+  // floating Treo-Bot widget clear of the card copy.
+  useEffect(() => {
+    const HEADING_TO_CARDS_GAP = 20;
+    const WIDGET_CLEARANCE = 184;
+    const MIN_CARD_HEIGHT = 240;
+    const MAX_CARD_HEIGHT = 560;
+
+    const measure = () => {
+      const sticky = stickyRef.current;
+      if (!sticky) return;
+
+      const styles = window.getComputedStyle(sticky);
+      const paddingTop = parseFloat(styles.paddingTop) || 0;
+      const paddingBottom = parseFloat(styles.paddingBottom) || 0;
+      const headerHeight = headerRef.current?.offsetHeight ?? 92;
+
+      const available =
+        sticky.clientHeight -
+        paddingTop -
+        paddingBottom -
+        headerHeight -
+        HEADING_TO_CARDS_GAP -
+        WIDGET_CLEARANCE;
+
+      setMobileCardHeight(
+        Math.max(MIN_CARD_HEIGHT, Math.min(MAX_CARD_HEIGHT, Math.round(available)))
+      );
+    };
+
+    measure();
+
+    window.addEventListener('resize', measure);
+    if (typeof document !== 'undefined' && 'fonts' in document) {
+      document.fonts.ready.then(measure).catch(() => undefined);
+    }
+
+    let observer: ResizeObserver | undefined;
+    if (typeof ResizeObserver !== 'undefined' && headerRef.current) {
+      observer = new ResizeObserver(measure);
+      observer.observe(headerRef.current);
+    }
+
+    return () => {
+      window.removeEventListener('resize', measure);
+      observer?.disconnect();
     };
   }, []);
 
@@ -112,10 +167,16 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
     <div id="systems" ref={containerRef} className="relative w-full h-[320vh] bg-white border-b border-slate-200/80">
       
       {/* Sticky 100vh Viewport: Pinned still while cards reveal and road transforms */}
-      <div className="sticky top-0 h-screen w-full flex flex-col justify-between pt-4 sm:pt-8 pb-4 sm:pb-10 px-3 sm:px-8 bg-white overflow-hidden">
+      <div
+        ref={stickyRef}
+        className="sticky top-0 h-screen w-full flex flex-col justify-start md:justify-between pt-4 sm:pt-8 pb-4 sm:pb-10 px-3 sm:px-8 bg-white overflow-hidden"
+      >
         
         {/* Top Header: Section 3 Title */}
-        <div className="w-full max-w-7xl mx-auto flex flex-col items-center border-b border-slate-200/60 pb-2 sm:pb-3 shrink-0 space-y-1">
+        <div
+          ref={headerRef}
+          className="w-full max-w-7xl mx-auto flex flex-col items-center border-b border-slate-200/60 pb-2 sm:pb-3 shrink-0 space-y-1"
+        >
           <div className="w-full flex items-center justify-between">
             <span className="text-[10px] sm:text-[11px] font-mono font-bold text-[#E28B6D] uppercase tracking-wider">
               HOW TREO SOLVES THIS
@@ -283,7 +344,7 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
         </div>
 
         {/* ----------------- MOBILE VIEW (Horizontal Track, Compact for Viewport) ----------------- */}
-        <div className="md:hidden w-full overflow-hidden relative">
+        <div className="md:hidden mt-5 w-full overflow-hidden relative shrink-0">
           <div
             className="flex items-center gap-3 transition-transform duration-75 ease-out relative pb-2"
             style={{
@@ -296,8 +357,7 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
               className="rounded-none bg-[#FAAA8C] text-petrol border border-[#E28B6D]/60 relative flex flex-col justify-between p-4 shadow-sm shrink-0"
               style={{
                 width: `${mobileCardWidth}px`,
-                height: '46vh',
-                maxHeight: '380px',
+                height: `${mobileCardHeight}px`,
               }}
             >
               <div className="flex items-center justify-between font-mono shrink-0">
@@ -329,8 +389,7 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
               className="rounded-none bg-[#FAAA8C] text-petrol border border-[#E28B6D]/60 relative flex flex-col justify-between p-4 shadow-sm shrink-0"
               style={{
                 width: `${mobileCardWidth}px`,
-                height: '46vh',
-                maxHeight: '380px',
+                height: `${mobileCardHeight}px`,
               }}
             >
               <div className="flex items-center justify-between font-mono shrink-0">
@@ -362,8 +421,7 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
               className="rounded-none bg-[#FAAA8C] text-petrol border border-[#E28B6D]/60 relative flex flex-col justify-between p-4 shadow-sm shrink-0"
               style={{
                 width: `${mobileCardWidth}px`,
-                height: '46vh',
-                maxHeight: '380px',
+                height: `${mobileCardHeight}px`,
               }}
             >
               <div className="flex items-center justify-between font-mono shrink-0">
