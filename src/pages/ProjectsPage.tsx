@@ -1,5 +1,5 @@
 import React, { useRef, useState, useEffect } from 'react';
-import { ArrowRight, ArrowUpRight, CheckCircle2, X, Compass } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { sounds } from '../utils/sound';
 import {
   AceltMobileScreen,
@@ -31,16 +31,12 @@ export interface ProjectSystem {
   orbitRadiusX: number;
   orbitRadiusY: number;
   highlightStat: string;
-  businessRequirements: string;
-  coreDeliverables: string[];
-  techStack: string[];
 }
 
 export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
-  const [selectedProject, setSelectedProject] = useState<ProjectSystem | null>(null);
   const [mouseOffset, setMouseOffset] = useState({ x: 0, y: 0 });
   const [windowSize, setWindowSize] = useState({
     w: typeof window !== 'undefined' ? window.innerWidth : 1200,
@@ -103,14 +99,6 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
       orbitRadiusX: isMobile ? 125 : 330,
       orbitRadiusY: isMobile ? 90 : 155,
       highlightStat: '10,000+ Completed Exams',
-      businessRequirements: 'Engineer a scalable, low-latency mobile testing and learning ecosystem supporting timed examinations, secure offline question caching, student progress metrics, and automated score normalization without downtime.',
-      coreDeliverables: [
-        'Production Flutter iOS and Android applications with 60FPS fluid navigation',
-        'Client-side examination engine with automated score calibration and timer guards',
-        'Offline test caching with automatic synchronization on network reconnection',
-        'Interactive community discussion feed and personal performance profiling',
-      ],
-      techStack: ['Flutter', 'Dart', 'Firebase', 'Cloud Firestore', 'Provider'],
     },
     {
       id: 'acelt-admin',
@@ -127,14 +115,6 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
       orbitRadiusX: isMobile ? 125 : 330,
       orbitRadiusY: isMobile ? 90 : 155,
       highlightStat: 'Real-Time Session Monitoring',
-      businessRequirements: 'A unified administrative back-office to author multi-tiered question banks, monitor real-time test completion velocities across active candidates, and enforce role-based access control.',
-      coreDeliverables: [
-        'Centralized web and desktop operations console with RBAC security',
-        'Multi-format question bank authoring pipeline with rich media support',
-        'Live session supervision dashboard with active test-taker telemetry',
-        'Automated grade transcript generator with cohort analytical exports',
-      ],
-      techStack: ['Flutter Web', 'Firebase Auth', 'Realtime DB', 'Cloud Functions'],
     },
     {
       id: 'vantage-sales',
@@ -151,14 +131,6 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
       orbitRadiusX: isMobile ? 125 : 330,
       orbitRadiusY: isMobile ? 90 : 155,
       highlightStat: '+32% Forecast Accuracy',
-      businessRequirements: 'Replace slow, fragmented spreadsheet sales reports with an executive real-time business intelligence suite that models product SKU velocities, tracks regional gross margins, and forecasts quarterly revenue with statistical confidence.',
-      coreDeliverables: [
-        'Executive business intelligence dashboard with multi-source ETL pipelines',
-        'Time-series predictive revenue forecasting model identifying margin leakage',
-        'Product mix contribution matrix isolating high-margin sales drivers',
-        'Automated scheduled executive briefings with drill-down metrics',
-      ],
-      techStack: ['Power BI', 'DAX', 'Python ETL', 'SQL Data Warehouse'],
     },
     {
       id: 'talentpulse-hr',
@@ -175,14 +147,6 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
       orbitRadiusX: isMobile ? 125 : 330,
       orbitRadiusY: isMobile ? 90 : 155,
       highlightStat: '18% Attrition Reduction',
-      businessRequirements: 'Detect early organizational attrition warning signs before key talent departs, analyze cross-departmental promotion velocity, and optimize recruitment funnel performance.',
-      coreDeliverables: [
-        'Workforce health dashboard with attrition risk stratification by tenure',
-        'Departmental headcount trajectory model and productivity benchmarking',
-        'Recruitment pipeline conversion tracker measuring time-to-fill bottlenecks',
-        'Compensation equity and performance appraisal correlation engine',
-      ],
-      techStack: ['Advanced Power BI', 'Python (Scikit-Learn)', 'SQL', 'Data Modeling'],
     },
     {
       id: 'beanpoint-demand',
@@ -199,14 +163,6 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
       orbitRadiusX: isMobile ? 125 : 330,
       orbitRadiusY: isMobile ? 90 : 155,
       highlightStat: '14% Waste Reduction',
-      businessRequirements: 'Prevent costly perishable inventory spoilage while avoiding mid-day stockouts by analyzing transaction-level POS receipts, basket affinity patterns, and peak footfall hours.',
-      coreDeliverables: [
-        'Hourly order volume prediction model forecasting peak staffing and inventory pull',
-        'Basket affinity and item cross-sell analyzer identifying high-margin combos',
-        'Waste reduction recommendation pipeline saving 14%+ on perishable orders',
-        'Store manager daily action dashboard with demand volume predictions',
-      ],
-      techStack: ['Python', 'Pandas', 'Time-Series ML', 'Relational SQL'],
     },
     {
       id: 'medix-pharmacy',
@@ -223,14 +179,6 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
       orbitRadiusX: isMobile ? 125 : 330,
       orbitRadiusY: isMobile ? 90 : 155,
       highlightStat: 'Zero Expiration Waste',
-      businessRequirements: 'Build a compliant pharmacy operations system that automates prescription fulfillment, tracks batch expiry dates via FIFO queues, and maintains regulatory audit compliance.',
-      coreDeliverables: [
-        'Point-of-sale checkout terminal with instant barcode search and customer ledger',
-        'Dynamic FIFO batch expiration tracker with automated disposal warnings',
-        'Automated supplier reorder generator triggered by minimum stock thresholds',
-        'Daily regulated pharmaceutical dispensing audit trail',
-      ],
-      techStack: ['Java', 'JavaFX Modern UI', 'MySQL Relational Database', 'JasperReports'],
     },
     {
       id: 'propval-engine',
@@ -247,14 +195,6 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
       orbitRadiusX: isMobile ? 125 : 330,
       orbitRadiusY: isMobile ? 90 : 155,
       highlightStat: '<3.8% Valuation MAPE',
-      businessRequirements: 'Replace slow, subjective manual property appraisals with an automated machine learning valuation engine evaluating structural square footage, location amenities, and historical price comps.',
-      coreDeliverables: [
-        'Multi-algorithm valuation pipeline (Gradient Boosting, Random Forest, Hedonic Regression)',
-        'Feature importance explainability breakdown explaining valuation premiums',
-        'Interactive neighborhood comp analysis mapping appreciation rates and rental yields',
-        'Automated investment summary PDF generator for loan underwriters',
-      ],
-      techStack: ['Python', 'XGBoost', 'Scikit-Learn', 'FastAPI', 'React'],
     },
     {
       id: 'endoscan-clinical',
@@ -271,28 +211,16 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
       orbitRadiusX: isMobile ? 125 : 330,
       orbitRadiusY: isMobile ? 90 : 155,
       highlightStat: '98.4% Classification Recall',
-      businessRequirements: 'Assist clinical pathologists in screening and prioritizing high-risk diagnostic blood assays and biomarker panels with high sensitivity and zero data loss.',
-      coreDeliverables: [
-        'High-sensitivity biomarker classification pipeline minimizing false negatives',
-        'Clinical decision support interface displaying confidence scores and risk tiers',
-        'Automated batch specimen intake parser for high-throughput lab instruments',
-        'Patient record anonymization layer compliant with healthcare privacy regulations',
-      ],
-      techStack: ['Python', 'LightGBM', 'FastAPI Microservices', 'Docker'],
     },
   ];
 
   // Exactly ONE full 360-degree spin across the scroll progression
   const spinAngle = scrollProgress * 360;
 
+  // Direct navigation to dedicated page - NO POP UP
   const handlePreviewClick = (item: ProjectSystem) => {
     sounds.playClick();
-    setSelectedProject(item);
-  };
-
-  const handleOpenDedicatedJourney = (projectId: string) => {
-    sounds.playClick();
-    onNavigate(`/project/${projectId}`);
+    onNavigate(`/project/${item.id}`);
   };
 
   // Helper to render distinct UI dashboard per project
@@ -342,10 +270,10 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
             8 Production Architectures
           </span>
           <span className="px-3 py-1 rounded-full bg-slate-100 border border-slate-200">
-            Scroll 360° to Explore
+            Scroll 360° to Rotate
           </span>
           <span className="px-3 py-1 rounded-full bg-peach/20 border border-peach text-petrol font-bold">
-            Click Any Project to Open Scroll Workflow Journey
+            Click Any Project to Open Dedicated Workflow Page
           </span>
         </div>
       </section>
@@ -455,151 +383,14 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
               Spinning 360° across 8 production platforms
             </span>
             <span className="text-[11px] text-petrol font-bold">
-              Click any system to view dedicated scroll journey
+              Click any system to open its dedicated scroll page
             </span>
           </div>
 
         </div>
       </div>
 
-      {/* 3. MODAL FOR INSPECTING DETAILED BUSINESS REQUIREMENTS, DELIVERABLES & HIGH-RES DASHBOARD */}
-      {selectedProject && (
-        <div
-          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
-          onClick={() => setSelectedProject(null)}
-        >
-          <div
-            className="bg-white rounded-2xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative my-8 max-h-[92vh] overflow-y-auto"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Close Button */}
-            <button
-              onClick={() => {
-                sounds.playClick();
-                setSelectedProject(null);
-              }}
-              className="absolute top-5 right-5 p-2 rounded-full hover:bg-slate-100 text-slate-500 hover:text-slate-800 transition-colors"
-            >
-              <X className="w-5 h-5" />
-            </button>
-
-            {/* Modal Header */}
-            <div className="space-y-2 pr-8">
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-mono font-bold text-[#E28B6D] uppercase tracking-wider">
-                  {selectedProject.category}
-                </span>
-                <span className="text-slate-300">•</span>
-                <span className="text-xs font-mono text-slate-500">
-                  {selectedProject.client}
-                </span>
-              </div>
-
-              <h3 className="font-display font-serif text-2xl sm:text-3xl font-normal text-petrol leading-snug">
-                {selectedProject.title}
-              </h3>
-
-              <div className="flex flex-wrap items-center gap-2 pt-1">
-                <span className="px-2.5 py-1 rounded bg-[#014E62]/10 text-petrol text-xs font-mono font-bold">
-                  Operational Metric: {selectedProject.highlightStat}
-                </span>
-
-                {/* Direct Button to Open Dedicated Flowchart Journey Page */}
-                <button
-                  onClick={() => handleOpenDedicatedJourney(selectedProject.id)}
-                  className="px-3 py-1 rounded bg-[#FAAA8C] hover:bg-[#F89874] text-petrol text-xs font-mono font-bold flex items-center gap-1.5 transition-colors shadow-sm"
-                >
-                  <Compass className="w-3.5 h-3.5" />
-                  <span>Open Interactive Workflow Journey →</span>
-                </button>
-              </div>
-            </div>
-
-            {/* HIGH-FIDELITY DASHBOARD / UI MOCKUP PREVIEW */}
-            <div className="mt-6">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-mono font-bold text-petrol uppercase tracking-wider">
-                  Interactive System Dashboard Preview
-                </span>
-                <span className="text-[11px] font-mono text-slate-400">
-                  {selectedProject.domain}
-                </span>
-              </div>
-              <div className="w-full rounded-xl overflow-hidden shadow-lg border border-slate-200">
-                {renderProjectDashboard(selectedProject.id, false)}
-              </div>
-            </div>
-
-            {/* Business Requirements */}
-            <div className="mt-6 pt-6 border-t border-slate-200 space-y-2 font-sans">
-              <h4 className="text-xs font-mono font-bold text-petrol uppercase tracking-wider">
-                Business Requirements & Operational Objectives
-              </h4>
-              <p className="text-slate-700 text-sm leading-relaxed">
-                {selectedProject.businessRequirements}
-              </p>
-            </div>
-
-            {/* Core Deliverables */}
-            <div className="mt-6 space-y-3 font-sans">
-              <h4 className="text-xs font-mono font-bold text-petrol uppercase tracking-wider">
-                Concrete Engineering Deliverables
-              </h4>
-              <ul className="space-y-2.5">
-                {selectedProject.coreDeliverables.map((item, idx) => (
-                  <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
-                    <CheckCircle2 className="w-4 h-4 text-[#E28B6D] shrink-0 mt-0.5" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Tech Stack */}
-            <div className="mt-6 pt-6 border-t border-slate-200 space-y-2 font-mono">
-              <h4 className="text-xs font-bold text-slate-500 uppercase tracking-wider">
-                Production Technology Stack
-              </h4>
-              <div className="flex flex-wrap gap-2">
-                {selectedProject.techStack.map((tech, idx) => (
-                  <span
-                    key={idx}
-                    className="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-medium"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {/* CTA in Modal */}
-            <div className="mt-8 pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4 font-sans">
-              <button
-                onClick={() => handleOpenDedicatedJourney(selectedProject.id)}
-                className="px-4 py-2 rounded-lg bg-petrol text-white text-xs font-bold tracking-wide flex items-center gap-1.5"
-              >
-                <span>View Dedicated Architecture Journey</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-
-              <button
-                onClick={() => {
-                  sounds.playClick();
-                  setSelectedProject(null);
-                  onNavigate('/contact');
-                }}
-                className="px-5 py-2 rounded-lg btn-peach text-xs font-bold tracking-wide flex items-center gap-2"
-              >
-                <span>Discuss a Similar Project</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-
-          </div>
-        </div>
-      )}
-
-      {/* 4. CALL TO ACTION SECTION: "HAVE A PROJECT IN MIND? LET'S TALK" */}
+      {/* 3. CALL TO ACTION SECTION: "HAVE A PROJECT IN MIND? LET'S TALK" */}
       <section className="py-24 bg-[#014E62] text-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-8 text-center space-y-6">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-peach/30 text-peach font-mono text-xs font-bold uppercase tracking-wider">
