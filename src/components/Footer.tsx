@@ -85,7 +85,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             © {new Date().getFullYear()} Treo Studios. All rights reserved.
           </div>
           <div>
-            Palette: #014E62 (Petrol) • #FAAA8C (Peach) • White & Black
+            Custom Software & Corporate Digital Systems
           </div>
         </div>
       </div>

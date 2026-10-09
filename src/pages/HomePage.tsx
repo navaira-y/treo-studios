@@ -367,11 +367,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               </h2>
 
               <p className="text-slate-200 text-sm sm:text-base leading-relaxed">
-                Most software developers have no idea how corporate tax works, and most tax clerks have no idea how modern digital systems work. We bridged the divide.
+                Modern software and statutory compliance rarely connect smoothly. We bridge that gap by aligning technical architecture with legal compliance.
               </p>
 
               <p className="text-slate-200 text-sm leading-relaxed">
-                Treo's corporate advisory practice manages statutory corporate governance and tax e-filing for Pakistani enterprises—integrated directly with your software and accounting pipelines.
+                Our corporate advisory desk manages statutory filings and tax compliance for Pakistani enterprises—integrated directly with your software and billing workflows.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
