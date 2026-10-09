@@ -1,11 +1,9 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   Building2, 
   Sparkles, 
   Search, 
-  Plus, 
   CheckCircle2, 
-  Clock, 
   FileText, 
   ShieldCheck, 
   BarChart3, 
@@ -17,7 +15,9 @@ import {
   Printer, 
   Coffee, 
   Mail, 
-  AlertTriangle 
+  AlertTriangle,
+  Maximize2,
+  X
 } from 'lucide-react';
 
 interface ScreenProps {
@@ -25,10 +25,77 @@ interface ScreenProps {
 }
 
 // =========================================================================
+// LIGHTBOX MODAL WITH BACKGROUND BLUR
+// =========================================================================
+interface LightboxModalProps {
+  src: string;
+  alt: string;
+  title: string;
+  onClose: () => void;
+}
+
+const LightboxModal: React.FC<LightboxModalProps> = ({ src, alt, title, onClose }) => {
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    const origOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = origOverflow;
+    };
+  }, [onClose]);
+
+  return (
+    <div
+      className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md animate-fade-in"
+      onClick={onClose}
+    >
+      <div
+        className="relative max-w-6xl max-h-[92vh] w-full flex flex-col items-center justify-center"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Top Control Bar */}
+        <div className="w-full flex items-center justify-between pb-3 text-white px-1">
+          <div className="font-mono text-xs sm:text-sm font-semibold tracking-wide flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span>{title}</span>
+          </div>
+          <button
+            onClick={onClose}
+            className="p-2 rounded-full bg-white/10 hover:bg-white/25 text-white transition-colors cursor-pointer"
+            aria-label="Close"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+
+        {/* Full Image - Natural Uncropped Resolution */}
+        <div className="relative overflow-hidden rounded-xl bg-slate-900 border border-white/10 shadow-2xl max-h-[82vh] max-w-full flex items-center justify-center">
+          <img
+            src={src}
+            alt={alt}
+            className="max-h-[82vh] max-w-full w-auto h-auto object-contain select-none"
+          />
+        </div>
+
+        {/* Bottom Helper Note */}
+        <div className="pt-2 text-[11px] font-mono text-slate-400">
+          Click anywhere or press Esc to close
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// =========================================================================
 // 01: Valery Residences - Luxury Architectural Real Estate (React / GSAP)
-// Uses clean white background & authentic real UI screen image
 // =========================================================================
 export const ValeryResidencesScreen: React.FC<ScreenProps> = ({ mini = false }) => {
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+
   if (mini) {
     return (
       <div className="w-full h-full bg-white flex flex-col relative overflow-hidden select-none">
@@ -37,7 +104,7 @@ export const ValeryResidencesScreen: React.FC<ScreenProps> = ({ mini = false }) 
           alt="Valery Residences Preview" 
           className="w-full h-full object-cover object-top"
         />
-        <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#061838]/90 via-[#061838]/40 to-transparent p-2 text-white">
+        <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#014E62]/90 via-[#014E62]/40 to-transparent p-2 text-white">
           <div className="text-[9px] font-bold tracking-wider font-mono">VALERY RESIDENCES</div>
           <div className="text-[7.5px] text-slate-200">Luxury Architectural Concept · React & GSAP</div>
         </div>
@@ -46,162 +113,226 @@ export const ValeryResidencesScreen: React.FC<ScreenProps> = ({ mini = false }) 
   }
 
   return (
-    <div className="w-full bg-white text-slate-900 font-sans border border-slate-200 rounded-xl overflow-hidden shadow-lg">
-      {/* Top Brand Bar */}
-      <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-[#F8FAFC]">
-        <div className="flex items-center gap-3">
-          <Building2 className="w-5 h-5 text-[#014E62]" />
-          <div>
-            <div className="font-serif font-bold text-base text-[#014E62] tracking-wider">VALERY RESIDENCES</div>
-            <div className="text-xs text-slate-500">The Hudson Valley Collection · New York Concept</div>
-          </div>
-        </div>
-        <div className="flex items-center gap-2 font-mono text-xs">
-          <span className="px-3 py-1 rounded-full bg-[#014E62]/10 text-[#014E62] font-semibold border border-[#014E62]/20">
-            GSAP ScrollTrigger Pinned
-          </span>
-          <span className="px-3 py-1 rounded-full bg-slate-100 text-slate-600 font-medium">
-            React 18 + Tailwind
-          </span>
-        </div>
-      </div>
-
-      {/* Screen Visual Hero */}
-      <div className="relative w-full aspect-[16/9] max-h-[520px] overflow-hidden bg-slate-100">
-        <img 
-          src="/assets/projects/valery-screen.jpg" 
-          alt="Valery Residences UI Screen" 
-          className="w-full h-full object-cover object-top"
+    <>
+      {lightboxOpen && (
+        <LightboxModal
+          src="/assets/projects/valery-screen.jpg"
+          alt="Valery Residences UI Screen"
+          title="Valery Residences — Interactive Architecture Platform"
+          onClose={() => setLightboxOpen(false)}
         />
+      )}
+
+      <div className="w-full bg-white text-slate-900 font-sans border border-slate-200 rounded-xl overflow-hidden shadow-lg">
+        {/* Top Brand Bar */}
+        <div className="p-4 sm:px-6 sm:py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#F8FAFC]">
+          <div className="flex items-center gap-3">
+            <Building2 className="w-5 h-5 text-[#014E62] shrink-0" />
+            <div>
+              <div className="font-serif font-bold text-sm sm:text-base text-[#014E62] tracking-wider leading-snug">
+                VALERY RESIDENCES
+              </div>
+              <div className="text-xs text-slate-500">The Hudson Valley Collection · New York Concept</div>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
+            <span className="px-3 py-1 rounded-full bg-[#014E62]/10 text-[#014E62] font-semibold border border-[#014E62]/20 whitespace-nowrap">
+              GSAP ScrollTrigger Pinned
+            </span>
+            <span className="px-3 py-1 rounded-full bg-slate-100 text-slate-600 font-medium whitespace-nowrap">
+              React 18 + Tailwind
+            </span>
+          </div>
+        </div>
+
+        {/* Screen Visual Hero - Completely uncropped in mobile & clickable */}
+        <div 
+          onClick={() => setLightboxOpen(true)}
+          className="relative w-full bg-slate-100 flex items-center justify-center overflow-hidden cursor-zoom-in group"
+        >
+          <img 
+            src="/assets/projects/valery-screen.jpg" 
+            alt="Valery Residences UI Screen" 
+            className="w-full h-auto max-h-[580px] object-contain transition-transform duration-200 group-hover:scale-[1.01]"
+          />
+          <div className="absolute top-3 right-3 bg-slate-900/80 backdrop-blur-sm text-white px-2.5 py-1 rounded-full text-[11px] font-mono flex items-center gap-1.5 opacity-90 group-hover:opacity-100 transition-opacity shadow-md">
+            <Maximize2 className="w-3.5 h-3.5" />
+            <span>Click to zoom</span>
+          </div>
+        </div>
+
+        {/* Highlights bar */}
+        <div className="p-4 sm:p-6 bg-white border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 text-xs font-sans">
+          <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200 space-y-1">
+            <div className="font-bold text-[#014E62] flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-[#014E62]" />
+              <span>Interactive Scroll Animation</span>
+            </div>
+            <p className="text-slate-600 leading-relaxed">
+              Smooth GSAP timeline choreography opening hero perspectives as the user navigates down the page.
+            </p>
+          </div>
+
+          <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200 space-y-1">
+            <div className="font-bold text-[#014E62] flex items-center gap-2">
+              <Building2 className="w-4 h-4 text-[#014E62]" />
+              <span>Architectural Showcase</span>
+            </div>
+            <p className="text-slate-600 leading-relaxed">
+              High-resolution floor plans, spatial dimension guides, and curated architectural photography.
+            </p>
+          </div>
+
+          <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200 space-y-1">
+            <div className="font-bold text-[#014E62] flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-[#014E62]" />
+              <span>Private Booking Flow</span>
+            </div>
+            <p className="text-slate-600 leading-relaxed">
+              Frictionless private tour scheduling modal with calendar integration and automated confirmations.
+            </p>
+          </div>
+        </div>
       </div>
-
-      {/* Highlights bar */}
-      <div className="p-6 bg-white border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-sans">
-        <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200 space-y-1">
-          <div className="font-bold text-[#014E62] flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-[#014E62]" />
-            <span>Interactive Scroll Animation</span>
-          </div>
-          <p className="text-slate-600 leading-relaxed">
-            Smooth GSAP timeline choreography opening hero perspectives as the user navigates down the page.
-          </p>
-        </div>
-
-        <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200 space-y-1">
-          <div className="font-bold text-[#014E62] flex items-center gap-2">
-            <Building2 className="w-4 h-4 text-[#014E62]" />
-            <span>Architectural Showcase</span>
-          </div>
-          <p className="text-slate-600 leading-relaxed">
-            High-resolution floor plans, spatial dimension guides, and curated architectural photography.
-          </p>
-        </div>
-
-        <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200 space-y-1">
-          <div className="font-bold text-[#014E62] flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-[#014E62]" />
-            <span>Private Booking Flow</span>
-          </div>
-          <p className="text-slate-600 leading-relaxed">
-            Frictionless private tour scheduling modal with calendar integration and automated confirmations.
-          </p>
-        </div>
-      </div>
-    </div>
+    </>
   );
 };
 
 // =========================================================================
 // 02: ACELT Mobile - IELTS & English Test Preparation Mobile App (Flutter)
-// Clean white mobile layout with actual UI capture
+// Authentically rendered as a smartphone device frame
 // =========================================================================
 export const AceltMobileScreen: React.FC<ScreenProps> = ({ mini = false }) => {
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+
   if (mini) {
     return (
-      <div className="w-full h-full bg-white flex flex-col relative overflow-hidden select-none">
-        <img 
-          src="/assets/projects/acelt-screen.jpg" 
-          alt="ACELT Mobile Preview" 
-          className="w-full h-full object-cover object-top"
-        />
-        <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#061838]/90 via-[#061838]/40 to-transparent p-2 text-white">
-          <div className="text-[9px] font-bold tracking-wider font-mono">ACELT MOBILE</div>
-          <div className="text-[7.5px] text-slate-200">IELTS Prep Suite · Flutter & Firebase</div>
+      <div className="w-full h-full bg-slate-900 rounded-xl border border-slate-700 p-1 flex flex-col relative overflow-hidden select-none">
+        {/* Notch pill */}
+        <div className="w-8 h-1 bg-slate-600 rounded-full mx-auto mb-1 shrink-0"></div>
+        {/* Screen */}
+        <div className="w-full flex-1 overflow-hidden rounded-lg relative">
+          <img 
+            src="/assets/projects/acelt-screen.jpg" 
+            alt="ACELT Mobile Preview" 
+            className="w-full h-full object-cover object-top"
+          />
+        </div>
+        <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-1.5 text-white">
+          <div className="text-[8px] font-bold tracking-wider font-mono">ACELT MOBILE</div>
+          <div className="text-[6.5px] text-slate-300">Flutter & Dart · iOS/Android</div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="w-full bg-white text-slate-900 font-sans border border-slate-200 rounded-xl overflow-hidden shadow-lg">
-      {/* Top Bar */}
-      <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-[#F8FAFC]">
-        <div className="flex items-center gap-3">
-          <BookOpen className="w-5 h-5 text-[#0056D2]" />
-          <div>
-            <div className="font-bold text-base text-[#061838]">ACELT Mobile Learning Platform</div>
-            <div className="text-xs text-slate-500">Cross-Platform iOS & Android Exam Prep (Flutter / Dart)</div>
-          </div>
-        </div>
-        <div className="flex items-center gap-2 font-mono text-xs">
-          <span className="px-3 py-1 rounded-full bg-blue-50 text-[#0056D2] font-semibold border border-blue-200">
-            Target Band 8.0
-          </span>
-          <span className="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 font-semibold border border-emerald-200">
-            1,800+ Active Students
-          </span>
-        </div>
-      </div>
-
-      {/* Screen Visual */}
-      <div className="relative w-full aspect-[16/9] max-h-[520px] overflow-hidden bg-slate-100 flex items-center justify-center">
-        <img 
-          src="/assets/projects/acelt-screen.jpg" 
-          alt="ACELT Mobile App Interface" 
-          className="w-full h-full object-cover object-top"
+    <>
+      {lightboxOpen && (
+        <LightboxModal
+          src="/assets/projects/acelt-screen.jpg"
+          alt="ACELT Mobile App Interface"
+          title="ACELT Mobile — IELTS & English Exam Preparation Suite (Flutter)"
+          onClose={() => setLightboxOpen(false)}
         />
-      </div>
+      )}
 
-      {/* Four Skill Modules Summary */}
-      <div className="p-6 bg-white border-t border-slate-100 grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
-        <div className="p-3 rounded-xl bg-blue-50/60 border border-blue-100 flex items-center gap-2.5">
-          <Headphones className="w-4 h-4 text-[#0056D2]" />
-          <div>
-            <div className="font-bold text-slate-900">Listening</div>
-            <div className="text-slate-500 text-[11px]">40 Native Audio Tracks</div>
+      <div className="w-full bg-white text-slate-900 font-sans border border-slate-200 rounded-xl overflow-hidden shadow-lg">
+        {/* Top Bar with wrapped tags on mobile */}
+        <div className="p-4 sm:px-6 sm:py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#F8FAFC]">
+          <div className="flex items-center gap-3">
+            <BookOpen className="w-5 h-5 text-[#014E62] shrink-0" />
+            <div>
+              <div className="font-bold text-sm sm:text-base text-petrol leading-snug">
+                ACELT Mobile Learning Platform
+              </div>
+              <div className="text-xs text-slate-500">Cross-Platform iOS & Android Exam Prep (Flutter / Dart)</div>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
+            <span className="px-3 py-1 rounded-full bg-blue-50 text-blue-700 font-semibold border border-blue-200 whitespace-nowrap">
+              Target Band 8.0
+            </span>
+            <span className="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 font-semibold border border-emerald-200 whitespace-nowrap">
+              1,800+ Active Students
+            </span>
+            <span className="px-3 py-1 rounded-full bg-slate-100 text-slate-700 font-semibold whitespace-nowrap">
+              Native Audio Playback
+            </span>
           </div>
         </div>
-        <div className="p-3 rounded-xl bg-emerald-50/60 border border-emerald-100 flex items-center gap-2.5">
-          <BookOpen className="w-4 h-4 text-emerald-600" />
-          <div>
-            <div className="font-bold text-slate-900">Reading</div>
-            <div className="text-slate-500 text-[11px]">Academic Passages</div>
+
+        {/* Screen Visual: High-status authentic smartphone presentation */}
+        <div className="py-8 sm:py-12 px-4 bg-gradient-to-b from-slate-50 to-slate-100 flex flex-col items-center justify-center">
+          <div 
+            onClick={() => setLightboxOpen(true)}
+            className="w-full max-w-[280px] sm:max-w-[320px] rounded-[38px] border-[8px] border-slate-900 bg-black p-1 shadow-2xl relative cursor-zoom-in group"
+          >
+            {/* Dynamic Island Pill */}
+            <div className="w-20 h-4 bg-black rounded-full mx-auto absolute top-2.5 left-1/2 -translate-x-1/2 z-20 flex items-center justify-center">
+              <div className="w-2 h-2 rounded-full bg-slate-800 mr-2"></div>
+              <div className="w-1.5 h-1.5 rounded-full bg-blue-900/40"></div>
+            </div>
+
+            {/* Uncropped Flutter App Screenshot */}
+            <div className="rounded-[30px] overflow-hidden bg-slate-900 relative">
+              <img 
+                src="/assets/projects/acelt-screen.jpg" 
+                alt="ACELT Mobile App Interface" 
+                className="w-full h-auto block select-none transition-transform duration-200 group-hover:scale-[1.01]"
+              />
+            </div>
+
+            {/* Tap to Zoom Badge */}
+            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-slate-900/85 backdrop-blur-sm text-white px-3 py-1 rounded-full text-[11px] font-mono flex items-center gap-1.5 opacity-90 group-hover:opacity-100 transition-opacity shadow-lg whitespace-nowrap">
+              <Maximize2 className="w-3.5 h-3.5" />
+              <span>Click to view full screen</span>
+            </div>
           </div>
         </div>
-        <div className="p-3 rounded-xl bg-amber-50/60 border border-amber-100 flex items-center gap-2.5">
-          <PenTool className="w-4 h-4 text-amber-600" />
-          <div>
-            <div className="font-bold text-slate-900">Writing</div>
-            <div className="text-slate-500 text-[11px]">Task 1 & 2 Feedback</div>
+
+        {/* Four Skill Modules Summary */}
+        <div className="p-4 sm:p-6 bg-white border-t border-slate-100 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 text-xs">
+          <div className="p-3 rounded-xl bg-blue-50/60 border border-blue-100 flex items-center gap-2.5">
+            <Headphones className="w-4 h-4 text-[#014E62]" />
+            <div>
+              <div className="font-bold text-slate-900">Listening</div>
+              <div className="text-slate-500 text-[11px]">40 Native Audio Tracks</div>
+            </div>
           </div>
-        </div>
-        <div className="p-3 rounded-xl bg-purple-50/60 border border-purple-100 flex items-center gap-2.5">
-          <Mic className="w-4 h-4 text-purple-600" />
-          <div>
-            <div className="font-bold text-slate-900">Speaking</div>
-            <div className="text-slate-500 text-[11px]">Audio Recording Cue</div>
+          <div className="p-3 rounded-xl bg-emerald-50/60 border border-emerald-100 flex items-center gap-2.5">
+            <BookOpen className="w-4 h-4 text-emerald-600" />
+            <div>
+              <div className="font-bold text-slate-900">Reading</div>
+              <div className="text-slate-500 text-[11px]">Academic Passages</div>
+            </div>
+          </div>
+          <div className="p-3 rounded-xl bg-amber-50/60 border border-amber-100 flex items-center gap-2.5">
+            <PenTool className="w-4 h-4 text-amber-600" />
+            <div>
+              <div className="font-bold text-slate-900">Writing</div>
+              <div className="text-slate-500 text-[11px]">Task 1 & 2 Feedback</div>
+            </div>
+          </div>
+          <div className="p-3 rounded-xl bg-purple-50/60 border border-purple-100 flex items-center gap-2.5">
+            <Mic className="w-4 h-4 text-purple-600" />
+            <div>
+              <div className="font-bold text-slate-900">Speaking</div>
+              <div className="text-slate-500 text-[11px]">Audio Recording Cue</div>
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </>
   );
 };
 
 // =========================================================================
 // 03: ACELT Admin - Mock Test Authoring & Operations Suite (Flutter Web)
-// Clean white SaaS admin portal
 // =========================================================================
 export const AceltSupervisorScreen: React.FC<ScreenProps> = ({ mini = false }) => {
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+
   if (mini) {
     return (
       <div className="w-full h-full bg-white flex flex-col relative overflow-hidden select-none">
@@ -210,82 +341,107 @@ export const AceltSupervisorScreen: React.FC<ScreenProps> = ({ mini = false }) =
           alt="ACELT Admin Preview" 
           className="w-full h-full object-cover object-top"
         />
-        <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#061838]/90 via-[#061838]/40 to-transparent p-2 text-white">
+        <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#014E62]/90 via-[#014E62]/40 to-transparent p-2 text-white">
           <div className="text-[9px] font-bold tracking-wider font-mono">ACELT ADMIN</div>
-          <div className="text-[7.5px] text-slate-200">Mock Test CMS · Flutter Web</div>
+          <div className="text-[7.5px] text-slate-200">Test Authoring CMS · Flutter Web</div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="w-full bg-white text-slate-900 font-sans border border-slate-200 rounded-xl overflow-hidden shadow-lg">
-      <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-[#F8FAFC]">
-        <div className="flex items-center gap-3">
-          <Layers className="w-5 h-5 text-[#0056D2]" />
-          <div>
-            <div className="font-bold text-base text-[#061838]">ACELT Central Operations & CMS</div>
-            <div className="text-xs text-slate-500">Instructor Test Authoring & Proctor Portal (Flutter Web)</div>
-          </div>
-        </div>
-        <div className="flex items-center gap-2 font-mono text-xs">
-          <span className="px-3 py-1 rounded-full bg-blue-50 text-[#0056D2] font-semibold border border-blue-200">
-            24 Mock Exams Live
-          </span>
-          <span className="px-3 py-1 rounded-full bg-slate-100 text-slate-700 font-semibold">
-            Role-Based Access
-          </span>
-        </div>
-      </div>
-
-      <div className="relative w-full aspect-[16/9] max-h-[520px] overflow-hidden bg-slate-100">
-        <img 
-          src="/assets/projects/aceltadmin-screen.jpg" 
-          alt="ACELT Admin Portal Dashboard" 
-          className="w-full h-full object-cover object-top"
+    <>
+      {lightboxOpen && (
+        <LightboxModal
+          src="/assets/projects/aceltadmin-screen.jpg"
+          alt="ACELT Admin Portal Dashboard"
+          title="ACELT Admin — Test Authoring CMS & Student Analytics Portal (Flutter Web)"
+          onClose={() => setLightboxOpen(false)}
         />
+      )}
+
+      <div className="w-full bg-white text-slate-900 font-sans border border-slate-200 rounded-xl overflow-hidden shadow-lg">
+        {/* Top Header */}
+        <div className="p-4 sm:px-6 sm:py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#F8FAFC]">
+          <div className="flex items-center gap-3">
+            <Layers className="w-5 h-5 text-[#014E62] shrink-0" />
+            <div>
+              <div className="font-bold text-sm sm:text-base text-petrol leading-snug">
+                ACELT Central Operations & CMS
+              </div>
+              <div className="text-xs text-slate-500">Instructor Test Authoring & Proctor Portal (Flutter Web)</div>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
+            <span className="px-3 py-1 rounded-full bg-blue-50 text-blue-700 font-semibold border border-blue-200 whitespace-nowrap">
+              24 Mock Exams Live
+            </span>
+            <span className="px-3 py-1 rounded-full bg-slate-100 text-slate-700 font-semibold whitespace-nowrap">
+              Role-Based Access
+            </span>
+          </div>
+        </div>
+
+        {/* Image - Uncropped & Clickable */}
+        <div 
+          onClick={() => setLightboxOpen(true)}
+          className="relative w-full bg-slate-100 flex items-center justify-center overflow-hidden cursor-zoom-in group"
+        >
+          <img 
+            src="/assets/projects/aceltadmin-screen.jpg" 
+            alt="ACELT Admin Portal Dashboard" 
+            className="w-full h-auto max-h-[580px] object-contain transition-transform duration-200 group-hover:scale-[1.01]"
+          />
+          <div className="absolute top-3 right-3 bg-slate-900/80 backdrop-blur-sm text-white px-2.5 py-1 rounded-full text-[11px] font-mono flex items-center gap-1.5 opacity-90 group-hover:opacity-100 transition-opacity shadow-md">
+            <Maximize2 className="w-3.5 h-3.5" />
+            <span>Click to zoom</span>
+          </div>
+        </div>
+
+        {/* Highlights */}
+        <div className="p-4 sm:p-6 bg-white border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 text-xs font-sans">
+          <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200 space-y-1">
+            <div className="font-bold text-petrol flex items-center gap-2">
+              <FileText className="w-4 h-4 text-[#014E62]" />
+              <span>Mock Test Builder</span>
+            </div>
+            <p className="text-slate-600 leading-relaxed">
+              Create full-length timed tests by linking audio MP3s, reading texts, question pools, and answer keys.
+            </p>
+          </div>
+
+          <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200 space-y-1">
+            <div className="font-bold text-petrol flex items-center gap-2">
+              <BarChart3 className="w-4 h-4 text-[#014E62]" />
+              <span>Cohort Performance</span>
+            </div>
+            <p className="text-slate-600 leading-relaxed">
+              Aggregated band scores across student batches highlighting challenging questions and grammar weak spots.
+            </p>
+          </div>
+
+          <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200 space-y-1">
+            <div className="font-bold text-petrol flex items-center gap-2">
+              <ShieldCheck className="w-4 h-4 text-[#014E62]" />
+              <span>Community Moderation</span>
+            </div>
+            <p className="text-slate-600 leading-relaxed">
+              Review and moderate student discussion threads, study tips, and essay prompts from a unified inbox.
+            </p>
+          </div>
+        </div>
       </div>
-
-      <div className="p-6 bg-white border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-sans">
-        <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200 space-y-1">
-          <div className="font-bold text-[#061838] flex items-center gap-2">
-            <FileText className="w-4 h-4 text-[#0056D2]" />
-            <span>Mock Test Builder</span>
-          </div>
-          <p className="text-slate-600 leading-relaxed">
-            Create full-length timed tests by linking audio MP3s, reading texts, question pools, and answer keys.
-          </p>
-        </div>
-
-        <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200 space-y-1">
-          <div className="font-bold text-[#061838] flex items-center gap-2">
-            <BarChart3 className="w-4 h-4 text-[#0056D2]" />
-            <span>Cohort Performance</span>
-          </div>
-          <p className="text-slate-600 leading-relaxed">
-            Aggregated band scores across student batches highlighting challenging questions and grammar weak spots.
-          </p>
-        </div>
-
-        <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200 space-y-1">
-          <div className="font-bold text-[#061838] flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-[#0056D2]" />
-            <span>Community Moderation</span>
-          </div>
-          <p className="text-slate-600 leading-relaxed">
-            Review and moderate student discussion threads, study tips, and essay prompts from a unified inbox.
-          </p>
-        </div>
-      </div>
-    </div>
+    </>
   );
 };
 
 // =========================================================================
 // 04: PharmaCore POS - Pharmacy Invoicing & Inventory Software (Java / MySQL)
-// Clean white / light clinical theme
+// Tags wrap cleanly onto next line on mobile & image uncropped + lightbox
 // =========================================================================
 export const PharmaCoreScreen: React.FC<ScreenProps> = ({ mini = false }) => {
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+
   if (mini) {
     return (
       <div className="w-full h-full bg-white flex flex-col relative overflow-hidden select-none">
@@ -294,7 +450,7 @@ export const PharmaCoreScreen: React.FC<ScreenProps> = ({ mini = false }) => {
           alt="PharmaCore POS Preview" 
           className="w-full h-full object-cover object-top"
         />
-        <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#061838]/90 via-[#061838]/40 to-transparent p-2 text-white">
+        <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#014E62]/90 via-[#014E62]/40 to-transparent p-2 text-white">
           <div className="text-[9px] font-bold tracking-wider font-mono">PHARMACORE POS</div>
           <div className="text-[7.5px] text-slate-200">Point-of-Sale Billing · Java / MySQL</div>
         </div>
@@ -303,71 +459,97 @@ export const PharmaCoreScreen: React.FC<ScreenProps> = ({ mini = false }) => {
   }
 
   return (
-    <div className="w-full bg-white text-slate-900 font-sans border border-slate-200 rounded-xl overflow-hidden shadow-lg">
-      <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-[#F8FAFC]">
-        <div className="flex items-center gap-3">
-          <Printer className="w-5 h-5 text-emerald-600" />
-          <div>
-            <div className="font-bold text-base text-[#061838]">PharmaCore Retail Pharmacy POS</div>
-            <div className="text-xs text-slate-500">Fast Invoicing & Medicine Stock Ledger (Java Swing / MySQL)</div>
-          </div>
-        </div>
-        <div className="flex items-center gap-2 font-mono text-xs">
-          <span className="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 font-semibold border border-emerald-200">
-            1,248 Active SKUs
-          </span>
-          <span className="px-3 py-1 rounded-full bg-slate-100 text-slate-700 font-semibold">
-            &lt; 2s Barcode Search
-          </span>
-        </div>
-      </div>
-
-      <div className="relative w-full aspect-[16/9] max-h-[520px] overflow-hidden bg-slate-100">
-        <img 
-          src="/assets/projects/pharmacore-screen.jpg" 
-          alt="PharmaCore POS Desktop Application" 
-          className="w-full h-full object-cover object-top"
+    <>
+      {lightboxOpen && (
+        <LightboxModal
+          src="/assets/projects/pharmacore-screen.jpg"
+          alt="PharmaCore POS Desktop Application"
+          title="PharmaCore POS — Pharmacy Management & Inventory System"
+          onClose={() => setLightboxOpen(false)}
         />
+      )}
+
+      <div className="w-full bg-white text-slate-900 font-sans border border-slate-200 rounded-xl overflow-hidden shadow-lg">
+        {/* Top Header: On mobile, tags wrap onto next line cleanly */}
+        <div className="p-4 sm:px-6 sm:py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#F8FAFC]">
+          <div className="flex items-center gap-3">
+            <Printer className="w-5 h-5 text-emerald-600 shrink-0" />
+            <div>
+              <div className="font-bold text-sm sm:text-base text-petrol leading-snug">
+                PharmaCore Retail Pharmacy POS
+              </div>
+              <div className="text-xs text-slate-500">
+                Fast Invoicing & Medicine Stock Ledger (Java Swing / MySQL)
+              </div>
+            </div>
+          </div>
+          
+          {/* Tags: cleanly wrapped on next line on mobile */}
+          <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
+            <span className="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 font-semibold border border-emerald-200 whitespace-nowrap shadow-xs">
+              1,248 Active SKUs
+            </span>
+            <span className="px-3 py-1 rounded-full bg-slate-100 text-slate-700 font-semibold whitespace-nowrap shadow-xs">
+              &lt; 2s Barcode Search
+            </span>
+          </div>
+        </div>
+
+        {/* Horizontal image: completely uncropped on mobile and clickable */}
+        <div 
+          onClick={() => setLightboxOpen(true)}
+          className="relative w-full bg-slate-100 flex items-center justify-center overflow-hidden cursor-zoom-in group"
+        >
+          <img 
+            src="/assets/projects/pharmacore-screen.jpg" 
+            alt="PharmaCore POS Desktop Application" 
+            className="w-full h-auto max-h-[580px] object-contain transition-transform duration-200 group-hover:scale-[1.01]"
+          />
+          <div className="absolute top-3 right-3 bg-slate-900/80 backdrop-blur-sm text-white px-2.5 py-1 rounded-full text-[11px] font-mono flex items-center gap-1.5 opacity-90 group-hover:opacity-100 transition-opacity shadow-md">
+            <Maximize2 className="w-3.5 h-3.5" />
+            <span>Click to zoom</span>
+          </div>
+        </div>
+
+        {/* Highlights */}
+        <div className="p-4 sm:p-6 bg-white border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 text-xs font-sans">
+          <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200 space-y-1">
+            <div className="font-bold text-petrol flex items-center gap-2">
+              <Search className="w-4 h-4 text-emerald-600" />
+              <span>Instant Stock Search</span>
+            </div>
+            <p className="text-slate-600 leading-relaxed">
+              Barcode and generic name lookup displaying shelf location, stock on hand, and batch expiry date.
+            </p>
+          </div>
+
+          <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200 space-y-1">
+            <div className="font-bold text-petrol flex items-center gap-2">
+              <Printer className="w-4 h-4 text-emerald-600" />
+              <span>Thermal Receipt Printing</span>
+            </div>
+            <p className="text-slate-600 leading-relaxed">
+              Itemized receipt printing with dosage directions, tax summary, and customer billing history in under 15 seconds.
+            </p>
+          </div>
+
+          <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200 space-y-1">
+            <div className="font-bold text-petrol flex items-center gap-2">
+              <BarChart3 className="w-4 h-4 text-emerald-600" />
+              <span>Daily Profit Ledger</span>
+            </div>
+            <p className="text-slate-600 leading-relaxed">
+              Automatic end-of-day revenue reconciliation computing total sales, inventory decrement, and gross margins.
+            </p>
+          </div>
+        </div>
       </div>
-
-      <div className="p-6 bg-white border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-sans">
-        <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200 space-y-1">
-          <div className="font-bold text-[#061838] flex items-center gap-2">
-            <Search className="w-4 h-4 text-emerald-600" />
-            <span>Instant Stock Search</span>
-          </div>
-          <p className="text-slate-600 leading-relaxed">
-            Barcode and generic name lookup displaying shelf location, stock on hand, and batch expiry date.
-          </p>
-        </div>
-
-        <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200 space-y-1">
-          <div className="font-bold text-[#061838] flex items-center gap-2">
-            <Printer className="w-4 h-4 text-emerald-600" />
-            <span>Thermal Receipt Printing</span>
-          </div>
-          <p className="text-slate-600 leading-relaxed">
-            Itemized receipt printing with dosage directions, tax summary, and customer billing history in under 15 seconds.
-          </p>
-        </div>
-
-        <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200 space-y-1">
-          <div className="font-bold text-[#061838] flex items-center gap-2">
-            <BarChart3 className="w-4 h-4 text-emerald-600" />
-            <span>Daily Profit Ledger</span>
-          </div>
-          <p className="text-slate-600 leading-relaxed">
-            Automatic end-of-day revenue reconciliation computing total sales, inventory decrement, and gross margins.
-          </p>
-        </div>
-      </div>
-    </div>
+    </>
   );
 };
 
 // =========================================================================
 // 05: BeanPoint - Coffee Shop Sales & Demand Optimization (Python / ML)
-// Clean white / warm mocha theme
 // =========================================================================
 export const BeanPointDemandScreen: React.FC<ScreenProps> = ({ mini = false }) => {
   if (mini) {
@@ -384,7 +566,7 @@ export const BeanPointDemandScreen: React.FC<ScreenProps> = ({ mini = false }) =
         <div className="space-y-1 my-auto font-mono text-[7px]">
           <div className="bg-slate-50 p-1 rounded border border-slate-200 flex justify-between">
             <span className="text-slate-600">Peak Morning Rush:</span>
-            <span className="text-[#061838] font-bold">08:30 - 10:30 AM</span>
+            <span className="text-petrol font-bold">08:30 - 10:30 AM</span>
           </div>
           <div className="bg-slate-50 p-1 rounded border border-slate-200 flex justify-between">
             <span className="text-slate-600">Hero Driver:</span>
@@ -404,78 +586,65 @@ export const BeanPointDemandScreen: React.FC<ScreenProps> = ({ mini = false }) =
   }
 
   return (
-    <div className="w-full bg-white text-slate-900 font-sans border border-slate-200 rounded-xl overflow-hidden shadow-lg p-6 sm:p-8 space-y-6">
-      <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+    <div className="w-full bg-white text-slate-900 font-sans border border-slate-200 rounded-xl overflow-hidden shadow-lg p-4 sm:p-8 space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
         <div className="flex items-center gap-3">
-          <Coffee className="w-5 h-5 text-amber-600" />
+          <Coffee className="w-5 h-5 text-amber-600 shrink-0" />
           <div>
-            <div className="font-bold text-base text-[#061838]">BeanPoint Retail Sales & Margin Optimizer</div>
+            <div className="font-bold text-sm sm:text-base text-petrol">BeanPoint Retail Sales & Margin Optimizer</div>
             <div className="text-xs text-slate-500">POS Transaction Analytics & Spoilage Mitigation (Python / Pandas / ML)</div>
           </div>
         </div>
-        <div className="font-mono text-xs px-3 py-1 rounded-full bg-amber-50 text-amber-800 font-semibold border border-amber-200">
-          $42,850 Cleaned Volume
+        <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
+          <span className="px-3 py-1 rounded-full bg-amber-50 text-amber-800 font-semibold border border-amber-200 whitespace-nowrap">
+            $42,850 Cleaned Volume
+          </span>
+          <span className="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 font-semibold border border-emerald-200 whitespace-nowrap">
+            33.1% Gross Margin
+          </span>
         </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 font-mono text-xs">
         <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-          <span className="text-slate-500">Overall Gross Margin:</span>
-          <div className="text-2xl font-bold text-emerald-700">33.1%</div>
-          <span className="text-[11px] text-slate-600">+$2,480 net profit identified</span>
+          <span className="text-slate-500">Weekly Sales Tracked:</span>
+          <div className="text-2xl font-bold text-petrol">$42,850</div>
+          <span className="text-[11px] text-emerald-600 font-semibold">+18.4% vs Baseline</span>
         </div>
         <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-          <span className="text-slate-500">Morning Rush Forecast:</span>
-          <div className="text-2xl font-bold text-[#061838]">08:30 - 10:30 AM</div>
-          <span className="text-[11px] text-slate-600">Barista scheduling optimized</span>
+          <span className="text-slate-500">Gross Margin Target:</span>
+          <div className="text-2xl font-bold text-petrol">33.1%</div>
+          <span className="text-[11px] text-slate-600">Menu price rebalancing</span>
         </div>
         <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-          <span className="text-slate-500">Perishable Waste Cut:</span>
-          <div className="text-2xl font-bold text-amber-700">-$180 / Wk</div>
-          <span className="text-[11px] text-slate-600">Daily bakery batch rightsizing</span>
+          <span className="text-slate-500">Spoilage Reduced:</span>
+          <div className="text-2xl font-bold text-emerald-700">-$240 / Week</div>
+          <span className="text-[11px] text-slate-600">Dairy re-order prediction</span>
         </div>
       </div>
 
-      {/* Menu Performance Table */}
-      <div className="border border-slate-200 rounded-xl overflow-hidden">
-        <table className="w-full text-xs text-left">
-          <thead className="bg-[#F8FAFC] border-b border-slate-200 font-mono text-slate-600">
-            <tr>
-              <th className="p-3">Product Name</th>
-              <th className="p-3">Category</th>
-              <th className="p-3 text-right">Price</th>
-              <th className="p-3 text-right">Cost</th>
-              <th className="p-3 text-right">Gross Margin</th>
-              <th className="p-3 text-right">Recommendation</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-slate-100 font-sans">
-            <tr>
-              <td className="p-3 font-semibold text-[#061838]">Caramel Latte (L)</td>
-              <td className="p-3 text-slate-600">Hot Beverage</td>
-              <td className="p-3 text-right font-mono">$5.40</td>
-              <td className="p-3 text-right font-mono">$1.51</td>
-              <td className="p-3 text-right font-mono text-emerald-700 font-bold">72.0%</td>
-              <td className="p-3 text-right font-semibold text-emerald-700">Hero Promo</td>
-            </tr>
-            <tr>
-              <td className="p-3 font-semibold text-[#061838]">Cold Brew (16oz)</td>
-              <td className="p-3 text-slate-600">Cold Beverage</td>
-              <td className="p-3 text-right font-mono">$4.80</td>
-              <td className="p-3 text-right font-mono">$1.15</td>
-              <td className="p-3 text-right font-mono text-emerald-700 font-bold">76.0%</td>
-              <td className="p-3 text-right font-semibold text-emerald-700">High Margin</td>
-            </tr>
-            <tr>
-              <td className="p-3 font-semibold text-[#061838]">Almond Croissant</td>
-              <td className="p-3 text-slate-600">Bakery / Perishable</td>
-              <td className="p-3 text-right font-mono">$4.20</td>
-              <td className="p-3 text-right font-mono">$3.10</td>
-              <td className="p-3 text-right font-mono text-amber-700 font-bold">26.2%</td>
-              <td className="p-3 text-right font-semibold text-amber-700">Reduce Batch</td>
-            </tr>
-          </tbody>
-        </table>
+      <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+        <div className="flex items-center justify-between text-xs font-mono">
+          <span className="font-bold text-petrol">Hourly Footfall & Beverage Sales Distribution</span>
+          <span className="text-slate-500">Peak: 08:30 - 10:30 AM</span>
+        </div>
+        
+        {/* Simple Hourly Histogram */}
+        <div className="h-28 w-full flex items-end gap-1.5 pt-2">
+          {[30, 45, 95, 100, 75, 60, 80, 50, 40, 65, 55, 35].map((val, i) => (
+            <div key={i} className="flex-1 flex flex-col items-center gap-1 h-full justify-end">
+              <div 
+                className={`w-full rounded-t transition-all ${
+                  val >= 90 ? 'bg-amber-600' : 'bg-slate-300'
+                }`}
+                style={{ height: `${val}%` }}
+              />
+              <span className="text-[9px] font-mono text-slate-400">
+                {7 + i}h
+              </span>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -483,7 +652,6 @@ export const BeanPointDemandScreen: React.FC<ScreenProps> = ({ mini = false }) =
 
 // =========================================================================
 // 06: SpamShield NLP - Email Spam & Phishing Classifier (Python / NLP)
-// Clean white / petrol security theme
 // =========================================================================
 export const SpamShieldScreen: React.FC<ScreenProps> = ({ mini = false }) => {
   if (mini) {
@@ -500,7 +668,7 @@ export const SpamShieldScreen: React.FC<ScreenProps> = ({ mini = false }) => {
         <div className="space-y-1 my-auto font-mono text-[7px]">
           <div className="bg-slate-50 p-1 rounded border border-slate-200 flex justify-between">
             <span className="text-slate-600">TF-IDF Words:</span>
-            <span className="text-[#014E62] font-bold">5,572 Vectors</span>
+            <span className="text-petrol font-bold">5,572 Vectors</span>
           </div>
           <div className="bg-slate-50 p-1 rounded border border-slate-200 flex justify-between">
             <span className="text-slate-600">Algorithm:</span>
@@ -520,24 +688,29 @@ export const SpamShieldScreen: React.FC<ScreenProps> = ({ mini = false }) => {
   }
 
   return (
-    <div className="w-full bg-white text-slate-900 font-sans border border-slate-200 rounded-xl overflow-hidden shadow-lg p-6 sm:p-8 space-y-6">
-      <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+    <div className="w-full bg-white text-slate-900 font-sans border border-slate-200 rounded-xl overflow-hidden shadow-lg p-4 sm:p-8 space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
         <div className="flex items-center gap-3">
-          <Mail className="w-5 h-5 text-[#014E62]" />
+          <Mail className="w-5 h-5 text-[#014E62] shrink-0" />
           <div>
-            <div className="font-bold text-base text-[#014E62]">SpamShield NLP Email Classification Gateway</div>
+            <div className="font-bold text-sm sm:text-base text-petrol">SpamShield NLP Email Classification Gateway</div>
             <div className="text-xs text-slate-500">TF-IDF Vectorization & Multinomial Naive Bayes Detection (Python / NLTK)</div>
           </div>
         </div>
-        <div className="font-mono text-xs px-3 py-1 rounded-full bg-[#014E62]/10 text-[#014E62] font-semibold border border-[#014E62]/20">
-          99.4% Precision
+        <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
+          <span className="px-3 py-1 rounded-full bg-[#014E62]/10 text-[#014E62] font-semibold border border-[#014E62]/20 whitespace-nowrap">
+            99.4% Precision
+          </span>
+          <span className="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 font-semibold border border-emerald-200 whitespace-nowrap">
+            Zero False Positives
+          </span>
         </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 font-mono text-xs">
         <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
           <span className="text-slate-500">Processing Latency:</span>
-          <div className="text-2xl font-bold text-[#014E62]">&lt; 18ms</div>
+          <div className="text-2xl font-bold text-petrol">&lt; 18ms</div>
           <span className="text-[11px] text-slate-600">Fast inline gateway proxy</span>
         </div>
         <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
@@ -563,11 +736,6 @@ export const SpamShieldScreen: React.FC<ScreenProps> = ({ mini = false }) => {
         <p className="font-mono text-[11px] text-slate-700 bg-white p-2.5 rounded border border-rose-200">
           Subject: "URGENT: Your account requires immediate verification. Click claim reward to unlock $1,500 prize!"
         </p>
-        <div className="flex flex-wrap gap-2 pt-1 font-mono text-[10px]">
-          <span className="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-bold">TF-IDF: urgent (0.42)</span>
-          <span className="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-bold">TF-IDF: reward (0.38)</span>
-          <span className="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-bold">TF-IDF: prize (0.35)</span>
-        </div>
       </div>
     </div>
   );

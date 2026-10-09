@@ -85,11 +85,11 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
       client: 'Valery Collection (New York)',
       category: 'Interactive Web Platform (React / GSAP)',
       aspect: 'desktop',
-      width: isMobile ? 150 : 230,
-      height: isMobile ? 105 : 150,
+      width: isMobile ? 135 : 230,
+      height: isMobile ? 90 : 150,
       baseAngle: 0,
-      orbitRadiusX: isMobile ? 120 : 320,
-      orbitRadiusY: isMobile ? 85 : 155,
+      orbitRadiusX: isMobile ? 110 : 320,
+      orbitRadiusY: isMobile ? 70 : 155,
       highlightStat: 'Sub-800ms Paint',
     },
     {
@@ -99,11 +99,11 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
       client: 'EdTech Candidates & Language Academies',
       category: 'Cross-Platform Mobile App (Flutter)',
       aspect: 'mobile',
-      width: isMobile ? 110 : 155,
-      height: isMobile ? 130 : 180,
+      width: isMobile ? 95 : 155,
+      height: isMobile ? 120 : 180,
       baseAngle: 60,
-      orbitRadiusX: isMobile ? 120 : 320,
-      orbitRadiusY: isMobile ? 85 : 155,
+      orbitRadiusX: isMobile ? 110 : 320,
+      orbitRadiusY: isMobile ? 70 : 155,
       highlightStat: 'Band 7.5 Average',
     },
     {
@@ -113,11 +113,11 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
       client: 'Course Instructors & Academic Operations',
       category: 'Back-Office Portal (Flutter Web)',
       aspect: 'desktop',
-      width: isMobile ? 145 : 225,
-      height: isMobile ? 100 : 142,
+      width: isMobile ? 135 : 225,
+      height: isMobile ? 90 : 142,
       baseAngle: 120,
-      orbitRadiusX: isMobile ? 120 : 320,
-      orbitRadiusY: isMobile ? 85 : 155,
+      orbitRadiusX: isMobile ? 110 : 320,
+      orbitRadiusY: isMobile ? 70 : 155,
       highlightStat: '24 Tests Live',
     },
     {
@@ -127,11 +127,11 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
       client: 'Retail Pharmacies & Medical Dispensaries',
       category: 'Desktop Operations (Java / MySQL)',
       aspect: 'desktop',
-      width: isMobile ? 145 : 225,
-      height: isMobile ? 100 : 142,
+      width: isMobile ? 135 : 225,
+      height: isMobile ? 90 : 142,
       baseAngle: 180,
-      orbitRadiusX: isMobile ? 120 : 320,
-      orbitRadiusY: isMobile ? 85 : 155,
+      orbitRadiusX: isMobile ? 110 : 320,
+      orbitRadiusY: isMobile ? 70 : 155,
       highlightStat: '< 2s Medicine Search',
     },
     {
@@ -141,11 +141,11 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
       client: 'Specialty Cafes & Retail F&B Chains',
       category: 'Sales Analytics & Profit Optimization',
       aspect: 'desktop',
-      width: isMobile ? 145 : 225,
-      height: isMobile ? 100 : 142,
+      width: isMobile ? 135 : 225,
+      height: isMobile ? 90 : 142,
       baseAngle: 240,
-      orbitRadiusX: isMobile ? 120 : 320,
-      orbitRadiusY: isMobile ? 85 : 155,
+      orbitRadiusX: isMobile ? 110 : 320,
+      orbitRadiusY: isMobile ? 70 : 155,
       highlightStat: '33.1% Gross Margin',
     },
     {
@@ -155,11 +155,11 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
       client: 'Enterprise Mail Gateways & Telecoms',
       category: 'Natural Language Processing (Python / NLP)',
       aspect: 'desktop',
-      width: isMobile ? 145 : 225,
-      height: isMobile ? 100 : 142,
+      width: isMobile ? 135 : 225,
+      height: isMobile ? 90 : 142,
       baseAngle: 300,
-      orbitRadiusX: isMobile ? 120 : 320,
-      orbitRadiusY: isMobile ? 85 : 155,
+      orbitRadiusX: isMobile ? 110 : 320,
+      orbitRadiusY: isMobile ? 70 : 155,
       highlightStat: '99.4% Precision',
     },
   ];
@@ -233,33 +233,20 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
         onMouseMove={handleMouseMove}
         className="relative w-full h-[320vh] bg-white border-b border-slate-200 overflow-visible"
       >
-        {/* Sticky 100vh Viewport */}
-        <div className="sticky top-0 h-screen w-full flex flex-col justify-between py-4 sm:py-5 px-3 sm:px-8 overflow-hidden select-none bg-white">
+        {/* Sticky Viewport */}
+        <div className="sticky top-0 h-[100dvh] w-full flex flex-col justify-between py-3 sm:py-5 px-3 sm:px-8 overflow-hidden select-none bg-white">
           
-          {/* Subtle Top Bar */}
-          <div className="w-full max-w-6xl mx-auto flex items-center justify-between z-30 shrink-0 px-2 font-mono text-xs">
-            <span className="text-xs font-bold text-petrol tracking-wide">
+          {/* Top Bar - Clean & Minimal */}
+          <div className="w-full max-w-6xl mx-auto flex items-center justify-center z-30 shrink-0 px-2 font-mono text-xs">
+            <span className="text-[11px] sm:text-xs font-bold text-petrol tracking-widest uppercase">
               SYSTEM CONSTELLATION ARCHIVE
-            </span>
-            <span className="text-xs text-slate-400">
-              6 Verified Systems
             </span>
           </div>
 
-          {/* Central Orbital Stage */}
+          {/* Central Orbital Stage - No Text In The Middle */}
           <div className="flex-1 w-full relative flex items-center justify-center">
             
-            {/* Center Callout */}
-            <div className="absolute z-0 pointer-events-none text-center space-y-1 max-w-xs px-3">
-              <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-widest text-[#E28B6D] font-bold">
-                OUR ENGINEERING
-              </span>
-              <p className="text-xs sm:text-sm font-display font-medium text-petrol leading-snug">
-                Select any system to inspect how it was built
-              </p>
-            </div>
-
-            {/* Orbiting Constellation of 6 Screen Previews */}
+            {/* Orbiting Constellation of Screen Previews */}
             {projects.map((item) => {
               const currentAngleRad = ((item.baseAngle + spinAngle) * Math.PI) / 180;
               const posX = Math.cos(currentAngleRad) * item.orbitRadiusX + mouseOffset.x;
@@ -300,13 +287,10 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
 
           </div>
 
-          {/* Bottom subtle indicator */}
-          <div className="w-full max-w-6xl mx-auto z-30 shrink-0 flex items-center justify-between pb-1 font-mono text-[11px] sm:text-xs">
-            <span className="text-slate-400">
-              6 Production Architectures
-            </span>
-            <span className="text-petrol font-semibold">
-              Select any system to view dedicated workflow
+          {/* Centered Instruction Pill Below Previews - Completely visible on mobile */}
+          <div className="w-full max-w-6xl mx-auto z-30 shrink-0 flex items-center justify-center pb-6 sm:pb-4 pt-1 font-mono px-4">
+            <span className="px-4 py-1.5 rounded-full bg-slate-100/95 border border-slate-200/90 text-petrol font-semibold shadow-xs text-center text-[11px] sm:text-xs">
+              Click any system to view dedicated workflow
             </span>
           </div>
 
