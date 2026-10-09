@@ -34,10 +34,10 @@ export const TreoBotCompanion: React.FC<TreoBotCompanionProps> = ({ onNavigate }
             sounds.playClick();
             setIsOpen(true);
           }}
-          className="mb-3 max-w-[280px] sm:max-w-xs bg-white border border-slate-200 p-3 rounded-xl shadow-xl text-left cursor-pointer hover:border-petrol transition-all"
+          className="mb-2.5 max-w-[220px] sm:max-w-xs bg-white border border-slate-200 p-2.5 sm:p-3 rounded-xl shadow-xl text-left cursor-pointer hover:border-petrol transition-all"
         >
           <div className="flex items-start justify-between gap-2">
-            <span className="text-petrol text-xs font-mono font-bold">
+            <span className="text-petrol text-[11px] sm:text-xs font-mono font-bold">
               Hi! I'm Treo-Bot
             </span>
             <button
@@ -50,10 +50,10 @@ export const TreoBotCompanion: React.FC<TreoBotCompanionProps> = ({ onNavigate }
               <X className="w-3.5 h-3.5" />
             </button>
           </div>
-          <p className="text-xs text-slate-700 mt-1 leading-relaxed">
+          <p className="text-[11px] sm:text-xs text-slate-700 mt-1 leading-snug sm:leading-relaxed">
             Need help fixing your website, custom CRM, or Pakistan SECP & FBR filings?
           </p>
-          <div className="mt-1.5 text-[11px] text-[#E28B6D] font-mono flex items-center gap-1 font-semibold">
+          <div className="mt-1 text-[10px] sm:text-[11px] text-[#E28B6D] font-mono flex items-center gap-1 font-semibold">
             <span>Quick FAQ</span>
             <ChevronRight className="w-3 h-3" />
           </div>
@@ -62,7 +62,7 @@ export const TreoBotCompanion: React.FC<TreoBotCompanionProps> = ({ onNavigate }
 
       {/* Floating Dialog */}
       {isOpen && (
-        <div className="mb-3 w-80 max-w-[calc(100vw-2rem)] bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+        <div className="mb-2.5 w-[min(20rem,calc(100vw-2rem))] bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-hidden flex flex-col">
           {/* Header */}
           <div className="p-3.5 bg-petrol flex items-center justify-between text-white">
             <div className="flex items-center gap-2.5">
@@ -91,7 +91,7 @@ export const TreoBotCompanion: React.FC<TreoBotCompanionProps> = ({ onNavigate }
           </div>
 
           {/* Body */}
-          <div className="p-4 space-y-3 max-h-72 overflow-y-auto text-xs bg-[#F8FAFC]">
+          <div className="p-4 space-y-3 max-h-[46vh] sm:max-h-72 overflow-y-auto overscroll-contain text-xs bg-[#F8FAFC]">
             {quickFaq.map((item, idx) => (
               <div key={idx} className="p-2.5 rounded-lg bg-white border border-slate-200/80 space-y-1">
                 <div className="font-semibold text-petrol flex items-start gap-1">
@@ -123,11 +123,14 @@ export const TreoBotCompanion: React.FC<TreoBotCompanionProps> = ({ onNavigate }
 
       {/* Floating Trigger Button */}
       <button
+        type="button"
         onClick={() => {
           sounds.playClick();
           setIsOpen(!isOpen);
         }}
-        className="flex items-center gap-2.5 p-1.5 pr-3.5 rounded-full bg-white border border-slate-300 shadow-lg hover:border-petrol transition-all"
+        aria-expanded={isOpen}
+        aria-label={isOpen ? 'Close Treo-Bot assistant' : 'Open Treo-Bot assistant'}
+        className="flex items-center gap-2.5 p-1.5 pr-3 sm:pr-3.5 rounded-full bg-white border border-slate-300 shadow-lg hover:border-petrol transition-all"
       >
         <div className="w-9 h-9 rounded-full overflow-hidden bg-[#F1F7F9] border border-peach shrink-0 p-0.5">
           <img

@@ -496,12 +496,12 @@ export const ProjectJourneyPage: React.FC<ProjectJourneyPageProps> = ({ projectI
 
                 {/* Map Footer Chrome */}
                 <div className="flex items-center justify-between pt-3 border-t border-slate-200/60 font-mono text-xs">
-                  <span className="text-slate-600 truncate max-w-[280px]">
+                  <span className="text-slate-600 truncate min-w-0 flex-1">
                     {layout.note}
                   </span>
                   
                   {/* Progress Meter Bar */}
-                  <div className="w-24 h-1.5 rounded-full bg-slate-200 overflow-hidden">
+                  <div className="w-16 sm:w-24 h-1.5 shrink-0 rounded-full bg-slate-200 overflow-hidden">
                     <div
                       data-flow-meter
                       className="h-full bg-[#E28B6D] transition-transform duration-75 origin-left"

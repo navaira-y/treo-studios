@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Treo Studios — mobile review harness (dev only)</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Inter, system-ui, -apple-system, sans-serif;
+        background: #0e171e;
+        color: #e2e8f0;
+        padding: 20px;
+      }
+      header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 18px; }
+      h1 { font-size: 15px; margin: 0; font-weight: 600; letter-spacing: -0.01em; }
+      label { font-size: 12px; color: #94a3b8; }
+      select, input[type='range'], button {
+        font: inherit; font-size: 12px;
+        background: #131f29; color: #e2e8f0;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 8px; padding: 6px 10px;
+      }
+      button { cursor: pointer; }
+      button:hover { border-color: #faaa8c; color: #faaa8c; }
+      .row { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+      .frame { display: flex; flex-direction: column; gap: 6px; }
+      .frame > span { font-size: 11px; color: #94a3b8; font-variant-numeric: tabular-nums; }
+      iframe {
+        background: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 18px;
+        height: 76vh;
+        display: block;
+      }
+      .scrollwrap { display: flex; align-items: center; gap: 8px; margin: 16px 0 8px; }
+      input[type='range'] { width: 320px; padding: 0; }
+      .note { font-size: 11px; color: #64748b; margin-top: 10px; line-height: 1.5; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Treo Studios — mobile review</h1>
+      <label>
+        Page
+        <select id="route">
+          <option value="/">Home</option>
+          <option value="/projects">Projects</option>
+          <option value="/about">About</option>
+          <option value="/contact">Contact</option>
+          <option value="/project/valery-residences">Project journey</option>
+        </select>
+      </label>
+      <button id="reload">Reload frames</button>
+      <button id="clear">Clear app storage</button>
+    </header>
+
+    <div class="scrollwrap">
+      <label for="scroller">Scroll all frames</label>
+      <input id="scroller" type="range" min="0" max="100" value="0" />
+      <span id="pct" style="font-size: 11px; color: #94a3b8">0%</span>
+    </div>
+
+    <div class="row" id="frames"></div>
+
+    <p class="note">
+      Widths shown: 320 · 375 · 390 · 430 px. Use the slider to drive every frame to the same scroll
+      offset (handy for the pinned “How We Solve These Bottlenecks” and Projects orbit sections).
+      This file is a dev-only harness — it is not part of the production build.
+    </p>
+
+    <script>
+      const WIDTHS = [320, 375, 390, 430];
+      const framesEl = document.getElementById('frames');
+      const routeEl = document.getElementById('route');
+      const scroller = document.getElementById('scroller');
+      const pctEl = document.getElementById('pct');
+
+      let frames = [];
+
+      function build() {
+        const route = routeEl.value;
+        framesEl.innerHTML = '';
+        frames = WIDTHS.map((w) => {
+          const wrap = document.createElement('div');
+          wrap.className = 'frame';
+          const label = document.createElement('span');
+          label.textContent = w + 'px';
+          const frame = document.createElement('iframe');
+          frame.width = w;
+          frame.src = route + (route === '/' ? '?w=' + w : '?w=' + w);
+          wrap.append(label, frame);
+          framesEl.append(wrap);
+          return frame;
+        });
+        frames.forEach((f) => {
+          f.addEventListener('load', () => syncScroll());
+        });
+        syncScroll();
+      }
+
+      function syncScroll() {
+        const pct = Number(scroller.value);
+        pctEl.textContent = pct + '%';
+        frames.forEach((f) => {
+          try {
+            const doc = f.contentDocument;
+            if (!doc || !doc.documentElement) return;
+            const max = doc.documentElement.scrollHeight - f.contentWindow.innerHeight;
+            f.contentWindow.scrollTo({ top: (max * pct) / 100, behavior: 'instant' });
+          } catch (e) {
+            /* cross-origin guard */
+          }
+        });
+      }
+
+      scroller.addEventListener('input', syncScroll);
+      routeEl.addEventListener('change', build);
+      document.getElementById('reload').addEventListener('click', build);
+      document.getElementById('clear').addEventListener('click', () => {
+        frames.forEach((f) => {
+          try {
+            f.contentWindow.localStorage.clear();
+          } catch (e) {}
+        });
+        build();
+      });
+
+      build();
+    </script>
+  </body>
+</html>

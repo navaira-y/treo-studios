@@ -22,10 +22,10 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({ isOpen, onClose })
       <div className="absolute inset-0" onClick={onClose} />
 
       {/* Modal Dialog Card */}
-      <div className="relative w-full max-w-lg rounded-2xl bg-white border border-slate-200 shadow-2xl p-6 sm:p-8 space-y-6 z-10 text-slate-900 font-sans">
+      <div className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto overscroll-contain rounded-2xl bg-white border border-slate-200 shadow-2xl p-5 sm:p-8 space-y-5 sm:space-y-6 z-10 text-slate-900 font-sans">
         
         {/* Header */}
-        <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
+        <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-4">
           <div className="space-y-1">
             <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-mono text-[11px] font-bold">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
@@ -79,11 +79,11 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({ isOpen, onClose })
               <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-emerald-600 transition-colors" />
             </div>
 
-            <p className="text-slate-600 text-xs leading-relaxed pl-11">
+            <p className="text-slate-600 text-xs leading-relaxed pl-0 sm:pl-11">
               FBR sales tax e-invoicing, Iris tax declarations, annual SECP Form A & 29 statutory filings, and compliance advisory.
             </p>
 
-            <div className="flex items-center justify-between pt-1 pl-11 font-mono text-[11px] text-slate-500">
+            <div className="flex items-center justify-between pt-1 pl-0 sm:pl-11 font-mono text-[11px] text-slate-500">
               <span className="font-semibold text-emerald-700">+92 326 022036</span>
               <span className="text-emerald-600 font-bold group-hover:underline">Open WhatsApp →</span>
             </div>
@@ -114,11 +114,11 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({ isOpen, onClose })
               <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-petrol transition-colors" />
             </div>
 
-            <p className="text-slate-600 text-xs leading-relaxed pl-11">
+            <p className="text-slate-600 text-xs leading-relaxed pl-0 sm:pl-11">
               Web design & development, React / Next.js platforms, Flutter mobile apps, POS dispensary systems, and data analytics.
             </p>
 
-            <div className="flex items-center justify-between pt-1 pl-11 font-mono text-[11px] text-slate-500">
+            <div className="flex items-center justify-between pt-1 pl-0 sm:pl-11 font-mono text-[11px] text-slate-500">
               <span className="font-semibold text-petrol">+61 478 509 964</span>
               <span className="text-petrol font-bold group-hover:underline">Open WhatsApp →</span>
             </div>
@@ -127,7 +127,7 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({ isOpen, onClose })
         </div>
 
         {/* Footer Note */}
-        <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-[11px] text-slate-400 font-mono">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 pt-2 border-t border-slate-100 text-[10px] sm:text-[11px] text-slate-400 font-mono">
           <span>Direct Senior Partner Access</span>
           <span>Typical response: &lt; 15 mins</span>
         </div>

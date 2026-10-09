@@ -65,7 +65,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
             alt="Treo Studios Emblem"
             className="h-8 sm:h-9 w-auto object-contain group-hover:scale-105 transition-transform"
           />
-          <span className="font-display font-black text-xs sm:text-base text-petrol tracking-[0.2em] sm:tracking-[0.25em] select-none">
+          <span className="font-display font-medium text-[10px] sm:text-[13px] text-petrol tracking-[0.12em] sm:tracking-[0.16em] whitespace-nowrap select-none">
             TREO STUDIOS
           </span>
         </button>
@@ -98,8 +98,12 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
 
         {/* Mobile menu toggle */}
         <button
+          type="button"
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="md:hidden p-2 text-slate-700 hover:text-petrol"
+          aria-expanded={mobileOpen}
+          aria-controls="mobile-nav-drawer"
+          aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+          className="md:hidden p-2 -mr-1 text-slate-700 hover:text-petrol focus:outline-none focus-visible:ring-2 focus-visible:ring-petrol/40 rounded-lg"
         >
           {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
@@ -107,7 +111,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="md:hidden mt-2 max-w-6xl mx-auto p-4 rounded-xl bg-white border border-slate-200 shadow-xl space-y-3 font-mono text-xs">
+        <div
+          id="mobile-nav-drawer"
+          className="md:hidden mt-2 max-w-6xl mx-auto p-4 rounded-xl bg-white border border-slate-200 shadow-xl space-y-3 font-mono text-xs"
+        >
           {navLinks.map((item) => (
             <button
               key={item.path}

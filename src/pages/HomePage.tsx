@@ -359,8 +359,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             
             <div className="lg:col-span-7 space-y-4 sm:space-y-5">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/10 text-peach font-mono text-xs font-bold border border-peach/30">
-                <ShieldCheck className="w-4 h-4 text-peach" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/10 text-peach font-mono text-[10px] sm:text-xs font-bold border border-peach/30 text-left">
+                <ShieldCheck className="w-4 h-4 text-peach shrink-0" />
                 <span>CORPORATE FILINGS & TAX COMPLIANCE</span>
               </div>
 
@@ -467,7 +467,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             Schedule a direct 20-minute architecture discussion. We will analyze your software stack and evaluate your corporate compliance standing.
           </p>
 
-          <div className="flex flex-wrap justify-center gap-4 pt-2">
+          <div className="flex flex-wrap justify-center gap-3 sm:gap-4 pt-2">
             <button
               onClick={() => {
                 sounds.playClick();
