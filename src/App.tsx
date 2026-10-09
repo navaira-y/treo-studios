@@ -4,6 +4,7 @@ import { Footer } from './components/Footer';
 import { TreoBotCompanion } from './components/TreoBotCompanion';
 import { HomePage } from './pages/HomePage';
 import { ProjectsPage } from './pages/ProjectsPage';
+import { ProjectJourneyPage } from './pages/ProjectJourneyPage';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { sounds } from './utils/sound';
@@ -34,6 +35,9 @@ export const App: React.FC = () => {
     }
   };
 
+  const isProjectJourney = currentPage.startsWith('/project/');
+  const currentProjectId = isProjectJourney ? currentPage.replace('/project/', '') : '';
+
   return (
     <div className="min-h-screen w-full bg-white text-slate-900 flex flex-col font-sans selection:bg-peach selection:text-petrol">
       {/* Clean Navbar */}
@@ -45,6 +49,9 @@ export const App: React.FC = () => {
           <HomePage onNavigate={navigateTo} />
         )}
         {currentPage === '/projects' && <ProjectsPage onNavigate={navigateTo} />}
+        {isProjectJourney && (
+          <ProjectJourneyPage projectId={currentProjectId} onNavigate={navigateTo} />
+        )}
         {currentPage === '/about' && <AboutPage onNavigate={navigateTo} />}
         {currentPage === '/contact' && <ContactPage onNavigate={navigateTo} />}
       </main>
