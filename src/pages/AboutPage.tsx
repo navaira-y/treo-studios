@@ -208,27 +208,35 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           </div>
         </div>
 
-        {/* 5. MASCOT & STUDIO SPIRIT */}
-        <div className="p-5 sm:p-8 rounded-2xl bg-white border border-slate-200 flex flex-col sm:flex-row items-center gap-4 sm:gap-6">
-          <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden bg-[#F1F7F9] border border-peach/50 shrink-0 p-1">
-            <img
-              src="/assets/robot/treo-bot-avatar.png"
-              alt="Treo Bot Mascot"
-              className="w-full h-full object-cover rounded-xl"
-            />
-          </div>
-          <div className="space-y-1 text-center sm:text-left">
-            <div className="flex items-center justify-center sm:justify-start gap-2">
-              <h3 className="font-display font-bold text-lg sm:text-xl text-petrol">
-                Meet Treo-Bot
-              </h3>
-              <span className="text-[10px] font-mono font-bold text-petrol bg-peach px-2 py-0.5 rounded-full">
-                OFFICIAL MASCOT
+        {/* 5. OFFICIAL BRAND IDENTITY & ECOSYSTEM */}
+        <div className="p-6 sm:p-10 rounded-2xl sm:rounded-3xl bg-[#F8FAFC] border border-slate-200 space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span className="text-xs font-mono font-bold text-[#E28B6D] uppercase tracking-wider">
+                Brand Identity & Ecosystem
               </span>
+              <h3 className="font-display font-bold text-xl sm:text-2xl text-petrol mt-1">
+                Treo Studios Core Disciplines
+              </h3>
             </div>
-            <p className="text-slate-600 text-xs sm:text-sm leading-relaxed font-sans max-w-xl">
-              Our studio companion represents what we believe software should be: smart, responsive, hardworking, and a genuine pleasure to interact with every day.
-            </p>
+            <span className="text-[11px] font-mono font-bold text-petrol bg-peach/20 border border-peach/40 px-3 py-1 rounded-full self-start sm:self-auto">
+              OFFICIAL STUDIO LOGO & ARCHITECTURE
+            </span>
+          </div>
+
+          <div className="rounded-2xl overflow-hidden bg-white border border-slate-200/90 shadow-sm p-4 sm:p-6 flex flex-col items-center">
+            <img
+              src="/Treo.jpg.jpeg"
+              alt="Treo Studios Official Brand Logo & Ecosystem"
+              className="w-full max-w-3xl h-auto object-contain rounded-xl shadow-xs"
+            />
+            <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 pt-6 w-full text-center font-mono text-xs">
+              <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 font-semibold">Web Design & Dev</div>
+              <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 font-semibold">Advertising</div>
+              <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 font-semibold">Marketing</div>
+              <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 font-semibold">SEO Analytics</div>
+              <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 font-semibold col-span-2 sm:col-span-1">Social Media</div>
+            </div>
           </div>
         </div>
 

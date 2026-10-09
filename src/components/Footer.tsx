@@ -19,20 +19,13 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
       <div className="max-w-6xl mx-auto px-4 sm:px-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/10">
           
-          {/* Logo & Creative Friendly Tagline */}
+          {/* Official Treo Studios Logo & Creative Friendly Tagline */}
           <div className="md:col-span-5 space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl overflow-hidden border border-peach/50 bg-white/10 shrink-0 p-0.5">
-                <img
-                  src="/assets/robot/treo-bot-avatar.png"
-                  alt="Treo Bot"
-                  className="w-full h-full object-cover"
-                />
-              </div>
+            <div className="rounded-2xl overflow-hidden bg-white p-2.5 inline-block border border-white/20 shadow-xl max-w-[280px] sm:max-w-[320px]">
               <img
-                src="/assets/logo/treo-logo-white.png"
+                src="/Treo.jpg.jpeg"
                 alt="TREO STUDIOS"
-                className="h-6 sm:h-7 w-auto object-contain"
+                className="w-full h-auto object-contain rounded-lg"
               />
             </div>
 

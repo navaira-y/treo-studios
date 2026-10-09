@@ -48,28 +48,22 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-8 pt-4">
       <div
-        className={`max-w-6xl mx-auto rounded-xl px-5 sm:px-6 py-3.5 transition-all duration-300 border flex items-center justify-between ${
+        className={`max-w-6xl mx-auto rounded-xl px-5 sm:px-6 py-3 transition-all duration-300 border flex items-center justify-between ${
           scrolled
             ? 'bg-white/95 border-slate-200 backdrop-blur-md shadow-md'
             : 'bg-white/90 border-slate-200/80'
         }`}
       >
-        {/* Brand Logo with Official TREO STUDIOS Logo Image */}
+        {/* Official TREO STUDIOS Brand Logo from Treo.jpg.jpeg */}
         <button
           onClick={() => handleNav('/')}
-          className="flex items-center gap-2.5 text-left focus:outline-none group cursor-pointer"
+          className="flex items-center text-left focus:outline-none group cursor-pointer"
+          aria-label="Treo Studios Home"
         >
-          <div className="w-8 h-8 rounded-lg overflow-hidden border border-peach/50 bg-[#F1F7F9] shrink-0 p-0.5">
-            <img
-              src="/assets/robot/treo-bot-avatar.png"
-              alt="Treo Bot"
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform"
-            />
-          </div>
           <img
-            src="/assets/logo/treo-logo-dark.png"
+            src="/Treo.jpg.jpeg"
             alt="TREO STUDIOS"
-            className="h-5 sm:h-6 w-auto object-contain"
+            className="h-10 sm:h-12 w-auto object-contain rounded-lg border border-slate-200/80 shadow-xs group-hover:shadow-sm transition-all"
           />
         </button>
 

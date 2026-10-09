@@ -349,6 +349,53 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
+      {/* 2B. STUDIO ECOSYSTEM & DISCIPLINES (TREO STUDIOS ARCHITECTURE) */}
+      <section className="py-16 sm:py-20 bg-white border-b border-slate-200/80">
+        <div className="max-w-6xl mx-auto px-4 sm:px-8 space-y-8">
+          <div className="max-w-2xl space-y-2 sm:space-y-3">
+            <span className="text-xs font-mono font-bold text-[#E28B6D] uppercase tracking-wider">
+              Studio Architecture
+            </span>
+            <h2 className="font-display font-bold text-2xl sm:text-4xl text-petrol leading-tight">
+              One interconnected team for <span className="text-[#E28B6D]">digital growth</span>
+            </h2>
+            <p className="text-slate-600 text-xs sm:text-base leading-relaxed font-sans">
+              From web applications and advertising to search visibility and brand strategy, we connect engineering with market traction.
+            </p>
+          </div>
+
+          <div className="rounded-2xl sm:rounded-3xl overflow-hidden bg-[#FAF8F5] border border-slate-200/90 shadow-sm p-4 sm:p-8 flex flex-col items-center space-y-6">
+            <img
+              src="/Treo.jpg.jpeg"
+              alt="Treo Studios Core Disciplines & Official Logo"
+              className="w-full max-w-4xl h-auto object-contain rounded-xl shadow-xs"
+            />
+            <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 w-full text-center font-mono text-xs">
+              <div className="p-3 rounded-xl bg-white border border-slate-200/80 shadow-xs">
+                <div className="font-bold text-petrol">Web Design & Dev</div>
+                <div className="text-[10px] text-slate-500 mt-0.5">High-speed React & mobile</div>
+              </div>
+              <div className="p-3 rounded-xl bg-white border border-slate-200/80 shadow-xs">
+                <div className="font-bold text-petrol">Advertising</div>
+                <div className="text-[10px] text-slate-500 mt-0.5">Targeted acquisition</div>
+              </div>
+              <div className="p-3 rounded-xl bg-white border border-slate-200/80 shadow-xs">
+                <div className="font-bold text-petrol">Marketing</div>
+                <div className="text-[10px] text-slate-500 mt-0.5">Growth & messaging</div>
+              </div>
+              <div className="p-3 rounded-xl bg-white border border-slate-200/80 shadow-xs">
+                <div className="font-bold text-petrol">SEO Optimization</div>
+                <div className="text-[10px] text-slate-500 mt-0.5">Rankings & organic reach</div>
+              </div>
+              <div className="p-3 rounded-xl bg-white border border-slate-200/80 shadow-xs col-span-2 sm:col-span-1">
+                <div className="font-bold text-petrol">Social Media</div>
+                <div className="text-[10px] text-slate-500 mt-0.5">Audience & engagement</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* 3. HOW TREO SOLVES THIS: STAGGERED 3 PEACH CARDS PINNED REVEAL */}
       <Section3ScrollCards onNavigate={onNavigate} />
 
