@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="180 110 640 640" fill="none">
+  <!-- Treo Studios Circuit T Icon Mark (Petrol Blue) -->
+  <path d="M 400 160 L 228 160 L 228 360 L 400 360 L 590 160 L 772 160 L 772 360 L 580 360 L 400 540 L 400 710 L 600 710 L 600 520"
+        stroke="#014E62" stroke-width="32" stroke-linecap="square" stroke-linejoin="miter" fill="none" />
+  
+  <!-- Terminal node 1 -->
+  <path d="M 400 124 A 36 36 0 1 0 400 196 A 36 36 0 1 0 400 124 M 400 144 A 16 16 0 1 1 400 176 A 16 16 0 1 1 400 144"
+        fill="#014E62" fill-rule="evenodd" />
+
+  <!-- Terminal node 2 -->
+  <path d="M 600 484 A 36 36 0 1 0 600 556 A 36 36 0 1 0 600 484 M 600 504 A 16 16 0 1 1 600 536 A 16 16 0 1 1 600 504"
+        fill="#014E62" fill-rule="evenodd" />
+</svg>

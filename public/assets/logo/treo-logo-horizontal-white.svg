@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 80" fill="none">
+  <!-- Circuit T Icon (White) -->
+  <g transform="translate(-10, -5) scale(0.14)">
+    <path d="M 400 160 L 228 160 L 228 360 L 400 360 L 590 160 L 772 160 L 772 360 L 580 360 L 400 540 L 400 710 L 600 710 L 600 520"
+          stroke="#FFFFFF" stroke-width="36" stroke-linecap="square" stroke-linejoin="miter" fill="none" />
+    <path d="M 400 124 A 38 38 0 1 0 400 196 A 38 38 0 1 0 400 124 M 400 144 A 18 18 0 1 1 400 176 A 18 18 0 1 1 400 144"
+          fill="#FFFFFF" fill-rule="evenodd" />
+    <path d="M 600 484 A 38 38 0 1 0 600 556 A 38 38 0 1 0 600 484 M 600 504 A 18 18 0 1 1 600 536 A 18 18 0 1 1 600 504"
+          fill="#FFFFFF" fill-rule="evenodd" />
+  </g>
+  <!-- Text TREO STUDIOS (White) -->
+  <text x="110" y="48" font-family="'Montserrat', 'Inter', sans-serif" font-size="22" font-weight="800" fill="#FFFFFF" letter-spacing="7">TREO STUDIOS</text>
+</svg>
