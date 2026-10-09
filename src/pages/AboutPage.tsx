@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowRight, ArrowUpRight, CheckCircle2, Sparkles, Award, Code2, Clock } from 'lucide-react';
 import { sounds } from '../utils/sound';
 import { openWhatsAppModal } from '../utils/whatsapp';
+import { StandingRobotWithEyes } from '../components/StandingRobotWithEyes';
 
 interface AboutPageProps {
   onNavigate: (page: string) => void;
@@ -208,42 +209,38 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           </div>
         </div>
 
-        {/* 5. OFFICIAL BRAND IDENTITY & ECOSYSTEM */}
-        <div className="p-6 sm:p-10 rounded-2xl sm:rounded-3xl bg-[#F8FAFC] border border-slate-200 space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <span className="text-xs font-mono font-bold text-[#E28B6D] uppercase tracking-wider">
-                Official Brand Identity
-              </span>
-              <h3 className="font-display font-bold text-xl sm:text-2xl text-petrol mt-1">
-                Treo Studios Identity & Core Disciplines
-              </h3>
-            </div>
-            <span className="text-[11px] font-mono font-bold text-petrol bg-peach/20 border border-peach/40 px-3 py-1 rounded-full self-start sm:self-auto">
-              OFFICIAL STUDIO LOGO MARK
-            </span>
-          </div>
+        {/* 5. MEET TREO-BOT: STUDIO MASCOT COMPANION */}
+        <section className="relative isolate overflow-hidden rounded-2xl sm:rounded-3xl bg-[#014E62] text-white shadow-sm">
+          <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-peach/10 blur-3xl" />
+          <div aria-hidden="true" className="pointer-events-none absolute -bottom-20 -left-16 h-56 w-56 rounded-full bg-white/5 blur-3xl" />
 
-          <div className="rounded-2xl overflow-hidden bg-white border border-slate-200/90 shadow-sm p-6 sm:p-8 flex flex-col items-center">
-            <div className="w-48 sm:w-64 h-auto p-4 bg-white rounded-2xl border border-slate-100 shadow-sm mb-4">
-              <img
-                src="/assets/logo/treo-official-logo.png"
-                alt="Treo Studios Official Logo"
-                className="w-full h-auto object-contain"
-              />
+          <div className="relative grid grid-cols-1 md:grid-cols-2 items-center gap-5 sm:gap-8 p-6 sm:p-10">
+            <div className="max-w-xl space-y-4 sm:space-y-5">
+              <span className="inline-flex items-center gap-2 rounded-full border border-peach/40 bg-white/10 px-3 py-1 font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider text-peach">
+                <Sparkles className="w-3.5 h-3.5" />
+                Studio mascot & creative companion
+              </span>
+              <h2 className="font-display font-bold text-2xl sm:text-3xl text-white tracking-tight">
+                Meet <span className="text-peach">Treo-Bot</span>
+              </h2>
+              <p className="text-slate-200 text-sm sm:text-base leading-relaxed font-sans">
+                Treo-Bot is our friendly studio mascot and creative companion. Curious, upbeat, and ready for big ideas, he represents the human side of the technology we build.
+              </p>
+              <p className="text-slate-300 text-xs sm:text-sm leading-relaxed font-sans">
+                He is a reminder that even complex digital systems can feel approachable when they are designed thoughtfully around people.
+              </p>
+              <div className="flex flex-wrap gap-2 pt-1 font-mono text-[10px] sm:text-[11px] font-bold tracking-wide">
+                <span className="rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-white">CURIOUS BY DESIGN</span>
+                <span className="rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-white">BUILT FOR BIG IDEAS</span>
+              </div>
             </div>
-            <p className="text-slate-600 text-xs sm:text-sm text-center max-w-lg leading-relaxed font-sans">
-              The Treo circuit monogram represents interconnected digital architecture: high-speed web platforms, mobile engineering, and automated enterprise data systems.
-            </p>
-            <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 pt-6 w-full text-center font-mono text-xs">
-              <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 font-semibold">Web Design & Dev</div>
-              <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 font-semibold">Advertising</div>
-              <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 font-semibold">Marketing</div>
-              <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 font-semibold">SEO Analytics</div>
-              <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 font-semibold col-span-2 sm:col-span-1">Social Media</div>
+
+            <div className="relative flex min-h-[340px] items-end justify-center sm:min-h-[360px]">
+              <div aria-hidden="true" className="absolute bottom-8 h-48 w-48 rounded-full bg-peach/15 blur-3xl" />
+              <StandingRobotWithEyes width={203} height={340} className="relative z-10" />
             </div>
           </div>
-        </div>
+        </section>
 
         {/* 6. CALL TO ACTION */}
         <div className="p-6 sm:p-12 rounded-2xl sm:rounded-3xl text-center space-y-4 sm:space-y-5 bg-[#014E62] text-white">

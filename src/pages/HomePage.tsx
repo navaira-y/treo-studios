@@ -23,13 +23,13 @@ const ScrollLineReveal: React.FC<{
 }> = ({ text, progress, highlightWord }) => {
   // Completely invisible until scroll progress begins for this line
   if (progress <= 0) {
-    return <div className="h-5 sm:h-[22px] opacity-0 select-none pointer-events-none" aria-hidden="true">{text}</div>;
+    return <div className="min-h-[1.5rem] sm:min-h-[1.6rem] py-0.5 opacity-0 select-none pointer-events-none" aria-hidden="true">{text}</div>;
   }
 
   const clamped = Math.min(1, Math.max(0, progress));
 
   return (
-    <div className="relative text-center text-xs sm:text-[15px] text-slate-700 font-sans font-medium leading-snug h-5 sm:h-[22px] flex items-center justify-center">
+    <div className="relative text-center text-xs sm:text-[15px] text-slate-700 font-sans font-medium leading-snug min-h-[1.5rem] sm:min-h-[1.6rem] py-0.5 flex items-center justify-center">
       {/* Container with clip-path wipe from left to right */}
       <span
         className="inline-block text-slate-800 font-semibold"
@@ -59,7 +59,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const headingRef = useRef<HTMLDivElement>(null);
   const buttonsWrapperRef = useRef<HTMLDivElement>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [botHeight, setBotHeight] = useState<number>(0);
+  const [botHeight, setBotHeight] = useState<number>(340);
   const [targetBotScale, setTargetBotScale] = useState<number>(0.75);
 
   // Measure pinned scroll progress accurately
@@ -167,7 +167,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const robotScale = 1 - shrinkProgress * (1 - targetBotScale);
 
   // Exact 420 / 705 aspect ratio locked width
-  const botWidth = botHeight ? Math.round(botHeight * (420 / 705)) : 0;
+  const botWidth = Math.round(botHeight * (420 / 705));
 
   return (
     <div className="w-full bg-white text-slate-900">
@@ -194,7 +194,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           </div>
 
           {/* Middle: Sequential Line-by-Line Reveal with distance shortened by half from heading */}
-          <div className="w-full max-w-3xl mx-auto mt-2 sm:mt-2.5 flex flex-col items-center justify-center min-h-[64px] px-2 space-y-0.5 shrink-0 z-20">
+          <div className="w-full max-w-3xl mx-auto mt-2 sm:mt-2.5 flex flex-col items-center justify-center min-h-[64px] px-2 space-y-1 sm:space-y-0.5 shrink-0 z-20">
             
             {/* Line 1 */}
             <ScrollLineReveal
@@ -218,7 +218,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             />
 
             {/* Clean Professional Buttons (Short, High-Status B2B) */}
-            <div ref={buttonsWrapperRef} className="pt-2 sm:pt-2.5">
+            <div ref={buttonsWrapperRef} className="pt-2.5 sm:pt-3">
               <div
                 className="flex items-center justify-center gap-3 transition-all duration-200"
                 style={{
@@ -255,16 +255,16 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
           {/* Lower Section: Robot mascot starts 30px after heading ends, ends 5px before screen ending */}
           <div
-            className={`absolute bottom-[5px] left-1/2 -translate-x-1/2 flex items-end justify-center pointer-events-none z-10 transition-opacity duration-150 ${botHeight ? 'opacity-100' : 'opacity-0'}`}
+            className="absolute bottom-[5px] left-1/2 -translate-x-1/2 flex items-end justify-center pointer-events-none z-10 transition-opacity duration-150 opacity-100"
             style={{
-              width: botWidth ? `${botWidth}px` : undefined,
-              height: botHeight ? `${botHeight}px` : 'calc(100vh - 220px)',
+              width: `${botWidth}px`,
+              height: `${botHeight}px`,
               transformOrigin: 'bottom center',
             }}
           >
             <StandingRobotWithEyes
-              width={botWidth || undefined}
-              height={botHeight || undefined}
+              width={botWidth}
+              height={botHeight}
               scale={robotScale}
             />
           </div>
@@ -346,53 +346,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
           </div>
 
-        </div>
-      </section>
-
-      {/* 2B. STUDIO ECOSYSTEM & DISCIPLINES (TREO STUDIOS ARCHITECTURE) */}
-      <section className="py-16 sm:py-20 bg-white border-b border-slate-200/80">
-        <div className="max-w-6xl mx-auto px-4 sm:px-8 space-y-8">
-          <div className="max-w-2xl space-y-2 sm:space-y-3">
-            <span className="text-xs font-mono font-bold text-[#E28B6D] uppercase tracking-wider">
-              Studio Architecture
-            </span>
-            <h2 className="font-display font-bold text-2xl sm:text-4xl text-petrol leading-tight">
-              One interconnected team for <span className="text-[#E28B6D]">digital growth</span>
-            </h2>
-            <p className="text-slate-600 text-xs sm:text-base leading-relaxed font-sans">
-              From web applications and advertising to search visibility and brand strategy, we connect engineering with market traction.
-            </p>
-          </div>
-
-          <div className="rounded-2xl sm:rounded-3xl overflow-hidden bg-[#FAF8F5] border border-slate-200/90 shadow-sm p-4 sm:p-8 flex flex-col items-center space-y-6">
-            <img
-              src="/Treo.jpg.jpeg"
-              alt="Treo Studios Core Disciplines & Official Logo"
-              className="w-full max-w-4xl h-auto object-contain rounded-xl shadow-xs"
-            />
-            <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 w-full text-center font-mono text-xs">
-              <div className="p-3 rounded-xl bg-white border border-slate-200/80 shadow-xs">
-                <div className="font-bold text-petrol">Web Design & Dev</div>
-                <div className="text-[10px] text-slate-500 mt-0.5">High-speed React & mobile</div>
-              </div>
-              <div className="p-3 rounded-xl bg-white border border-slate-200/80 shadow-xs">
-                <div className="font-bold text-petrol">Advertising</div>
-                <div className="text-[10px] text-slate-500 mt-0.5">Targeted acquisition</div>
-              </div>
-              <div className="p-3 rounded-xl bg-white border border-slate-200/80 shadow-xs">
-                <div className="font-bold text-petrol">Marketing</div>
-                <div className="text-[10px] text-slate-500 mt-0.5">Growth & messaging</div>
-              </div>
-              <div className="p-3 rounded-xl bg-white border border-slate-200/80 shadow-xs">
-                <div className="font-bold text-petrol">SEO Optimization</div>
-                <div className="text-[10px] text-slate-500 mt-0.5">Rankings & organic reach</div>
-              </div>
-              <div className="p-3 rounded-xl bg-white border border-slate-200/80 shadow-xs col-span-2 sm:col-span-1">
-                <div className="font-bold text-petrol">Social Media</div>
-                <div className="text-[10px] text-slate-500 mt-0.5">Audience & engagement</div>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
 

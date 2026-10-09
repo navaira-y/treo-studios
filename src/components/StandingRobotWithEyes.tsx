@@ -31,10 +31,21 @@ export const StandingRobotWithEyes: React.FC<StandingRobotWithEyesProps> = ({
 
   const parsedHeight = parseDimension(height);
   const parsedWidth = parseDimension(width);
+  const validHeight = parsedHeight !== undefined && parsedHeight > 0 ? parsedHeight : undefined;
+  const validWidth = parsedWidth !== undefined && parsedWidth > 0 ? parsedWidth : undefined;
 
-  // If height is provided, width is calculated from 420/705; if width is provided, height is calculated
-  const computedHeight = parsedHeight ?? (parsedWidth ? Math.round(parsedWidth * (705 / 420)) : 302);
-  const computedWidth = parsedWidth ?? Math.round(computedHeight * (420 / 705));
+  // Keep the 420 / 705 aspect ratio and give an unsized mascot a safe 340px / 203px footprint.
+  // Ignore zero-sized inputs so a missing measurement can never collapse the hero mascot.
+  const fallbackHeight = 340;
+  const fallbackWidth = 203;
+  const computedHeight = Math.max(
+    1,
+    validHeight ?? (validWidth ? Math.round(validWidth * (705 / 420)) : fallbackHeight),
+  );
+  const computedWidth = Math.max(
+    1,
+    validWidth ?? (validHeight ? Math.round(computedHeight * (420 / 705)) : fallbackWidth),
+  );
 
   // Real-time mouse tracking: dark pupils move inside white eye sclera
   useEffect(() => {
