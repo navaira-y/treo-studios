@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { ArrowRight } from 'lucide-react';
 import { useReducedMotion } from '../utils/motion';
+import { Reveal } from './Reveal';
 
 const FIGURES = [
   { value: 6, label: 'systems in production', format: (value: number) => Math.round(value).toString() },
@@ -8,7 +10,11 @@ const FIGURES = [
   { value: 1.2, label: 'to find stock', format: (value: number) => `<${value.toFixed(1)}s` },
 ];
 
-export const StatStrip: React.FC = () => {
+interface StatStripProps {
+  onNavigate?: (path: string) => void;
+}
+
+export const StatStrip: React.FC<StatStripProps> = ({ onNavigate }) => {
   const ref = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
   const [progress, setProgress] = useState(() => reduced || typeof IntersectionObserver === 'undefined' ? 1 : 0);
@@ -42,15 +48,32 @@ export const StatStrip: React.FC = () => {
   }, [reduced]);
 
   return (
-    <section ref={ref} className="proof-strip" data-proof-strip aria-label="Figures from our production work">
-      {FIGURES.map((figure) => (
-        <div role="group" key={figure.label} className="proof-figure" aria-label={`${figure.format(figure.value)} ${figure.label}`}>
-          <span className="proof-value" data-final-value={figure.format(figure.value)} aria-hidden="true">
-            {figure.format(figure.value * progress)}
-          </span>
-          <span className="proof-label" aria-hidden="true">{figure.label}</span>
+    <section ref={ref} className="proof-section" data-proof-strip aria-labelledby="proof-heading">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        <span className="editorial-kicker">Selected work</span>
+        <Reveal mask><h2 id="proof-heading" className="section-title mt-3">Work you can explore</h2></Reveal>
+        <Reveal><p className="symptoms-intro">Our work includes customer-facing websites and apps, the systems behind daily operations, and software that sorts repeated work.</p></Reveal>
+        <div className="proof-strip" aria-label="Figures from our production work">
+          {FIGURES.map((figure) => (
+            <div role="group" key={figure.label} className="proof-figure" aria-label={`${figure.format(figure.value)} ${figure.label}`}>
+              <span className="proof-value" data-final-value={figure.format(figure.value)} aria-hidden="true">
+                {figure.format(figure.value * progress)}
+              </span>
+              <span className="proof-label" aria-hidden="true">{figure.label}</span>
+            </div>
+          ))}
         </div>
-      ))}
+        <Reveal>
+          <button
+            type="button"
+            className="proof-link"
+            onClick={() => onNavigate?.('/projects')}
+          >
+            <span>Explore our projects</span>
+            <ArrowRight size={16} aria-hidden="true" />
+          </button>
+        </Reveal>
+      </div>
     </section>
   );
 };

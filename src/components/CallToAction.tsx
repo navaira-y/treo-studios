@@ -12,8 +12,8 @@ interface CallToActionProps {
 
 export const CallToAction: React.FC<CallToActionProps> = ({
   onNavigate,
-  heading = 'Tell us where it hurts.',
-  body = 'Bring the spreadsheet, the stuck order or the report nobody has time to finish.',
+  heading = 'Let’s plan your next step.',
+  body = 'Tell us what you are starting or what needs to work better. We will discuss the requirements, a sensible first step and whether Treo is the right team to plan or build it with you.',
   onBook,
 }) => (
   <section className="closing-cta" data-closing-cta>

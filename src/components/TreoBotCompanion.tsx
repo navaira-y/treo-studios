@@ -12,16 +12,16 @@ export const TreoBotCompanion: React.FC<TreoBotCompanionProps> = ({ onNavigate }
 
   const quickFaq = [
     {
-      q: "What kind of work do you take on?",
-      a: "Usually one of three things: reading a business's data and process, building the software around it, or automating the steps that waste hours. Almost every project starts with the first one.",
+      q: "Can you help with a new business or product?",
+      a: "Yes. We help define the customer journey and first build, then design and build the website, store or product experience people can use.",
     },
     {
-      q: "Do you work with the tools we already use?",
-      a: "Yes, where they still fit. We will build on your Shopify or WordPress store, your spreadsheets, or the CRM you already pay for, and write custom software only where the off-the-shelf tool stops matching the work.",
+      q: "What can you build?",
+      a: "Brand websites, stores, customer portals and mobile products, alongside the internal dashboards and automation that help a growing team run the work.",
     },
     {
-      q: "How does AI fit into this?",
-      a: "It goes in last, on repetitive work: sorting messages, reading documents, matching records, drafting a first pass. It does not touch pricing, credit, hiring or anything medical, and we test on copies of your data.",
+      q: "How does AI fit into the work?",
+      a: "We use it for bounded jobs such as sorting messages, reading documents and updating records, where the output can be checked. If a simple rule is enough, we say so.",
     },
   ];
 
@@ -37,7 +37,7 @@ export const TreoBotCompanion: React.FC<TreoBotCompanionProps> = ({ onNavigate }
           className="mb-2.5 max-w-[220px] sm:max-w-xs bg-white border border-slate-200 p-2.5 sm:p-3 rounded-xl shadow-xl text-left cursor-pointer hover:border-petrol transition-all"
         >
           <div className="flex items-start justify-between gap-2">
-            <span className="text-petrol text-[11px] sm:text-xs font-mono font-bold">
+            <span className="text-petrol text-[11px] sm:text-xs font-mono font-semibold">
               Hi, I'm Treo-Bot
             </span>
             <button
@@ -51,7 +51,7 @@ export const TreoBotCompanion: React.FC<TreoBotCompanionProps> = ({ onNavigate }
             </button>
           </div>
           <p className="text-[11px] sm:text-xs text-slate-700 mt-1 leading-snug sm:leading-relaxed">
-            Want to know where your team's hours actually go? Here is how we find out.
+            Starting something new or improving how you work? Here is how we can help.
           </p>
           <div className="mt-1 text-[10px] sm:text-[11px] text-[#E28B6D] font-mono flex items-center gap-1 font-semibold">
             <span>Quick FAQ</span>
@@ -74,7 +74,7 @@ export const TreoBotCompanion: React.FC<TreoBotCompanionProps> = ({ onNavigate }
                 />
               </div>
               <div>
-                <h4 className="font-display font-bold text-sm text-white">Treo-Bot</h4>
+                <h4 className="font-display font-semibold text-sm text-white">Treo-Bot</h4>
                 <p className="text-[10px] font-mono text-peach">Desktop Companion</p>
               </div>
             </div>
@@ -112,7 +112,7 @@ export const TreoBotCompanion: React.FC<TreoBotCompanionProps> = ({ onNavigate }
                 setIsOpen(false);
                 onNavigate('/contact');
               }}
-              className="w-full py-2 px-3 rounded-lg btn-peach text-xs font-bold flex items-center justify-center gap-1.5"
+              className="w-full py-2 px-3 rounded-lg btn-peach text-xs font-semibold flex items-center justify-center gap-1.5"
             >
               <span>Chat With Our Team</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -140,7 +140,7 @@ export const TreoBotCompanion: React.FC<TreoBotCompanionProps> = ({ onNavigate }
           />
         </div>
         <div className="text-left font-mono">
-          <div className="text-xs font-bold text-petrol">Treo-Bot</div>
+          <div className="text-xs font-semibold text-petrol">Treo-Bot</div>
           <div className="text-[10px] text-[#E28B6D]">
             {isOpen ? 'Close' : 'Ask a question'}
           </div>

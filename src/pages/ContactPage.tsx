@@ -17,10 +17,10 @@ interface ContactPageProps {
 
 const SERVICE_OPTIONS = [
   'Not sure yet - help me work it out',
-  'Business analysis - read our data and process',
-  'Custom systems - web, mobile or internal tools',
-  'AI automation - take repetitive work off the team',
-  'Something else',
+  'Starting a business or launching a product',
+  'Understanding or improving an existing business',
+  'Building a website, app or internal system',
+  'Automating repeated work',
 ];
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -72,7 +72,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
       nextErrors.phone = 'That number looks too short. Please check it.';
     }
 
-    if (!formData.message.trim()) nextErrors.message = 'Tell us which part of the work is stuck.';
+    if (!formData.message.trim()) nextErrors.message = 'Tell us what you want to launch or improve.';
 
     setErrors(nextErrors);
     return nextErrors;
@@ -114,9 +114,9 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
           <span className="text-xs font-mono font-bold text-[#E28B6D] uppercase tracking-wider">
             Contact Us
           </span>
-          <Reveal mask><h1 className="display-title">Show us the stuck step.</h1></Reveal>
+          <Reveal mask><h1 className="display-title">Let’s talk about what’s next.</h1></Reveal>
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-            Tell us how the business runs today and which step keeps holding people up.
+            Tell us what you want to launch, build or improve. We will use the first call to discuss the requirements and whether Treo is the right team for the next step.
           </p>
         </div>
 
@@ -133,7 +133,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                   A direct message
                 </span>
               </div>
-              <h3 className="font-display font-bold text-lg sm:text-xl text-white">
+              <h3 className="font-display font-medium text-lg sm:text-xl text-white">
                 Talk on WhatsApp
               </h3>
               <p className="text-slate-200 text-xs sm:text-sm leading-relaxed">
@@ -145,7 +145,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                   sounds.playClick();
                   openWhatsAppModal();
                 }}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg btn-peach text-xs font-bold tracking-wide cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg btn-peach text-xs font-semibold tracking-wide cursor-pointer"
               >
                 <span>WhatsApp us</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -195,25 +195,25 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                   <div className="w-12 h-12 rounded-full bg-peach/20 text-petrol border border-peach mx-auto flex items-center justify-center">
                     <CheckCircle2 className="w-6 h-6 stroke-[2.5]" />
                   </div>
-                  <h3 className="font-display text-xl sm:text-2xl font-bold text-petrol">
+                  <h3 className="font-display text-xl sm:text-2xl font-medium text-petrol">
                     Your email draft
                   </h3>
                   <p className="text-slate-600 text-sm max-w-sm mx-auto leading-relaxed">
-                    Your draft is ready to open; send it from your own email app.
+                    This prepares an email draft. Open it in your email app and send it to request a call.
                   </p>
                   <div className="pt-4 flex flex-wrap justify-center gap-3">
-                    <a href={draftUrl} className="px-5 py-2.5 rounded-lg btn-peach text-xs font-bold">Open email draft →</a>
+                    <a href={draftUrl} className="px-5 py-2.5 rounded-lg btn-peach text-xs font-semibold">Open email draft →</a>
                     <button type="button" onClick={() => setSubmitted(false)} className="px-5 py-2.5 rounded-lg btn-petrol text-xs">Edit your note</button>
                   </div>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="space-y-5">
                   <div className="border-b border-slate-100 pb-3">
-                    <h3 className="font-display font-bold text-base sm:text-lg text-petrol">
-                      Write the first email
+                    <h3 className="font-display font-medium text-base sm:text-lg text-petrol">
+                      Request a 20-minute call
                     </h3>
                     <p className="text-slate-500 text-xs">
-                      This prepares an email draft; nothing is sent until you send it yourself.
+                      A rough idea or a description of the current problem is enough to start.
                     </p>
                   </div>
 
@@ -340,14 +340,14 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                   {/* Message */}
                   <div className="space-y-1.5">
                     <label htmlFor="contact-message" className="block text-xs font-mono text-slate-700 font-semibold">
-                      Brief note about what you are building or fixing <span className="text-[#E28B6D]">*</span>
+                      What do you want to launch or improve? <span className="text-[#E28B6D]">*</span>
                     </label>
                     <textarea
                       id="contact-message"
                       name="message"
                       rows={4}
                       required
-                      placeholder="What do you sell, and which step is costing the team time?"
+                      placeholder="What do you want to launch, build or improve?"
                       value={formData.message}
                       onChange={(e) => updateField('message', e.target.value)}
                       aria-invalid={Boolean(errors.message)}
@@ -360,10 +360,13 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                   {/* Submit button */}
                   <button
                     type="submit"
-                    className="w-full py-3 rounded-lg btn-peach text-sm font-bold flex items-center justify-center gap-2 shadow-sm disabled:opacity-50"
+                    className="w-full py-3 rounded-lg btn-peach text-sm font-semibold flex items-center justify-center gap-2 shadow-sm disabled:opacity-50"
                   >
                     <span>Prepare email draft</span><Send className="w-4 h-4" aria-hidden="true" />
                   </button>
+                  <p className="text-[11px] text-slate-500 leading-relaxed">
+                    This prepares an email draft. Open it in your email app and send it to request a call.
+                  </p>
                 </form>
               )}
 
@@ -373,7 +376,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
         </div>
       </div>
       <div className="mt-16 sm:mt-24 -mb-16 sm:-mb-24">
-        <CallToAction onNavigate={onNavigate} heading="Start with a short call." onBook={() => {
+        <CallToAction onNavigate={onNavigate} onBook={() => {
           setSubmitted(false);
           document.getElementById('contact-brief')?.scrollIntoView({ behavior: 'smooth' });
           window.requestAnimationFrame(() => document.getElementById('contact-name')?.focus({ preventScroll: true }));

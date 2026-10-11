@@ -526,7 +526,7 @@ export const ProjectJourneyPage: React.FC<ProjectJourneyPageProps> = ({ projectI
                   <span className="text-slate-300">•</span>
                   <span>{project.label}</span>
                 </div>
-                <h2 className="font-display font-bold text-base sm:text-3xl lg:text-4xl text-petrol leading-tight">
+                <h2 className="font-display font-medium text-base sm:text-3xl lg:text-4xl text-petrol leading-tight">
                   {project.title}
                 </h2>
               </div>
@@ -569,7 +569,7 @@ export const ProjectJourneyPage: React.FC<ProjectJourneyPageProps> = ({ projectI
                       </span>
                     </div>
 
-                    <h3 className="font-display font-bold text-sm sm:text-xl text-petrol leading-snug">
+                    <h3 className="font-display font-medium text-sm sm:text-xl text-petrol leading-snug">
                       {stop.title}
                     </h3>
 
@@ -709,7 +709,7 @@ export const ProjectJourneyPage: React.FC<ProjectJourneyPageProps> = ({ projectI
         </div>
       </section>
 
-      <CallToAction onNavigate={onNavigate} heading="Does your team need this?" />
+      <CallToAction onNavigate={onNavigate} />
     </div>
   );
 };

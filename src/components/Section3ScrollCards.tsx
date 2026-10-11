@@ -177,12 +177,12 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
           ref={headerRef}
           className="w-full max-w-7xl mx-auto flex flex-col items-center border-b border-slate-200/60 pb-2 sm:pb-3 shrink-0 space-y-1"
         >
-          <h2 className="font-display font-bold text-lg sm:text-3xl lg:text-[34px] text-petrol leading-tight text-center">
-            Three things, in this order
+          <h2 className="font-display font-medium text-2xl sm:text-3xl lg:text-4xl text-petrol leading-tight text-center">
+            What we can help you build
           </h2>
 
-          <p className="font-sans text-xs sm:text-sm text-slate-500 text-center max-w-xl">
-            Read the business, build around your team, then automate the repeated work.
+          <p className="font-sans text-[13px] sm:text-sm text-slate-500 text-center max-w-xl leading-relaxed">
+            The work starts with understanding the requirements. From there, we design the customer experience, build the software and connect the parts that need to work together.
           </p>
         </div>
 
@@ -197,10 +197,10 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
               maxHeight: `${h1}%`,
             }}
           >
-            <div className="absolute bottom-0 left-0 right-0 h-[60vh] lg:h-[65vh] flex flex-col justify-between p-6 sm:p-7">
+            <div className="absolute bottom-0 left-0 right-0 h-[60vh] lg:h-[65vh] flex flex-col justify-between p-5 sm:p-6 lg:p-7">
               <div className="flex items-center justify-between font-mono shrink-0">
-                <span className="font-display font-bold text-3xl lg:text-4xl text-petrol">01</span>
-                <span className="text-[11px] font-bold text-petrol/80 tracking-wider uppercase">BUSINESS ANALYSIS</span>
+                <span className="font-display font-medium text-2xl lg:text-3xl text-petrol">01</span>
+                <span className="text-[11px] font-semibold text-petrol/80 tracking-wider uppercase">BUSINESS ANALYSIS</span>
               </div>
 
               <div className="relative w-full h-12 mt-auto mb-2 flex items-center">
@@ -210,13 +210,12 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
               </div>
 
               <div className="space-y-2 shrink-0 h-[148px] flex flex-col justify-start">
-                <h3 className="font-display font-bold text-2xl lg:text-3xl text-petrol leading-[1.12]">
-                  Business <br />
-                  <span className="font-normal text-petrol/90">Analysis</span>
+                <h3 className="font-display font-medium text-lg lg:text-xl text-petrol leading-snug">
+                  Business analysis &amp; planning
                 </h3>
-                
-                <p className="text-xs lg:text-[13px] text-petrol/90 font-sans leading-relaxed">
-                  A written brief showing where your orders slow down and your margin disappears each week.
+
+                <p className="text-xs lg:text-[13px] text-petrol/90 font-sans leading-snug">
+                  From a new idea to existing sales data, we turn requirements and daily work into a written brief and build plan.
                 </p>
               </div>
             </div>
@@ -230,10 +229,10 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
               maxHeight: `${h2}%`,
             }}
           >
-            <div className="absolute bottom-0 left-0 right-0 h-[60vh] lg:h-[65vh] flex flex-col justify-between p-6 sm:p-7">
+            <div className="absolute bottom-0 left-0 right-0 h-[60vh] lg:h-[65vh] flex flex-col justify-between p-5 sm:p-6 lg:p-7">
               <div className="flex items-center justify-between font-mono shrink-0">
-                <span className="font-display font-bold text-3xl lg:text-4xl text-petrol">02</span>
-                <span className="text-[11px] font-bold text-petrol/80 tracking-wider uppercase">CUSTOM SYSTEMS</span>
+                <span className="font-display font-medium text-2xl lg:text-3xl text-petrol">02</span>
+                <span className="text-[11px] font-semibold text-petrol/80 tracking-wider uppercase">WEBSITES &amp; SYSTEMS</span>
               </div>
 
               <div className="relative w-full h-12 mt-auto mb-2 flex items-center">
@@ -243,13 +242,12 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
               </div>
 
               <div className="space-y-2 shrink-0 h-[148px] flex flex-col justify-start">
-                <h3 className="font-display font-bold text-2xl lg:text-3xl text-petrol leading-[1.12]">
-                  Custom <br />
-                  <span className="font-normal text-petrol/90">Systems</span>
+                <h3 className="font-display font-medium text-lg lg:text-xl text-petrol leading-snug">
+                  Websites, apps &amp; systems
                 </h3>
 
-                <p className="text-xs lg:text-[13px] text-petrol/90 font-sans leading-relaxed">
-                  Web, mobile and internal software built around the steps your team actually takes each day.
+                <p className="text-xs lg:text-[13px] text-petrol/90 font-sans leading-snug">
+                  Websites, mobile apps and internal systems built around your brand, your customers and the people doing the work.
                 </p>
               </div>
             </div>
@@ -263,10 +261,10 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
               maxHeight: `${h3}%`,
             }}
           >
-            <div className="absolute bottom-0 left-0 right-0 h-[60vh] lg:h-[65vh] flex flex-col justify-between p-6 sm:p-7">
+            <div className="absolute bottom-0 left-0 right-0 h-[60vh] lg:h-[65vh] flex flex-col justify-between p-5 sm:p-6 lg:p-7">
               <div className="flex items-center justify-between font-mono shrink-0">
-                <span className="font-display font-bold text-3xl lg:text-4xl text-petrol">03</span>
-                <span className="text-[11px] font-bold text-petrol/80 tracking-wider uppercase">AI AUTOMATION</span>
+                <span className="font-display font-medium text-2xl lg:text-3xl text-petrol">03</span>
+                <span className="text-[11px] font-semibold text-petrol/80 tracking-wider uppercase">AI AUTOMATION</span>
               </div>
 
               <div className="relative w-full h-12 mt-auto mb-2 flex items-center">
@@ -276,13 +274,12 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
               </div>
 
               <div className="space-y-2 shrink-0 h-[148px] flex flex-col justify-start">
-                <h3 className="font-display font-bold text-2xl lg:text-3xl text-petrol leading-[1.12]">
-                  AI <br />
-                  <span className="font-normal text-petrol/90">Automation</span>
+                <h3 className="font-display font-medium text-lg lg:text-xl text-petrol leading-snug">
+                  AI automation
                 </h3>
 
-                <p className="text-xs lg:text-[13px] text-petrol/90 font-sans leading-relaxed">
-                  AI sorts documents and messages, with your team checking each result before it reaches customers.
+                <p className="text-xs lg:text-[13px] text-petrol/90 font-sans leading-snug">
+                  We automate repeat work such as sorting messages, reading documents and updating records, where the time saved can be checked.
                 </p>
               </div>
             </div>
@@ -351,8 +348,8 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
               }}
             >
               <div className="flex items-center justify-between font-mono shrink-0">
-                <span className="font-display font-bold text-2xl text-petrol">01</span>
-                <span className="text-[9px] font-bold text-petrol/80 tracking-wider uppercase">BUSINESS ANALYSIS</span>
+                <span className="font-display font-medium text-2xl text-petrol">01</span>
+                <span className="text-[9px] font-semibold text-petrol/80 tracking-wider uppercase">BUSINESS ANALYSIS</span>
               </div>
 
               {/* Road SVG */}
@@ -364,12 +361,11 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
 
               {/* Bottom text */}
               <div className="space-y-1 shrink-0 h-[115px] flex flex-col justify-start">
-                <h3 className="font-display font-bold text-lg text-petrol leading-tight">
-                  Business <br />
-                  <span className="font-normal text-petrol/90">Analysis</span>
+                <h3 className="font-display font-medium text-lg text-petrol leading-tight">
+                  Business analysis &amp; planning
                 </h3>
-                <p className="text-[10.5px] text-petrol/90 font-sans leading-tight">
-                  A written brief showing where your orders slow down and your margin disappears each week.
+                <p className="text-xs text-petrol/90 font-sans leading-snug">
+                  From a new idea to existing sales data, we turn requirements and daily work into a written brief and build plan.
                 </p>
               </div>
             </div>
@@ -383,8 +379,8 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
               }}
             >
               <div className="flex items-center justify-between font-mono shrink-0">
-                <span className="font-display font-bold text-2xl text-petrol">02</span>
-                <span className="text-[9px] font-bold text-petrol/80 tracking-wider uppercase">CUSTOM SYSTEMS</span>
+                <span className="font-display font-medium text-2xl text-petrol">02</span>
+                <span className="text-[9px] font-semibold text-petrol/80 tracking-wider uppercase">WEBSITES &amp; SYSTEMS</span>
               </div>
 
               {/* Road SVG */}
@@ -396,12 +392,11 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
 
               {/* Bottom text */}
               <div className="space-y-1 shrink-0 h-[115px] flex flex-col justify-start">
-                <h3 className="font-display font-bold text-lg text-petrol leading-tight">
-                  Custom <br />
-                  <span className="font-normal text-petrol/90">Systems</span>
+                <h3 className="font-display font-medium text-lg text-petrol leading-tight">
+                  Websites, apps &amp; systems
                 </h3>
-                <p className="text-[10.5px] text-petrol/90 font-sans leading-tight">
-                  Web, mobile and internal software built around the steps your team actually takes each day.
+                <p className="text-xs text-petrol/90 font-sans leading-snug">
+                  Websites, mobile apps and internal systems built around your brand, your customers and the people doing the work.
                 </p>
               </div>
             </div>
@@ -415,8 +410,8 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
               }}
             >
               <div className="flex items-center justify-between font-mono shrink-0">
-                <span className="font-display font-bold text-2xl text-petrol">03</span>
-                <span className="text-[9px] font-bold text-petrol/80 tracking-wider uppercase">AI AUTOMATION</span>
+                <span className="font-display font-medium text-2xl text-petrol">03</span>
+                <span className="text-[9px] font-semibold text-petrol/80 tracking-wider uppercase">AI AUTOMATION</span>
               </div>
 
               {/* Road SVG */}
@@ -428,12 +423,11 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
 
               {/* Bottom text */}
               <div className="space-y-1 shrink-0 h-[115px] flex flex-col justify-start">
-                <h3 className="font-display font-bold text-lg text-petrol leading-tight">
-                  AI <br />
-                  <span className="font-normal text-petrol/90">Automation</span>
+                <h3 className="font-display font-medium text-lg text-petrol leading-tight">
+                  AI automation
                 </h3>
-                <p className="text-[10.5px] text-petrol/90 font-sans leading-tight">
-                  AI sorts documents and messages, with your team checking each result before it reaches customers.
+                <p className="text-xs text-petrol/90 font-sans leading-snug">
+                  We automate repeat work such as sorting messages, reading documents and updating records, where the time saved can be checked.
                 </p>
               </div>
             </div>

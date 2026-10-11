@@ -22,7 +22,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => (
         </nav>
         <div className="space-y-3 font-mono text-xs">
           <ul className="space-y-1 text-white/80" aria-label="What we do, in order">
-            <li>Business analysis</li><li>Custom systems</li><li>AI automation</li>
+            <li>Business analysis &amp; planning</li><li>Websites, apps &amp; business systems</li><li>AI automation</li>
           </ul>
           <a href="mailto:treostudios@gmail.com" className="inline-block text-peach break-all">treostudios@gmail.com</a>
         </div>
