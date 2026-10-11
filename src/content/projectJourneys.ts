@@ -94,7 +94,7 @@ export const DEDICATED_PROJECTS: Record<string, DedicatedProject> = {
         detail: 'Pinned architectural viewport',
         title: 'Initial hero perspective opens on scroll.',
         body: 'As the visitor begins scrolling, GSAP ScrollTrigger smoothly scales the architectural hero frame into full viewport view without jumping or jitter.',
-        guard: 'Smooth 60FPS: hardware-accelerated transforms.',
+        guard: 'Smooth 60FPS: hardware-accelerated motion.',
         side: 'near',
         metric: '60 FPS Motion',
       },

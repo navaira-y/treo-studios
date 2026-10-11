@@ -40,8 +40,8 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
     <div className="w-full bg-white text-petrol">
       <section className="max-w-6xl mx-auto px-5 sm:px-8 pt-28 sm:pt-40 pb-12 sm:pb-20">
         <span className="editorial-kicker">Selected work</span>
-        <Reveal mask><h1 className="display-title mt-4">Six systems.<br />Real working days.</h1></Reveal>
-        <Reveal><p className="editorial-body mt-6 max-w-2xl">An exam app, a pharmacy counter and the dashboard behind a cafe's daily decisions.</p></Reveal>
+        <Reveal mask><h1 className="display-title mt-4">What we have put into use.</h1></Reveal>
+        <Reveal><p className="editorial-body mt-6 max-w-2xl text-slate-600">Web platforms, customer apps, internal tools and automation. Explore the build behind each screen and the work it was designed to support.</p></Reveal>
       </section>
 
       <div
@@ -105,7 +105,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
       <section className="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
         <p className="studio-limitation">These are shipped builds, not a template catalogue; your workflow still needs its own map.</p>
       </section>
-      <CallToAction onNavigate={onNavigate} heading="Have a bottleneck like these?" />
+      <CallToAction onNavigate={onNavigate} />
     </div>
   );
 };

@@ -89,7 +89,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
         <div className="hidden sm:flex items-center gap-3">
           <button
             onClick={() => handleNav('/contact')}
-            className="px-4 py-2 rounded-lg btn-peach text-xs font-bold tracking-wide flex items-center gap-1.5 shadow-sm"
+            className="px-4 py-2 rounded-lg btn-peach text-xs font-semibold tracking-wide flex items-center gap-1.5 shadow-sm"
           >
             <span>Book a 20-min call</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
@@ -126,7 +126,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
           ))}
           <button
             onClick={() => handleNav('/contact')}
-            className="w-full py-2.5 btn-peach rounded text-center font-bold"
+            className="w-full py-2.5 btn-peach rounded text-center font-semibold"
           >
             Book a 20-min call →
           </button>

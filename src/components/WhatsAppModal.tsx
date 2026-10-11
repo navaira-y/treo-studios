@@ -7,8 +7,8 @@ interface WhatsAppModalProps {
 }
 
 const DESKS = [
-  { name: 'Pakistan & Gulf', code: '+92', number: '+92 326 022036', url: '92326022036', body: 'For your working day in Pakistan or the Gulf, with the same software team.' },
-  { name: 'Australia & global', code: '+61', number: '+61 478 509 964', url: '61478509964', body: 'For Australia and other time zones, with the same people reading your project notes.' },
+  { name: 'Pakistan & Gulf', code: '+92', number: '+92 326 022036', url: '92326022036', body: 'For your working day in Pakistan or the Gulf, with the same service offering.' },
+  { name: 'Australia & global', code: '+61', number: '+61 478 509 964', url: '61478509964', body: 'For Australia and other time zones, with the same service offering.' },
 ];
 
 export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({ isOpen, onClose }) => {
@@ -50,12 +50,12 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({ isOpen, onClose })
           <h2 id="whatsapp-heading" className="font-display text-2xl sm:text-3xl">Two desks. Same team.</h2>
           <button type="button" onClick={onClose} aria-label="Close WhatsApp desks" className="p-2 -mr-2 shrink-0"><X size={20} /></button>
         </div>
-        <p className="text-sm leading-relaxed mt-4">Choose the number whose working hours overlap with yours; both reach the same builders.</p>
+        <p className="text-sm leading-relaxed mt-4">Choose the desk closest to your working hours. Both reach the people who can discuss your website, product, business system or automation.</p>
         <div className="mt-6 space-y-3">
           {DESKS.map((desk) => (
             <a
               key={desk.url}
-              href={`https://wa.me/${desk.url}?text=${encodeURIComponent("Hi Treo Studios, I'd like to talk about a software or automation project.")}`}
+              href={`https://wa.me/${desk.url}?text=${encodeURIComponent("Hi Treo Studios, I'd like to talk about a website, product or automation project.")}`}
               target="_blank"
               rel="noopener noreferrer"
               onClick={onClose}

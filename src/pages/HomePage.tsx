@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Plus } from 'lucide-react';
 import { StandingRobotWithEyes } from '../components/StandingRobotWithEyes';
 import { Section3ScrollCards } from '../components/Section3ScrollCards';
 import { sounds } from '../utils/sound';
@@ -27,10 +27,10 @@ const ScrollLineReveal: React.FC<{
   const clamped = Math.min(1, Math.max(0, progress));
 
   return (
-    <div className="relative text-center text-xs sm:text-[15px] text-slate-700 font-sans font-medium leading-snug min-h-[1.5rem] sm:min-h-[1.6rem] py-0.5 flex items-center justify-center">
+    <div className="relative text-center text-xs sm:text-[15px] text-slate-700 font-sans font-normal leading-snug min-h-[1.5rem] sm:min-h-[1.6rem] py-0.5 flex items-center justify-center">
       {/* Container with clip-path wipe from left to right */}
       <span
-        className="inline-block text-slate-800 font-semibold"
+        className="inline-block text-slate-800 font-medium"
         style={{
           clipPath: `inset(0 ${(1 - clamped) * 100}% 0 0)`,
           WebkitClipPath: `inset(0 ${(1 - clamped) * 100}% 0 0)`,
@@ -41,7 +41,7 @@ const ScrollLineReveal: React.FC<{
           text.split(highlightWord).map((part, i, arr) => (
             <React.Fragment key={i}>
               {part}
-              {i < arr.length - 1 && <span className="text-petrol font-bold">{highlightWord}</span>}
+              {i < arr.length - 1 && <span className="text-petrol font-semibold">{highlightWord}</span>}
             </React.Fragment>
           ))
         ) : (
@@ -49,6 +49,60 @@ const ScrollLineReveal: React.FC<{
         )}
       </span>
     </div>
+  );
+};
+
+const FAQ_ITEMS = [
+  {
+    q: 'Can you help before the business launches?',
+    a: 'Yes. We can work from an idea, define the customer journey and first build, then give the business its online home.',
+  },
+  {
+    q: 'Do you build websites as well as apps?',
+    a: 'Yes. Brand websites, stores, customer portals and mobile products sit alongside the internal systems we build for running a business.',
+  },
+  {
+    q: 'What is the first call for?',
+    a: 'To understand what you want to launch or improve, discuss the requirements, and decide whether a planning or build phase with Treo makes sense.',
+  },
+];
+
+const FaqAccordion: React.FC = () => {
+  const [openIndex, setOpenIndex] = useState<number>(0);
+  return (
+    <section id="faq" className="faq-section scroll-mt-24" aria-labelledby="faq-heading">
+      <div className="max-w-3xl mx-auto px-5 sm:px-8">
+        <span className="editorial-kicker">Before we start</span>
+        <Reveal mask><h2 id="faq-heading" className="section-title mt-3">Questions we hear first</h2></Reveal>
+        <div className="faq-list mt-6">
+          {FAQ_ITEMS.map((item, index) => {
+            const open = openIndex === index;
+            return (
+              <div key={item.q} className="faq-item" data-open={open}>
+                <h3>
+                  <button
+                    type="button"
+                    className="faq-question"
+                    aria-expanded={open}
+                    aria-controls={`faq-panel-${index}`}
+                    id={`faq-button-${index}`}
+                    onClick={() => setOpenIndex(open ? -1 : index)}
+                  >
+                    <span>{item.q}</span>
+                    <Plus size={18} aria-hidden="true" className="faq-icon" />
+                  </button>
+                </h3>
+                {open && (
+                  <div id={`faq-panel-${index}`} role="region" aria-labelledby={`faq-button-${index}`}>
+                    <p className="faq-answer">{item.a}</p>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
   );
 };
 
@@ -186,9 +240,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             }}
           >
             <span className="block font-mono text-[10px] sm:text-xs text-petrol mb-3">Understand it. Then build it.</span>
-            <h1 className="font-display font-bold text-[clamp(1.8rem,6.5vw,5.5rem)] text-petrol tracking-tight leading-[1.02]">
-              Your business grew.<br /><span className="font-normal">The spreadsheets stayed.</span>
+            <h1 className="font-display font-medium text-[clamp(1.75rem,5vw,4.5rem)] text-petrol tracking-tight leading-[1.08]">
+              Give your business room to grow.
             </h1>
+            <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl mx-auto">
+              Websites, apps and business systems, planned around your first launch or your next stage of growth.
+            </p>
           </div>
 
           {/* Middle: Sequential Line-by-Line Reveal with distance shortened by half from heading */}
@@ -196,22 +253,22 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             
             {/* Line 1 */}
             <ScrollLineReveal
-              text="We read your sales exports, stock files and the work hiding in chat."
-              highlightWord="sales exports, stock files"
+              text="We start with your idea, your customers and the work it needs to support."
+              highlightWord="your idea, your customers"
               progress={line1Prog}
             />
 
             {/* Line 2 */}
             <ScrollLineReveal
-              text="Then we build the dashboard your team needs to stop copying orders between spreadsheets."
-              highlightWord="the dashboard your team needs"
+              text="Then we design and build the website, app or system around those requirements."
+              highlightWord="the website, app or system"
               progress={line2Prog}
             />
 
             {/* Line 3 */}
             <ScrollLineReveal
-              text="AI comes last, sorting documents and messages only where your team can check it."
-              highlightWord="only where your team can check it"
+              text="AI and automation belong where repeated work can be reduced and the output checked."
+              highlightWord="where repeated work can be reduced"
               progress={line3Prog}
             />
 
@@ -231,7 +288,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                     sounds.playClick();
                     onNavigate('/contact');
                   }}
-                  className="px-4 py-2.5 rounded-lg btn-peach text-xs font-bold tracking-wide flex items-center gap-1.5 shadow-sm cursor-pointer"
+                  className="px-4 py-2.5 rounded-lg btn-peach text-xs font-semibold tracking-wide flex items-center gap-1.5 shadow-sm cursor-pointer"
                 >
                   <span>Book a 20-min call</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -241,12 +298,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   tabIndex={buttonsProg > 0.5 ? 0 : -1}
                   onClick={() => {
                     sounds.playClick();
-                    const el = document.getElementById('systems');
+                    const el = document.getElementById('services');
                     el?.scrollIntoView({ behavior: 'smooth' });
                   }}
                   className="px-4 py-2.5 rounded-lg btn-petrol text-xs font-semibold tracking-wide cursor-pointer"
                 >
-                  <span>Our systems</span>
+                  <span>Explore our services</span>
                 </button>
               </div>
             </div>
@@ -274,28 +331,33 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
       <Marquee />
 
-      <section id="services" className="symptoms-section scroll-mt-24" aria-labelledby="symptoms-heading">
+      <section id="services" className="symptoms-section scroll-mt-24" aria-labelledby="services-heading">
         <div className="max-w-6xl mx-auto px-5 sm:px-8">
-          <Reveal mask><h2 id="symptoms-heading" className="display-title">Sound familiar?</h2></Reveal>
-          <div className="symptom-rows">
-            {[
-              ['Orders buried in chat.', "An order changes in WhatsApp, but the warehouse still packs yesterday's version instead."],
-              ['Stock in three spreadsheets.', 'Someone checks each file by hand before the counter can answer a customer.'],
-              ['Reports after the decision.', 'The week is over before anyone has the numbers needed to change it.'],
-            ].map(([heading, body], index) => (
-              <Reveal key={heading} delay={index * 70} className="symptom-row">
-                <h3>{heading}</h3>
-                <p>{body}</p>
-              </Reveal>
-            ))}
+          <span className="editorial-kicker">Who we help</span>
+          <Reveal mask><h2 id="services-heading" className="section-title mt-3">Starting out or moving forward?</h2></Reveal>
+          <Reveal><p className="symptoms-intro">You may be planning your first launch or finding that the current setup no longer fits. We help define what the business needs, then build around it.</p></Reveal>
+          <div className="path-cards">
+            <Reveal className="path-card">
+              <span className="path-tag">Path one</span>
+              <h3>Starting a business</h3>
+              <p>Your first customers need to understand what you do and have a clear way to act. We shape your requirements into a digital home for the brand, from a website or store to a customer-facing product.</p>
+            </Reveal>
+            <Reveal className="path-card" delay={80}>
+              <span className="path-tag">Path two</span>
+              <h3>Growing a business</h3>
+              <p>When work depends on scattered files, repeated entry or software the team works around, we study the process and build the missing pieces. That could mean an internal dashboard, customer portal or automation connected to what you already use.</p>
+            </Reveal>
           </div>
-          <Reveal><p className="studio-limitation">If you need a brochure site or a logo, we are the wrong studio.</p></Reveal>
         </div>
       </section>
 
       <Section3ScrollCards onNavigate={onNavigate} />
-      <StatStrip />
+      <div id="systems-note" className="qualification-wrap">
+        <Reveal><p className="qualification">Not every project needs a custom platform. If a simpler setup fits, you will hear that before we scope a larger build.</p></Reveal>
+      </div>
+      <StatStrip onNavigate={onNavigate} />
       <ProcessRail />
+      <FaqAccordion />
       <CallToAction onNavigate={onNavigate} />
     </div>
   );

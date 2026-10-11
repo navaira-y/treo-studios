@@ -3,10 +3,10 @@ import { nearestRailPanel, railMetrics, useReducedMotion, useScrollProgress, use
 import { Reveal } from './Reveal';
 
 const STEPS = [
-  { name: 'READ', output: 'A written brief', body: 'We read your exports and follow the questions your current reports cannot answer.' },
-  { name: 'MAP', output: 'A workflow map', body: 'We follow one real order through the team, including every spreadsheet and workaround.' },
-  { name: 'BUILD', output: 'The working system', body: 'Your team tries the smallest working system before we build the next part.' },
-  { name: 'AUTOMATE', output: 'The hours returned', body: 'We automate the repeat work, then measure the hours saved against the brief.' },
+  { name: 'READ', output: 'A written brief', body: 'We work through the idea, the customer needs and any existing records before deciding what the first build should do.' },
+  { name: 'MAP', output: 'A workflow and build plan', body: 'We map the customer journey and the work behind it, including the screens, handoffs and tools the business needs.' },
+  { name: 'BUILD', output: 'A website, app or working system', body: 'We design and build a working version, so you can try the experience before the next part is added.' },
+  { name: 'AUTOMATE', output: 'Less repeated handling', body: 'Where repeated work is clear enough to check, we connect the tools and add automation that has a defined job.' },
 ];
 
 export const ProcessRail: React.FC = () => {
@@ -55,7 +55,8 @@ export const ProcessRail: React.FC = () => {
     >
       <div className="process-sticky">
         <div className="process-heading-wrap">
-          <Reveal mask><h2 id="process-heading" className="display-title text-white">Read the work. Then move it.</h2></Reveal>
+          <Reveal mask><h2 id="process-heading" className="display-title text-white">How we work</h2></Reveal>
+          <Reveal><p className="process-intro">An idea needs a plan before it needs a stack. An existing business needs the same attention to its customers, records and daily work.</p></Reveal>
         </div>
         <div ref={viewportRef} className="process-viewport">
           <div
