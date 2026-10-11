@@ -349,7 +349,7 @@ export const DEDICATED_PROJECTS: Record<string, DedicatedProject> = {
         body: 'Instructors can review flagged forum posts, approve study material submissions, and answer student questions directly from a unified moderation dashboard.',
         guard: 'Safe environment: flagged posts held for review.',
         side: 'far',
-        metric: '100% Moderated',
+        metric: 'Staff moderation',
       },
       {
         id: 'analytics',
