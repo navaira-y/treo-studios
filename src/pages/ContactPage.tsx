@@ -15,11 +15,11 @@ interface ContactPageProps {
 }
 
 const SERVICE_OPTIONS = [
-  'Both Engineering (Web/App/CRM) & SECP/FBR E-Filing',
-  'Custom Web & Mobile App Development',
-  'Custom CRM / Internal Operations Portal',
-  'E-Commerce Store (Shopify / WordPress)',
-  'Pakistan Corporate SECP & FBR E-Filing Only',
+  'Not sure yet — help me work it out',
+  'Business analysis — read our data and process',
+  'Custom systems — web, mobile or internal tools',
+  'AI automation — take repetitive work off the team',
+  'Something else',
 ];
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -116,13 +116,13 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
             Let’s Talk About Your <span className="italic">Business</span>
           </h1>
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-            Whether you need a custom web or mobile app, an internal CRM to clean up operations, or corporate SECP & FBR tax e-filing in Pakistan—we respond within 24 hours.
+            Tell us how the business runs today and what is slowing it down. We reply within one working day, usually with a question or two before anything else.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-start">
 
-          {/* Left Column: Direct channels and guarantee */}
+          {/* Left Column: Direct channels */}
           <div className="lg:col-span-5 space-y-6">
 
             {/* Quick WhatsApp Block */}
@@ -137,7 +137,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                 Prefer WhatsApp?
               </h3>
               <p className="text-slate-200 text-xs sm:text-sm leading-relaxed">
-                Message us directly. A senior lead will review your message and reply promptly.
+                Message us directly. One of the people who builds the work reads it and answers.
               </p>
               <button
                 type="button"
@@ -166,15 +166,15 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
 
                 {/* Jurisdiction row: stacks on phones so the long value never squeezes */}
                 <div className="flex flex-col gap-0.5 py-1.5 border-b border-slate-100 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-                  <span className="text-slate-400 shrink-0">JURISDICTION:</span>
+                  <span className="text-slate-400 shrink-0">BASED IN:</span>
                   <span className="text-slate-800 break-words sm:text-right">
                     Pakistan (Lahore / Islamabad) &amp; Global
                   </span>
                 </div>
 
                 <div className="flex flex-col gap-0.5 py-1.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-                  <span className="text-slate-400 shrink-0">REPLY SLA:</span>
-                  <span className="text-petrol font-semibold sm:text-right">Within 24 Hours</span>
+                  <span className="text-slate-400 shrink-0">REPLY TIME:</span>
+                  <span className="text-petrol font-semibold sm:text-right">Within one working day</span>
                 </div>
               </div>
 
@@ -196,7 +196,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                     <CheckCircle2 className="w-6 h-6 stroke-[2.5]" />
                   </div>
                   <h3 className="font-display text-xl sm:text-2xl font-bold text-petrol">
-                    Message Received!
+                    Message received.
                   </h3>
                   <p className="text-slate-600 text-sm max-w-sm mx-auto leading-relaxed">
                     Thanks for reaching out, <span className="text-petrol font-bold">{formData.name}</span>. A senior partner will review your notes and contact you within 24 hours.
@@ -220,7 +220,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                       Tell Us About Your Project
                     </h3>
                     <p className="text-slate-500 text-xs">
-                      Short form, no spam, direct communication.
+                      Short form. We read every message ourselves.
                     </p>
                   </div>
 

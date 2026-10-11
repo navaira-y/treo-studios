@@ -28,6 +28,8 @@ export interface ProjectSystem {
   orbitRadiusX: number;
   orbitRadiusY: number;
   highlightStat: string;
+  problem: string;
+  built: string;
 }
 
 export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
@@ -96,6 +98,8 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
       orbitRadiusX: isMobile ? mobileOrbitRadiusX : 320,
       orbitRadiusY: isMobile ? mobileOrbitRadiusY : 155,
       highlightStat: 'Sub-800ms Paint',
+      problem: 'Buyers in New York were judging apartments from a PDF brochure and a photo set.',
+      built: 'A single-page site where the building opens as you scroll, with floor plans and a private tour form.',
     },
     {
       id: 'acelt-app',
@@ -109,7 +113,9 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
       baseAngle: 60,
       orbitRadiusX: isMobile ? mobileOrbitRadiusX : 320,
       orbitRadiusY: isMobile ? mobileOrbitRadiusY : 155,
-      highlightStat: 'Band 7.5 Average',
+      highlightStat: 'Band 7.2 Average',
+      problem: 'IELTS candidates were preparing out of textbooks, audio files and essay feedback in three separate places.',
+      built: 'One Flutter app covering listening, reading, writing and speaking, with timed full-length mock tests.',
     },
     {
       id: 'acelt-admin',
@@ -124,6 +130,8 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
       orbitRadiusX: isMobile ? mobileOrbitRadiusX : 320,
       orbitRadiusY: isMobile ? mobileOrbitRadiusY : 155,
       highlightStat: '24 Tests Live',
+      problem: 'Instructors were writing mock tests straight into the database by hand.',
+      built: 'A Flutter Web portal where they build tests, upload audio and reading passages, and read student feedback.',
     },
     {
       id: 'pharmacore-pos',
@@ -138,6 +146,8 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
       orbitRadiusX: isMobile ? mobileOrbitRadiusX : 320,
       orbitRadiusY: isMobile ? mobileOrbitRadiusY : 155,
       highlightStat: '< 2s Medicine Search',
+      problem: 'Pharmacy staff were losing time at the counter and guessing at what was actually in stock.',
+      built: 'A desktop POS that finds any medicine in seconds, prints the invoice and deducts stock with each sale.',
     },
     {
       id: 'beanpoint-sales',
@@ -152,6 +162,8 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
       orbitRadiusX: isMobile ? mobileOrbitRadiusX : 320,
       orbitRadiusY: isMobile ? mobileOrbitRadiusY : 155,
       highlightStat: '33.1% Gross Margin',
+      problem: 'A cafe group knew its daily sales but not which items made money after ingredients and spoilage.',
+      built: 'A sales analysis engine that cleans raw register logs and shows true margin per item.',
     },
     {
       id: 'spamshield-nlp',
@@ -166,6 +178,8 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
       orbitRadiusX: isMobile ? mobileOrbitRadiusX : 320,
       orbitRadiusY: isMobile ? mobileOrbitRadiusY : 155,
       highlightStat: '99.4% Precision',
+      problem: 'Phishing and spam mail was reaching customer inboxes and nobody could triage it by hand.',
+      built: 'An NLP pipeline that tokenises incoming messages, vectorises the words and classifies them before delivery.',
     },
   ];
 
@@ -208,12 +222,11 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
         </span>
 
         <h1 className="font-display font-bold text-2xl sm:text-4xl lg:text-5xl text-petrol tracking-tight leading-tight">
-          Software, platforms & systems engineered <br className="hidden sm:inline" />
-          for <span className="text-[#E28B6D]">real business performance</span>.
+          Systems built for businesses that have <span className="text-[#E28B6D]">outgrown their spreadsheets</span>.
         </h1>
 
         <p className="text-slate-600 text-xs sm:text-base max-w-2xl mx-auto leading-relaxed font-sans">
-          Custom web applications, cross-platform mobile products, operational point-of-sale systems, and predictive data pipelines.
+          Six systems in production: web platforms, mobile apps, point-of-sale and inventory, sales analysis, and document classification.
         </p>
 
         <div className="pt-1 flex flex-wrap justify-center gap-2 sm:gap-3 text-xs font-mono text-slate-600">
@@ -302,20 +315,80 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
         </div>
       </div>
 
-      {/* 3. CALL TO ACTION SECTION */}
+      {/* 3. WHAT EACH SYSTEM FIXED: PROBLEM, BUILD, NUMBER */}
+      <section className="py-16 sm:py-24 bg-[#F8FAFC] border-b border-slate-200/80">
+        <div className="max-w-6xl mx-auto px-4 sm:px-8">
+
+          <div className="max-w-2xl mb-10 sm:mb-14 space-y-2 sm:space-y-3">
+            <span className="text-xs font-mono font-bold text-[#E28B6D] uppercase tracking-wider">
+              The Work In Detail
+            </span>
+            <h2 className="font-display font-bold text-2xl sm:text-4xl text-petrol leading-tight">
+              Six systems, and what each one fixed
+            </h2>
+            <p className="text-slate-600 text-xs sm:text-base leading-relaxed font-sans">
+              The pattern is the same each time: a problem we could name, a system we built for it, and a number we could check afterwards.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 font-sans">
+            {projects.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => handlePreviewClick(item)}
+                className="editorial-card text-left rounded-2xl bg-white border border-slate-200/80 p-5 sm:p-6 space-y-3 sm:space-y-4 cursor-pointer"
+              >
+                <div className="flex items-center justify-between gap-3 pb-3 border-b border-slate-100">
+                  <span className="font-mono text-[11px] font-bold text-slate-400">{item.num}</span>
+                  <span className="font-mono text-[10px] sm:text-[11px] font-bold text-[#E28B6D] bg-peach/15 px-2.5 py-0.5 rounded-full">
+                    {item.highlightStat}
+                  </span>
+                </div>
+
+                <h3 className="font-display font-bold text-base sm:text-lg text-petrol leading-snug">
+                  {item.title}
+                </h3>
+
+                <div className="space-y-2.5">
+                  <div>
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400 block">
+                      The problem
+                    </span>
+                    <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">{item.problem}</p>
+                  </div>
+                  <div>
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400 block">
+                      What we built
+                    </span>
+                    <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">{item.built}</p>
+                  </div>
+                </div>
+
+                <div className="pt-3 border-t border-slate-100 font-mono text-[10px] sm:text-[11px] text-slate-500">
+                  {item.client}
+                </div>
+              </button>
+            ))}
+          </div>
+
+        </div>
+      </section>
+
+      {/* 4. CALL TO ACTION SECTION */}
       <section className="py-16 sm:py-24 bg-[#014E62] text-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-8 text-center space-y-4 sm:space-y-6">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-peach/40 text-peach font-mono text-xs font-bold uppercase tracking-wider">
             <CheckCircle2 className="w-3.5 h-3.5" />
-            <span>DIRECT FOUNDER COMMUNICATION</span>
+            <span>TALK TO THE PEOPLE WHO BUILD IT</span>
           </div>
 
           <h2 className="font-display font-bold text-2xl sm:text-5xl text-white leading-tight">
-            Have a project in mind? Let's talk.
+            Have a problem like one of these?
           </h2>
 
           <p className="text-slate-200 text-xs sm:text-base max-w-xl mx-auto leading-relaxed font-sans">
-            Whether you need an interactive web platform, a mobile application, or corporate SECP & FBR tax e-filing in Pakistan—we respond within 24 hours.
+            Tell us what the business does and where the time goes. We will say what we would look at first, what we would leave alone, and whether the work fits us.
           </p>
 
           <div className="flex flex-wrap justify-center gap-3 sm:gap-4 pt-2 font-sans">
@@ -344,11 +417,11 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
           </div>
 
           <div className="pt-4 sm:pt-6 font-mono text-[11px] sm:text-xs text-slate-300 flex flex-wrap justify-center gap-4 sm:gap-6">
-            <span>Direct SLA: Reply within 24 Hours</span>
+            <span>Reply within one working day</span>
             <span className="hidden sm:inline text-white/20">•</span>
-            <span>Fixed Milestone Scoping</span>
+            <span>Fixed milestone scoping</span>
             <span className="hidden sm:inline text-white/20">•</span>
-            <span>100% Client Code Ownership</span>
+            <span>Code and data in your name</span>
           </div>
         </div>
       </section>

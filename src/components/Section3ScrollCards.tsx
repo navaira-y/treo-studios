@@ -179,27 +179,27 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
         >
           <div className="w-full flex items-center justify-between">
             <span className="text-[10px] sm:text-[11px] font-mono font-bold text-[#E28B6D] uppercase tracking-wider">
-              HOW TREO SOLVES THIS
+              WHAT WE DO
             </span>
 
             <div className="hidden sm:inline-flex items-center px-3 py-1 rounded-full border border-petrol/20 text-petrol font-mono text-xs tracking-wide">
-              Our Core Systems
+              Three, in this order
             </div>
           </div>
 
           <h2 className="font-display font-bold text-lg sm:text-3xl lg:text-[34px] text-petrol leading-tight text-center">
-            How We Solve These Bottlenecks
+            Three things, in this order
           </h2>
 
           <p className="font-sans text-xs sm:text-sm text-slate-500 text-center max-w-xl">
-            We replace slow, fragile tools with custom software built for <span className="font-semibold text-petrol">speed</span>, <span className="font-semibold text-[#E28B6D]">clean data</span>, and reliability.
+            We read the business first, build the systems it needs, then automate <span className="font-semibold text-petrol">where it earns its place</span>.
           </p>
         </div>
 
         {/* ----------------- DESKTOP VIEW (md:flex) ----------------- */}
         <div className="hidden md:flex w-full max-w-7xl mx-auto items-end justify-between gap-5 relative h-[60vh] lg:h-[65vh]">
           
-          {/* Card 01: High-Velocity Storefronts & Apps */}
+          {/* Card 01: Business Analysis */}
           <div
             className="flex-1 rounded-none bg-[#FAAA8C] text-petrol border border-[#E28B6D]/60 relative overflow-hidden shadow-sm transition-all duration-75"
             style={{
@@ -210,7 +210,7 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
             <div className="absolute bottom-0 left-0 right-0 h-[60vh] lg:h-[65vh] flex flex-col justify-between p-6 sm:p-7">
               <div className="flex items-center justify-between font-mono shrink-0">
                 <span className="font-display font-bold text-3xl lg:text-4xl text-petrol">01</span>
-                <span className="text-[11px] font-bold text-petrol/80 tracking-wider uppercase">SPEED & CONVERSION</span>
+                <span className="text-[11px] font-bold text-petrol/80 tracking-wider uppercase">BUSINESS ANALYSIS</span>
               </div>
 
               <div className="relative w-full h-12 mt-auto mb-2 flex items-center">
@@ -221,18 +221,18 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
 
               <div className="space-y-2 shrink-0 h-[148px] flex flex-col justify-start">
                 <h3 className="font-display font-bold text-2xl lg:text-3xl text-petrol leading-[1.12]">
-                  High-Velocity <br />
-                  <span className="font-normal text-petrol/90">Storefronts & Apps</span>
+                  Business <br />
+                  <span className="font-normal text-petrol/90">Analysis</span>
                 </h3>
                 
                 <p className="text-xs lg:text-[13px] text-petrol/90 font-sans leading-relaxed">
-                  We eliminate 4-second latency bleeds and checkout drop-off with sub-800ms edge-rendered Next.js platforms and 60FPS Flutter mobile apps.
+                  We read your data, your tools and your team's actual day, then hand you a written brief: where the hours and the margin go, and what to fix first.
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Card 02: Proprietary Business CRMs */}
+          {/* Card 02: Custom Systems */}
           <div
             className="flex-1 rounded-none bg-[#FAAA8C] text-petrol border border-[#E28B6D]/60 relative overflow-hidden shadow-sm transition-all duration-75"
             style={{
@@ -243,7 +243,7 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
             <div className="absolute bottom-0 left-0 right-0 h-[60vh] lg:h-[65vh] flex flex-col justify-between p-6 sm:p-7">
               <div className="flex items-center justify-between font-mono shrink-0">
                 <span className="font-display font-bold text-3xl lg:text-4xl text-petrol">02</span>
-                <span className="text-[11px] font-bold text-petrol/80 tracking-wider uppercase">OPERATIONAL OS</span>
+                <span className="text-[11px] font-bold text-petrol/80 tracking-wider uppercase">CUSTOM SYSTEMS</span>
               </div>
 
               <div className="relative w-full h-12 mt-auto mb-2 flex items-center">
@@ -254,18 +254,18 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
 
               <div className="space-y-2 shrink-0 h-[148px] flex flex-col justify-start">
                 <h3 className="font-display font-bold text-2xl lg:text-3xl text-petrol leading-[1.12]">
-                  Proprietary <br />
-                  <span className="font-normal text-petrol/90">Business CRMs</span>
+                  Custom <br />
+                  <span className="font-normal text-petrol/90">Systems</span>
                 </h3>
 
                 <p className="text-xs lg:text-[13px] text-petrol/90 font-sans leading-relaxed">
-                  We replace 20+ hours of weekly spreadsheet and WhatsApp busywork with a central operating dashboard automating order routing with zero per-seat fees.
+                  Web, mobile and internal software built around how your team already works, with the messy steps taken out. You own the code and the data.
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Card 03: Clean Architecture & Full IP Ownership */}
+          {/* Card 03: AI Automation */}
           <div
             className="flex-1 rounded-none bg-[#FAAA8C] text-petrol border border-[#E28B6D]/60 relative overflow-hidden shadow-sm transition-all duration-75"
             style={{
@@ -276,7 +276,7 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
             <div className="absolute bottom-0 left-0 right-0 h-[60vh] lg:h-[65vh] flex flex-col justify-between p-6 sm:p-7">
               <div className="flex items-center justify-between font-mono shrink-0">
                 <span className="font-display font-bold text-3xl lg:text-4xl text-petrol">03</span>
-                <span className="text-[11px] font-bold text-petrol/80 tracking-wider uppercase">CLEAN CODE & IP</span>
+                <span className="text-[11px] font-bold text-petrol/80 tracking-wider uppercase">AI AUTOMATION</span>
               </div>
 
               <div className="relative w-full h-12 mt-auto mb-2 flex items-center">
@@ -287,12 +287,12 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
 
               <div className="space-y-2 shrink-0 h-[148px] flex flex-col justify-start">
                 <h3 className="font-display font-bold text-2xl lg:text-3xl text-petrol leading-[1.12]">
-                  Clean Architecture <br />
-                  <span className="font-normal text-petrol/90">& Full IP Ownership</span>
+                  AI <br />
+                  <span className="font-normal text-petrol/90">Automation</span>
                 </h3>
 
                 <p className="text-xs lg:text-[13px] text-petrol/90 font-sans leading-relaxed">
-                  We audit and refactor fragile codebases with automated testing pipelines and complete documentation—giving you 100% ownership of your software.
+                  Automation and AI go into the steps wasting real hours: sorting messages, reading documents, keeping stock and records in sync.
                 </p>
               </div>
             </div>
@@ -362,7 +362,7 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
             >
               <div className="flex items-center justify-between font-mono shrink-0">
                 <span className="font-display font-bold text-2xl text-petrol">01</span>
-                <span className="text-[9px] font-bold text-petrol/80 tracking-wider uppercase">SPEED & CONVERSION</span>
+                <span className="text-[9px] font-bold text-petrol/80 tracking-wider uppercase">BUSINESS ANALYSIS</span>
               </div>
 
               {/* Road SVG */}
@@ -375,11 +375,11 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
               {/* Bottom text */}
               <div className="space-y-1 shrink-0 h-[115px] flex flex-col justify-start">
                 <h3 className="font-display font-bold text-lg text-petrol leading-tight">
-                  High-Velocity <br />
-                  <span className="font-normal text-petrol/90">Storefronts & Apps</span>
+                  Business <br />
+                  <span className="font-normal text-petrol/90">Analysis</span>
                 </h3>
                 <p className="text-[10.5px] text-petrol/90 font-sans leading-tight">
-                  Sub-800ms edge-rendered Next.js and 60FPS Flutter apps with 1-click checkout and zero latency bleeds.
+                  We read your data, your tools and your team's day, then hand you a written brief on where the hours go.
                 </p>
               </div>
             </div>
@@ -394,7 +394,7 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
             >
               <div className="flex items-center justify-between font-mono shrink-0">
                 <span className="font-display font-bold text-2xl text-petrol">02</span>
-                <span className="text-[9px] font-bold text-petrol/80 tracking-wider uppercase">OPERATIONAL OS</span>
+                <span className="text-[9px] font-bold text-petrol/80 tracking-wider uppercase">CUSTOM SYSTEMS</span>
               </div>
 
               {/* Road SVG */}
@@ -407,11 +407,11 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
               {/* Bottom text */}
               <div className="space-y-1 shrink-0 h-[115px] flex flex-col justify-start">
                 <h3 className="font-display font-bold text-lg text-petrol leading-tight">
-                  Proprietary <br />
-                  <span className="font-normal text-petrol/90">Business CRMs</span>
+                  Custom <br />
+                  <span className="font-normal text-petrol/90">Systems</span>
                 </h3>
                 <p className="text-[10.5px] text-petrol/90 font-sans leading-tight">
-                  Central operating dashboard automating order routing, inventory sync, and client chats with zero per-seat fees.
+                  Web, mobile and internal software built around how your team already works.
                 </p>
               </div>
             </div>
@@ -426,7 +426,7 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
             >
               <div className="flex items-center justify-between font-mono shrink-0">
                 <span className="font-display font-bold text-2xl text-petrol">03</span>
-                <span className="text-[9px] font-bold text-petrol/80 tracking-wider uppercase">CLEAN CODE & IP</span>
+                <span className="text-[9px] font-bold text-petrol/80 tracking-wider uppercase">AI AUTOMATION</span>
               </div>
 
               {/* Road SVG */}
@@ -439,11 +439,11 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
               {/* Bottom text */}
               <div className="space-y-1 shrink-0 h-[115px] flex flex-col justify-start">
                 <h3 className="font-display font-bold text-lg text-petrol leading-tight">
-                  Clean Architecture <br />
-                  <span className="font-normal text-petrol/90">& Full IP Ownership</span>
+                  AI <br />
+                  <span className="font-normal text-petrol/90">Automation</span>
                 </h3>
                 <p className="text-[10.5px] text-petrol/90 font-sans leading-tight">
-                  Automated testing pipelines, clear documentation, and full code handoff so you own 100% of your software.
+                  It goes into the steps wasting real hours: sorting messages, reading documents, keeping records in sync.
                 </p>
               </div>
             </div>

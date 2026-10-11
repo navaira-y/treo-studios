@@ -32,14 +32,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   TREO STUDIOS
                 </span>
                 <span className="text-[10px] font-mono text-peach tracking-wider uppercase">
-                  Digital Systems & Software Engineering
+                  Software, Systems & AI Automation
                 </span>
               </div>
             </div>
 
-            {/* Creative, friendly tagline under the logo */}
+            {/* The line the studio works to */}
             <p className="text-sm sm:text-base text-white/90 leading-relaxed max-w-sm font-sans">
-              Make work flow.
+              We build the systems that make growing businesses fly.
             </p>
 
             <div className="pt-1 flex flex-wrap gap-2.5">
@@ -95,14 +95,17 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </ul>
           </div>
 
-          {/* Pakistan Regulatory & E-Filing Note */}
+          {/* What we build */}
           <div className="md:col-span-4 space-y-2 font-mono text-xs">
             <div className="text-peach font-bold uppercase tracking-wider mb-2">
-              Corporate Governance Desk
+              What We Build
             </div>
-            <p className="text-[11px] text-slate-300 leading-relaxed font-sans">
-              SECP eServices and FBR Iris corporate compliance desk (Form A, Form 29, NTN/STRN, sales tax e-invoicing declarations, and tax advisory).
-            </p>
+            <ul className="space-y-2.5 sm:space-y-1.5 text-slate-300">
+              <li>Business analysis: data, process, written brief</li>
+              <li>Custom web and mobile apps</li>
+              <li>Internal systems and dashboards</li>
+              <li>AI automation and data analysis</li>
+            </ul>
             <div className="pt-1 text-peach font-bold text-xs flex items-center gap-1.5">
               <Mail className="w-3.5 h-3.5 shrink-0" />
               <span className="break-all">treostudios@gmail.com</span>
@@ -116,7 +119,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             © {new Date().getFullYear()} Treo Studios. All rights reserved.
           </div>
           <div className="text-slate-300">
-            Custom Software & Corporate Digital Systems
+            Software, systems &amp; AI automation for growing businesses
           </div>
         </div>
       </div>

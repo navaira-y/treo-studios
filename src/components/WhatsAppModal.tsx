@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, MessageCircle, ShieldCheck, Code2, ArrowUpRight, Globe2 } from 'lucide-react';
+import { X, ArrowUpRight, Clock, Globe2 } from 'lucide-react';
 import { sounds } from '../utils/sound';
 
 interface WhatsAppModalProps {
@@ -32,10 +32,10 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({ isOpen, onClose })
               <span>DIRECT WHATSAPP DESK</span>
             </div>
             <h3 className="font-display font-bold text-xl sm:text-2xl text-[#061838]">
-              Choose Your WhatsApp Desk
+              Two Numbers, Same Team
             </h3>
             <p className="text-slate-500 text-xs sm:text-sm">
-              Connect directly with the specialized team for your requirements:
+              Both reach the people who do the work. Pick whichever sits closer to your working day:
             </p>
           </div>
 
@@ -54,9 +54,9 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({ isOpen, onClose })
         {/* 2 Options */}
         <div className="space-y-3.5">
           
-          {/* 1. Pakistan Desk: E-Billing & Corporate Tax */}
+          {/* 1. Pakistan & Gulf */}
           <a
-            href="https://wa.me/92326022036?text=Hi%20Treo%20Studios,%20I'd%20like%20to%20inquire%20about%20corporate%20governance,%20SECP%20filings,%20and%20FBR%20tax%20e-billing."
+            href="https://wa.me/92326022036?text=Hi%20Treo%20Studios,%20I'd%20like%20to%20talk%20about%20a%20software%20or%20automation%20project."
             target="_blank"
             rel="noopener noreferrer"
             onClick={handleLinkClick}
@@ -65,14 +65,14 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({ isOpen, onClose })
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">
-                  <ShieldCheck className="w-5 h-5" />
+                  <Clock className="w-5 h-5" />
                 </div>
                 <div>
                   <div className="text-[11px] font-mono font-bold text-emerald-700 uppercase tracking-wide">
-                    PAKISTAN DESK
+                    PAKISTAN &amp; GULF · +92
                   </div>
                   <h4 className="font-display font-bold text-base text-[#061838] group-hover:text-emerald-800 transition-colors">
-                    Corporate Tax, E-Billing & SECP
+                    Software, systems &amp; automation
                   </h4>
                 </div>
               </div>
@@ -80,7 +80,7 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({ isOpen, onClose })
             </div>
 
             <p className="text-slate-600 text-xs leading-relaxed pl-0 sm:pl-11">
-              FBR sales tax e-invoicing, Iris tax declarations, annual SECP Form A & 29 statutory filings, and compliance advisory.
+              Message this number if you are working from Pakistan or the Gulf. Same projects, same people, hours that overlap with yours.
             </p>
 
             <div className="flex items-center justify-between pt-1 pl-0 sm:pl-11 font-mono text-[11px] text-slate-500">
@@ -89,9 +89,9 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({ isOpen, onClose })
             </div>
           </a>
 
-          {/* 2. Global Desk: Software, Web & Mobile Engineering */}
+          {/* 2. Australia & Global */}
           <a
-            href="https://wa.me/61478509964?text=Hi%20Treo%20Studios,%20I'd%20like%20to%20discuss%20a%20software%20engineering,%20web%20design,%20or%20mobile%20development%20project."
+            href="https://wa.me/61478509964?text=Hi%20Treo%20Studios,%20I'd%20like%20to%20talk%20about%20a%20software%20or%20automation%20project."
             target="_blank"
             rel="noopener noreferrer"
             onClick={handleLinkClick}
@@ -100,14 +100,14 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({ isOpen, onClose })
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-lg bg-petrol/10 text-petrol flex items-center justify-center font-bold">
-                  <Code2 className="w-5 h-5" />
+                  <Globe2 className="w-5 h-5" />
                 </div>
                 <div>
                   <div className="text-[11px] font-mono font-bold text-petrol uppercase tracking-wide">
-                    GLOBAL & ENGINEERING DESK
+                    AUSTRALIA &amp; GLOBAL · +61
                   </div>
                   <h4 className="font-display font-bold text-base text-petrol group-hover:text-petrol transition-colors">
-                    Web, Mobile & Custom Software
+                    Software, systems &amp; automation
                   </h4>
                 </div>
               </div>
@@ -115,7 +115,7 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({ isOpen, onClose })
             </div>
 
             <p className="text-slate-600 text-xs leading-relaxed pl-0 sm:pl-11">
-              Web design & development, React / Next.js platforms, Flutter mobile apps, POS dispensary systems, and data analytics.
+              Message this number from Australia, or anywhere else in the world. It reaches the same two people, just at different hours.
             </p>
 
             <div className="flex items-center justify-between pt-1 pl-0 sm:pl-11 font-mono text-[11px] text-slate-500">
@@ -128,8 +128,8 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({ isOpen, onClose })
 
         {/* Footer Note */}
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 pt-2 border-t border-slate-100 text-[10px] sm:text-[11px] text-slate-400 font-mono">
-          <span>Direct Senior Partner Access</span>
-          <span>Typical response: &lt; 15 mins</span>
+          <span>Direct partner access</span>
+          <span>Typical reply: under 15 minutes</span>
         </div>
 
       </div>

@@ -1,15 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { 
-  ArrowRight, 
-  ArrowUpRight, 
-  CheckCircle2, 
-  ShieldCheck,
-  MessageCircle
-} from 'lucide-react';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { StandingRobotWithEyes } from '../components/StandingRobotWithEyes';
 import { Section3ScrollCards } from '../components/Section3ScrollCards';
 import { sounds } from '../utils/sound';
-import { openWhatsAppModal } from '../utils/whatsapp';
 
 interface HomePageProps {
   onNavigate: (page: string) => void;
@@ -53,6 +46,48 @@ const ScrollLineReveal: React.FC<{
     </div>
   );
 };
+
+const STEPS = [
+  {
+    id: 'READ',
+    num: '01',
+    body:
+      'We look at the data you already have and how it is kept. Sales exports, stock files, patient or student records, old systems, chat threads. We write down what is reliable and what is guesswork.',
+  },
+  {
+    id: 'MAP',
+    num: '02',
+    body:
+      'We sit with the people doing the work and follow one real order, patient or student through the business. You get a workflow map of how it runs today, workarounds included.',
+  },
+  {
+    id: 'BUILD',
+    num: '03',
+    body:
+      'We build the smallest system that fixes the slowest step first, and put it in front of your team while the rest is still being built. Web, mobile or internal, whichever the work needs.',
+  },
+  {
+    id: 'AUTOMATE',
+    num: '04',
+    body:
+      'Automation and AI go into the steps the map marked as repetitive. Then we check the hours saved against the hours we expected, and report both.',
+  },
+];
+
+const DELIVERABLES = [
+  'A written brief on where the hours and the margin go.',
+  'A workflow map of how the business runs today.',
+  'A working system, shipped in pieces, with the code and the data in your name.',
+  'A short list of what we left alone, and why.',
+];
+
+const AI_HELPS = [
+  'Sorting and routing inbound messages from WhatsApp, email and web forms.',
+  'Reading documents that arrive as PDFs or photos and putting the numbers into your system.',
+  'Matching records that should agree: stock against orders, payments against invoices.',
+  'Drafting the first version of a reply, a summary or a report that a person then edits.',
+  'Watching for what changed: which products, routes or customers moved, and when.',
+];
 
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -187,9 +222,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               transformOrigin: 'top center',
             }}
           >
-            {/* Just a bit of line spacing (leading-[1.18] sm:leading-[1.20]), tight and punchy */}
             <h1 className="font-display font-bold text-xl sm:text-3xl lg:text-[42px] text-petrol tracking-tight leading-[1.18] sm:leading-[1.20]">
-              Treo is your business's dedicated software<br className="hidden sm:inline" /> & <span className="text-[#E28B6D]">digital systems partner</span>.
+              Treo Studios is the <span className="text-[#E28B6D]">software &amp; AI partner</span> for businesses that have outgrown the way they run.
             </h1>
           </div>
 
@@ -198,22 +232,22 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             
             {/* Line 1 */}
             <ScrollLineReveal
-              text="We replace disconnected agencies, chaotic spreadsheets, and brittle tools."
-              highlightWord="disconnected agencies"
+              text="We read how your business runs before we suggest anything to build."
+              highlightWord="before we suggest anything"
               progress={line1Prog}
             />
 
             {/* Line 2 */}
             <ScrollLineReveal
-              text="Engineering custom web apps, e-commerce platforms, and bespoke CRMs."
-              highlightWord="custom web apps"
+              text="Then we build the web, mobile and internal software your team works in every day."
+              highlightWord="web, mobile and internal software"
               progress={line2Prog}
             />
 
             {/* Line 3 */}
             <ScrollLineReveal
-              text="Built to give your business operational speed, clean data, and scalable revenue."
-              highlightWord="operational speed"
+              text="Automation and AI go in last, only to the steps that cost real hours."
+              highlightWord="only to the steps"
               progress={line3Prog}
             />
 
@@ -272,8 +306,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       </div>
 
-      {/* 2. WHERE COMPANIES LOSE TIME & REVENUE */}
-      <section className="py-16 sm:py-24 bg-[#F8FAFC] border-y border-slate-200/80">
+      {/* 2. WHERE GROWING BUSINESSES GET STUCK */}
+      <section id="services" className="py-16 sm:py-24 bg-[#F8FAFC] border-y border-slate-200/80 scroll-mt-24">
         <div className="max-w-6xl mx-auto px-4 sm:px-8">
           
           <div className="max-w-2xl mb-10 sm:mb-14 space-y-2 sm:space-y-3">
@@ -281,10 +315,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               Common Bottlenecks
             </span>
             <h2 className="font-display font-bold text-2xl sm:text-4xl text-petrol leading-tight">
-              Where fast-growing businesses lose <span className="text-[#E28B6D]">time and revenue</span>
+              Where growing businesses <span className="text-[#E28B6D]">get stuck</span>
             </h2>
             <p className="text-slate-600 text-xs sm:text-base leading-relaxed font-sans">
-              Most companies face the same three operational problems as they scale:
+              None of these are technology problems on their own. They show up as late nights, missed orders and numbers nobody trusts.
             </p>
           </div>
 
@@ -297,14 +331,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   01
                 </span>
                 <span className="text-[10px] sm:text-[11px] font-mono font-bold text-[#E28B6D] bg-peach/15 px-2.5 py-0.5 rounded-full">
-                  35%+ DROP-OFF
+                  HARD TO HAND OVER
                 </span>
               </div>
               <h3 className="font-display font-bold text-base sm:text-lg text-petrol">
-                Slow Mobile Load Times
+                The business lives in spreadsheets and chat threads
               </h3>
               <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
-                When your store or web app takes 4+ seconds to load, high-intent customers drop off before checkout ever completes.
+                Orders, stock and customer history sit in files and WhatsApp groups. The picture is never complete, and it only exists in a few people's heads.
               </p>
             </div>
 
@@ -315,14 +349,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   02
                 </span>
                 <span className="text-[10px] sm:text-[11px] font-mono font-bold text-[#E28B6D] bg-peach/15 px-2.5 py-0.5 rounded-full">
-                  20+ HRS / WEEK
+                  WORKAROUNDS
                 </span>
               </div>
               <h3 className="font-display font-bold text-base sm:text-lg text-petrol">
-                Manual Data Entry & Spreadsheets
+                The tools do not match the work
               </h3>
               <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
-                Managing orders, inventory, and customer chats across spreadsheets and WhatsApp wastes hours of valuable team time every week.
+                An off-the-shelf system pushes your team through steps that do not match how you operate, so people keep a private spreadsheet on the side to survive the week.
               </p>
             </div>
 
@@ -333,122 +367,118 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   03
                 </span>
                 <span className="text-[10px] sm:text-[11px] font-mono font-bold text-[#E28B6D] bg-peach/15 px-2.5 py-0.5 rounded-full">
-                  HIGH REBUILD COSTS
+                  AFTER THE FACT
                 </span>
               </div>
               <h3 className="font-display font-bold text-base sm:text-lg text-petrol">
-                Fragile, Undocumented Code
+                The numbers arrive too late
               </h3>
               <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
-                Software built quickly without clean architecture or tests breaks whenever you try to add new features or scale.
+                Reports get put together by hand at month end. By the time the picture is clear, the week it should have informed is already gone.
               </p>
             </div>
 
           </div>
 
+          <p className="mt-8 sm:mt-10 pt-5 border-t border-slate-200 text-slate-500 text-xs sm:text-sm leading-relaxed font-sans max-w-2xl">
+            If what you need is a brochure site or a new logo, we are the wrong studio. That work is faster and cheaper somewhere else.
+          </p>
+
         </div>
       </section>
 
-      {/* 3. HOW TREO SOLVES THIS: STAGGERED 3 PEACH CARDS PINNED REVEAL */}
+      {/* 3. WHAT WE DO: STAGGERED 3 PEACH CARDS PINNED REVEAL */}
       <Section3ScrollCards onNavigate={onNavigate} />
 
-      {/* 4. DEDICATED DIVISION: PAKISTAN CORPORATE GOVERNANCE & E-FILING */}
-      <section className="py-16 sm:py-24 bg-[#014E62] text-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-8">
+      {/* 4. HOW AN ENGAGEMENT RUNS: DATA FIRST, THEN SYSTEMS, THEN AUTOMATION */}
+      <section id="ai-automation" className="py-16 sm:py-24 bg-[#014E62] text-white scroll-mt-24">
+        <div className="max-w-6xl mx-auto px-4 sm:px-8 space-y-10 sm:space-y-16">
           
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             
             <div className="lg:col-span-7 space-y-4 sm:space-y-5">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/10 text-peach font-mono text-[10px] sm:text-xs font-bold border border-peach/30 text-left">
-                <ShieldCheck className="w-4 h-4 text-peach shrink-0" />
-                <span>CORPORATE FILINGS & TAX COMPLIANCE</span>
-              </div>
+              <span className="inline-flex items-center px-3 py-1 rounded-md bg-white/10 text-peach font-mono text-[10px] sm:text-xs font-bold border border-peach/30">
+                HOW AN ENGAGEMENT RUNS
+              </span>
 
-              <h2 className="font-display font-bold text-2xl sm:text-4xl lg:text-5xl leading-tight text-white">
-                Corporate Governance & <span className="text-peach">Tax E-Filing</span> for Pakistan
+              <h2 className="font-display font-bold text-2xl sm:text-4xl lg:text-[42px] leading-tight text-white">
+                We start with your data, <span className="text-peach">not with a tool</span>
               </h2>
 
               <p className="text-slate-200 text-sm sm:text-base leading-relaxed font-sans">
-                Modern software and statutory compliance rarely connect smoothly. We bridge that gap by aligning technical architecture with legal compliance.
+                Most work here begins with a look at what you already have: sales exports, stock files, patient or student records, the inbox, and the person everyone asks when a number looks wrong.
               </p>
 
               <p className="text-slate-200 text-xs sm:text-sm leading-relaxed font-sans">
-                Our corporate advisory desk manages statutory filings and tax compliance for Pakistani enterprises—integrated directly with your software and billing workflows.
+                The work then runs in four steps. Each one ends with something written down or running, so you can stop after any of them.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 pt-2">
-                
-                <div className="p-4 sm:p-5 rounded-xl bg-white/10 border border-white/10 space-y-2">
-                  <div className="font-mono text-xs text-peach font-bold">SECP STATUTORY DESK</div>
-                  <h4 className="font-bold text-white text-sm sm:text-base">Annual Returns & Governance</h4>
-                  <p className="text-xs text-slate-300 leading-relaxed font-sans">
-                    SECP Form A & Form 29 statutory filings, corporate structuring, share allotments, and electronic board resolutions.
-                  </p>
-                </div>
-
-                <div className="p-4 sm:p-5 rounded-xl bg-white/10 border border-white/10 space-y-2">
-                  <div className="font-mono text-xs text-peach font-bold">FBR IRIS TAX DESK</div>
-                  <h4 className="font-bold text-white text-sm sm:text-base">Corporate Tax & Sales Tax</h4>
-                  <p className="text-xs text-slate-300 leading-relaxed font-sans">
-                    Monthly Sales Tax (Annexure-C & STRN), annual corporate income tax returns, withholding reconciliation, and digital invoicing.
-                  </p>
-                </div>
-
-              </div>
-
-              <div className="pt-2 flex flex-wrap gap-3 font-sans">
-                <button
-                  onClick={() => {
-                    sounds.playClick();
-                    onNavigate('/contact');
-                  }}
-                  className="px-6 py-3 rounded-lg btn-peach text-xs font-bold inline-flex items-center gap-2 shadow-sm cursor-pointer"
-                >
-                  <span>Inquire about corporate e-filing</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    sounds.playClick();
-                    openWhatsAppModal();
-                  }}
-                  className="px-5 py-3 rounded-lg bg-white/10 hover:bg-white/15 border border-white/20 text-xs font-semibold text-white inline-flex items-center gap-2 transition-all cursor-pointer"
-                >
-                  <MessageCircle className="w-3.5 h-3.5 text-blue-300" />
-                  <span>Chat on WhatsApp</span>
-                </button>
+                {STEPS.map((step) => (
+                  <div key={step.id} className="p-4 sm:p-5 rounded-xl bg-white/10 border border-white/10 space-y-2">
+                    <div className="flex items-center gap-2.5">
+                      <span className="font-display font-bold text-lg text-peach">{step.num}</span>
+                      <span className="font-mono text-xs text-peach font-bold tracking-wider">{step.id}</span>
+                    </div>
+                    <p className="text-xs text-slate-200 leading-relaxed font-sans">
+                      {step.body}
+                    </p>
+                  </div>
+                ))}
               </div>
             </div>
 
-            {/* Right Side: Trust & Certification Proof Box */}
+            {/* What you get */}
             <div className="lg:col-span-5 bg-[#003847] p-6 sm:p-8 rounded-2xl border border-white/10 space-y-4 sm:space-y-5">
               <h3 className="font-display font-bold text-lg sm:text-xl text-white">
-                What You Can Expect
+                What you get
               </h3>
 
-              <div className="space-y-2.5 sm:space-y-3 font-mono text-xs">
-                <div className="p-3 bg-white/5 rounded-lg border border-white/5 flex items-center justify-between">
-                  <span className="text-slate-300">SECP eServices Standing:</span>
-                  <span className="text-peach font-bold">VERIFIED</span>
-                </div>
-                <div className="p-3 bg-white/5 rounded-lg border border-white/5 flex items-center justify-between">
-                  <span className="text-slate-300">FBR Iris Integration:</span>
-                  <span className="text-peach font-bold">ACTIVE</span>
-                </div>
-                <div className="p-3 bg-white/5 rounded-lg border border-white/5 flex items-center justify-between">
-                  <span className="text-slate-300">Penalty & Audit Risk:</span>
-                  <span className="text-emerald-400 font-bold">MINIMIZED</span>
-                </div>
-                <div className="p-3 bg-white/5 rounded-lg border border-white/5 flex items-center justify-between">
-                  <span className="text-slate-300">Code & Data Ownership:</span>
-                  <span className="text-white font-bold">100% Client Owned</span>
-                </div>
-              </div>
+              <ul className="space-y-3 font-sans">
+                {DELIVERABLES.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                    <CheckCircle2 className="w-4 h-4 text-peach shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
 
-              <p className="text-xs text-slate-300 font-sans leading-relaxed">
-                Whether you need a full enterprise software build, automated sales tax invoicing, or continuous annual corporate governance, we handle the entire lifecycle.
+              <p className="text-xs text-slate-300 font-sans leading-relaxed pt-1 border-t border-white/10">
+                The brief and the workflow map are yours to keep. If you take them to another studio to build from, that is a fair outcome.
+              </p>
+            </div>
+
+          </div>
+
+          {/* Where AI helps, and where it does not */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 pt-8 sm:pt-10 border-t border-white/10 items-start">
+            
+            <div className="lg:col-span-7 space-y-4">
+              <h3 className="font-display font-bold text-xl sm:text-2xl text-white">
+                Where AI actually helps
+              </h3>
+              <p className="text-slate-200 text-xs sm:text-sm leading-relaxed font-sans">
+                These are the jobs we have seen it do well, on real data, with a person checking the output.
+              </p>
+              <ul className="space-y-2.5 font-sans">
+                {AI_HELPS.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                    <span className="w-1.5 h-1.5 rounded-full bg-peach shrink-0 mt-[7px]" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="lg:col-span-5 bg-white/5 p-6 sm:p-8 rounded-2xl border border-white/10 space-y-3">
+              <h3 className="font-display font-bold text-lg sm:text-xl text-white">
+                Where we do not use it
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-200 leading-relaxed font-sans">
+                AI stays out of decisions that need a name attached: pricing, credit, hiring, and anything medical or legal. We test on copies of your data, never on live customers.
+              </p>
+              <p className="text-xs sm:text-sm text-slate-200 leading-relaxed font-sans">
+                If a rule, a form or a spreadsheet template does the job, we build that instead and tell you why. And if a process is not written down yet, a model will only make the mess move faster.
               </p>
             </div>
 
@@ -461,10 +491,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       <section className="py-16 sm:py-24 bg-white text-center">
         <div className="max-w-3xl mx-auto px-4 sm:px-8 space-y-4 sm:space-y-6">
           <h2 className="font-display font-bold text-2xl sm:text-4xl lg:text-5xl text-petrol">
-            Ready to upgrade your <span className="text-[#E28B6D]">infrastructure</span>?
+            We build the systems that make growing businesses fly.
           </h2>
           <p className="text-slate-600 text-sm sm:text-base max-w-xl mx-auto leading-relaxed font-sans">
-            Schedule a direct 20-minute architecture discussion. We will analyze your software stack and evaluate your corporate compliance standing.
+            A 20-minute call to start. Tell us how the business runs today and where it hurts. We will say what we would look at first, and whether the work fits us.
           </p>
 
           <div className="flex flex-wrap justify-center gap-3 sm:gap-4 pt-2">
