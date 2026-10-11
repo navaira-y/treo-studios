@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { ArrowRight, CheckCircle2, MessageCircle, ShieldCheck, Send } from 'lucide-react';
-import confetti from 'canvas-confetti';
 import { sounds } from '../utils/sound';
 import { openWhatsAppModal } from '../utils/whatsapp';
 import { CountryCodePicker } from '../components/CountryCodePicker';
+import { CallToAction } from '../components/CallToAction';
+import { Reveal } from '../components/Reveal';
 import {
   CountryCode,
   DEFAULT_COUNTRY_ISO2,
@@ -15,10 +16,10 @@ interface ContactPageProps {
 }
 
 const SERVICE_OPTIONS = [
-  'Not sure yet — help me work it out',
-  'Business analysis — read our data and process',
-  'Custom systems — web, mobile or internal tools',
-  'AI automation — take repetitive work off the team',
+  'Not sure yet - help me work it out',
+  'Business analysis - read our data and process',
+  'Custom systems - web, mobile or internal tools',
+  'AI automation - take repetitive work off the team',
   'Something else',
 ];
 
@@ -42,9 +43,9 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
     () => getCountryByIso2(DEFAULT_COUNTRY_ISO2)
   );
 
-  const [errors, setErrors] = useState<{ name?: string; email?: string; phone?: string }>({});
+  const [errors, setErrors] = useState<{ name?: string; email?: string; phone?: string; message?: string }>({});
   const [submitted, setSubmitted] = useState(false);
-  const [loading, setLoading] = useState(false);
+  const [draftUrl, setDraftUrl] = useState('');
 
   const updateField = <K extends keyof typeof formData>(key: K, value: string) => {
     setFormData((prev) => ({ ...prev, [key]: value }));
@@ -52,7 +53,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
   };
 
   const validate = () => {
-    const nextErrors: { name?: string; email?: string; phone?: string } = {};
+    const nextErrors: { name?: string; email?: string; phone?: string; message?: string } = {};
 
     if (!formData.name.trim()) {
       nextErrors.name = 'Please tell us your name.';
@@ -71,6 +72,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
       nextErrors.phone = 'That number looks too short. Please check it.';
     }
 
+    if (!formData.message.trim()) nextErrors.message = 'Tell us which part of the work is stuck.';
+
     setErrors(nextErrors);
     return nextErrors;
   };
@@ -79,9 +82,9 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
     e.preventDefault();
 
     const nextErrors = validate();
-    if (nextErrors.name || nextErrors.email || nextErrors.phone) {
+    if (nextErrors.name || nextErrors.email || nextErrors.phone || nextErrors.message) {
       sounds.playClick();
-      const firstInvalid = (['name', 'email', 'phone'] as const).find((key) => nextErrors[key]);
+      const firstInvalid = (['name', 'email', 'phone', 'message'] as const).find((key) => nextErrors[key]);
       if (firstInvalid) {
         document.getElementById(`contact-${firstInvalid}`)?.focus();
       }
@@ -89,18 +92,17 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
     }
 
     sounds.playClick();
-    setLoading(true);
-
-    setTimeout(() => {
-      setLoading(false);
-      setSubmitted(true);
-      sounds.playSuccess();
-      confetti({
-        particleCount: 50,
-        spread: 70,
-        colors: ['#FAAA8C', '#014E62', '#ffffff'],
-      });
-    }, 800);
+    const body = [
+      `Name: ${formData.name.trim()}`,
+      `Email: ${formData.email.trim()}`,
+      `Phone: +${phoneCountry.dialCode} ${formData.phone.trim()}`,
+      `Looking for: ${formData.serviceInterest}`,
+      '',
+      formData.message.trim(),
+    ].join('\n');
+    setDraftUrl(`mailto:treostudios@gmail.com?subject=${encodeURIComponent('20-minute call request')}&body=${encodeURIComponent(body)}`);
+    // This site has no message-delivery backend. Prepare a draft, not a receipt.
+    setSubmitted(true);
   };
 
   return (
@@ -112,11 +114,9 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
           <span className="text-xs font-mono font-bold text-[#E28B6D] uppercase tracking-wider">
             Contact Us
           </span>
-          <h1 className="font-display font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-petrol leading-tight">
-            Let’s Talk About Your <span className="italic">Business</span>
-          </h1>
+          <Reveal mask><h1 className="display-title">Show us the stuck step.</h1></Reveal>
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-            Tell us how the business runs today and what is slowing it down. We reply within one working day, usually with a question or two before anything else.
+            Tell us how the business runs today and which step keeps holding people up.
           </p>
         </div>
 
@@ -130,14 +130,14 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
               <div className="flex items-center gap-2.5 text-peach">
                 <MessageCircle className="w-5 h-5 shrink-0" />
                 <span className="font-mono text-xs font-bold uppercase">
-                  Fastest Response
+                  A direct message
                 </span>
               </div>
               <h3 className="font-display font-bold text-lg sm:text-xl text-white">
-                Prefer WhatsApp?
+                Talk on WhatsApp
               </h3>
               <p className="text-slate-200 text-xs sm:text-sm leading-relaxed">
-                Message us directly. One of the people who builds the work reads it and answers.
+                Your message goes to the people reading your process and writing the actual code.
               </p>
               <button
                 type="button"
@@ -147,14 +147,14 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                 }}
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg btn-peach text-xs font-bold tracking-wide cursor-pointer"
               >
-                <span>Chat on WhatsApp</span>
+                <span>WhatsApp us</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
 
             {/* Details & SLA */}
             <div className="editorial-card p-5 sm:p-6 rounded-2xl space-y-4 font-mono text-xs bg-white border border-slate-200">
-              <div className="text-slate-400 uppercase tracking-wider">Direct Coordinates:</div>
+              <div className="text-slate-400 uppercase tracking-wider">The studio</div>
 
               <div className="space-y-2.5 text-slate-600">
                 <div className="flex flex-col gap-0.5 py-1.5 border-b border-slate-100 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
@@ -164,11 +164,11 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                   </a>
                 </div>
 
-                {/* Jurisdiction row: stacks on phones so the long value never squeezes */}
+                {/* Location row: stacks on phones so the long value never squeezes */}
                 <div className="flex flex-col gap-0.5 py-1.5 border-b border-slate-100 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-                  <span className="text-slate-400 shrink-0">BASED IN:</span>
+                  <span className="text-slate-400 shrink-0">WORKING FROM:</span>
                   <span className="text-slate-800 break-words sm:text-right">
-                    Pakistan (Lahore / Islamabad) &amp; Global
+                    Pakistan &amp; Australia - working US and EU hours
                   </span>
                 </div>
 
@@ -180,7 +180,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
 
               <div className="pt-2 text-[11px] text-slate-500 flex items-start gap-2">
                 <ShieldCheck className="w-4 h-4 text-petrol shrink-0 mt-px" />
-                <span>Strict mutual non-disclosure &amp; confidential review</span>
+                <span>Send sample records, not live customer details, until we agree how to share them.</span>
               </div>
             </div>
 
@@ -188,39 +188,32 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
 
           {/* Right Column: Clean Short Form */}
           <div className="lg:col-span-7">
-            <div className="editorial-card p-5 sm:p-8 rounded-2xl shadow-md bg-white border border-slate-200">
+            <div id="contact-brief" className="editorial-card p-5 sm:p-8 rounded-2xl shadow-md bg-white border border-slate-200 scroll-mt-28">
 
               {submitted ? (
                 <div className="py-10 sm:py-12 text-center space-y-4">
-                  <div className="w-12 h-12 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200 mx-auto flex items-center justify-center">
+                  <div className="w-12 h-12 rounded-full bg-peach/20 text-petrol border border-peach mx-auto flex items-center justify-center">
                     <CheckCircle2 className="w-6 h-6 stroke-[2.5]" />
                   </div>
                   <h3 className="font-display text-xl sm:text-2xl font-bold text-petrol">
-                    Message received.
+                    Your email draft
                   </h3>
                   <p className="text-slate-600 text-sm max-w-sm mx-auto leading-relaxed">
-                    Thanks for reaching out, <span className="text-petrol font-bold">{formData.name}</span>. A senior partner will review your notes and contact you within 24 hours.
+                    Your draft is ready to open; send it from your own email app.
                   </p>
-                  <div className="pt-4">
-                    <button
-                      onClick={() => {
-                        sounds.playClick();
-                        onNavigate('/');
-                      }}
-                      className="px-5 py-2.5 rounded-lg btn-peach text-xs font-bold"
-                    >
-                      Back to Home →
-                    </button>
+                  <div className="pt-4 flex flex-wrap justify-center gap-3">
+                    <a href={draftUrl} className="px-5 py-2.5 rounded-lg btn-peach text-xs font-bold">Open email draft →</a>
+                    <button type="button" onClick={() => setSubmitted(false)} className="px-5 py-2.5 rounded-lg btn-petrol text-xs">Edit your note</button>
                   </div>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="space-y-5">
                   <div className="border-b border-slate-100 pb-3">
                     <h3 className="font-display font-bold text-base sm:text-lg text-petrol">
-                      Tell Us About Your Project
+                      Write the first email
                     </h3>
                     <p className="text-slate-500 text-xs">
-                      Short form. We read every message ourselves.
+                      This prepares an email draft; nothing is sent until you send it yourself.
                     </p>
                   </div>
 
@@ -315,7 +308,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                     </div>
 
                     <p id="contact-phone-hint" className="text-[11px] text-slate-500">
-                      National number only — we&apos;ll add {phoneCountry.name} (+{phoneCountry.dialCode}) for you.
+                      National number only - we&apos;ll add {phoneCountry.name} (+{phoneCountry.dialCode}) for you.
                     </p>
                     {errors.phone && (
                       <p id="contact-phone-error" className="text-[11px] text-red-600">
@@ -354,27 +347,22 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                       name="message"
                       rows={4}
                       required
-                      placeholder="Tell us a little bit about what you do, what challenges you are facing, and what timeline you have in mind..."
+                      placeholder="What do you sell, and which step is costing the team time?"
                       value={formData.message}
                       onChange={(e) => updateField('message', e.target.value)}
+                      aria-invalid={Boolean(errors.message)}
+                      aria-describedby={errors.message ? 'contact-message-error' : undefined}
                       className={`${inputBase} leading-relaxed`}
                     />
+                    {errors.message && <p id="contact-message-error" className="text-[11px] text-red-600">{errors.message}</p>}
                   </div>
 
                   {/* Submit button */}
                   <button
                     type="submit"
-                    disabled={loading}
                     className="w-full py-3 rounded-lg btn-peach text-sm font-bold flex items-center justify-center gap-2 shadow-sm disabled:opacity-50"
                   >
-                    {loading ? (
-                      <span>Submitting...</span>
-                    ) : (
-                      <>
-                        <span>Send Message</span>
-                        <Send className="w-4 h-4" />
-                      </>
-                    )}
+                    <span>Prepare email draft</span><Send className="w-4 h-4" aria-hidden="true" />
                   </button>
                 </form>
               )}
@@ -383,6 +371,13 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
           </div>
 
         </div>
+      </div>
+      <div className="mt-16 sm:mt-24 -mb-16 sm:-mb-24">
+        <CallToAction onNavigate={onNavigate} heading="Start with a short call." onBook={() => {
+          setSubmitted(false);
+          document.getElementById('contact-brief')?.scrollIntoView({ behavior: 'smooth' });
+          window.requestAnimationFrame(() => document.getElementById('contact-name')?.focus({ preventScroll: true }));
+        }} />
       </div>
     </div>
   );

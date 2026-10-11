@@ -1,95 +1,63 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 
 export const CustomCursor: React.FC = () => {
-  const [position, setPosition] = useState({ x: -100, y: -100 });
-  const [trailingPos, setTrailingPos] = useState({ x: -100, y: -100 });
-  const [isPointer, setIsPointer] = useState(false);
-  const [isVisible, setIsVisible] = useState(false);
+  const dotRef = useRef<HTMLDivElement>(null);
+  const ringRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // Only enable on non-touch devices
-    if (window.matchMedia('(pointer: coarse)').matches) {
-      return;
-    }
-
-    const onMouseMove = (e: MouseEvent) => {
-      setIsVisible(true);
-      setPosition({ x: e.clientX, y: e.clientY });
-
-      const target = e.target as HTMLElement | null;
-      if (
-        target &&
-        (target.tagName === 'BUTTON' ||
-          target.tagName === 'A' ||
-          target.tagName === 'INPUT' ||
-          target.tagName === 'TEXTAREA' ||
-          target.tagName === 'SELECT' ||
-          target.closest('button') ||
-          target.closest('a') ||
-          target.getAttribute('role') === 'button' ||
-          target.classList.contains('cursor-pointer'))
-      ) {
-        setIsPointer(true);
-      } else {
-        setIsPointer(false);
-      }
+    const fine = window.matchMedia('(pointer: fine)');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let frame = 0;
+    let visible = false;
+    let pointer = false;
+    const target = { x: -100, y: -100 };
+    const trail = { x: -100, y: -100 };
+    const hide = () => {
+      visible = false;
+      window.cancelAnimationFrame(frame);
+      frame = 0;
+      if (dotRef.current) dotRef.current.style.opacity = '0';
+      if (ringRef.current) ringRef.current.style.opacity = '0';
     };
-
-    const onMouseLeave = () => setIsVisible(false);
-    const onMouseEnter = () => setIsVisible(true);
-
-    window.addEventListener('mousemove', onMouseMove);
-    document.addEventListener('mouseleave', onMouseLeave);
-    document.addEventListener('mouseenter', onMouseEnter);
-
+    const drawRing = () => {
+      frame = 0;
+      if (!visible) return;
+      trail.x += (target.x - trail.x) * 0.22;
+      trail.y += (target.y - trail.y) * 0.22;
+      if (ringRef.current) {
+        ringRef.current.style.transform = `translate3d(${trail.x}px, ${trail.y}px, 0) translate(-50%, -50%) scale(${pointer ? 1.4 : 1})`;
+      }
+      if (Math.abs(target.x - trail.x) + Math.abs(target.y - trail.y) > 0.1) frame = window.requestAnimationFrame(drawRing);
+    };
+    const move = (event: PointerEvent) => {
+      if (!fine.matches || reduced.matches || event.pointerType === 'touch') { hide(); return; }
+      target.x = event.clientX;
+      target.y = event.clientY;
+      if (!visible) { trail.x = target.x; trail.y = target.y; }
+      visible = true;
+      const element = event.target as Element | null;
+      pointer = Boolean(element?.closest('button, a, input, textarea, select, [role="button"]'));
+      if (dotRef.current) {
+        dotRef.current.style.opacity = '1';
+        dotRef.current.style.transform = `translate3d(${target.x}px, ${target.y}px, 0) translate(-50%, -50%)`;
+      }
+      if (ringRef.current) ringRef.current.style.opacity = '1';
+      if (!frame) frame = window.requestAnimationFrame(drawRing);
+    };
+    window.addEventListener('pointermove', move, { passive: true });
+    document.addEventListener('pointerleave', hide);
+    window.addEventListener('blur', hide);
+    fine.addEventListener('change', hide);
+    reduced.addEventListener('change', hide);
     return () => {
-      window.removeEventListener('mousemove', onMouseMove);
-      document.removeEventListener('mouseleave', onMouseLeave);
-      document.removeEventListener('mouseenter', onMouseEnter);
+      hide();
+      window.removeEventListener('pointermove', move);
+      document.removeEventListener('pointerleave', hide);
+      window.removeEventListener('blur', hide);
+      fine.removeEventListener('change', hide);
+      reduced.removeEventListener('change', hide);
     };
   }, []);
 
-  // Smooth lag for outer ring
-  useEffect(() => {
-    let animId: number;
-    const updateTrailing = () => {
-      setTrailingPos((prev) => ({
-        x: prev.x + (position.x - prev.x) * 0.22,
-        y: prev.y + (position.y - prev.y) * 0.22,
-      }));
-      animId = requestAnimationFrame(updateTrailing);
-    };
-    animId = requestAnimationFrame(updateTrailing);
-    return () => cancelAnimationFrame(animId);
-  }, [position]);
-
-  if (!isVisible) return null;
-
-  return (
-    <>
-      {/* Tiny sharp dot */}
-      <div
-        className="fixed top-0 left-0 pointer-events-none z-[9999] -translate-x-1/2 -translate-y-1/2 rounded-full transition-transform duration-75"
-        style={{
-          transform: `translate3d(${position.x}px, ${position.y}px, 0)`,
-          width: isPointer ? 8 : 5,
-          height: isPointer ? 8 : 5,
-          backgroundColor: '#00F0FF',
-          boxShadow: '0 0 10px #00F0FF',
-        }}
-      />
-
-      {/* Trailing soft cyan reticle */}
-      <div
-        className="fixed top-0 left-0 pointer-events-none z-[9998] -translate-x-1/2 -translate-y-1/2 rounded-full transition-all duration-150 ease-out"
-        style={{
-          transform: `translate3d(${trailingPos.x}px, ${trailingPos.y}px, 0) scale(${isPointer ? 1.5 : 1})`,
-          width: 32,
-          height: 32,
-          border: '1px solid rgba(0, 240, 255, 0.45)',
-          backgroundColor: isPointer ? 'rgba(0, 240, 255, 0.08)' : 'transparent',
-        }}
-      />
-    </>
-  );
+  return <div aria-hidden="true" data-custom-cursor><div ref={dotRef} className="cursor-dot" /><div ref={ringRef} className="cursor-ring" /></div>;
 };

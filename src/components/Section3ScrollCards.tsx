@@ -177,22 +177,12 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
           ref={headerRef}
           className="w-full max-w-7xl mx-auto flex flex-col items-center border-b border-slate-200/60 pb-2 sm:pb-3 shrink-0 space-y-1"
         >
-          <div className="w-full flex items-center justify-between">
-            <span className="text-[10px] sm:text-[11px] font-mono font-bold text-[#E28B6D] uppercase tracking-wider">
-              WHAT WE DO
-            </span>
-
-            <div className="hidden sm:inline-flex items-center px-3 py-1 rounded-full border border-petrol/20 text-petrol font-mono text-xs tracking-wide">
-              Three, in this order
-            </div>
-          </div>
-
           <h2 className="font-display font-bold text-lg sm:text-3xl lg:text-[34px] text-petrol leading-tight text-center">
             Three things, in this order
           </h2>
 
           <p className="font-sans text-xs sm:text-sm text-slate-500 text-center max-w-xl">
-            We read the business first, build the systems it needs, then automate <span className="font-semibold text-petrol">where it earns its place</span>.
+            Read the business, build around your team, then automate the repeated work.
           </p>
         </div>
 
@@ -226,7 +216,7 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
                 </h3>
                 
                 <p className="text-xs lg:text-[13px] text-petrol/90 font-sans leading-relaxed">
-                  We read your data, your tools and your team's actual day, then hand you a written brief: where the hours and the margin go, and what to fix first.
+                  A written brief showing where your orders slow down and your margin disappears each week.
                 </p>
               </div>
             </div>
@@ -259,7 +249,7 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
                 </h3>
 
                 <p className="text-xs lg:text-[13px] text-petrol/90 font-sans leading-relaxed">
-                  Web, mobile and internal software built around how your team already works, with the messy steps taken out. You own the code and the data.
+                  Web, mobile and internal software built around the steps your team actually takes each day.
                 </p>
               </div>
             </div>
@@ -292,7 +282,7 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
                 </h3>
 
                 <p className="text-xs lg:text-[13px] text-petrol/90 font-sans leading-relaxed">
-                  Automation and AI go into the steps wasting real hours: sorting messages, reading documents, keeping stock and records in sync.
+                  AI sorts documents and messages, with your team checking each result before it reaches customers.
                 </p>
               </div>
             </div>
@@ -379,7 +369,7 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
                   <span className="font-normal text-petrol/90">Analysis</span>
                 </h3>
                 <p className="text-[10.5px] text-petrol/90 font-sans leading-tight">
-                  We read your data, your tools and your team's day, then hand you a written brief on where the hours go.
+                  A written brief showing where your orders slow down and your margin disappears each week.
                 </p>
               </div>
             </div>
@@ -411,7 +401,7 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
                   <span className="font-normal text-petrol/90">Systems</span>
                 </h3>
                 <p className="text-[10.5px] text-petrol/90 font-sans leading-tight">
-                  Web, mobile and internal software built around how your team already works.
+                  Web, mobile and internal software built around the steps your team actually takes each day.
                 </p>
               </div>
             </div>
@@ -443,7 +433,7 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
                   <span className="font-normal text-petrol/90">Automation</span>
                 </h3>
                 <p className="text-[10.5px] text-petrol/90 font-sans leading-tight">
-                  It goes into the steps wasting real hours: sorting messages, reading documents, keeping records in sync.
+                  AI sorts documents and messages, with your team checking each result before it reaches customers.
                 </p>
               </div>
             </div>

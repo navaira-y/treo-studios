@@ -57,7 +57,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
         {/* Official TREO STUDIOS Brand Logo */}
         <button
           onClick={() => handleNav('/')}
-          className="flex items-center gap-2.5 text-left focus:outline-none group cursor-pointer"
+          className="flex items-center gap-2.5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-petrol group cursor-pointer"
           aria-label="Treo Studios Home"
         >
           <img
@@ -71,7 +71,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
         </button>
 
         {/* Desktop Links */}
-        <nav className="hidden md:flex items-center gap-7 text-xs font-mono text-slate-700">
+        <nav className="hidden lg:flex items-center gap-7 text-xs font-mono text-slate-700">
           {navLinks.map((item) => (
             <button
               key={item.path}
@@ -91,7 +91,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
             onClick={() => handleNav('/contact')}
             className="px-4 py-2 rounded-lg btn-peach text-xs font-bold tracking-wide flex items-center gap-1.5 shadow-sm"
           >
-            <span>Let's Talk</span>
+            <span>Book a 20-min call</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -103,7 +103,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
           aria-expanded={mobileOpen}
           aria-controls="mobile-nav-drawer"
           aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-          className="md:hidden p-2 -mr-1 text-slate-700 hover:text-petrol focus:outline-none focus-visible:ring-2 focus-visible:ring-petrol/40 rounded-lg"
+          className="lg:hidden p-2 -mr-1 text-slate-700 hover:text-petrol focus:outline-none focus-visible:ring-2 focus-visible:ring-petrol/40 rounded-lg"
         >
           {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
@@ -113,7 +113,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
       {mobileOpen && (
         <div
           id="mobile-nav-drawer"
-          className="md:hidden mt-2 max-w-6xl mx-auto p-4 rounded-xl bg-white border border-slate-200 shadow-xl space-y-3 font-mono text-xs"
+          className="lg:hidden mt-2 max-w-6xl mx-auto p-4 rounded-xl bg-white border border-slate-200 shadow-xl space-y-3 font-mono text-xs"
         >
           {navLinks.map((item) => (
             <button
@@ -128,7 +128,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
             onClick={() => handleNav('/contact')}
             className="w-full py-2.5 btn-peach rounded text-center font-bold"
           >
-            Let's Talk →
+            Book a 20-min call →
           </button>
         </div>
       )}

@@ -1,102 +1,97 @@
-// Text-fit estimate for the home page at the four phone widths the brief calls
-// out (320 / 375 / 390 / 430). No browser binary is available in this sandbox
-// (and no package mirror to fetch one), so wrapping is estimated from average
-// glyph advances instead of measuring pixels. It only covers the fixed-height
-// text boxes — the place where longer copy could actually clip:
-//   * Section 3 pinned cards (desktop `h-[148px]`, mobile `h-[115px]`)
-// Everything in the new section 4 uses auto height, so it grows instead of clipping.
+/**
+ * Estimates text wrapping from glyph advances, using the CURRENT source copy.
+ * There is no browser binary or browser download mirror in this sandbox.
+ * These 23 fit checks are estimates/arithmetic, not measured browser pixels.
+ */
 const fs = require('fs');
 const path = require('path');
+const { ROOT, loadSourceModule } = require('./dom-harness.cjs');
+const { orbitMetrics, railMetrics } = loadSourceModule('src/utils/motion.ts');
+const cardSource = fs.readFileSync(path.join(ROOT, 'src/components/Section3ScrollCards.tsx'), 'utf8');
+const homeSource = fs.readFileSync(path.join(ROOT, 'src/pages/HomePage.tsx'), 'utf8');
+const processSource = fs.readFileSync(path.join(ROOT, 'src/components/ProcessRail.tsx'), 'utf8');
+const text = (markup) => markup.replace(/<br\s*\/?\s*>/g, '__BR__').replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim().split('__BR__').map((line) => line.trim()).join('\n');
+const ADVANCE = { display: .56, body: .5, mono: .6 };
 
-const SECTION3 = fs.readFileSync(
-  path.join(__dirname, '..', 'src', 'components', 'Section3ScrollCards.tsx'),
-  'utf8'
-);
-
-// Average glyph advance in em, from typical tight-tracked display/body faces.
-const ADVANCE = { displayBold: 0.56, bodyRegular: 0.5, mono: 0.6 };
-
-const stripTags = (s) => s.replace(/<[^>]+>/g, ' ');
-
-function lines(text, fontSize, boxWidth, advance) {
-  const perLine = Math.max(1, Math.floor(boxWidth / (fontSize * advance)));
-  return Math.ceil(stripTags(text).trim().length / perLine);
+function lines(copy, size, width, advance) {
+  const capacity = Math.max(1, width / (size * advance));
+  let rows = 0;
+  for (const paragraph of copy.split('\n')) {
+    let used = 0;
+    rows++;
+    for (const word of paragraph.trim().split(/\s+/)) {
+      const length = word.length;
+      if (used && used + 1 + length > capacity) { rows++; used = length; }
+      else used += (used ? 1 : 0) + length;
+    }
+  }
+  return rows;
 }
 
-const cases = [];
+// Extract both real responsive card variants, including their forced line break.
+const cards = [...cardSource.matchAll(/h-\[(148|115)px\][^\"]*\">\s*<h3[^>]*>([\s\S]*?)<\/h3>\s*<p[^>]*>([\s\S]*?)<\/p>/g)].map((match) => ({ budget: Number(match[1]), title: text(match[2]), body: text(match[3]) }));
+if (cards.length !== 6) throw new Error(`Expected six source card variants; found ${cards.length}`);
+const desktop = cards.filter((card) => card.budget === 148);
+const mobile = cards.filter((card) => card.budget === 115);
+const checks = [];
 
-// Desktop cards: text block is h-[148px] with an h3 (text-2xl, 24px, 2 lines at
-// leading 1.12) + 8px gap, inside a card that is 1/3 of max-w-7xl (1280px) with
-// 28px padding each side.
-const desktopBox = (1280 - 2 * 32) / 3 - 2 * 28;
-for (const [id, title, body] of [
-  ['01 BUSINESS ANALYSIS', 'Business <br /> Analysis', "We read your data, your tools and your team's actual day, then hand you a written brief: where the hours and the margin go, and what to fix first."],
-  ['02 CUSTOM SYSTEMS', 'Custom <br /> Systems', 'Web, mobile and internal software built around how your team already works, with the messy steps taken out. You own the code and the data.'],
-  ['03 AI AUTOMATION', 'AI <br /> Automation', 'Automation and AI go into the steps wasting real hours: sorting messages, reading documents, keeping stock and records in sync.'],
-]) {
-  const titleLines = lines(title, 24, desktopBox, ADVANCE.displayBold);
-  const titleHeight = titleLines * 24 * 1.12;
-  const bodyLines = lines(body, 12, desktopBox, ADVANCE.bodyRegular);
-  const bodyHeight = bodyLines * 12 * 1.625;
-  cases.push({
-    where: `desktop card ${id}`,
-    used: Math.round(titleHeight + 8 + bodyHeight),
-    budget: 148,
+// One check per desktop card, taking the worst of the responsive desktop sizes.
+for (const [index, card] of desktop.entries()) {
+  const heights = [768, 1024, 1440].map((width) => {
+    const large = width >= 1024;
+    const cardWidth = (Math.min(1280, width - 64) - 40) / 3;
+    const box = cardWidth - (width >= 640 ? 56 : 48);
+    const titleSize = large ? 30 : 24;
+    // lg:text-3xl supplies a 36px line-height; use the conservative larger value.
+    return lines(card.title, titleSize, box, ADVANCE.display) * (large ? 36 : 24 * 1.12) + 8 + lines(card.body, large ? 13 : 12, box, ADVANCE.body) * (large ? 13 : 12) * 1.625;
   });
+  checks.push({ name: `desktop offering ${index + 1}, worst of 768/1024/1440px`, used: Math.max(...heights), budget: card.budget });
 }
 
-// Mobile cards: measured height is 240–560px, text block h-[115px] with an h3
-// (text-lg, 18px, 2 lines) + 4px gap. Card width is min(300, vw - 56) with 16px
-// padding each side.
-for (const vw of [320, 375, 390, 430]) {
-  const cardWidth = Math.min(300, Math.max(260, vw - 56));
-  const box = cardWidth - 32;
-  for (const [id, title, body] of [
-    ['01 BUSINESS ANALYSIS', 'Business <br /> Analysis', "We read your data, your tools and your team's day, then hand you a written brief on where the hours go."],
-    ['02 CUSTOM SYSTEMS', 'Custom <br /> Systems', 'Web, mobile and internal software built around how your team already works.'],
-    ['03 AI AUTOMATION', 'AI <br /> Automation', 'It goes into the steps wasting real hours: sorting messages, reading documents, keeping records in sync.'],
-  ]) {
-    const titleLines = lines(title, 18, box, ADVANCE.displayBold);
-    const bodyLines = lines(body, 10.5, box, ADVANCE.bodyRegular);
-    cases.push({
-      where: `${vw}px card ${id}`,
-      used: Math.round(titleLines * 18 * 1.15 + 4 + bodyLines * 10.5 * 1.25),
-      budget: 115,
-    });
+for (const width of [320, 375, 390, 430]) {
+  const cardWidth = Math.min(300, Math.max(260, width - 56));
+  for (const [index, card] of mobile.entries()) {
+    checks.push({ name: `${width}px offering ${index + 1}`, used: lines(card.title, 18, cardWidth - 32, ADVANCE.display) * 18 * 1.25 + 4 + lines(card.body, 10.5, cardWidth - 32, ADVANCE.body) * 10.5 * 1.25, budget: card.budget });
   }
 }
 
-// Hero block: the h1, three reveal lines and the buttons are shrink-0 children
-// of a 100vh sticky box; the robot is absolutely positioned with a measured
-// height. Report the vertical space the fixed part takes at each width so the
-// robot has room left over.
-const heroCases = [];
-for (const [vw, h1Size, lineSize] of [[320, 20, 12], [375, 20, 12], [390, 20, 12], [430, 20, 12]]) {
-  const content = vw - 16;
-  const h1 = 'Treo Studios is the software & AI partner for businesses that have outgrown the way they run.';
-  const reveals = [
-    'We read how your business runs before we suggest anything to build.',
-    'Then we build the web, mobile and internal software your team works in every day.',
-    'Automation and AI go in last, only to the steps that cost real hours.',
-  ];
-  const h1Lines = lines(h1, h1Size, Math.min(content, 1024), ADVANCE.displayBold);
-  const revealRows = reveals.reduce(
-    (sum, t) => sum + lines(t, lineSize, Math.min(content, 768), ADVANCE.bodyRegular),
-    0
-  );
-  const used = 85 + h1Lines * h1Size * 1.18 + 8 + revealRows * 24 + 10 + 40;
-  heroCases.push({ where: `${vw}px hero (before robot)`, used: Math.round(used), budget: 568 });
+const heading = text(homeSource.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1]);
+const reveals = [...homeSource.matchAll(/text="([^"]+)"\n\s+highlightWord/g)].map((match) => match[1]);
+for (const width of [320, 375, 390, 430]) {
+  const titleSize = Math.max(28.8, Math.min(88, width * .065));
+  const titleHeight = lines(heading, titleSize, width - 16, ADVANCE.display) * titleSize * 1.02;
+  const revealHeight = reveals.reduce((sum, line) => sum + Math.max(24, lines(line, 12, width - 32, ADVANCE.body) * 12 * 1.375 + 4), 0);
+  // Header offset + kicker/gap + heading + reveal margins + buttons. Leave the
+  // original robot's 100px minimum, 10px clearance and 5px floor gap available.
+  const used = 85 + 24 + titleHeight + 8 + revealHeight + 8 + 10 + 40;
+  checks.push({ name: `${width}px hero, leaving 115px for the robot`, used, budget: 568 - 115 });
+}
+
+// Four geometry checks cover the moving orbit and both process-rail end gutters.
+for (const width of [320, 375, 390, 430]) {
+  const orbit = orbitMetrics(width, 568);
+  const halfScreen = width / 2;
+  const orbitExtent = orbit.radiusX + Math.max(orbit.tileWidth, orbit.appWidth) / 2;
+  const gutter = Math.max(20, Math.min(80, width * .045));
+  const panel = width - gutter * 2;
+  const metrics = railMetrics(width, panel, 24, gutter);
+  const rightGutter = width - (gutter + 3 * (panel + 24) + panel - metrics.travel);
+  const verticalOK = orbit.radiusY + orbit.appHeight / 2 <= (568 - 192) / 2;
+  const railOK = Math.abs(rightGutter - gutter) < .01 && panel + 2 * gutter <= width;
+  const railBodies = [...processSource.matchAll(/body: '([^']+)'/g)].map((match) => match[1]);
+  const railBodyHeight = Math.max(...railBodies.map((body) => lines(body, 12.8, panel - 48, ADVANCE.body) * 12.8 * 1.65));
+  const railHeadingHeight = lines('Read the work. Then move it.', 30, panel, ADVANCE.display) * 30 * 1.02;
+  const railPanelHeight = Math.max(240, 48 + 12 + 40 + 36 + railBodyHeight + 24 + 1 + 16 + 12);
+  const railHeightOK = 96 + 24 + railHeadingHeight + 20 + 48 + railPanelHeight + 15 <= 568;
+  checks.push({ name: `${width}px orbit bounds + process gutters/height`, used: orbitExtent, budget: halfScreen - 12, extra: verticalOK && railOK && railHeightOK });
 }
 
 let failed = 0;
-for (const c of [...cases, ...heroCases]) {
-  const ok = c.used <= c.budget;
+for (const check of checks) {
+  const ok = check.used <= check.budget && check.extra !== false;
   if (!ok) failed++;
-  console.log(
-    `${ok ? 'FITS' : 'OVER'}  ${c.where}: ~${c.used}px used of ${c.budget}px (${Math.round((c.used / c.budget) * 100)}%)`
-  );
+  console.log(`${ok ? 'FITS' : 'OVER'}  ${check.name}: ~${check.used.toFixed(1)}px of ${check.budget.toFixed(1)}px`);
 }
-console.log(
-  `\n${cases.length + heroCases.length - failed}/${cases.length + heroCases.length} fit checks passed (estimated)`
-);
+console.log(`\n${checks.length - failed}/${checks.length} fit checks passed (glyph estimates and geometry only, not a visual pass).`);
+if (checks.length !== 23) throw new Error(`Expected 23 checks, got ${checks.length}`);
 process.exit(failed ? 1 : 0);

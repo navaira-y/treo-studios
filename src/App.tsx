@@ -9,6 +9,7 @@ import { ProjectJourneyPage } from './pages/ProjectJourneyPage';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { sounds } from './utils/sound';
+import { CustomCursor } from './components/CustomCursor';
 
 export const App: React.FC = () => {
   const [currentPage, setCurrentPage] = useState<string>(() => {
@@ -51,11 +52,13 @@ export const App: React.FC = () => {
 
   return (
     <div className="min-h-screen w-full bg-white text-slate-900 flex flex-col font-sans selection:bg-peach selection:text-petrol">
+      <div className="grain-overlay" aria-hidden="true" />
+      <CustomCursor />
       {/* Clean Navbar */}
       <Navbar currentPage={currentPage} onNavigate={navigateTo} />
 
       {/* Main Pages */}
-      <main className="flex-grow w-full bg-white">
+      <main id="main-content" className="flex-grow w-full bg-white">
         {currentPage === '/' && <HomePage onNavigate={navigateTo} />}
         {currentPage === '/projects' && <ProjectsPage onNavigate={navigateTo} />}
         {isProjectJourney && (
