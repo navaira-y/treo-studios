@@ -415,7 +415,7 @@ export const ProjectJourneyPage: React.FC<ProjectJourneyPageProps> = ({ projectI
                               className="transition-all duration-100"
                             />
 
-                            {/* Elevated Card Background */}
+                            {/* Raised Card Background */}
                             <rect
                               width={node.w}
                               height={node.h}
@@ -639,7 +639,7 @@ export const ProjectJourneyPage: React.FC<ProjectJourneyPageProps> = ({ projectI
               Live Production Interface
             </h2>
             <p className="text-slate-600 text-sm leading-relaxed font-sans">
-              Here is the exact dashboard and operational console engineered for this system, built for high-throughput speed and clean usability.
+              The working interface behind this system, shown with its own data.
             </p>
           </div>
 
@@ -714,7 +714,7 @@ export const ProjectJourneyPage: React.FC<ProjectJourneyPageProps> = ({ projectI
             Have a system in mind for <span className="italic text-peach">your business</span>?
           </h2>
           <p className="text-slate-200 text-sm sm:text-base max-w-xl mx-auto leading-relaxed font-sans">
-            Whether you need to automate order routing, replace chaotic spreadsheets with a custom CRM, or launch a mobile product—we provide clear milestones and fixed pricing.
+            Tell us how the business runs today and where the time goes. We will say what we would build first, what we would leave alone, and what it would take.
           </p>
 
           <div className="flex flex-wrap justify-center gap-4 pt-4 font-sans">

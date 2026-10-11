@@ -56,9 +56,7 @@ export const App: React.FC = () => {
 
       {/* Main Pages */}
       <main className="flex-grow w-full bg-white">
-        {(currentPage === '/' || currentPage === '/capabilities' || currentPage === '/philosophy' || currentPage === '/diagnostic') && (
-          <HomePage onNavigate={navigateTo} />
-        )}
+        {currentPage === '/' && <HomePage onNavigate={navigateTo} />}
         {currentPage === '/projects' && <ProjectsPage onNavigate={navigateTo} />}
         {isProjectJourney && (
           <ProjectJourneyPage projectId={currentProjectId} onNavigate={navigateTo} />

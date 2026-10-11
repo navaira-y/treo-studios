@@ -734,7 +734,7 @@ export const SpamShieldScreen: React.FC<ScreenProps> = ({ mini = false }) => {
           <span className="font-mono">99.4% Spam Confidence</span>
         </div>
         <p className="font-mono text-[11px] text-slate-700 bg-white p-2.5 rounded border border-rose-200">
-          Subject: "URGENT: Your account requires immediate verification. Click claim reward to unlock $1,500 prize!"
+          Subject: "URGENT: Your account requires immediate verification. Claim your $1,500 reward today."
         </p>
       </div>
     </div>

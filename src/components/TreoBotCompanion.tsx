@@ -12,16 +12,16 @@ export const TreoBotCompanion: React.FC<TreoBotCompanionProps> = ({ onNavigate }
 
   const quickFaq = [
     {
-      q: "Why do you combine web development with Pakistan e-filing?",
-      a: "Because you can't scale an e-commerce store, SaaS, or agency if your invoices don't match FBR tax requirements or your SECP Form 29 filings are late. We make sure your code and corporate filings work together.",
+      q: "What kind of work do you take on?",
+      a: "Usually one of three things: reading a business's data and process, building the software around it, or automating the steps that waste hours. Almost every project starts with the first one.",
     },
     {
-      q: "Can you build on Shopify and also do custom web apps?",
-      a: "Yes. We build high-converting Shopify & WordPress stores, and we build custom Next.js web applications, Flutter mobile apps, and bespoke CRMs.",
+      q: "Do you work with the tools we already use?",
+      a: "Yes, where they still fit. We will build on your Shopify or WordPress store, your spreadsheets, or the CRM you already pay for, and write custom software only where the off-the-shelf tool stops matching the work.",
     },
     {
-      q: "What is Generative Engine Optimization (GEO)?",
-      a: "It's next-generation SEO. When potential customers ask Perplexity, ChatGPT, or Claude for recommendations, our schema ensures your business gets cited directly.",
+      q: "How does AI fit into this?",
+      a: "It goes in last, on repetitive work: sorting messages, reading documents, matching records, drafting a first pass. It does not touch pricing, credit, hiring or anything medical, and we test on copies of your data.",
     },
   ];
 
@@ -38,7 +38,7 @@ export const TreoBotCompanion: React.FC<TreoBotCompanionProps> = ({ onNavigate }
         >
           <div className="flex items-start justify-between gap-2">
             <span className="text-petrol text-[11px] sm:text-xs font-mono font-bold">
-              Hi! I'm Treo-Bot
+              Hi, I'm Treo-Bot
             </span>
             <button
               onClick={(e) => {
@@ -51,7 +51,7 @@ export const TreoBotCompanion: React.FC<TreoBotCompanionProps> = ({ onNavigate }
             </button>
           </div>
           <p className="text-[11px] sm:text-xs text-slate-700 mt-1 leading-snug sm:leading-relaxed">
-            Need help fixing your website, custom CRM, or Pakistan SECP & FBR filings?
+            Want to know where your team's hours actually go? Here is how we find out.
           </p>
           <div className="mt-1 text-[10px] sm:text-[11px] text-[#E28B6D] font-mono flex items-center gap-1 font-semibold">
             <span>Quick FAQ</span>

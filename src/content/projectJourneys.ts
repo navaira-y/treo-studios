@@ -51,7 +51,7 @@ export const DEDICATED_PROJECTS: Record<string, DedicatedProject> = {
     title: 'Pinning luxury architectural narratives with GSAP scroll motion.',
     client: 'Valery Collection (New York Luxury Properties)',
     category: 'Interactive Web Platform (React / GSAP)',
-    lede: 'Luxury residential concepts require more than static photos. We built Valery Residences as an editorial single-page web experience using GSAP ScrollTrigger, walking buyers through architectural perspectives, floor plans, and private booking inquiries.',
+    lede: 'Buyers were judging a New York building from a PDF brochure and a photo set. We built a single-page site where the building opens as you scroll, with floor plans and a private tour form, driven by React and GSAP ScrollTrigger.',
     result: 'Sub-800ms initial paint, 60fps scroll-triggered animations across mobile and desktop, and zero layout shift.',
     layout: {
       viewBox: '10 40 640 460',
@@ -161,7 +161,7 @@ export const DEDICATED_PROJECTS: Record<string, DedicatedProject> = {
     title: 'One mobile app for all four test skills.',
     client: 'EdTech & Language Test Candidates',
     category: 'Cross-Platform Mobile App (Flutter)',
-    lede: 'Preparing for international exams like IELTS usually requires juggling textbooks, audio CDs, and essay feedback. We engineered a complete Flutter mobile application bringing Listening, Reading, Writing, and Speaking into a structured daily practice flow.',
+    lede: 'IELTS candidates were preparing from textbooks, audio files and essay feedback in three separate places. We built one Flutter app that brings listening, reading, writing and speaking into a single daily practice flow.',
     result: 'Over 1,800 active test candidates practicing full-length mock tests with an average cohort band score of 7.2.',
     layout: {
       viewBox: '10 40 640 460',
@@ -271,7 +271,7 @@ export const DEDICATED_PROJECTS: Record<string, DedicatedProject> = {
     title: 'Managing tests, questions, and students in one place.',
     client: 'Language Academies & Course Administrators',
     category: 'Administrative Operations Portal (Flutter Web)',
-    lede: 'Running an online education platform requires continuous content updates and student monitoring. We engineered ACELT Admin as a central Flutter Web portal for instructors to publish mock tests, manage lesson media, and review student feedback.',
+    lede: 'Instructors were writing mock tests straight into the database by hand. We built ACELT Admin, a Flutter Web portal where they write full-length tests, upload audio and reading passages, and read student feedback.',
     result: 'Over 24 complete multi-section mock exams authored and managed with zero manual database scripting.',
     layout: {
       viewBox: '10 40 640 460',
@@ -381,7 +381,7 @@ export const DEDICATED_PROJECTS: Record<string, DedicatedProject> = {
     title: 'Fast checkout and accurate medicine inventory.',
     client: 'Retail Pharmacies & Medical Dispensaries',
     category: 'Desktop Operations Software (Java / MySQL)',
-    lede: 'Busy pharmacies cannot afford slow checkout queues or misplaced medicine stock. We built PharmaCore as a robust desktop POS and inventory management system that tracks medicine batches, prints invoices, and records daily profit.',
+    lede: 'Pharmacy staff were losing time at the counter and guessing at what was actually on the shelf. We built PharmaCore, a desktop POS and inventory system that tracks medicine batches, prints invoices and records daily profit.',
     result: 'Over 1,200 medicine SKUs managed with instant barcode lookup and under 15-second invoice printing.',
     layout: {
       viewBox: '10 40 640 460',
@@ -491,7 +491,7 @@ export const DEDICATED_PROJECTS: Record<string, DedicatedProject> = {
     title: 'Finding exactly which menu items drive profit.',
     client: 'Specialty Cafes & Retail F&B Chains',
     category: 'Sales Analytics & Profit Optimization',
-    lede: 'Cafes often sell hundreds of coffees a day without knowing which items actually make money after ingredient and spoilage costs. We engineered a predictive sales analysis engine that cleans raw transaction logs and highlights high-margin menu drivers.',
+    lede: 'The cafe group knew its daily sales but not which items made money after ingredients and spoilage. We built a sales analysis engine that cleans raw register logs and ranks the menu by real margin.',
     result: 'Identified top 20% margin drivers and cut pastry spoilage losses by $180/week.',
     layout: {
       viewBox: '10 40 640 460',
@@ -601,7 +601,7 @@ export const DEDICATED_PROJECTS: Record<string, DedicatedProject> = {
     title: 'Filtering unsolicited and phishing messages with NLP.',
     client: 'Email Gateways & Communication Platforms',
     category: 'Natural Language Processing (Python / NLP)',
-    lede: 'Phishing and spam messages clutter customer inboxes and expose organizations to fraud. We built an NLP text classification pipeline that tokenizes incoming messages and vectorizes word frequencies to detect spam with 99% accuracy.',
+    lede: 'Phishing and spam mail was reaching customer inboxes and nobody could triage it by hand. We built an NLP pipeline that tokenises incoming messages and vectorises word frequencies to flag them before delivery.',
     result: '99.4% classification accuracy using TF-IDF vectorization and Multinomial Naive Bayes with zero false positives on legitimate emails.',
     layout: {
       viewBox: '10 40 640 460',
