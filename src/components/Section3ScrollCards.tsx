@@ -1,10 +1,13 @@
 import React, { useRef, useState, useEffect } from 'react';
+import { useReducedMotion, useViewportSize } from '../utils/motion';
 
 interface Section3ScrollCardsProps {
   onNavigate?: (path: string) => void;
 }
 
 export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
+  const viewport = useViewportSize();
+  const reduced = useReducedMotion();
   const containerRef = useRef<HTMLDivElement>(null);
   const stickyRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
@@ -15,6 +18,7 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
   // Height of the mobile cards, measured so the cards sit ~20px under the
   // heading instead of being pushed apart by `justify-between`.
   const [mobileCardHeight, setMobileCardHeight] = useState(380);
+  const [desktopCardHeight, setDesktopCardHeight] = useState(380);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -48,7 +52,7 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
   // floating Treo-Bot widget clear of the card copy.
   useEffect(() => {
     const HEADING_TO_CARDS_GAP = 20;
-    const WIDGET_CLEARANCE = 184;
+    const WIDGET_CLEARANCE = 72;
     const MIN_CARD_HEIGHT = 240;
     const MAX_CARD_HEIGHT = 560;
 
@@ -69,6 +73,7 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
         HEADING_TO_CARDS_GAP -
         WIDGET_CLEARANCE;
 
+      setDesktopCardHeight(Math.max(280, Math.min(MAX_CARD_HEIGHT, Math.floor(available + WIDGET_CLEARANCE - 16))));
       setMobileCardHeight(
         Math.max(MIN_CARD_HEIGHT, Math.min(MAX_CARD_HEIGHT, Math.round(available)))
       );
@@ -91,26 +96,26 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
       window.removeEventListener('resize', measure);
       observer?.disconnect();
     };
-  }, []);
+  }, [viewport.width, viewport.height, reduced]);
 
   // Smooth ease-out cubic
   const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 
   // 1. DESKTOP STAGGERED REVEAL: All cards rise in an overlapping cascading wave
-  const c1Raw = Math.min(1, Math.max(0, (scrollProgress - 0.04) / 0.40));
+  const c1Raw = Math.min(1, Math.max(0, (scrollProgress - 0.02) / 0.22));
   const c1Prog = easeOut(c1Raw);
-  const h1 = 20 + c1Prog * 80;
+  const h1 = c1Prog * 100;
 
-  const c2Raw = Math.min(1, Math.max(0, (scrollProgress - 0.16) / 0.42));
+  const c2Raw = Math.min(1, Math.max(0, (scrollProgress - 0.14) / 0.28));
   const c2Prog = easeOut(c2Raw);
-  const h2 = 20 + c2Prog * 80;
+  const h2 = c2Prog * 100;
 
-  const c3Raw = Math.min(1, Math.max(0, (scrollProgress - 0.28) / 0.44));
+  const c3Raw = Math.min(1, Math.max(0, (scrollProgress - 0.30) / 0.30));
   const c3Prog = easeOut(c3Raw);
-  const h3 = 20 + c3Prog * 80;
+  const h3 = c3Prog * 100;
 
   // 2. DYNAMIC ROAD BUMPINESS (Synchronized across ALL cards)
-  const bumpiness = Math.max(0, Math.min(1, 1 - (scrollProgress - 0.12) / 0.56));
+  const bumpiness = 1 - Math.min(1, Math.max(0, (scrollProgress - 0.26) / 0.68));
 
   // Dynamic SVG path for the road across a 300-unit card:
   const peakY = 24 - 18 * bumpiness;
@@ -121,7 +126,7 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
   const mobileWavePath = `M 0 20 Q 37.5 ${mobilePeakY} 75 20 Q 112.5 ${mobilePeakY} 150 20 Q 187.5 ${mobilePeakY} 225 20 Q 262.5 ${mobilePeakY} 300 20`;
 
   // 3. ROLLING SHAPE PROGRESS & ROTATION ACROSS THE ROW (from Card 1 to Card 3)
-  const ballProg = Math.min(1, Math.max(0, (scrollProgress - 0.05) / 0.88));
+  const ballProg = Math.min(1, Math.max(0, (scrollProgress - 0.26) / 0.68));
   const ballRotation = ballProg * 720;
   const rad = (ballRotation * Math.PI) / 180;
 
@@ -137,7 +142,7 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
   }
 
   const desktopBumpOffset = Math.abs(Math.sin(ballProg * Math.PI * 12)) * (10 * bumpiness);
-  const desktopShapeCenterY = 208 + desktopShapeCenterHeight + desktopBumpOffset;
+  const desktopShapeCenterY = (viewport.width >= 1024 ? 208 : 204) + desktopShapeCenterHeight + desktopBumpOffset;
   const desktopBallLeftPercent = 4 + ballProg * 92;
 
   // Mobile Shape Geometry (40px shape on mobile):
@@ -160,16 +165,24 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
   const mobileTrackWidth = 3 * mobileCardWidth + 2 * mobileGap;
   const mobileViewportWidth = Math.max(280, windowWidth - 28);
   const mobileMaxTranslateX = Math.max(0, mobileTrackWidth - mobileViewportWidth);
-  const mobileTranslateX = scrollProgress * mobileMaxTranslateX;
+  const mobileTranslateX = ballProg * mobileMaxTranslateX;
   const mobileBallX = (mobileCardWidth * 0.12) + ballProg * (mobileTrackWidth - mobileCardWidth * 0.24);
 
+  if (reduced || (viewport.width < 768 && viewport.height < 600)) return <section id="systems" className="short-offerings">
+    <h2>What we can help you build</h2>
+    {[
+      ['Business analysis & planning', 'Understand the work, define the requirements and agree a useful first version.'],
+      ['Websites, apps & systems', 'Build a better customer experience or the tools your team needs behind it.'],
+      ['AI & automation', 'AI assistants, document processing and connected workflows for your team’s daily work.'],
+    ].map(([title, body], index) => <article key={title}><span className="editorial-kicker">0{index + 1} / TREO STUDIOS</span><h3>{title}</h3><p>{body}</p></article>)}
+  </section>;
   return (
     <div id="systems" ref={containerRef} className="relative w-full h-[320vh] bg-white border-b border-slate-200/80">
       
       {/* Sticky 100vh Viewport: Pinned still while cards reveal and road transforms */}
       <div
         ref={stickyRef}
-        className="sticky top-0 h-screen w-full flex flex-col justify-start md:justify-between pt-4 sm:pt-8 pb-4 sm:pb-10 px-3 sm:px-8 bg-white overflow-hidden"
+        className="sticky top-0 h-screen w-full flex flex-col justify-start md:justify-between pt-24 pb-4 sm:pb-10 px-3 sm:px-8 bg-white overflow-hidden"
       >
         
         {/* Top Header: Section 3 Title */}
@@ -187,17 +200,17 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
         </div>
 
         {/* ----------------- DESKTOP VIEW (md:flex) ----------------- */}
-        <div className="hidden md:flex w-full max-w-7xl mx-auto items-end justify-between gap-5 relative h-[60vh] lg:h-[65vh]">
+        <div className="service-card-row hidden md:flex w-full max-w-7xl mx-auto items-end justify-between gap-5 relative shrink-0 mt-5" style={{ height: desktopCardHeight, '--service-card-height': `${desktopCardHeight}px` } as React.CSSProperties}>
           
           {/* Card 01: Business Analysis */}
           <div
-            className="flex-1 rounded-none bg-[#FAAA8C] text-petrol border border-[#E28B6D]/60 relative overflow-hidden shadow-sm transition-all duration-75"
+            data-service-card className="flex-1 rounded-none bg-[#FAAA8C] text-petrol border border-[#E28B6D]/60 relative overflow-hidden shadow-sm"
             style={{
               height: `${h1}%`,
               maxHeight: `${h1}%`,
             }}
           >
-            <div className="absolute bottom-0 left-0 right-0 h-[60vh] lg:h-[65vh] flex flex-col justify-between p-5 sm:p-6 lg:p-7">
+            <div className="absolute bottom-0 left-0 right-0 h-[var(--service-card-height)] flex flex-col justify-between p-5 sm:p-6 lg:p-7">
               <div className="flex items-center justify-between font-mono shrink-0">
                 <span className="font-display font-medium text-2xl lg:text-3xl text-petrol">01</span>
                 <span className="text-[11px] font-semibold text-petrol/80 tracking-wider uppercase">BUSINESS ANALYSIS</span>
@@ -223,13 +236,13 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
 
           {/* Card 02: Custom Systems */}
           <div
-            className="flex-1 rounded-none bg-[#FAAA8C] text-petrol border border-[#E28B6D]/60 relative overflow-hidden shadow-sm transition-all duration-75"
+            data-service-card className="flex-1 rounded-none bg-[#FAAA8C] text-petrol border border-[#E28B6D]/60 relative overflow-hidden shadow-sm"
             style={{
               height: `${h2}%`,
               maxHeight: `${h2}%`,
             }}
           >
-            <div className="absolute bottom-0 left-0 right-0 h-[60vh] lg:h-[65vh] flex flex-col justify-between p-5 sm:p-6 lg:p-7">
+            <div className="absolute bottom-0 left-0 right-0 h-[var(--service-card-height)] flex flex-col justify-between p-5 sm:p-6 lg:p-7">
               <div className="flex items-center justify-between font-mono shrink-0">
                 <span className="font-display font-medium text-2xl lg:text-3xl text-petrol">02</span>
                 <span className="text-[11px] font-semibold text-petrol/80 tracking-wider uppercase">WEBSITES &amp; SYSTEMS</span>
@@ -255,13 +268,13 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
 
           {/* Card 03: AI Automation */}
           <div
-            className="flex-1 rounded-none bg-[#FAAA8C] text-petrol border border-[#E28B6D]/60 relative overflow-hidden shadow-sm transition-all duration-75"
+            data-service-card className="flex-1 rounded-none bg-[#FAAA8C] text-petrol border border-[#E28B6D]/60 relative overflow-hidden shadow-sm"
             style={{
               height: `${h3}%`,
               maxHeight: `${h3}%`,
             }}
           >
-            <div className="absolute bottom-0 left-0 right-0 h-[60vh] lg:h-[65vh] flex flex-col justify-between p-5 sm:p-6 lg:p-7">
+            <div className="absolute bottom-0 left-0 right-0 h-[var(--service-card-height)] flex flex-col justify-between p-5 sm:p-6 lg:p-7">
               <div className="flex items-center justify-between font-mono shrink-0">
                 <span className="font-display font-medium text-2xl lg:text-3xl text-petrol">03</span>
                 <span className="text-[11px] font-semibold text-petrol/80 tracking-wider uppercase">AI AUTOMATION</span>
@@ -279,7 +292,7 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
                 </h3>
 
                 <p className="text-xs lg:text-[13px] text-petrol/90 font-sans leading-snug">
-                  We automate repeat work such as sorting messages, reading documents and updating records, where the time saved can be checked.
+                  AI assistants, document processing and connected workflows that help your team handle enquiries, find answers and keep work moving.
                 </p>
               </div>
             </div>
@@ -287,8 +300,9 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
 
           {/* DESKTOP ROLLING OBJECT */}
           <div
-            className="absolute pointer-events-none z-20 transition-transform duration-75"
+            data-service-wheel data-progress={ballProg} className="absolute pointer-events-none z-20"
             style={{
+              opacity: scrollProgress >= .24 ? 1 : 0,
               bottom: `${desktopShapeCenterY}px`,
               left: `${desktopBallLeftPercent}%`,
               transform: 'translate(-50%, 50%)',
@@ -427,15 +441,16 @@ export const Section3ScrollCards: React.FC<Section3ScrollCardsProps> = () => {
                   AI automation
                 </h3>
                 <p className="text-xs text-petrol/90 font-sans leading-snug">
-                  We automate repeat work such as sorting messages, reading documents and updating records, where the time saved can be checked.
+                  AI assistants, document processing and connected workflows that help your team handle enquiries, find answers and keep work moving.
                 </p>
               </div>
             </div>
 
             {/* MOBILE ROLLING OBJECT */}
             <div
-              className="absolute pointer-events-none z-20"
+              data-service-wheel data-progress={ballProg} className="absolute pointer-events-none z-20"
               style={{
+                opacity: scrollProgress >= .24 ? 1 : 0,
                 bottom: `${mobileShapeCenterY}px`,
                 left: `${mobileBallX}px`,
                 transform: 'translate(-50%, 50%)',

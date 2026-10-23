@@ -7,8 +7,7 @@ interface WhatsAppModalProps {
 }
 
 const DESKS = [
-  { name: 'Pakistan & Gulf', code: '+92', number: '+92 326 022036', url: '92326022036', body: 'For your working day in Pakistan or the Gulf, with the same service offering.' },
-  { name: 'Australia & global', code: '+61', number: '+61 478 509 964', url: '61478509964', body: 'For Australia and other time zones, with the same service offering.' },
+  { name: 'Treo Studios', code: '+61', number: '+61 478 509 964', url: '61478509964', body: 'Tell us about your business and what you would like to build or improve.' },
 ];
 
 export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({ isOpen, onClose }) => {
@@ -47,10 +46,10 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({ isOpen, onClose })
         onClick={(event) => event.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-3">
-          <h2 id="whatsapp-heading" className="font-display text-2xl sm:text-3xl">Two desks. Same team.</h2>
-          <button type="button" onClick={onClose} aria-label="Close WhatsApp desks" className="p-2 -mr-2 shrink-0"><X size={20} /></button>
+          <h2 id="whatsapp-heading" className="font-display text-2xl sm:text-3xl">Talk to Treo.</h2>
+          <button type="button" onClick={onClose} aria-label="Close WhatsApp contact" className="p-2 -mr-2 shrink-0"><X size={20} /></button>
         </div>
-        <p className="text-sm leading-relaxed mt-4">Choose the desk closest to your working hours. Both reach the people who can discuss your website, product, business system or automation.</p>
+        <p className="text-sm leading-relaxed mt-4">Start a conversation about your website, software or AI automation.</p>
         <div className="mt-6 space-y-3">
           {DESKS.map((desk) => (
             <a
@@ -67,7 +66,7 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({ isOpen, onClose })
             </a>
           ))}
         </div>
-        <span className="block mt-5 font-mono text-[11px]">Reply within one working day</span>
+        <span className="block mt-5 font-mono text-[11px]"></span>
       </div>
     </div>
   );

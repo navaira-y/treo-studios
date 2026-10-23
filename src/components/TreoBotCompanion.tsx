@@ -21,7 +21,7 @@ export const TreoBotCompanion: React.FC<TreoBotCompanionProps> = ({ onNavigate }
     },
     {
       q: "How does AI fit into the work?",
-      a: "We use it for bounded jobs such as sorting messages, reading documents and updating records, where the output can be checked. If a simple rule is enough, we say so.",
+      a: "We build AI assistants and workflows that handle routine enquiries, extract information from documents and connect the tools your team uses. Tell us where work gets held up, and we can explore what to automate.",
     },
   ];
 
@@ -34,7 +34,7 @@ export const TreoBotCompanion: React.FC<TreoBotCompanionProps> = ({ onNavigate }
             sounds.playClick();
             setIsOpen(true);
           }}
-          className="mb-2.5 max-w-[220px] sm:max-w-xs bg-white border border-slate-200 p-2.5 sm:p-3 rounded-xl shadow-xl text-left cursor-pointer hover:border-petrol transition-all"
+          className="hidden sm:block mb-2.5 max-w-[220px] sm:max-w-xs bg-white border border-slate-200 p-2.5 sm:p-3 rounded-xl shadow-xl text-left cursor-pointer hover:border-petrol transition-all"
         >
           <div className="flex items-start justify-between gap-2">
             <span className="text-petrol text-[11px] sm:text-xs font-mono font-semibold">
@@ -62,15 +62,15 @@ export const TreoBotCompanion: React.FC<TreoBotCompanionProps> = ({ onNavigate }
 
       {/* Floating Dialog */}
       {isOpen && (
-        <div className="mb-2.5 w-[min(20rem,calc(100vw-2rem))] bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+        <div className="mb-2.5 max-h-[calc(100dvh-6rem)] w-[min(20rem,calc(100vw-2rem))] bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-y-auto flex flex-col">
           {/* Header */}
           <div className="p-3.5 bg-petrol flex items-center justify-between text-white">
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-lg overflow-hidden bg-white/10 border border-peach/50 shrink-0 p-0.5">
                 <img
-                  src="/assets/robot/treo-bot-avatar.png"
+                  src="/assets/robot/treo-friendly-wave.png"
                   alt="Treo Bot"
-                  className="w-full h-full object-cover rounded"
+                  className="bot-friendly-avatar w-full h-full object-cover rounded"
                 />
               </div>
               <div>
@@ -130,16 +130,16 @@ export const TreoBotCompanion: React.FC<TreoBotCompanionProps> = ({ onNavigate }
         }}
         aria-expanded={isOpen}
         aria-label={isOpen ? 'Close Treo-Bot assistant' : 'Open Treo-Bot assistant'}
-        className="flex items-center gap-2.5 p-1.5 pr-3 sm:pr-3.5 rounded-full bg-white border border-slate-300 shadow-lg hover:border-petrol transition-all"
+        className="flex items-center gap-2.5 p-1.5 sm:pr-3.5 rounded-full bg-white border border-slate-300 shadow-lg hover:border-petrol transition-all"
       >
         <div className="w-9 h-9 rounded-full overflow-hidden bg-[#F1F7F9] border border-peach shrink-0 p-0.5">
           <img
-            src="/assets/robot/treo-bot-avatar.png"
+            src="/assets/robot/treo-friendly-wave.png"
             alt="Treo Bot"
-            className="w-full h-full object-cover rounded-full"
+            className="bot-friendly-avatar w-full h-full object-cover rounded-full"
           />
         </div>
-        <div className="text-left font-mono">
+        <div className="hidden sm:block text-left font-mono">
           <div className="text-xs font-semibold text-petrol">Treo-Bot</div>
           <div className="text-[10px] text-[#E28B6D]">
             {isOpen ? 'Close' : 'Ask a question'}

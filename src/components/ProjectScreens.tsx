@@ -118,7 +118,7 @@ export const ValeryResidencesScreen: React.FC<ScreenProps> = ({ mini = false }) 
         <LightboxModal
           src="/assets/projects/valery-screen.jpg"
           alt="Valery Residences UI Screen"
-          title="Valery Residences — Interactive Architecture Platform"
+          title="Valery Residences  -  Interactive Architecture Platform"
           onClose={() => setLightboxOpen(false)}
         />
       )}
@@ -232,7 +232,7 @@ export const AceltMobileScreen: React.FC<ScreenProps> = ({ mini = false }) => {
         <LightboxModal
           src="/assets/projects/acelt-screen.jpg"
           alt="ACELT Mobile App Interface"
-          title="ACELT Mobile — IELTS & English Exam Preparation Suite (Flutter)"
+          title="ACELT Mobile  -  IELTS & English Exam Preparation Suite (Flutter)"
           onClose={() => setLightboxOpen(false)}
         />
       )}
@@ -355,7 +355,7 @@ export const AceltSupervisorScreen: React.FC<ScreenProps> = ({ mini = false }) =
         <LightboxModal
           src="/assets/projects/aceltadmin-screen.jpg"
           alt="ACELT Admin Portal Dashboard"
-          title="ACELT Admin — Test Authoring CMS & Student Analytics Portal (Flutter Web)"
+          title="ACELT Admin  -  Test Authoring CMS & Student Analytics Portal (Flutter Web)"
           onClose={() => setLightboxOpen(false)}
         />
       )}
@@ -464,7 +464,7 @@ export const PharmaCoreScreen: React.FC<ScreenProps> = ({ mini = false }) => {
         <LightboxModal
           src="/assets/projects/pharmacore-screen.jpg"
           alt="PharmaCore POS Desktop Application"
-          title="PharmaCore POS — Pharmacy Management & Inventory System"
+          title="PharmaCore POS  -  Pharmacy Management & Inventory System"
           onClose={() => setLightboxOpen(false)}
         />
       )}

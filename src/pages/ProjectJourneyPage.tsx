@@ -1,17 +1,19 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowUpRight, CheckCircle2, ShieldCheck, Database, Smartphone } from 'lucide-react';
+import { ArrowLeft, ShieldCheck } from 'lucide-react';
 import { DEDICATED_PROJECTS, DedicatedProject } from '../content/projectJourneys';
 import { sounds } from '../utils/sound';
+import { useReducedMotion } from '../utils/motion';
+import { ProjectPreview } from '../components/ProjectPreview';
 import { CallToAction } from '../components/CallToAction';
 import { PROJECT_SUMMARIES } from '../content/projectSummaries';
-import {
-  ValeryResidencesScreen,
-  AceltMobileScreen,
-  AceltSupervisorScreen,
-  PharmaCoreScreen,
-  BeanPointDemandScreen,
-  SpamShieldScreen,
-} from '../components/ProjectScreens';
+const SOLUTION_NOTES: Record<string, { title: string; body: string; decisions: [string, string][] }> = {
+  'valery-residences': { title: 'Make the next decision easier.', body: 'A property site needs to help someone move from interest to a useful conversation. The structure connects the spaces, the details and the enquiry.', decisions: [['Show the place', 'Give visitors a visual starting point before asking them to read the details.'], ['Help them compare', 'Keep floor plans and property information close to the browsing journey.'], ['Give interest a next step', 'Make the route to a tour enquiry clear when a visitor is ready.']] },
+  'acelt-app': { title: 'Give practice a clear direction.', body: 'Learning tools work better when people can see what to do next. This project connects practice, testing and feedback into one learning journey.', decisions: [['Start with a task', 'Make practice easy to find and return to.'], ['Make progress visible', 'Connect test results to the learner’s ongoing activity.'], ['Keep the journey together', 'Bring learning material and timed practice into the same app.']] },
+  'acelt-admin': { title: 'Build for the people behind the lessons.', body: 'A learning app also needs a practical way to manage its content. The instructor workflow deserves the same attention as the student experience.', decisions: [['Organise the content', 'Give lessons and test material a clear home.'], ['Support everyday updates', 'Keep recurring content tasks in an interface designed for instructors.'], ['Connect both sides', 'Treat administration as part of the learning product, rather than an afterthought.']] },
+  'pharmacore-pos': { title: 'One sale. Connected records.', body: 'The useful part of a sales system is what happens around the transaction. Item lookup, billing and stock belong in a connected workflow.', decisions: [['Keep the counter focused', 'Put item selection and billing information near the task at hand.'], ['Connect the records', 'Bring the inventory record into the same operational process as the sale.'], ['Make activity reviewable', 'Use receipts and sales views to make recorded transactions easier to follow.']] },
+  'beanpoint-sales': { title: 'Turn sales records into better questions.', body: 'A total alone does not explain a business. The analysis brings sales and costs together so a cafe can examine what is selling and what sits behind it.', decisions: [['Start with the decision', 'Focus the analysis on menu, cost and ordering questions.'], ['Look beyond revenue', 'Compare sales activity with the costs behind the items.'], ['Keep the evidence visible', 'Make the reasoning traceable to the records used in the analysis.']] },
+  'spamshield-nlp': { title: 'Let the model sort. Keep the judgement checkable.', body: 'Classification is useful when its mistakes can be understood. This project treats evaluation and review as part of the workflow, rather than assuming a prediction is correct.', decisions: [['Define a narrow job', 'Use text classification to help sort messages.'], ['Evaluate the mistakes', 'Review the model’s predictions against labelled examples.'], ['Leave room for review', 'Treat the output as a prediction, not a guarantee or a final security decision.']] },
+};
 
 const clamp01 = (value: number) => Math.max(0, Math.min(1, value));
 const smoothstep = (value: number) => {
@@ -27,6 +29,8 @@ interface ProjectJourneyPageProps {
 export const ProjectJourneyPage: React.FC<ProjectJourneyPageProps> = ({ projectId, onNavigate }) => {
   const sectionRef = useRef<HTMLElement>(null);
   const [activeStepIndex, setActiveStepIndex] = useState(0);
+  const reduced = useReducedMotion();
+  const compactFlow = reduced;
 
   // Fallback to acelt-app if invalid id
   const project: DedicatedProject = DEDICATED_PROJECTS[projectId] || DEDICATED_PROJECTS['acelt-app'];
@@ -47,6 +51,23 @@ export const ProjectJourneyPage: React.FC<ProjectJourneyPageProps> = ({ projectI
     const counter = section.querySelector<HTMLElement>('[data-flow-counter]');
     const meter = section.querySelector<HTMLElement>('[data-flow-meter]');
     if (!canvas) return;
+
+    if (compactFlow) {
+      canvas.style.setProperty('--fx', '.5');
+      canvas.style.setProperty('--fy', '.5');
+      canvas.style.setProperty('--zoom', '1');
+      panels.forEach(panel => { panel.style.setProperty('--panel-focus', '1'); panel.removeAttribute('aria-hidden'); });
+      const observer = new IntersectionObserver(entries => {
+        const entry = entries.find(item => item.isIntersecting && item.target.getAttribute('data-panel') === 'stop');
+        if (!entry) return;
+        const index = Number(entry.target.getAttribute('data-index'));
+        setActiveStepIndex(index);
+        nodes.forEach((node, i) => node.style.setProperty('--node-focus', i === index ? '1' : '.15'));
+        if (counter) counter.textContent = String(index + 1).padStart(2,'0') + ' / ' + String(stopCount).padStart(2,'0');
+      }, { rootMargin: '-35% 0px -30% 0px', threshold: 0 });
+      panels.forEach(panel => observer.observe(panel));
+      return () => observer.disconnect();
+    }
 
     const centres = layout.nodes.map((node) => [node.x + node.w / 2, node.y + node.h / 2] as const);
     const fraction = ([x, y]: readonly [number, number]) => [
@@ -147,6 +168,7 @@ export const ProjectJourneyPage: React.FC<ProjectJourneyPageProps> = ({ projectI
           pFocus = 1 - smoothstep((distance - 0.28) / 0.5);
         }
         panel.style.setProperty('--panel-focus', clamp01(pFocus * pFocus).toFixed(3));
+        panel.setAttribute('aria-hidden', String(pFocus < .5));
       });
 
       if (counter) counter.textContent = `${String(currentInt + 1).padStart(2, '0')} / ${String(stopCount).padStart(2, '0')}`;
@@ -198,29 +220,11 @@ export const ProjectJourneyPage: React.FC<ProjectJourneyPageProps> = ({ projectI
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
     };
-  }, [layout, stopCount]);
+  }, [layout, stopCount, compactFlow]);
 
-  const renderDashboardScreen = (id: string) => {
-    switch (id) {
-      case 'valery-residences':
-        return <ValeryResidencesScreen />;
-      case 'acelt-app':
-        return <AceltMobileScreen />;
-      case 'acelt-admin':
-        return <AceltSupervisorScreen />;
-      case 'pharmacore-pos':
-        return <PharmaCoreScreen />;
-      case 'beanpoint-sales':
-        return <BeanPointDemandScreen />;
-      case 'spamshield-nlp':
-        return <SpamShieldScreen />;
-      default:
-        return null;
-    }
-  };
 
   return (
-    <div className="w-full bg-[#FAF8F5] text-slate-900 selection:bg-peach selection:text-petrol">
+    <div className="project-journey w-full bg-[#FAF8F5] text-slate-900 selection:bg-peach selection:text-petrol" data-compact-flow={compactFlow}>
       
       {/* 1. TOP HEADER & PROMINENT BACK BUTTON */}
       <nav className="pt-28 sm:pt-32 pb-4 max-w-6xl mx-auto px-4 sm:px-8 flex flex-wrap items-center justify-between gap-4 border-b border-slate-200">
@@ -238,8 +242,8 @@ export const ProjectJourneyPage: React.FC<ProjectJourneyPageProps> = ({ projectI
         </button>
 
         {/* Project Switcher Bar */}
-        <div className="flex items-center gap-2 overflow-x-auto py-1 font-mono text-xs scrollbar-none">
-          <span className="text-slate-400 font-bold shrink-0">ALL SYSTEMS:</span>
+        <div className="journey-switcher flex items-center gap-2 overflow-x-auto py-1 font-mono text-xs scrollbar-none">
+          <span className="text-slate-400 font-bold shrink-0">PROJECTS:</span>
           {allProjectKeys.map((key) => {
             const p = DEDICATED_PROJECTS[key];
             const isCurrent = key === project.id;
@@ -267,20 +271,20 @@ export const ProjectJourneyPage: React.FC<ProjectJourneyPageProps> = ({ projectI
       {/* 2. THE SCROLL-BASED FLOWCHART WORKFLOW SECTION (EXACT CLAUSEANDCODE & RECORDING 2026-10-09 125201.mp4 ARCHITECTURE) */}
       <article
         ref={sectionRef}
-        className="relative w-full h-[320vh] bg-[#FAF8F5] select-none"
+        className="journey-flow relative w-full h-[320vh] bg-[#FAF8F5]"
       >
         {/* Pinned 100vh Stage - Ultra-Responsive on Mobile */}
-        <div className="sticky top-0 h-screen w-full flex items-center justify-center py-2 sm:py-6 px-3 sm:px-8 overflow-hidden">
+        <div className="journey-stage sticky top-0 h-screen w-full flex items-center justify-center py-2 sm:py-6 px-3 sm:px-8 overflow-hidden">
           
-          <div className="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-2 sm:gap-6 lg:gap-12 items-center">
+          <div className="journey-grid w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-2 sm:gap-6 lg:gap-12 items-center">
             
             {/* LEFT SIDE: THE GLASS WORKFLOW MAP CARD */}
-            <div className="lg:col-span-7 flex flex-col justify-center">
+            <div className="journey-map lg:col-span-7 flex flex-col justify-center">
               
               <figure className="relative w-full p-2.5 sm:p-6 rounded-2xl sm:rounded-[26px] border border-white/90 bg-gradient-to-br from-white/95 via-[#F6FAFA]/80 to-white/90 backdrop-blur-xl shadow-xl">
                 
                 {/* Map Header Chrome */}
-                <div className="flex items-center justify-between pb-1.5 sm:pb-3 border-b border-slate-200/60 font-mono text-[9px] sm:text-[10px] text-slate-500 uppercase tracking-widest font-semibold">
+                <div className="journey-map-heading flex items-center justify-between pb-1.5 sm:pb-3 border-b border-slate-200/60 font-mono text-[9px] sm:text-[10px] text-slate-500 uppercase tracking-widest font-semibold">
                   <span className="text-petrol font-bold">{layout.caption}</span>
                   <span data-flow-counter className="text-[#E28B6D] font-bold">
                     01 / {String(stopCount).padStart(2, '0')}
@@ -310,6 +314,7 @@ export const ProjectJourneyPage: React.FC<ProjectJourneyPageProps> = ({ projectI
                   >
                     <svg
                       viewBox={layout.viewBox}
+                      role="img" aria-label={layout.caption}
                       className="w-full h-full overflow-visible"
                       fill="none"
                     >
@@ -517,7 +522,7 @@ export const ProjectJourneyPage: React.FC<ProjectJourneyPageProps> = ({ projectI
             </div>
 
             {/* RIGHT SIDE: PINNED EXPLANATION PANELS (CROSSFADES WITH SCROLL) */}
-            <div className="lg:col-span-5 flex flex-col justify-center min-h-[160px] sm:min-h-[260px] lg:min-h-[440px]">
+            <div className="journey-explanation lg:col-span-5 flex flex-col justify-center min-h-[160px] sm:min-h-[260px] lg:min-h-[440px]">
               
               {/* Project Headline & Label */}
               <div className="space-y-1 sm:space-y-2 pb-2 sm:pb-4">
@@ -526,13 +531,13 @@ export const ProjectJourneyPage: React.FC<ProjectJourneyPageProps> = ({ projectI
                   <span className="text-slate-300">•</span>
                   <span>{project.label}</span>
                 </div>
-                <h2 className="font-display font-medium text-base sm:text-3xl lg:text-4xl text-petrol leading-tight">
+                <h1 className="font-display font-medium text-2xl sm:text-3xl lg:text-4xl text-petrol leading-tight">
                   {project.title}
-                </h2>
+                </h1>
               </div>
 
               {/* Crossfading Panels Container */}
-              <div className="relative min-h-[130px] sm:min-h-[190px] mt-1 sm:mt-4">
+              <div className="journey-panels relative min-h-[130px] sm:min-h-[190px] mt-1 sm:mt-4">
                 
                 {/* Intro Panel (Visible at start) */}
                 <div
@@ -595,10 +600,10 @@ export const ProjectJourneyPage: React.FC<ProjectJourneyPageProps> = ({ projectI
                   }}
                 >
                   <div className="font-mono text-xs font-bold text-emerald-700 uppercase">
-                    OPERATIONAL OUTCOME VERIFIED
+                    THE PROJECT IN CONTEXT
                   </div>
                   <h3 className="font-display font-serif text-2xl font-normal text-petrol">
-                    Real Production Results
+                    What it brings together
                   </h3>
                   <p className="text-slate-700 text-sm sm:text-base leading-relaxed font-sans">
                     {project.result}
@@ -635,77 +640,29 @@ export const ProjectJourneyPage: React.FC<ProjectJourneyPageProps> = ({ projectI
           
           <div className="max-w-2xl space-y-2">
             <span className="text-xs font-mono font-bold text-[#E28B6D] uppercase tracking-wider">
-              Interface preview
+              {['beanpoint-sales', 'spamshield-nlp'].includes(project.id) ? 'Interface concept' : 'Interface preview'}
             </span>
             <h2 className="font-display font-serif text-3xl sm:text-4xl font-normal text-petrol">
-              Inside the working system
+              A closer look at the project
             </h2>
             <p className="text-slate-600 text-sm leading-relaxed font-sans">
-              These screens show a reference build, not access to a client's live account.
+              {['beanpoint-sales', 'spamshield-nlp'].includes(project.id) ? 'An illustrative interface showing how the project could be used, with sample data.' : 'A closer look at the project interface. Values shown belong to the preview, not measured business results.'}
             </p>
           </div>
 
           <div className="w-full rounded-2xl overflow-hidden shadow-2xl border border-slate-300">
-            {renderDashboardScreen(project.id)}
+            <ProjectPreview projectId={project.id} />
           </div>
 
         </div>
       </section>
 
-      {/* 4. BUSINESS REQUIREMENTS & DELIVERABLES */}
-      <section className="py-20 bg-[#FAF8F5] border-b border-slate-200">
-        <div className="max-w-6xl mx-auto px-4 sm:px-8 space-y-10">
-          
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            
-            <div className="lg:col-span-6 bg-white p-7 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-              <span className="text-xs font-mono font-bold text-[#E28B6D] uppercase tracking-wider">
-                Why Companies Build This
-              </span>
-              <h3 className="font-display font-serif text-2xl font-normal text-petrol">
-                Operational Problem Statement
-              </h3>
-              <p className="text-slate-700 text-sm leading-relaxed font-sans">
-                {project.businessRequirements}
-              </p>
-            </div>
-
-            <div className="lg:col-span-6 bg-white p-7 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-              <span className="text-xs font-mono font-bold text-[#E28B6D] uppercase tracking-wider">
-                Delivered Engineering
-              </span>
-              <h3 className="font-display font-serif text-2xl font-normal text-petrol">
-                Concrete Deliverables Shipped
-              </h3>
-              <ul className="space-y-2.5 font-sans">
-                {project.coreDeliverables.map((item, idx) => (
-                  <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
-                    <CheckCircle2 className="w-4 h-4 text-[#E28B6D] shrink-0 mt-0.5" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-          </div>
-
-          {/* Technology Stack */}
-          <div className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-2 font-mono">
-            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
-              Production Architecture & Frameworks
-            </span>
-            <div className="flex flex-wrap gap-2 pt-1">
-              {project.techStack.map((tech, idx) => (
-                <span
-                  key={idx}
-                  className="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 text-xs font-semibold"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
-          </div>
-
+      <section className="project-solution">
+        <div className="studio-container">
+          <span className="editorial-kicker">THE THINKING BEHIND THE BUILD</span>
+          <div className="solution-intro"><h2>{SOLUTION_NOTES[project.id].title}</h2><p>{SOLUTION_NOTES[project.id].body}</p></div>
+          <ol className="solution-decisions">{SOLUTION_NOTES[project.id].decisions.map(([title, body], index) => <li key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{body}</p></li>)}</ol>
+          <p className="solution-takeaway">A similar problem in your business? We start with your workflow, then decide what is worth building.</p>
         </div>
       </section>
 

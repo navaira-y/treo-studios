@@ -1,387 +1,57 @@
-import React, { useState } from 'react';
-import { ArrowRight, CheckCircle2, MessageCircle, ShieldCheck, Send } from 'lucide-react';
-import { sounds } from '../utils/sound';
+import React, { useRef, useState } from 'react';
+import { ArrowUpRight, ArrowRight, Mail, MessageCircle } from 'lucide-react';
 import { openWhatsAppModal } from '../utils/whatsapp';
 import { CountryCodePicker } from '../components/CountryCodePicker';
-import { CallToAction } from '../components/CallToAction';
-import { Reveal } from '../components/Reveal';
-import {
-  CountryCode,
-  DEFAULT_COUNTRY_ISO2,
-  getCountryByIso2,
-} from '../data/countryCodes';
+import { CountryCode, DEFAULT_COUNTRY_ISO2, getCountryByIso2 } from '../data/countryCodes';
 
-interface ContactPageProps {
-  onNavigate: (page: string) => void;
-}
-
-const SERVICE_OPTIONS = [
-  'Not sure yet - help me work it out',
-  'Starting a business or launching a product',
-  'Understanding or improving an existing business',
-  'Building a website, app or internal system',
-  'Automating repeated work',
-];
-
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-const inputBase =
-  'w-full px-3.5 py-2.5 rounded-lg bg-[#F8FAFC] border border-slate-200 text-slate-900 text-sm placeholder:text-slate-400 focus:border-petrol focus:bg-white focus:outline-none focus:ring-2 focus:ring-petrol/15 transition-colors';
-
-export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    serviceInterest: SERVICE_OPTIONS[0],
-    message: '',
-  });
-
-  // The selected country (and therefore its calling code) lives with the phone
-  // field state so it survives re-renders and editing of the other inputs.
-  const [phoneCountry, setPhoneCountry] = useState<CountryCode>(
-    () => getCountryByIso2(DEFAULT_COUNTRY_ISO2)
-  );
-
-  const [errors, setErrors] = useState<{ name?: string; email?: string; phone?: string; message?: string }>({});
-  const [submitted, setSubmitted] = useState(false);
-  const [draftUrl, setDraftUrl] = useState('');
-
-  const updateField = <K extends keyof typeof formData>(key: K, value: string) => {
-    setFormData((prev) => ({ ...prev, [key]: value }));
-    setErrors((prev) => (prev[key as keyof typeof errors] ? { ...prev, [key]: undefined } : prev));
+interface ContactPageProps { onNavigate: (page: string) => void; }
+const SERVICES = ['Help me work it out', 'A website or redesign', 'Software for our business', 'AI & automation', 'A new business or product'];
+type Field = 'name' | 'email' | 'phone' | 'message';
+export const ContactPage: React.FC<ContactPageProps> = () => {
+  const [form, setForm] = useState({ name: '', email: '', phone: '', message: '', service: SERVICES[0] });
+  const [country, setCountry] = useState<CountryCode>(() => getCountryByIso2(DEFAULT_COUNTRY_ISO2));
+  const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
+  const [draft, setDraft] = useState('');
+  const draftHeading = useRef<HTMLHeadingElement>(null);
+  const update = (field: keyof typeof form, value: string) => { setForm(prev => ({ ...prev, [field]: value })); setErrors(prev => ({ ...prev, [field]: undefined })); };
+  const submit = (event: React.FormEvent) => {
+    event.preventDefault();
+    const next: Partial<Record<Field, string>> = {};
+    if (!form.name.trim()) next.name = 'Please tell us your name.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email.trim())) next.email = 'Please enter a valid email address.';
+    if (form.phone.trim() && form.phone.replace(/\D/g, '').length < 7) next.phone = 'Please check your phone number, or leave it blank.';
+    if (!form.message.trim()) next.message = 'Tell us a little about what you have in mind.';
+    setErrors(next);
+    const invalid = (['name', 'email', 'phone', 'message'] as Field[]).find(key => next[key]);
+    if (invalid) { document.getElementById(`contact-${invalid}`)?.focus(); return; }
+    const body = [`Name: ${form.name.trim()}`, `Email: ${form.email.trim()}`, ...(form.phone.trim() ? [`Phone: +${country.dialCode} ${form.phone.trim()}`] : []), `Looking for: ${form.service}`, '', form.message.trim()].join('\n');
+    setDraft(`mailto:treostudios@gmail.com?subject=${encodeURIComponent('Let’s talk about a project')}&body=${encodeURIComponent(body)}`);
+    requestAnimationFrame(() => draftHeading.current?.focus());
   };
-
-  const validate = () => {
-    const nextErrors: { name?: string; email?: string; phone?: string; message?: string } = {};
-
-    if (!formData.name.trim()) {
-      nextErrors.name = 'Please tell us your name.';
-    }
-
-    if (!formData.email.trim()) {
-      nextErrors.email = 'Please enter your email address.';
-    } else if (!EMAIL_PATTERN.test(formData.email.trim())) {
-      nextErrors.email = 'Please enter a valid email address, e.g. alex@example.com';
-    }
-
-    const digits = formData.phone.replace(/\D/g, '');
-    if (!digits) {
-      nextErrors.phone = 'Please enter your phone or WhatsApp number.';
-    } else if (digits.length < 7) {
-      nextErrors.phone = 'That number looks too short. Please check it.';
-    }
-
-    if (!formData.message.trim()) nextErrors.message = 'Tell us what you want to launch or improve.';
-
-    setErrors(nextErrors);
-    return nextErrors;
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-
-    const nextErrors = validate();
-    if (nextErrors.name || nextErrors.email || nextErrors.phone || nextErrors.message) {
-      sounds.playClick();
-      const firstInvalid = (['name', 'email', 'phone', 'message'] as const).find((key) => nextErrors[key]);
-      if (firstInvalid) {
-        document.getElementById(`contact-${firstInvalid}`)?.focus();
-      }
-      return;
-    }
-
-    sounds.playClick();
-    const body = [
-      `Name: ${formData.name.trim()}`,
-      `Email: ${formData.email.trim()}`,
-      `Phone: +${phoneCountry.dialCode} ${formData.phone.trim()}`,
-      `Looking for: ${formData.serviceInterest}`,
-      '',
-      formData.message.trim(),
-    ].join('\n');
-    setDraftUrl(`mailto:treostudios@gmail.com?subject=${encodeURIComponent('20-minute call request')}&body=${encodeURIComponent(body)}`);
-    // This site has no message-delivery backend. Prepare a draft, not a receipt.
-    setSubmitted(true);
-  };
-
-  return (
-    <div className="w-full bg-white min-h-screen pt-24 sm:pt-28 pb-16 sm:pb-24 text-slate-900">
-      <div className="max-w-5xl mx-auto px-4 sm:px-8">
-
-        {/* Header */}
-        <div className="max-w-2xl mb-8 sm:mb-12 space-y-3">
-          <span className="text-xs font-mono font-bold text-[#E28B6D] uppercase tracking-wider">
-            Contact Us
-          </span>
-          <Reveal mask><h1 className="display-title">Let’s talk about what’s next.</h1></Reveal>
-          <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-            Tell us what you want to launch, build or improve. We will use the first call to discuss the requirements and whether Treo is the right team for the next step.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-start">
-
-          {/* Left Column: Direct channels */}
-          <div className="lg:col-span-5 space-y-6">
-
-            {/* Quick WhatsApp Block */}
-            <div className="petrol-card p-5 sm:p-6 rounded-2xl space-y-4">
-              <div className="flex items-center gap-2.5 text-peach">
-                <MessageCircle className="w-5 h-5 shrink-0" />
-                <span className="font-mono text-xs font-bold uppercase">
-                  A direct message
-                </span>
-              </div>
-              <h3 className="font-display font-medium text-lg sm:text-xl text-white">
-                Talk on WhatsApp
-              </h3>
-              <p className="text-slate-200 text-xs sm:text-sm leading-relaxed">
-                Your message goes to the people reading your process and writing the actual code.
-              </p>
-              <button
-                type="button"
-                onClick={() => {
-                  sounds.playClick();
-                  openWhatsAppModal();
-                }}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg btn-peach text-xs font-semibold tracking-wide cursor-pointer"
-              >
-                <span>WhatsApp us</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-
-            {/* Details & SLA */}
-            <div className="editorial-card p-5 sm:p-6 rounded-2xl space-y-4 font-mono text-xs bg-white border border-slate-200">
-              <div className="text-slate-400 uppercase tracking-wider">The studio</div>
-
-              <div className="space-y-2.5 text-slate-600">
-                <div className="flex flex-col gap-0.5 py-1.5 border-b border-slate-100 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-                  <span className="text-slate-400 shrink-0">EMAIL:</span>
-                  <a href="mailto:treostudios@gmail.com" className="text-petrol font-semibold hover:underline break-all sm:text-right">
-                    treostudios@gmail.com
-                  </a>
-                </div>
-
-                {/* Location row: stacks on phones so the long value never squeezes */}
-                <div className="flex flex-col gap-0.5 py-1.5 border-b border-slate-100 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-                  <span className="text-slate-400 shrink-0">WORKING FROM:</span>
-                  <span className="text-slate-800 break-words sm:text-right">
-                    Pakistan &amp; Australia - working US and EU hours
-                  </span>
-                </div>
-
-                <div className="flex flex-col gap-0.5 py-1.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-                  <span className="text-slate-400 shrink-0">REPLY TIME:</span>
-                  <span className="text-petrol font-semibold sm:text-right">Within one working day</span>
-                </div>
-              </div>
-
-              <div className="pt-2 text-[11px] text-slate-500 flex items-start gap-2">
-                <ShieldCheck className="w-4 h-4 text-petrol shrink-0 mt-px" />
-                <span>Send sample records, not live customer details, until we agree how to share them.</span>
-              </div>
-            </div>
-
-          </div>
-
-          {/* Right Column: Clean Short Form */}
-          <div className="lg:col-span-7">
-            <div id="contact-brief" className="editorial-card p-5 sm:p-8 rounded-2xl shadow-md bg-white border border-slate-200 scroll-mt-28">
-
-              {submitted ? (
-                <div className="py-10 sm:py-12 text-center space-y-4">
-                  <div className="w-12 h-12 rounded-full bg-peach/20 text-petrol border border-peach mx-auto flex items-center justify-center">
-                    <CheckCircle2 className="w-6 h-6 stroke-[2.5]" />
-                  </div>
-                  <h3 className="font-display text-xl sm:text-2xl font-medium text-petrol">
-                    Your email draft
-                  </h3>
-                  <p className="text-slate-600 text-sm max-w-sm mx-auto leading-relaxed">
-                    This prepares an email draft. Open it in your email app and send it to request a call.
-                  </p>
-                  <div className="pt-4 flex flex-wrap justify-center gap-3">
-                    <a href={draftUrl} className="px-5 py-2.5 rounded-lg btn-peach text-xs font-semibold">Open email draft →</a>
-                    <button type="button" onClick={() => setSubmitted(false)} className="px-5 py-2.5 rounded-lg btn-petrol text-xs">Edit your note</button>
-                  </div>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} noValidate className="space-y-5">
-                  <div className="border-b border-slate-100 pb-3">
-                    <h3 className="font-display font-medium text-base sm:text-lg text-petrol">
-                      Request a 20-minute call
-                    </h3>
-                    <p className="text-slate-500 text-xs">
-                      A rough idea or a description of the current problem is enough to start.
-                    </p>
-                  </div>
-
-                  {/* Name */}
-                  <div className="space-y-1.5">
-                    <label htmlFor="contact-name" className="block text-xs font-mono text-slate-700 font-semibold">
-                      Your Name <span className="text-[#E28B6D]">*</span>
-                    </label>
-                    <input
-                      id="contact-name"
-                      name="name"
-                      type="text"
-                      required
-                      autoComplete="name"
-                      autoCapitalize="words"
-                      enterKeyHint="next"
-                      placeholder="Alex Morgan"
-                      value={formData.name}
-                      onChange={(e) => updateField('name', e.target.value)}
-                      aria-invalid={Boolean(errors.name)}
-                      aria-describedby={errors.name ? 'contact-name-error' : undefined}
-                      className={`${inputBase} ${errors.name ? 'border-red-300 focus:border-red-400' : ''}`}
-                    />
-                    {errors.name && (
-                      <p id="contact-name-error" className="text-[11px] text-red-600">
-                        {errors.name}
-                      </p>
-                    )}
-                  </div>
-
-                  {/* Email */}
-                  <div className="space-y-1.5">
-                    <label htmlFor="contact-email" className="block text-xs font-mono text-slate-700 font-semibold">
-                      Email Address <span className="text-[#E28B6D]">*</span>
-                    </label>
-                    <input
-                      id="contact-email"
-                      name="email"
-                      type="email"
-                      required
-                      autoComplete="email"
-                      inputMode="email"
-                      autoCapitalize="none"
-                      spellCheck={false}
-                      enterKeyHint="next"
-                      placeholder="alex@example.com"
-                      value={formData.email}
-                      onChange={(e) => updateField('email', e.target.value)}
-                      aria-invalid={Boolean(errors.email)}
-                      aria-describedby={errors.email ? 'contact-email-error' : undefined}
-                      className={`${inputBase} ${errors.email ? 'border-red-300 focus:border-red-400' : ''}`}
-                    />
-                    {errors.email && (
-                      <p id="contact-email-error" className="text-[11px] text-red-600">
-                        {errors.email}
-                      </p>
-                    )}
-                  </div>
-
-                  {/* Phone / WhatsApp with searchable country code picker */}
-                  <div className="space-y-1.5">
-                    <label htmlFor="contact-phone" className="block text-xs font-mono text-slate-700 font-semibold">
-                      Phone / WhatsApp Number <span className="text-[#E28B6D]">*</span>
-                    </label>
-
-                    <div className="flex items-start gap-2">
-                      <div className="w-[104px] sm:w-[128px] shrink-0">
-                        <CountryCodePicker
-                          value={phoneCountry.iso2}
-                          onChange={setPhoneCountry}
-                          label="Country calling code"
-                        />
-                      </div>
-
-                      <div className="flex-1 min-w-0">
-                        <input
-                          id="contact-phone"
-                          name="phone"
-                          type="tel"
-                          required
-                          inputMode="tel"
-                          autoComplete="tel-national"
-                          enterKeyHint="next"
-                          placeholder="202 555 0143"
-                          value={formData.phone}
-                          onChange={(e) => updateField('phone', e.target.value)}
-                          aria-invalid={Boolean(errors.phone)}
-                          aria-describedby={errors.phone ? 'contact-phone-error' : 'contact-phone-hint'}
-                          className={`${inputBase} ${errors.phone ? 'border-red-300 focus:border-red-400' : ''}`}
-                        />
-                      </div>
-                    </div>
-
-                    <p id="contact-phone-hint" className="text-[11px] text-slate-500">
-                      National number only - we&apos;ll add {phoneCountry.name} (+{phoneCountry.dialCode}) for you.
-                    </p>
-                    {errors.phone && (
-                      <p id="contact-phone-error" className="text-[11px] text-red-600">
-                        {errors.phone}
-                      </p>
-                    )}
-                  </div>
-
-                  {/* What do you need? */}
-                  <div className="space-y-1.5">
-                    <label htmlFor="contact-service" className="block text-xs font-mono text-slate-700 font-semibold">
-                      What are you looking for?
-                    </label>
-                    <select
-                      id="contact-service"
-                      name="serviceInterest"
-                      value={formData.serviceInterest}
-                      onChange={(e) => updateField('serviceInterest', e.target.value)}
-                      className={inputBase}
-                    >
-                      {SERVICE_OPTIONS.map((option) => (
-                        <option key={option} value={option}>
-                          {option}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  {/* Message */}
-                  <div className="space-y-1.5">
-                    <label htmlFor="contact-message" className="block text-xs font-mono text-slate-700 font-semibold">
-                      What do you want to launch or improve? <span className="text-[#E28B6D]">*</span>
-                    </label>
-                    <textarea
-                      id="contact-message"
-                      name="message"
-                      rows={4}
-                      required
-                      placeholder="What do you want to launch, build or improve?"
-                      value={formData.message}
-                      onChange={(e) => updateField('message', e.target.value)}
-                      aria-invalid={Boolean(errors.message)}
-                      aria-describedby={errors.message ? 'contact-message-error' : undefined}
-                      className={`${inputBase} leading-relaxed`}
-                    />
-                    {errors.message && <p id="contact-message-error" className="text-[11px] text-red-600">{errors.message}</p>}
-                  </div>
-
-                  {/* Submit button */}
-                  <button
-                    type="submit"
-                    className="w-full py-3 rounded-lg btn-peach text-sm font-semibold flex items-center justify-center gap-2 shadow-sm disabled:opacity-50"
-                  >
-                    <span>Prepare email draft</span><Send className="w-4 h-4" aria-hidden="true" />
-                  </button>
-                  <p className="text-[11px] text-slate-500 leading-relaxed">
-                    This prepares an email draft. Open it in your email app and send it to request a call.
-                  </p>
-                </form>
-              )}
-
-            </div>
-          </div>
-
-        </div>
+  const error = (field: Field) => errors[field] && <p className="contact-error" id={`contact-${field}-error`}>{errors[field]}</p>;
+  return <div className="contact-studio">
+    <section className="contact-opening studio-container">
+      <span className="editorial-kicker">CONTACT TREO</span>
+      <h1>Let’s get<br/><span>into it.</span><ArrowUpRight aria-hidden="true"/></h1>
+      <p>The task that takes too long. The website that needs a rethink. The idea you’re ready to build. Tell us where you want to start.</p>
+    </section>
+    <section className="contact-conversation studio-container" aria-label="Start a conversation">
+      <div className="contact-direct">
+        <div className="contact-hello"><img src="/assets/robot/treo-friendly-wave.png" alt="Treo’s robot waving hello"/><span>Good work starts<br/>with a conversation.</span></div>
+        <a className="contact-channel" href="mailto:treostudios@gmail.com"><Mail aria-hidden="true"/><span><small>EMAIL US</small>treostudios@gmail.com</span><ArrowUpRight aria-hidden="true"/></a>
+        <button className="contact-channel" type="button" onClick={openWhatsAppModal}><MessageCircle aria-hidden="true"/><span><small>MORE OF A MESSAGE PERSON?</small>Let’s talk on WhatsApp</span><ArrowUpRight aria-hidden="true"/></button>
+        <div className="contact-next"><h2>And then?</h2><ol><li><span>01</span>We read what you have in mind.</li><li><span>02</span>We arrange a meeting to understand the business and the work.</li><li><span>03</span>We map out the next step, with a clear scope before you commit.</li></ol></div>
       </div>
-      <div className="mt-16 sm:mt-24 -mb-16 sm:-mb-24">
-        <CallToAction onNavigate={onNavigate} onBook={() => {
-          setSubmitted(false);
-          document.getElementById('contact-brief')?.scrollIntoView({ behavior: 'smooth' });
-          window.requestAnimationFrame(() => document.getElementById('contact-name')?.focus({ preventScroll: true }));
-        }} />
+      <div className="contact-note" id="contact-brief">
+        {draft ? <div className="contact-draft"><Mail aria-hidden="true"/><h2 ref={draftHeading} tabIndex={-1}>Your note is ready.</h2><p>Open the draft in your email app, then send it to us. Nothing has been sent yet.</p><a className="contact-submit" href={draft}>Open email draft <ArrowUpRight aria-hidden="true"/></a><button className="contact-edit" type="button" onClick={() => { setDraft(''); requestAnimationFrame(() => document.getElementById('contact-name')?.focus()); }}>Edit your note</button></div> : <form onSubmit={submit} noValidate>
+          <h2>What’s on your mind?</h2><p className="contact-form-intro">A few lines are plenty. No polished brief needed.</p>
+          <div className="contact-field-pair">{(['name','email'] as const).map(field => <div className="contact-field" key={field}><label htmlFor={`contact-${field}`}>{field === 'name' ? 'Your name' : 'Email address'} <span>*</span></label><input id={`contact-${field}`} name={field} type={field === 'email' ? 'email' : 'text'} autoComplete={field} required value={form[field]} onChange={e => update(field,e.target.value)} aria-invalid={!!errors[field]} aria-describedby={errors[field] ? `contact-${field}-error` : undefined}/>{error(field)}</div>)}</div>
+          <div className="contact-field"><label htmlFor="contact-service">What are we working on?</label><select id="contact-service" value={form.service} onChange={e => update('service',e.target.value)}>{SERVICES.map(service => <option key={service}>{service}</option>)}</select></div>
+          <div className="contact-field"><label htmlFor="contact-message">Tell us a little about it <span>*</span></label><textarea id="contact-message" name="message" rows={4} required placeholder="What does your business do, and what would you like to change or create?" value={form.message} onChange={e => update('message',e.target.value)} aria-invalid={!!errors.message} aria-describedby={errors.message ? 'contact-message-error' : undefined}/>{error('message')}</div>
+          <div className="contact-field"><label htmlFor="contact-phone">Phone / WhatsApp <small>(optional)</small></label><div className="contact-phone-row"><CountryCodePicker value={country.iso2} onChange={setCountry} label="Country calling code"/><input id="contact-phone" name="phone" type="tel" autoComplete="tel-national" placeholder="Your national number" value={form.phone} onChange={e => update('phone',e.target.value)} aria-invalid={!!errors.phone} aria-describedby={errors.phone ? 'contact-phone-error' : undefined}/></div>{error('phone')}</div>
+          <p className="contact-draft-explainer">This form prepares an email draft. You’ll send it from your email app.</p><button type="submit" className="contact-submit">Prepare email draft <ArrowRight aria-hidden="true"/></button>
+        </form>}
       </div>
-    </div>
-  );
+    </section>
+  </div>;
 };

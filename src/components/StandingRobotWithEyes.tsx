@@ -1,193 +1,71 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useId } from 'react';
 import { sounds } from '../utils/sound';
+import { useReducedMotion } from '../utils/motion';
 
-interface StandingRobotWithEyesProps {
-  className?: string;
-  width?: number | string;
-  height?: number | string;
-  scale?: number;
-}
+interface StandingRobotWithEyesProps { className?: string; width?: number | string; height?: number | string; scale?: number; }
 
-export const StandingRobotWithEyes: React.FC<StandingRobotWithEyesProps> = ({
-  className = '',
-  width,
-  height,
-  scale = 1,
-}) => {
-  const [mouseOffset, setMouseOffset] = useState({ x: 0, y: 0 });
-  const [isBlinking, setIsBlinking] = useState(false);
-  const [isHappy, setIsHappy] = useState(false);
+export const StandingRobotWithEyes: React.FC<StandingRobotWithEyesProps> = ({ className = '', width, height, scale = 1 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
+  const happyTimer = useRef<ReturnType<typeof setTimeout>>();
+  const [look, setLook] = useState({ x: 0, y: 0 });
+  const [blink, setBlink] = useState(false);
+  const [happy, setHappy] = useState(false);
+  const reduced = useReducedMotion();
+  const glowId = useId().replace(/:/g, '') + '-glow';
+  const dimension = (value?: number | string) => { const result = typeof value === 'number' ? value : parseFloat(value || ''); return Number.isFinite(result) && result > 0 ? result : undefined; };
+  const imageHeight = dimension(height) ?? (dimension(width) ? dimension(width)! * (1625 / 968) : 340);
+  const imageWidth = dimension(width) ?? imageHeight * (968 / 1625);
 
-  // Exact numeric pixel calculation ensuring 420 / 705 aspect ratio lock
-  const parseDimension = (val?: number | string): number | undefined => {
-    if (typeof val === 'number') return val;
-    if (typeof val === 'string') {
-      const parsed = parseFloat(val);
-      return isNaN(parsed) ? undefined : parsed;
-    }
-    return undefined;
-  };
-
-  const parsedHeight = parseDimension(height);
-  const parsedWidth = parseDimension(width);
-  const validHeight = parsedHeight !== undefined && parsedHeight > 0 ? parsedHeight : undefined;
-  const validWidth = parsedWidth !== undefined && parsedWidth > 0 ? parsedWidth : undefined;
-
-  // Keep the 420 / 705 aspect ratio and give an unsized mascot a safe 340px / 203px footprint.
-  // Ignore zero-sized inputs so a missing measurement can never collapse the hero mascot.
-  const fallbackHeight = 340;
-  const fallbackWidth = 203;
-  const computedHeight = Math.max(
-    1,
-    validHeight ?? (validWidth ? Math.round(validWidth * (705 / 420)) : fallbackHeight),
-  );
-  const computedWidth = Math.max(
-    1,
-    validWidth ?? (validHeight ? Math.round(computedHeight * (420 / 705)) : fallbackWidth),
-  );
-
-  // Real-time mouse tracking: dark pupils move inside white eye sclera
   useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      if (!containerRef.current) return;
-      const rect = containerRef.current.getBoundingClientRect();
-      // Visor eye center in 420x705 space: X ~ 208.5, Y ~ 205
-      const faceCenterX = rect.left + rect.width * (208.5 / 420);
-      const faceCenterY = rect.top + rect.height * (205 / 705);
-
-      const deltaX = (e.clientX - faceCenterX) / (window.innerWidth / 2);
-      const deltaY = (e.clientY - faceCenterY) / (window.innerHeight / 2);
-
-      // Clamp pupil movement smoothly within the white eye sclera
-      const clampedX = Math.max(-4.5, Math.min(4.5, deltaX * 6.5));
-      const clampedY = Math.max(-5.5, Math.min(5.5, deltaY * 6));
-
-      setMouseOffset({ x: clampedX, y: clampedY });
+    let frame = 0;
+    let pointer = { x: 0, y: 0 };
+    const update = () => {
+      frame = 0;
+      const box = containerRef.current?.getBoundingClientRect();
+      if (!box) return;
+      const dx = (pointer.x - (box.left + box.width * .496)) / Math.max(180, window.innerWidth * .35);
+      const dy = (pointer.y - (box.top + box.height * .277)) / Math.max(180, window.innerHeight * .35);
+      // Keep both pupils following the pointer within the standing robot's visor.
+      const x = Math.max(-1, Math.min(1, dx));
+      const y = Math.max(-1, Math.min(1, dy));
+      setLook({ x: x * 14, y: y * 17 });
     };
-
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
+    const move = (event: PointerEvent) => {
+      if (event.pointerType === 'touch') return;
+      pointer = { x: event.clientX, y: event.clientY };
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    const reset = () => { cancelAnimationFrame(frame); frame = 0; setLook({ x: 0, y: 0 }); };
+    window.addEventListener('pointermove', move, { passive: true });
+    window.addEventListener('blur', reset);
+    document.documentElement.addEventListener('pointerleave', reset);
+    return () => { cancelAnimationFrame(frame); window.removeEventListener('pointermove', move); window.removeEventListener('blur', reset); document.documentElement.removeEventListener('pointerleave', reset); };
   }, []);
 
-  // Periodic natural blinking
   useEffect(() => {
-    const blinkInterval = setInterval(() => {
-      setIsBlinking(true);
-      setTimeout(() => setIsBlinking(false), 160);
-    }, 3800);
-    return () => clearInterval(blinkInterval);
-  }, []);
+    if (reduced) return;
+    let timeout: ReturnType<typeof setTimeout>;
+    const interval = setInterval(() => { setBlink(true); timeout = setTimeout(() => setBlink(false), 150); }, 4200);
+    return () => { clearInterval(interval); clearTimeout(timeout); setBlink(false); };
+  }, [reduced]);
+  useEffect(() => () => clearTimeout(happyTimer.current), []);
+  const greet = () => { sounds.playClick(); clearTimeout(happyTimer.current); setHappy(true); happyTimer.current = setTimeout(() => setHappy(false), 1300); };
 
-  const handleClick = () => {
-    sounds.playClick();
-    setIsHappy(true);
-    setTimeout(() => setIsHappy(false), 1600);
-  };
-
-  return (
-    <div
-      ref={containerRef}
-      onClick={handleClick}
-      onMouseEnter={() => sounds.playHover()}
-      className={`relative inline-block select-none cursor-pointer group pointer-events-auto ${className}`}
-      style={{
-        width: `${computedWidth}px`,
-        height: `${computedHeight}px`,
-        aspectRatio: '420 / 705',
-        transform: `scale(${scale})`,
-        transformOrigin: 'bottom center',
-        willChange: 'transform',
-      }}
-    >
-      {/* Locked Front-Facing Standing Treo Bot (Transparent Background) */}
-      <img
-        src="/assets/robot/treo-bot-happybox-perfect.png"
-        alt="Treo Bot Mascot"
-        width={420}
-        height={705}
-        className="w-full h-full block object-fill select-none pointer-events-none drop-shadow-[0_20px_35px_rgba(1,78,98,0.16)]"
-        draggable={false}
-      />
-
-      {/* Visor Screen Overlay: 1-to-1 exact 420x705 coordinate space matching treo-bot-avatar.png */}
-      <div className="absolute inset-0 w-full h-full pointer-events-none">
-        <svg
-          viewBox="0 0 420 705"
-          preserveAspectRatio="none"
-          className="w-full h-full overflow-visible"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <defs>
-            {/* Multi-tier Luminous Peach Glow Filter */}
-            <filter id="luminousPeachGlow" x="-50%" y="-50%" width="200%" height="200%">
-              <feGaussianBlur in="SourceGraphic" stdDeviation="2.2" result="blur1" />
-              <feGaussianBlur in="SourceGraphic" stdDeviation="4.5" result="blur2" />
-              <feMerge>
-                <feMergeNode in="blur2" />
-                <feMergeNode in="blur1" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
-          </defs>
-
-          {/* 1. BRAND PEACH SMILE: Centered at (208, 245), perfectly placed between visor center and chin */}
-          <path
-            d={isHappy ? "M 192 240 Q 208 256 224 240" : "M 194 242 Q 208 249 222 242"}
-            stroke="#FAAA8C"
-            strokeWidth={isHappy ? "3.8" : "3.4"}
-            strokeLinecap="round"
-            fill="none"
-            filter="url(#luminousPeachGlow)"
-            style={{
-              filter: 'drop-shadow(0 0 4px #FAAA8C) drop-shadow(0 0 8px rgba(250, 170, 140, 0.75))',
-            }}
-          />
-
-          {/* 2. REAL-STYLE EYES: Centered at (167, 205) and (250, 205) */}
-          {isBlinking ? (
-            // Natural Blink: Closed warm glowing peach line
-            <g stroke="#FAAA8C" strokeWidth="3.4" strokeLinecap="round" filter="url(#luminousPeachGlow)">
-              <line x1="151" y1="205" x2="183" y2="205" />
-              <line x1="234" y1="205" x2="266" y2="205" />
-            </g>
-          ) : isHappy ? (
-            // Joyful Happy Arcs ^ ^
-            <g stroke="#FAAA8C" strokeWidth="3.6" strokeLinecap="round" fill="none" filter="url(#luminousPeachGlow)">
-              <path d="M 152 209 Q 167 191 182 209" />
-              <path d="M 235 209 Q 250 191 265 209" />
-            </g>
-          ) : (
-            // Real Eyes: Expressive White Oval Sclera (32x40) + Moving Dark Pupils with Catchlights
-            <g>
-              {/* White Sclera Area: Tall expressive rounded oval */}
-              <ellipse cx="167" cy="205" rx="16" ry="20" fill="#FFFFFF" />
-              <ellipse cx="250" cy="205" rx="16" ry="20" fill="#FFFFFF" />
-
-              {/* Pupils Group (Moves with mouse cursor inside the white eye area) */}
-              <g transform={`translate(${mouseOffset.x}, ${mouseOffset.y})`}>
-                {/* Left Pupil (Dark Petrol Blue #012833) */}
-                <circle cx="167" cy="205" r="9" fill="#012833" />
-                {/* Primary upper-left catchlight */}
-                <circle cx="165" cy="203" r="3.2" fill="#FFFFFF" />
-                {/* Secondary lower-right catchlight */}
-                <circle cx="169.5" cy="207" r="1.4" fill="#FFFFFF" opacity="0.9" />
-
-                {/* Right Pupil (Dark Petrol Blue #012833) */}
-                <circle cx="250" cy="205" r="9" fill="#012833" />
-                {/* Primary upper-left catchlight */}
-                <circle cx="248" cy="203" r="3.2" fill="#FFFFFF" />
-                {/* Secondary lower-right catchlight */}
-                <circle cx="252.5" cy="207" r="1.4" fill="#FFFFFF" opacity="0.9" />
-              </g>
-            </g>
-          )}
-        </svg>
-      </div>
-
-      {/* Floor Soft Contact Shadow */}
-      <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-36 h-3 bg-petrol/20 blur-md rounded-full -z-10" />
-    </div>
-  );
+  return <div ref={containerRef} role="button" tabIndex={0} aria-label="Say hello to Treo Bot" onClick={greet} onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); greet(); } }} className={`relative inline-block select-none cursor-pointer pointer-events-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-petrol rounded-3xl ${className}`} style={{ width: imageWidth, height: imageHeight, transform: `scale(${scale})`, transformOrigin: 'bottom center' }}>
+    <img src="/assets/robot/treo-friendly-standing-blank.png" alt="Friendly Treo robot standing upright" width={968} height={1625} className="w-full h-full block pointer-events-none" draggable={false}/>
+    <svg viewBox="0 0 968 1625" preserveAspectRatio="none" className="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
+      <defs><filter id={glowId} x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7" result="glow"/><feMerge><feMergeNode in="glow"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+      <g>
+        <g fill="none" stroke="#FAAA8C" strokeWidth="12" strokeLinecap="round" filter={`url(#${glowId})`}>
+          <path d={happy ? 'M 448 525 Q 480 560 512 525' : 'M 450 527 Q 480 550 510 527'}/>
+        </g>
+        {[380,580].map(x => <g key={x}>
+          {blink || happy ? <path d={blink ? `M ${x-34} 450 L ${x+34} 450` : `M ${x-36} 458 Q ${x} 410 ${x+36} 458`} fill="none" stroke="#FAAA8C" strokeWidth="14" strokeLinecap="round" filter={`url(#${glowId})`}/> : <>
+            <ellipse cx={x} cy="450" rx="37" ry="45" fill="#FAAA8C" filter={`url(#${glowId})`}/>
+            <g data-robot-pupil transform={`translate(${look.x} ${look.y})`}><ellipse cx={x} cy="450" rx="18" ry="23" fill="#012833"/><circle cx={x-5} cy="441" r="6" fill="#fff4eb"/></g>
+          </>}
+        </g>)}
+      </g>
+    </svg>
+  </div>;
 };

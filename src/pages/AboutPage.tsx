@@ -1,98 +1,44 @@
-import React from 'react';
-import { CallToAction } from '../components/CallToAction';
-import { Reveal } from '../components/Reveal';
+import React, { useEffect, useRef } from 'react';
+import { ArrowUpRight } from 'lucide-react';
+import { useReducedMotion } from '../utils/motion';
+import './about.css';
+import { AboutScrollLine } from '../components/AboutScrollLine';
 
-interface AboutPageProps {
-  onNavigate: (page: string) => void;
+interface AboutPageProps { onNavigate: (page: string) => void; }
+// Replace these four placeholders with your team's details and local image URLs.
+// Example photo URL: '/assets/team/name.jpg'. Portraits are cropped to 4:5.
+const TEAM: { name: string; role: string; photo: string | null }[] = [
+  { name: 'Name to come', role: 'Role to come', photo: null },
+  { name: 'Name to come', role: 'Role to come', photo: null },
+  { name: 'Name to come', role: 'Role to come', photo: null },
+  { name: 'Name to come', role: 'Role to come', photo: null },
+];
+function HeadingWords({text}: {text:string}) {
+  return <span className="abt-words" aria-label={text}>{text.split(' ').map((word,index)=><span className="abt-word" aria-hidden="true" key={`${word}-${index}`}><span style={{'--delay':`${index*45}ms`} as React.CSSProperties}>{word}</span></span>)}</span>;
 }
-
-const WHO = [
-  ['Starting something new', 'An idea needs a clear first version: who it serves, what it offers and how customers reach it. We help define that scope and build the website, store or product experience people can use.'],
-  ['Improving what exists', 'An established business may need a better customer experience, an internal system or fewer manual handoffs. We examine what already works and build the missing pieces around it.'],
-];
-
-const WORK = [
-  ['Define the requirements', 'We work through what the business needs, who will use the software and what the first version must do. The decisions go into a written brief.'],
-  ['Design, build and test', 'You see the screens and working versions as the build progresses. The customer experience and the operational work are considered together.'],
-  ['Leave the ownership with you', 'You keep the custom code and business data, with the access and handover notes needed to run the work after launch.'],
-];
-
-const RULES = [
-  ['Direct contact', 'You speak with the people planning and building the work, so questions can be answered in the context of the project.'],
-  ['Written scope', 'We agree what a phase includes and how it is priced before that work begins. Changes are discussed rather than silently added.'],
-  ['Working previews', 'You can review the build and try the important journeys before launch. Feedback becomes part of the next decision.'],
-  ['Plain explanations', 'We explain the choices, limitations and handover in language you can use to make business decisions.'],
-];
-
-export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => (
-  <div className="w-full bg-white text-petrol">
-    <div className="max-w-6xl mx-auto px-5 sm:px-8 pt-28 sm:pt-40 pb-20 sm:pb-32 space-y-16 sm:space-y-24">
-      <section className="max-w-3xl" aria-labelledby="about-heading">
-        <span className="editorial-kicker">About Treo Studios</span>
-        <Reveal mask><h1 id="about-heading" className="display-title mt-4">A studio for your next step.</h1></Reveal>
-        <Reveal><p className="editorial-body mt-6 text-slate-600">Treo Studios is a software and AI studio for founders building something new and teams improving a business already in motion.</p></Reveal>
-        <Reveal><p className="editorial-body mt-4 text-slate-600">We start with the idea, the people it serves and the work behind it, then design and build the digital experience around those requirements.</p></Reveal>
-      </section>
-
-      <section aria-labelledby="who-heading">
-        <span className="editorial-kicker">Who we help</span>
-        <Reveal mask><h2 id="who-heading" className="section-title mt-3">From the first launch onward</h2></Reveal>
-        <div className="path-cards">
-          {WHO.map(([heading, body], index) => (
-            <Reveal className="path-card" delay={index * 80} key={heading}>
-              <h3>{heading}</h3>
-              <p>{body}</p>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      <section aria-labelledby="work-heading">
-        <span className="editorial-kicker">How we work</span>
-        <Reveal mask><h2 id="work-heading" className="section-title mt-3">Understand the business before the build</h2></Reveal>
-        <div className="about-work-cards mt-8 sm:mt-10">
-          {WORK.map(([heading, body], index) => (
-            <Reveal className="about-work-card" delay={index * 80} key={heading}>
-              <span className="font-mono text-xs" aria-hidden="true">0{index + 1}</span>
-              <h3>{heading}</h3>
-              <p>{body}</p>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      <section aria-labelledby="rules-heading">
-        <span className="editorial-kicker">Working together</span>
-        <Reveal mask><h2 id="rules-heading" className="section-title mt-3">What working with us looks like</h2></Reveal>
-        <div className="ground-rules">
-          {RULES.map(([heading, body]) => (
-            <Reveal className="ground-rule" key={heading}>
-              <h3>{heading}</h3><p>{body}</p>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      <section className="max-w-3xl" aria-labelledby="ai-heading">
-        <span className="editorial-kicker">AI, used carefully</span>
-        <Reveal mask><h2 id="ai-heading" className="section-title mt-3">Automation with a clear job</h2></Reveal>
-        <Reveal><p className="editorial-body mt-5 text-slate-600" data-ai-limitation>We use AI for bounded work such as sorting, reading and drafting where the output can be checked. If a rule or an existing tool is enough, that is an option too. Decisions involving pricing, hiring or medical matters remain with the people responsible for them.</p></Reveal>
-        <Reveal><p className="editorial-body mt-4 text-sm text-slate-500">We help plan and build the digital side of a new business. Commercial and investment decisions remain yours.</p></Reveal>
-      </section>
-
-      <section className="about-bot" aria-labelledby="bot-heading">
-        <div className="about-bot-copy">
-          <span className="editorial-kicker text-peach">Our studio mascot</span>
-          <Reveal mask><h2 id="bot-heading" className="section-title text-white mt-3">Meet Treo-Bot</h2></Reveal>
-          <Reveal><p className="editorial-body text-white/85 mt-5">Treo-Bot is our studio mascot and the friendly face of the site. He points you toward services and common questions; your project is handled by the people behind Treo.</p></Reveal>
-        </div>
-        <div className="about-bot-figure">
-          <div className="about-bot-portrait">
-            <img src="/assets/robot/treo-bot-avatar.png" alt="Treo-Bot, the Treo Studios robot mascot" />
-          </div>
-        </div>
-      </section>
-    </div>
-    <CallToAction onNavigate={onNavigate} />
-  </div>
-);
+export const AboutPage: React.FC<AboutPageProps> = ({onNavigate}) => {
+  const root=useRef<HTMLDivElement>(null);
+  const reduced=useReducedMotion();
+  useEffect(()=>{
+    const page=root.current;if(!page)return;
+    const scenes=[...page.querySelectorAll<HTMLElement>('[data-abt-scene]')];
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.setAttribute('data-entered','true');observer.unobserve(entry.target);}}),{threshold:.08});
+    scenes.forEach(scene=>{if(reduced)scene.setAttribute('data-entered','true');else observer.observe(scene);});
+    return()=>observer.disconnect();
+  },[reduced]);
+  const navigate=(event:React.MouseEvent<HTMLAnchorElement>,path:string)=>{if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();onNavigate(path);}};
+  return <div className="abt-page" ref={root}>
+    <section className="abt-intro abt-container" data-abt-scene>
+      <span className="editorial-kicker">ABOUT TREO STUDIOS</span>
+      <h1><HeadingWords text="A head for business."/><HeadingWords text="A hand in the build."/></h1>
+      <div className="abt-intro-bottom"><a href="/projects" onClick={e=>navigate(e,'/projects')}>See our work <ArrowUpRight aria-hidden="true"/></a></div>
+    </section>
+    <AboutScrollLine/>
+    <section className="abt-people abt-container" data-abt-scene aria-labelledby="team-title">
+      <span className="editorial-kicker">THE TEAM</span>
+      <h2 id="team-title"><HeadingWords text="Meet the people behind it."/></h2>
+      <div className="abt-portraits">{TEAM.map((member,index)=><figure className="abt-person" key={index} style={{'--delay':`${index*100}ms`} as React.CSSProperties}><div className="abt-photo">{member.photo?<img src={member.photo} alt={member.name} loading="lazy"/>:<span className="abt-photo-placeholder">PHOTO / 0{index+1}</span>}</div><figcaption><h3>{member.name}</h3><p>{member.role}</p></figcaption></figure>)}</div>
+    </section>
+    <section className="abt-offer" data-abt-scene><div className="abt-container"><span className="editorial-kicker">WHAT WE DO</span><h2><HeadingWords text="Plan it. Design it. Build it."/></h2><div className="abt-offer-bottom"><ul aria-label="Our services"><li>Business & product planning</li><li>Websites, apps & business systems</li><li>AI automation & integrations</li></ul><a href="/contact" onClick={e=>navigate(e,'/contact')}>Tell us what you have in mind <ArrowUpRight aria-hidden="true"/></a></div></div></section>
+  </div>;
+};

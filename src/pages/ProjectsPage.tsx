@@ -3,21 +3,11 @@ import { sounds } from '../utils/sound';
 import { orbitMetrics, useReducedMotion, useScrollProgress, useViewportSize } from '../utils/motion';
 import { PROJECT_SUMMARIES } from '../content/projectSummaries';
 import { CallToAction } from '../components/CallToAction';
-import { Reveal } from '../components/Reveal';
-import {
-  ValeryResidencesScreen,
-  AceltMobileScreen,
-  AceltSupervisorScreen,
-  PharmaCoreScreen,
-  BeanPointDemandScreen,
-  SpamShieldScreen,
-} from '../components/ProjectScreens';
-
+import { ProjectPreview } from '../components/ProjectPreview';
 interface ProjectsPageProps {
   onNavigate: (page: string) => void;
 }
 
-const SCREENS = [ValeryResidencesScreen, AceltMobileScreen, AceltSupervisorScreen, PharmaCoreScreen, BeanPointDemandScreen, SpamShieldScreen];
 
 export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -38,10 +28,9 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
 
   return (
     <div className="w-full bg-white text-petrol">
-      <section className="max-w-6xl mx-auto px-5 sm:px-8 pt-28 sm:pt-40 pb-12 sm:pb-20">
-        <span className="editorial-kicker">Selected work</span>
-        <Reveal mask><h1 className="display-title mt-4">What we have put into use.</h1></Reveal>
-        <Reveal><p className="editorial-body mt-6 max-w-2xl text-slate-600">Web platforms, customer apps, internal tools and automation. Explore the build behind each screen and the work it was designed to support.</p></Reveal>
+      <section className="projects-opening studio-container">
+        <span className="editorial-kicker">TREO / SELECTED PROJECTS</span>
+        <div><h1>The work.<br/><span>And what makes<br/>it work.</span></h1><p>A screen is only part of the story. Explore the customer journeys, daily tasks and decisions behind these projects.<span className="projects-scroll-cue" aria-hidden="true">↓</span></p></div>
       </section>
 
       <div
@@ -56,23 +45,17 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
       >
         <div className="project-orbit-sticky">
           <div className="orbit-stage">
-            <div className="orbit-readout" data-orbit-readout aria-live="polite" aria-atomic="true">
-              <h2>{active.name}</h2>
-              <p>{active.line}</p>
-              <span>{active.stat}</span>
-            </div>
             {PROJECT_SUMMARIES.map((project, index) => {
               const angle = ((index * 60 + spinAngle) * Math.PI) / 180;
               const posX = Math.cos(angle) * layout.radiusX + (layout.mobile ? 0 : mouseOffset.x);
               const posY = Math.sin(angle) * layout.radiusY + (layout.mobile ? 0 : mouseOffset.y);
               const isApp = project.id === 'acelt-app';
-              const Screen = SCREENS[index];
               return (
                 <div
                   key={project.id}
                   role="button"
                   tabIndex={0}
-                  aria-label={`${project.name}. ${project.line} ${project.stat}. Open the project.`}
+                  aria-label={`${project.name}. ${project.line} Open the project.`}
                   data-project-tile={project.id}
                   data-active={active.id === project.id}
                   className="orbit-tile"
@@ -93,17 +76,19 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
                     transform: `translate3d(${posX}px, ${posY}px, 0) translate(-50%, -50%)`,
                   }}
                 >
-                  <div className="orbit-screen" aria-hidden="true"><Screen mini /></div>
+                  <div className="orbit-screen" aria-hidden="true"><ProjectPreview projectId={project.id} mini /></div>
+                  <span className="orbit-project-name">{project.name}</span>
                 </div>
               );
             })}
           </div>
-          <p className="orbit-instruction">Scroll to explore. Choose a screen to read the build.</p>
+          <p className="orbit-instruction">Scroll to rotate. Select a project to see how it works.</p>
         </div>
       </div>
 
       <section className="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
-        <p className="studio-limitation">These are shipped builds, not a template catalogue; your workflow still needs its own map.</p>
+        <div className="project-quick-links" aria-label="All projects">{PROJECT_SUMMARIES.map(project => <button key={project.id} onClick={() => openProject(project.id)}>{project.name}<span aria-hidden="true">↗</span></button>)}</div>
+
       </section>
       <CallToAction onNavigate={onNavigate} />
     </div>

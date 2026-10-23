@@ -4,10 +4,12 @@ import { StandingRobotWithEyes } from '../components/StandingRobotWithEyes';
 import { Section3ScrollCards } from '../components/Section3ScrollCards';
 import { sounds } from '../utils/sound';
 import { ProcessRail } from '../components/ProcessRail';
-import { StatStrip } from '../components/StatStrip';
+import { SelectedWork } from '../components/SelectedWork';
+import { BusinessFit } from '../components/BusinessFit';
 import { Marquee } from '../components/Marquee';
 import { Reveal } from '../components/Reveal';
 import { CallToAction } from '../components/CallToAction';
+import { useReducedMotion, useViewportSize } from '../utils/motion';
 
 interface HomePageProps {
   onNavigate: (page: string) => void;
@@ -54,6 +56,18 @@ const ScrollLineReveal: React.FC<{
 
 const FAQ_ITEMS = [
   {
+    q: 'Can you improve what we already use?',
+    a: 'That is where we start. We look at your existing website, tools and workflow before recommending changes. A connection or a focused redesign may make more sense than replacing everything.',
+  },
+  {
+    q: 'What if we know the problem, but not the solution?',
+    a: 'You do not need a technical brief to talk to us. Bring the task that takes too long, the information that gets lost, or the experience you want to improve. We can help define what a useful first version should do.',
+  },
+  {
+    q: 'What could AI do for our business?',
+    a: 'AI can help answer routine enquiries, pull information from documents, search company knowledge and prepare follow-ups. We build those capabilities into your tools and workflows, so your team can use them in the course of the day.',
+  },
+  {
     q: 'Can you help before the business launches?',
     a: 'Yes. We can work from an idea, define the customer journey and first build, then give the business its online home.',
   },
@@ -71,10 +85,15 @@ const FaqAccordion: React.FC = () => {
   const [openIndex, setOpenIndex] = useState<number>(0);
   return (
     <section id="faq" className="faq-section scroll-mt-24" aria-labelledby="faq-heading">
-      <div className="max-w-3xl mx-auto px-5 sm:px-8">
-        <span className="editorial-kicker">Before we start</span>
-        <Reveal mask><h2 id="faq-heading" className="section-title mt-3">Questions we hear first</h2></Reveal>
-        <div className="faq-list mt-6">
+      <div className="studio-container">
+        <div className="section-eyebrow"><span>04 / GOOD QUESTIONS</span></div>
+        <div className="faq-editorial-grid">
+        <div className="faq-heading-block">
+          <Reveal><h2 id="faq-heading">Before we <span>talk.</span></h2></Reveal>
+          <p>No finished brief needed.<br />Start with what needs to work better.</p>
+          <img className="faq-robot" src="/assets/robot/treo-friendly-wave.png" alt="Treo robot waving hello" loading="lazy" />
+        </div>
+        <div className="faq-list">
           {FAQ_ITEMS.map((item, index) => {
             const open = openIndex === index;
             return (
@@ -88,7 +107,8 @@ const FaqAccordion: React.FC = () => {
                     id={`faq-button-${index}`}
                     onClick={() => setOpenIndex(open ? -1 : index)}
                   >
-                    <span>{item.q}</span>
+                    <span className="faq-row-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                    <span className="faq-row-title">{item.q}</span>
                     <Plus size={18} aria-hidden="true" className="faq-icon" />
                   </button>
                 </h3>
@@ -101,12 +121,16 @@ const FaqAccordion: React.FC = () => {
             );
           })}
         </div>
+        </div>
       </div>
     </section>
   );
 };
 
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
+  const viewport = useViewportSize();
+  const reduced = useReducedMotion();
+  const compactHero = viewport.width < 640 || viewport.height < 600 || reduced;
   const containerRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLDivElement>(null);
   const buttonsWrapperRef = useRef<HTMLDivElement>(null);
@@ -144,7 +168,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       if (!headingRef.current) return;
       const headingRect = headingRef.current.getBoundingClientRect();
       // Unscaled heading bottom (in sticky 100vh viewport):
-      const headingEnd = headingRect.top + headingRef.current.offsetHeight;
+      const stageTop = containerRef.current?.firstElementChild?.getBoundingClientRect().top ?? 0;
+      const headingEnd = headingRect.top - stageTop + headingRef.current.offsetHeight;
       const windowHeight = window.innerHeight;
 
       // 1. Initial State (at scroll = 0):
@@ -157,7 +182,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       // Top starts 10px after buttons end; bottom ends 5px before screen ending
       if (buttonsWrapperRef.current) {
         const buttonsRect = buttonsWrapperRef.current.getBoundingClientRect();
-        const buttonsEnd = buttonsRect.bottom;
+        const buttonsEnd = buttonsRect.bottom - stageTop;
         const availableShrunkHeight = windowHeight - 5 - (buttonsEnd + 10);
         const shrunkHeight = Math.max(100, Math.floor(availableShrunkHeight));
 
@@ -200,32 +225,33 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
   // Phase 2 (0.15 -> 0.85): Line-by-line sequential reveals (16px dark grey text)
   // Line 1: reveals between 0.15 and 0.38
-  const line1Prog = Math.min(1, Math.max(0, (scrollProgress - 0.15) / 0.23));
+  const line1Prog = compactHero ? 1 : Math.min(1, Math.max(0, (scrollProgress - 0.15) / 0.23));
   // Line 2: reveals between 0.38 and 0.61
-  const line2Prog = Math.min(1, Math.max(0, (scrollProgress - 0.38) / 0.23));
+  const line2Prog = compactHero ? 1 : Math.min(1, Math.max(0, (scrollProgress - 0.38) / 0.23));
   // Line 3: reveals between 0.61 and 0.84
-  const line3Prog = Math.min(1, Math.max(0, (scrollProgress - 0.61) / 0.23));
+  const line3Prog = compactHero ? 1 : Math.min(1, Math.max(0, (scrollProgress - 0.61) / 0.23));
 
   // Phase 3 (0.85 -> 1.00): Clean professional buttons appear
-  const buttonsProg = Math.min(1, Math.max(0, (scrollProgress - 0.84) / 0.16));
+  const buttonsProg = compactHero ? 1 : Math.min(1, Math.max(0, (scrollProgress - 0.84) / 0.16));
 
   // Heading smooth scale on scroll
-  const headingScale = 1 - phase1Progress * 0.06;
+  const headingScale = compactHero ? 1 : 1 - phase1Progress * 0.06;
 
   // Hero Robot Scroll Shrink:
   // Active on scroll as sequential reveals and buttons appear.
   // Reaches targetBotScale (top 10px after buttons, feet locked at bottom 5px) by scrollProgress = 0.90
   const shrinkProgress = Math.min(1, Math.max(0, scrollProgress / 0.90));
-  const robotScale = 1 - shrinkProgress * (1 - targetBotScale);
+  const robotScale = compactHero ? 1 : 1 - shrinkProgress * (1 - targetBotScale);
 
-  // Exact 420 / 705 aspect ratio locked width
-  const botWidth = Math.round(botHeight * (420 / 705));
+  // Exact 968 / 1625 aspect ratio locked width
+  const displayBotHeight = compactHero ? 250 : botHeight;
+  const botWidth = Math.round(displayBotHeight * (968 / 1625));
 
   return (
     <div className="w-full bg-white text-slate-900">
       
       {/* 1. PINNED SCROLL HERO (260vh for smooth choreography) */}
-      <div ref={containerRef} className="relative w-full h-[260vh] bg-white">
+      <div ref={containerRef} data-compact-hero={compactHero} className="home-hero relative w-full h-[260vh] bg-white">
         
         {/* Sticky 100vh Viewport */}
         <div className="sticky top-0 h-screen w-full flex flex-col items-center pt-[85px] sm:pt-[98px] px-2 sm:px-6 bg-white overflow-hidden relative">
@@ -244,7 +270,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               Give your business room to grow.
             </h1>
             <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl mx-auto">
-              Websites, apps and business systems, planned around your first launch or your next stage of growth.
+              Websites, custom software and AI automation for the way your business runs, and where you want to take it.
             </p>
           </div>
 
@@ -253,7 +279,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             
             {/* Line 1 */}
             <ScrollLineReveal
-              text="We start with your idea, your customers and the work it needs to support."
+              text="We start with your customers, your team and the work between them."
               highlightWord="your idea, your customers"
               progress={line1Prog}
             />
@@ -267,8 +293,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
             {/* Line 3 */}
             <ScrollLineReveal
-              text="AI and automation belong where repeated work can be reduced and the output checked."
-              highlightWord="where repeated work can be reduced"
+              text="We put AI to work on the enquiries, documents and daily tasks that slow your team down."
+              highlightWord="We put AI to work"
               progress={line3Prog}
             />
 
@@ -290,7 +316,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   }}
                   className="px-4 py-2.5 rounded-lg btn-peach text-xs font-semibold tracking-wide flex items-center gap-1.5 shadow-sm cursor-pointer"
                 >
-                  <span>Book a 20-min call</span>
+                  <span>Let’s talk</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
 
@@ -315,13 +341,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             className="absolute bottom-[5px] left-1/2 -translate-x-1/2 flex items-end justify-center pointer-events-none z-10 transition-opacity duration-150 opacity-100"
             style={{
               width: `${botWidth}px`,
-              height: `${botHeight}px`,
+              height: `${displayBotHeight}px`,
               transformOrigin: 'bottom center',
             }}
           >
             <StandingRobotWithEyes
               width={botWidth}
-              height={botHeight}
+              height={displayBotHeight}
               scale={robotScale}
             />
           </div>
@@ -331,31 +357,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
       <Marquee />
 
-      <section id="services" className="symptoms-section scroll-mt-24" aria-labelledby="services-heading">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8">
-          <span className="editorial-kicker">Who we help</span>
-          <Reveal mask><h2 id="services-heading" className="section-title mt-3">Starting out or moving forward?</h2></Reveal>
-          <Reveal><p className="symptoms-intro">You may be planning your first launch or finding that the current setup no longer fits. We help define what the business needs, then build around it.</p></Reveal>
-          <div className="path-cards">
-            <Reveal className="path-card">
-              <span className="path-tag">Path one</span>
-              <h3>Starting a business</h3>
-              <p>Your first customers need to understand what you do and have a clear way to act. We shape your requirements into a digital home for the brand, from a website or store to a customer-facing product.</p>
-            </Reveal>
-            <Reveal className="path-card" delay={80}>
-              <span className="path-tag">Path two</span>
-              <h3>Growing a business</h3>
-              <p>When work depends on scattered files, repeated entry or software the team works around, we study the process and build the missing pieces. That could mean an internal dashboard, customer portal or automation connected to what you already use.</p>
-            </Reveal>
-          </div>
-        </div>
-      </section>
+      <BusinessFit onNavigate={onNavigate} />
 
       <Section3ScrollCards onNavigate={onNavigate} />
       <div id="systems-note" className="qualification-wrap">
         <Reveal><p className="qualification">Not every project needs a custom platform. If a simpler setup fits, you will hear that before we scope a larger build.</p></Reveal>
       </div>
-      <StatStrip onNavigate={onNavigate} />
+      <SelectedWork onNavigate={onNavigate} />
       <ProcessRail />
       <FaqAccordion />
       <CallToAction onNavigate={onNavigate} />
