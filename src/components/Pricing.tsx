@@ -9,7 +9,7 @@ export const Pricing: React.FC<{ onNavigate: (path: string) => void }> = ({ onNa
     <div className="studio-container">
       <span className="editorial-kicker">SERVICES &amp; INVESTMENT</span>
       <h2 id="pricing-heading" className="section-title mt-3 max-w-3xl">What we can help you build.<br />Honest starting prices.</h2>
-      <p className="mt-4 max-w-2xl text-slate-600">Each package includes concrete deliverables and a typical timeline. Your final scope, price and schedule are fixed in writing after a free intro call — before you commit.</p>
+      <p className="mt-4 max-w-2xl text-slate-600">Each package includes concrete deliverables and a typical timeline. Your final scope, price and schedule are fixed in writing after a free intro call, and you can review them before work begins.</p>
       <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {PRICING.map((tier) => {
           const isExternal = bookingHref.startsWith('http');

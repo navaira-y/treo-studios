@@ -27,6 +27,7 @@ const check = (label, condition, detail = '') => {
   check('hero booking opens the configured calendar', [...home.doc.querySelectorAll('a')].some(a => a.href === process.env.VITE_BOOKING_URL && a.target === '_blank' && a.rel.includes('noopener')));
   check('services and starting prices are present', home.doc.querySelector('#services') && home.doc.querySelector('#pricing') && homeText.includes('$2,900') && homeText.includes('3–5 weeks'));
   check('process includes durations and client outputs', homeText.includes('YOU RECEIVE:') && homeText.includes('1–2 weeks') && homeText.includes('3–12 weeks'));
+  check('home makes the first step approachable', homeText.includes('A rough idea is enough') && homeText.includes('A conversation first') && homeText.includes('You know what happens next'));
   check('FAQ answers cost, ownership and location questions', homeText.includes('What does a project cost?') && homeText.includes('Who owns the finished work?') && homeText.includes('Where are you based'));
   check('no unsupported performance stats or mascot are shown', !homeText.includes('99.4') && !homeText.includes('1,800+') && !home.doc.querySelector('img[src*="robot"]'));
   check('only the studio email is published', homeText.includes('treostudios@gmail.com') && !homeText.includes('hello@treo-studios.com'));
@@ -66,6 +67,7 @@ const check = (label, condition, detail = '') => {
   check('contact page shows location, hours and response promise', contactText.includes('Australia') && contactText.includes('Monday–Friday') && contactText.includes('1 business day'));
   check('contact page uses the configured calendar', [...contact.doc.querySelectorAll('a')].some(a => a.href === process.env.VITE_BOOKING_URL && a.target === '_blank'));
   check('contact page has no mascot or mailto-only form', !contact.doc.querySelector('img[src*="robot"]') && contact.doc.querySelector('form'));
+  check('contact page makes starting feel unpressured', contactText.includes('at your pace') && contactText.includes('Sending a message does not start a project'));
 
   let requests = [];
   contact.window.fetch = async (url, options) => {
@@ -79,7 +81,7 @@ const check = (label, condition, detail = '') => {
   await wait(350);
   check('contact form submits to the backend', requests.length === 1 && requests[0].url === '/api/contact' && requests[0].options.method === 'POST');
   check('contact form sends the enquiry payload', requests[0] && JSON.parse(requests[0].options.body).email === 'customer@example.com');
-  check('contact form shows confirmation after success', textOf(contact.doc.querySelector('.contact-note')).includes('Thanks — message sent'));
+  check('contact form shows confirmation after success', textOf(contact.doc.querySelector('.contact-note')).includes('Thanks — your enquiry has been submitted'));
 
   const mobile = await render('/', { width: 390, height: 844, reduced: true });
   check('mobile home renders the same buying information', textOf(mobile.doc.body).includes('See starting prices') && mobile.doc.querySelectorAll('#pricing article').length === 4);

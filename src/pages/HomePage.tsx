@@ -11,6 +11,7 @@ const FAQ_ITEMS = [
   { q: 'How long will my project take?', a: 'Typical timelines are shown for each starting package: planning 1–2 weeks, websites/stores 3–5 weeks, custom software 6–12 weeks, and AI automation 3–6 weeks. Your agreed schedule is confirmed in the proposal.' },
   { q: 'Can you improve what we already use?', a: 'Yes. We look at your existing website, tools and workflow before recommending changes. A connection or focused redesign may make more sense than replacing everything.' },
   { q: 'What if we know the problem, but not the solution?', a: 'You do not need a technical brief. Bring the task that takes too long, the information that gets lost, or the experience you want to improve. We can help define a useful first version.' },
+  { q: 'Can we take our time to decide?', a: 'You can ask questions and review the written proposal before deciding whether to proceed. Sending an enquiry does not start a project.' },
   { q: 'What could AI do for our business?', a: 'AI can help answer routine enquiries, pull information from documents, search company knowledge and prepare follow-ups. We build those capabilities into your tools with human review where needed.' },
   { q: 'Can you help before the business launches?', a: 'Yes. We can work from an idea, define the customer journey and first build, then give the business its online home.' },
   { q: 'Do you build websites as well as apps?', a: 'Yes. Brand websites, stores, customer portals and mobile products sit alongside the internal systems we build for running a business.' },
@@ -28,8 +29,8 @@ const FaqAccordion: React.FC = () => {
         <div className="section-eyebrow"><span>QUESTIONS BEFORE WE TALK</span></div>
         <div className="faq-editorial-grid">
           <div className="faq-heading-block">
-            <h2 id="faq-heading">A clear answer<br /><span>before you commit.</span></h2>
-            <p>No finished brief needed.<br />Start with what needs to work better.</p>
+            <h2 id="faq-heading">Questions, answered<br /><span>plainly.</span></h2>
+            <p>No finished brief needed.<br />Start with what you know.</p>
           </div>
           <div className="faq-list">
             {FAQ_ITEMS.map((item, index) => {
@@ -68,20 +69,20 @@ export const HomePage: React.FC<{ onNavigate: (page: string) => void }> = ({ onN
           <div>
             <span className="editorial-kicker">TREO STUDIOS · {SITE.location.toUpperCase()}</span>
             <h1 className="display-title mt-5 max-w-4xl">Websites, software &amp; AI for growing businesses.</h1>
-            <p className="mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-slate-600">We plan, design and build the website, app or system around your customers and the way your team works — with a clear scope and fixed quote before you commit.</p>
+            <p className="mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-slate-600">Tell us what’s not working. We’ll listen first, explain the options in plain language, and agree the scope and cost with you before any work begins.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href={bookingHref} target={isExternalBooking ? '_blank' : undefined} rel={isExternalBooking ? 'noopener noreferrer' : undefined} onClick={handleBooking} className="btn-peach inline-flex items-center gap-2 rounded-lg px-5 py-3 text-sm">Book a free intro call <ArrowUpRight size={17} aria-hidden="true" /></a>
               <button type="button" onClick={showPricing} className="btn-petrol inline-flex items-center gap-2 rounded-lg px-5 py-3 text-sm">See starting prices <ArrowRight size={17} aria-hidden="true" /></button>
             </div>
-            <p className="mt-5 text-sm text-slate-500">{SITE.responsePromise} Starting prices and timelines are below.</p>
+            <p className="mt-5 text-sm text-slate-500">A rough idea is enough. {SITE.responsePromise}</p>
           </div>
-          <aside className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm" aria-label="What you receive">
+          <aside className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm" aria-label="What happens next">
             <span className="editorial-kicker">A CLEAR NEXT STEP</span>
-            <h2 className="mt-4 text-2xl sm:text-3xl">Understand the work.<br />Then build the right thing.</h2>
+            <h2 className="mt-4 text-2xl sm:text-3xl">You know what<br />happens next.</h2>
             <ul className="mt-6 space-y-4 text-sm text-slate-600">
-              <li className="flex gap-3"><span className="font-mono text-xs text-[#014e62]">01</span><span><strong className="block text-petrol">A clear brief</strong>Customers, requirements and success criteria.</span></li>
-              <li className="flex gap-3"><span className="font-mono text-xs text-[#014e62]">02</span><span><strong className="block text-petrol">A fixed quote</strong>Scope, timeline and price agreed in writing.</span></li>
-              <li className="flex gap-3"><span className="font-mono text-xs text-[#014e62]">03</span><span><strong className="block text-petrol">A working handover</strong>A tested build, training and a clear next step.</span></li>
+              <li className="flex gap-3"><span className="font-mono text-xs text-[#014e62]">01</span><span><strong className="block text-petrol">A conversation first</strong>A rough idea is enough. No polished brief needed.</span></li>
+              <li className="flex gap-3"><span className="font-mono text-xs text-[#014e62]">02</span><span><strong className="block text-petrol">A plan to review</strong>Scope, timeline and price agreed in writing.</span></li>
+              <li className="flex gap-3"><span className="font-mono text-xs text-[#014e62]">03</span><span><strong className="block text-petrol">A build you can try</strong>Working versions, feedback and a clear handover.</span></li>
             </ul>
           </aside>
         </div>

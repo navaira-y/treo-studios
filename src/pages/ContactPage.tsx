@@ -70,21 +70,21 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
   return <div className="contact-studio">
     <section className="contact-opening studio-container">
       <span className="editorial-kicker">CONTACT TREO</span>
-      <h1>Let’s get<br/><span>into it.</span><ArrowUpRight aria-hidden="true"/></h1>
-      <p>The task that takes too long. The website that needs a rethink. The idea you’re ready to build. Tell us where you want to start.</p>
+      <h1>Let’s start with<br/><span>what you know.</span><ArrowUpRight aria-hidden="true"/></h1>
+      <p>A rough idea is enough. Tell us the task, website or problem that’s on your mind, and we’ll help you find a clear next step.</p>
       <p className="mt-3 text-sm font-mono text-slate-500">{SITE.location} · {SITE.businessHours} · {SITE.responsePromise}</p>
     </section>
     <section className="contact-conversation studio-container" aria-label="Start a conversation">
       <div className="contact-direct">
-        <div className="flex items-center gap-3 text-petrol"><MessageCircle aria-hidden="true"/><span className="text-lg font-medium">Good work starts with a conversation.</span></div>
+        <div className="flex items-center gap-3 text-petrol"><MessageCircle aria-hidden="true"/><span className="text-lg font-medium">Start with a conversation, at your pace.</span></div>
         <a className="contact-channel" href={bookingHref} target={isExternalBooking ? '_blank' : undefined} rel={isExternalBooking ? 'noopener noreferrer' : undefined} onClick={requestCall}><CalendarCheck aria-hidden="true"/><span><small>{isExternalBooking ? 'PREFER TO BOOK?' : 'REQUEST A CALL'}</small>{isExternalBooking ? 'Book a free intro call' : 'Request a free intro call'}</span><ArrowUpRight aria-hidden="true"/></a>
         <a className="contact-channel" href={`mailto:${SITE.email}`}><Mail aria-hidden="true"/><span><small>EMAIL US</small>{SITE.email}</span><ArrowUpRight aria-hidden="true"/></a>
         <button className="contact-channel" type="button" onClick={openWhatsAppModal}><MessageCircle aria-hidden="true"/><span><small>MORE OF A MESSAGE PERSON?</small>Let’s talk on WhatsApp</span><ArrowUpRight aria-hidden="true"/></button>
-        <div className="contact-next"><h2>And then?</h2><ol><li><span>01</span>We read what you have in mind.</li><li><span>02</span>We arrange a meeting to understand the business and the work.</li><li><span>03</span>We map out the next step, with a clear scope before you commit.</li></ol></div>
+        <div className="contact-next"><h2>What happens next?</h2><ol><li><span>01</span>We read what you share — a few lines is enough.</li><li><span>02</span>We arrange a conversation to understand the work.</li><li><span>03</span>You receive a clear next step before deciding whether to proceed.</li></ol></div>
       </div>
       <div className="contact-note" id="contact-brief">
-        {status === 'sent' ? <div className="contact-draft"><CheckCircle2 aria-hidden="true"/><h2 ref={doneHeading} tabIndex={-1}>Thanks — message sent.</h2><p>We have emailed you a confirmation and will reply within 1 business day. Check your spam folder if it does not arrive in a few minutes.</p><button className="contact-edit" type="button" onClick={() => { setStatus('idle'); setForm({ name: '', email: '', phone: '', message: '', service: SERVICES[0], website: '' }); }}>Send another message</button></div> : <form onSubmit={submit} noValidate>
-          <h2>What’s on your mind?</h2><p className="contact-form-intro">A few lines are plenty. No polished brief needed. {SITE.responsePromise}</p>
+        {status === 'sent' ? <div className="contact-draft"><CheckCircle2 aria-hidden="true"/><h2 ref={doneHeading} tabIndex={-1}>Thanks — your enquiry has been submitted.</h2><p>We’ll reply within 1 business day using the email address you provided.</p><button className="contact-edit" type="button" onClick={() => { setStatus('idle'); setForm({ name: '', email: '', phone: '', message: '', service: SERVICES[0], website: '' }); }}>Send another message</button></div> : <form onSubmit={submit} noValidate>
+          <h2>What’s on your mind?</h2><p className="contact-form-intro">A few lines are plenty. No polished brief needed. Ask questions before deciding whether to proceed.</p>
           {/* Honeypot: hidden from humans, catches bots */}
           <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', opacity: 0, height: 0, overflow: 'hidden' }}>
             <label>Website <input name="website" tabIndex={-1} autoComplete="off" value={form.website} onChange={e => update('website', e.target.value)} /></label>
@@ -94,7 +94,7 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
           <div className="contact-field"><label htmlFor="contact-message">Tell us a little about it <span>*</span></label><textarea id="contact-message" name="message" rows={4} required placeholder="What does your business do, and what would you like to change or create?" value={form.message} onChange={e => update('message',e.target.value)} aria-invalid={!!errors.message} aria-describedby={errors.message ? 'contact-message-error' : undefined}/>{error('message')}</div>
           <div className="contact-field"><label htmlFor="contact-phone">Phone / WhatsApp <small>(optional)</small></label><div className="contact-phone-row"><CountryCodePicker value={country.iso2} onChange={setCountry} label="Country calling code"/><input id="contact-phone" name="phone" type="tel" autoComplete="tel-national" placeholder="Your national number" value={form.phone} onChange={e => update('phone',e.target.value)} aria-invalid={!!errors.phone} aria-describedby={errors.phone ? 'contact-phone-error' : undefined}/></div>{error('phone')}</div>
           {status === 'error' && <p className="contact-error" role="alert">{serverError} You can also email {SITE.email} directly.</p>}
-          <p className="contact-draft-explainer">Your message is sent straight to us — no email app needed. We only use your details to reply.</p>
+          <p className="contact-draft-explainer">Your details are used only to reply. Sending a message does not start a project.</p>
           <button type="submit" className="contact-submit" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : 'Send message'} <ArrowRight aria-hidden="true"/></button>
         </form>}
       </div>

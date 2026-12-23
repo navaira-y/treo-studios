@@ -4,7 +4,7 @@ import { SITE, bookingHref } from '../config/site';
 import './about.css';
 
 const PRINCIPLES = [
-  { title: 'Business first', body: 'We start with your customers, your team and the work between them — not with technology for its own sake.' },
+  { title: 'A conversation first', body: 'Bring a rough idea or an unfinished problem. We’ll ask questions and explain the next step in plain language.' },
   { title: 'Fixed quote, no surprises', body: 'You get a clear scope and fixed price in writing before we build. If a simpler setup fits, we will say so.' },
   { title: 'Working versions, not slideware', body: 'You review real, working software at each stage and shape the next step.' },
   { title: 'You own the work', body: 'The delivered website, system and content are yours. Handover and training are included.' },
@@ -23,7 +23,7 @@ export const AboutPage: React.FC<{ onNavigate: (page: string) => void }> = ({ on
       <section className="abt-intro abt-container">
         <span className="editorial-kicker">ABOUT TREO STUDIOS</span>
         <h1>A head for business.<br />A hand in the build.</h1>
-        <p className="mt-6 max-w-2xl text-slate-600">Treo Studios is a software and AI studio for growing businesses in {SITE.location}. We plan, design and build websites, apps and automation around the way your business actually works.</p>
+        <p className="mt-6 max-w-2xl text-slate-600">Treo Studios is a software and AI studio for growing businesses in {SITE.location}. We plan, design and build websites, apps and automation around the way your business actually works. You can start with a rough idea; we’ll help make the next step clear.</p>
         <p className="mt-4 text-sm font-mono text-slate-500">{SITE.businessHours} · {SITE.responsePromise}</p>
         <div className="abt-intro-bottom">
           <a href="/projects" onClick={event => navigate(event, '/projects')}>See our work <ArrowUpRight aria-hidden="true" /></a>
