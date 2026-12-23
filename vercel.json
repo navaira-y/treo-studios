@@ -1,8 +1,26 @@
 {
-  "rewrites": [
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "routes": [
     {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
+      "src": "^/(.*)$",
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "SAMEORIGIN",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+        "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://vitals.vercel-insights.com https://va.vercel-scripts.com; frame-src https://calendar.google.com https://calendly.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/assets/(.*)$",
+      "headers": { "Cache-Control": "public, max-age=31536000, immutable" },
+      "continue": true
+    },
+    { "src": "^/(projects|about|contact|privacy|terms)/?$", "dest": "/index.html" },
+    { "src": "^/project/(valery-residences|acelt-app|acelt-admin|pharmacore-pos|beanpoint-sales|spamshield-nlp)/?$", "dest": "/index.html" },
+    { "handle": "filesystem" },
+    { "src": "^/api/(.*)$", "dest": "/api/404" },
+    { "src": "^/(.*)$", "status": 404, "dest": "/404.html" }
   ]
 }

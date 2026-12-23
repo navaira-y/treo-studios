@@ -3,10 +3,10 @@ import { Coffee, ShieldCheck, BarChart3, Inbox, ArrowUpRight } from 'lucide-reac
 import './project-previews.css';
 
 const IMAGES: Record<string, [string, string]> = {
-  'valery-residences': ['valery-screen.jpg', 'Valery property website'],
-  'acelt-app': ['acelt-screen.jpg', 'ACELT learning app'],
-  'acelt-admin': ['aceltadmin-screen.jpg', 'ACELT content management interface'],
-  'pharmacore-pos': ['pharmacore-screen.jpg', 'PharmaCore sales and inventory interface'],
+  'valery-residences': ['valery-screen.webp', 'Valery property website'],
+  'acelt-app': ['acelt-screen.webp', 'ACELT learning app'],
+  'acelt-admin': ['aceltadmin-screen.webp', 'ACELT content management interface'],
+  'pharmacore-pos': ['pharmacore-screen.webp', 'PharmaCore sales and inventory interface'],
 };
 export const ProjectPreview: React.FC<{ projectId: string; mini?: boolean }> = ({ projectId, mini = false }) => {
   const image = IMAGES[projectId];

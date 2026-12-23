@@ -52,7 +52,7 @@ export const StandingRobotWithEyes: React.FC<StandingRobotWithEyesProps> = ({ cl
   const greet = () => { sounds.playClick(); clearTimeout(happyTimer.current); setHappy(true); happyTimer.current = setTimeout(() => setHappy(false), 1300); };
 
   return <div ref={containerRef} role="button" tabIndex={0} aria-label="Say hello to Treo Bot" onClick={greet} onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); greet(); } }} className={`relative inline-block select-none cursor-pointer pointer-events-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-petrol rounded-3xl ${className}`} style={{ width: imageWidth, height: imageHeight, transform: `scale(${scale})`, transformOrigin: 'bottom center' }}>
-    <img src="/assets/robot/treo-friendly-standing-blank.png" alt="Friendly Treo robot standing upright" width={968} height={1625} className="w-full h-full block pointer-events-none" draggable={false}/>
+    <img src="/assets/robot/treo-friendly-standing-blank.webp" alt="Friendly Treo robot standing upright" width={968} height={1625} className="w-full h-full block pointer-events-none" draggable={false}/>
     <svg viewBox="0 0 968 1625" preserveAspectRatio="none" className="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
       <defs><filter id={glowId} x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7" result="glow"/><feMerge><feMergeNode in="glow"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
       <g>

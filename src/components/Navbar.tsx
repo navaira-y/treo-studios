@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
-import { sounds } from '../utils/sound';
 
 interface NavbarProps {
   currentPage: string;
@@ -20,12 +19,12 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
   const navLinks = [
     { label: 'What We Do', path: '/#services' },
     { label: 'Projects', path: '/projects' },
+    { label: 'Pricing', path: '/#pricing' },
     { label: 'About Us', path: '/about' },
     { label: 'Contact', path: '/contact' },
   ];
 
   const handleNav = (path: string) => {
-    sounds.playClick();
     setMobileOpen(false);
 
     if (path.startsWith('/#')) {

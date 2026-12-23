@@ -1,44 +1,63 @@
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { useReducedMotion } from '../utils/motion';
+import { SITE, bookingHref } from '../config/site';
 import './about.css';
-import { AboutScrollLine } from '../components/AboutScrollLine';
 
-interface AboutPageProps { onNavigate: (page: string) => void; }
-// Replace these four placeholders with your team's details and local image URLs.
-// Example photo URL: '/assets/team/name.jpg'. Portraits are cropped to 4:5.
-const TEAM: { name: string; role: string; photo: string | null }[] = [
-  { name: 'Name to come', role: 'Role to come', photo: null },
-  { name: 'Name to come', role: 'Role to come', photo: null },
-  { name: 'Name to come', role: 'Role to come', photo: null },
-  { name: 'Name to come', role: 'Role to come', photo: null },
+const PRINCIPLES = [
+  { title: 'Business first', body: 'We start with your customers, your team and the work between them — not with technology for its own sake.' },
+  { title: 'Fixed quote, no surprises', body: 'You get a clear scope and fixed price in writing before we build. If a simpler setup fits, we will say so.' },
+  { title: 'Working versions, not slideware', body: 'You review real, working software at each stage and shape the next step.' },
+  { title: 'You own the work', body: 'The delivered website, system and content are yours. Handover and training are included.' },
 ];
-function HeadingWords({text}: {text:string}) {
-  return <span className="abt-words" aria-label={text}>{text.split(' ').map((word,index)=><span className="abt-word" aria-hidden="true" key={`${word}-${index}`}><span style={{'--delay':`${index*45}ms`} as React.CSSProperties}>{word}</span></span>)}</span>;
-}
-export const AboutPage: React.FC<AboutPageProps> = ({onNavigate}) => {
-  const root=useRef<HTMLDivElement>(null);
-  const reduced=useReducedMotion();
-  useEffect(()=>{
-    const page=root.current;if(!page)return;
-    const scenes=[...page.querySelectorAll<HTMLElement>('[data-abt-scene]')];
-    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.setAttribute('data-entered','true');observer.unobserve(entry.target);}}),{threshold:.08});
-    scenes.forEach(scene=>{if(reduced)scene.setAttribute('data-entered','true');else observer.observe(scene);});
-    return()=>observer.disconnect();
-  },[reduced]);
-  const navigate=(event:React.MouseEvent<HTMLAnchorElement>,path:string)=>{if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();onNavigate(path);}};
-  return <div className="abt-page" ref={root}>
-    <section className="abt-intro abt-container" data-abt-scene>
-      <span className="editorial-kicker">ABOUT TREO STUDIOS</span>
-      <h1><HeadingWords text="A head for business."/><HeadingWords text="A hand in the build."/></h1>
-      <div className="abt-intro-bottom"><a href="/projects" onClick={e=>navigate(e,'/projects')}>See our work <ArrowUpRight aria-hidden="true"/></a></div>
-    </section>
-    <AboutScrollLine/>
-    <section className="abt-people abt-container" data-abt-scene aria-labelledby="team-title">
-      <span className="editorial-kicker">THE TEAM</span>
-      <h2 id="team-title"><HeadingWords text="Meet the people behind it."/></h2>
-      <div className="abt-portraits">{TEAM.map((member,index)=><figure className="abt-person" key={index} style={{'--delay':`${index*100}ms`} as React.CSSProperties}><div className="abt-photo">{member.photo?<img src={member.photo} alt={member.name} loading="lazy"/>:<span className="abt-photo-placeholder">PHOTO / 0{index+1}</span>}</div><figcaption><h3>{member.name}</h3><p>{member.role}</p></figcaption></figure>)}</div>
-    </section>
-    <section className="abt-offer" data-abt-scene><div className="abt-container"><span className="editorial-kicker">WHAT WE DO</span><h2><HeadingWords text="Plan it. Design it. Build it."/></h2><div className="abt-offer-bottom"><ul aria-label="Our services"><li>Business & product planning</li><li>Websites, apps & business systems</li><li>AI automation & integrations</li></ul><a href="/contact" onClick={e=>navigate(e,'/contact')}>Tell us what you have in mind <ArrowUpRight aria-hidden="true"/></a></div></div></section>
-  </div>;
+
+export const AboutPage: React.FC<{ onNavigate: (page: string) => void }> = ({ onNavigate }) => {
+  const isExternal = bookingHref.startsWith('http');
+  const navigate = (event: React.MouseEvent<HTMLAnchorElement>, path: string) => {
+    if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+      event.preventDefault(); onNavigate(path);
+    }
+  };
+
+  return (
+    <div className="abt-page">
+      <section className="abt-intro abt-container">
+        <span className="editorial-kicker">ABOUT TREO STUDIOS</span>
+        <h1>A head for business.<br />A hand in the build.</h1>
+        <p className="mt-6 max-w-2xl text-slate-600">Treo Studios is a software and AI studio for growing businesses in {SITE.location}. We plan, design and build websites, apps and automation around the way your business actually works.</p>
+        <p className="mt-4 text-sm font-mono text-slate-500">{SITE.businessHours} · {SITE.responsePromise}</p>
+        <div className="abt-intro-bottom">
+          <a href="/projects" onClick={event => navigate(event, '/projects')}>See our work <ArrowUpRight aria-hidden="true" /></a>
+          <a href={bookingHref} target={isExternal ? '_blank' : undefined} rel={isExternal ? 'noopener noreferrer' : undefined} onClick={isExternal ? undefined : event => navigate(event, '/contact')}>Book a free intro call <ArrowUpRight aria-hidden="true" /></a>
+        </div>
+      </section>
+
+      <section className="abt-container py-16 sm:py-20" aria-labelledby="principles-title">
+        <span className="editorial-kicker">HOW WE WORK</span>
+        <h2 id="principles-title" className="mt-4">What you can expect.</h2>
+        <div className="grid gap-5 sm:grid-cols-2 mt-8">
+          {PRINCIPLES.map(principle => (
+            <article key={principle.title} className="editorial-card rounded-xl p-6">
+              <h3 className="font-display text-lg">{principle.title}</h3>
+              <p className="mt-2 text-slate-600">{principle.body}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="abt-offer" aria-labelledby="offer-title">
+        <div className="abt-container">
+          <span className="editorial-kicker">WHAT WE DO</span>
+          <h2 id="offer-title" className="mt-4">Plan it. Design it. Build it.</h2>
+          <div className="abt-offer-bottom">
+            <ul aria-label="Our services">
+              <li>Business &amp; product planning</li>
+              <li>Websites, apps &amp; business systems</li>
+              <li>AI automation &amp; integrations</li>
+            </ul>
+            <a href={bookingHref} target={isExternal ? '_blank' : undefined} rel={isExternal ? 'noopener noreferrer' : undefined} onClick={isExternal ? undefined : event => navigate(event, '/contact')}>Book a free intro call <ArrowUpRight aria-hidden="true" /></a>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
 };

@@ -1,20 +1,20 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  Building2, 
-  Sparkles, 
-  Search, 
-  CheckCircle2, 
-  FileText, 
-  ShieldCheck, 
-  BarChart3, 
-  Layers, 
-  Headphones, 
-  BookOpen, 
-  PenTool, 
-  Mic, 
-  Printer, 
-  Coffee, 
-  Mail, 
+import {
+  Building2,
+  Sparkles,
+  Search,
+  CheckCircle2,
+  FileText,
+  ShieldCheck,
+  BarChart3,
+  Layers,
+  Headphones,
+  BookOpen,
+  PenTool,
+  Mic,
+  Printer,
+  Coffee,
+  Mail,
   AlertTriangle,
   Maximize2,
   X
@@ -99,9 +99,9 @@ export const ValeryResidencesScreen: React.FC<ScreenProps> = ({ mini = false }) 
   if (mini) {
     return (
       <div className="w-full h-full bg-white flex flex-col relative overflow-hidden select-none">
-        <img 
-          src="/assets/projects/valery-screen.jpg" 
-          alt="Valery Residences Preview" 
+        <img
+          src="/assets/projects/valery-screen.webp"
+          alt="Valery Residences Preview"
           className="w-full h-full object-cover object-top"
         />
         <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#014E62]/90 via-[#014E62]/40 to-transparent p-2 text-white">
@@ -116,7 +116,7 @@ export const ValeryResidencesScreen: React.FC<ScreenProps> = ({ mini = false }) 
     <>
       {lightboxOpen && (
         <LightboxModal
-          src="/assets/projects/valery-screen.jpg"
+          src="/assets/projects/valery-screen.webp"
           alt="Valery Residences UI Screen"
           title="Valery Residences  -  Interactive Architecture Platform"
           onClose={() => setLightboxOpen(false)}
@@ -146,13 +146,13 @@ export const ValeryResidencesScreen: React.FC<ScreenProps> = ({ mini = false }) 
         </div>
 
         {/* Screen Visual Hero - Completely uncropped in mobile & clickable */}
-        <div 
+        <div
           onClick={() => setLightboxOpen(true)}
           className="relative w-full bg-slate-100 flex items-center justify-center overflow-hidden cursor-zoom-in group"
         >
-          <img 
-            src="/assets/projects/valery-screen.jpg" 
-            alt="Valery Residences UI Screen" 
+          <img
+            src="/assets/projects/valery-screen.webp"
+            alt="Valery Residences UI Screen"
             className="w-full h-auto max-h-[580px] object-contain transition-transform duration-200 group-hover:scale-[1.01]"
           />
           <div className="absolute top-3 right-3 bg-slate-900/80 backdrop-blur-sm text-white px-2.5 py-1 rounded-full text-[11px] font-mono flex items-center gap-1.5 opacity-90 group-hover:opacity-100 transition-opacity shadow-md">
@@ -212,9 +212,9 @@ export const AceltMobileScreen: React.FC<ScreenProps> = ({ mini = false }) => {
         <div className="w-8 h-1 bg-slate-600 rounded-full mx-auto mb-1 shrink-0"></div>
         {/* Screen */}
         <div className="w-full flex-1 overflow-hidden rounded-lg relative">
-          <img 
-            src="/assets/projects/acelt-screen.jpg" 
-            alt="ACELT Mobile Preview" 
+          <img
+            src="/assets/projects/acelt-screen.webp"
+            alt="ACELT Mobile Preview"
             className="w-full h-full object-cover object-top"
           />
         </div>
@@ -230,7 +230,7 @@ export const AceltMobileScreen: React.FC<ScreenProps> = ({ mini = false }) => {
     <>
       {lightboxOpen && (
         <LightboxModal
-          src="/assets/projects/acelt-screen.jpg"
+          src="/assets/projects/acelt-screen.webp"
           alt="ACELT Mobile App Interface"
           title="ACELT Mobile  -  IELTS & English Exam Preparation Suite (Flutter)"
           onClose={() => setLightboxOpen(false)}
@@ -264,7 +264,7 @@ export const AceltMobileScreen: React.FC<ScreenProps> = ({ mini = false }) => {
 
         {/* Screen Visual: High-status authentic smartphone presentation */}
         <div className="py-8 sm:py-12 px-4 bg-gradient-to-b from-slate-50 to-slate-100 flex flex-col items-center justify-center">
-          <div 
+          <div
             onClick={() => setLightboxOpen(true)}
             className="w-full max-w-[280px] sm:max-w-[320px] rounded-[38px] border-[8px] border-slate-900 bg-black p-1 shadow-2xl relative cursor-zoom-in group"
           >
@@ -276,9 +276,9 @@ export const AceltMobileScreen: React.FC<ScreenProps> = ({ mini = false }) => {
 
             {/* Uncropped Flutter App Screenshot */}
             <div className="rounded-[30px] overflow-hidden bg-slate-900 relative">
-              <img 
-                src="/assets/projects/acelt-screen.jpg" 
-                alt="ACELT Mobile App Interface" 
+              <img
+                src="/assets/projects/acelt-screen.webp"
+                alt="ACELT Mobile App Interface"
                 className="w-full h-auto block select-none transition-transform duration-200 group-hover:scale-[1.01]"
               />
             </div>
@@ -336,9 +336,9 @@ export const AceltSupervisorScreen: React.FC<ScreenProps> = ({ mini = false }) =
   if (mini) {
     return (
       <div className="w-full h-full bg-white flex flex-col relative overflow-hidden select-none">
-        <img 
-          src="/assets/projects/aceltadmin-screen.jpg" 
-          alt="ACELT Admin Preview" 
+        <img
+          src="/assets/projects/aceltadmin-screen.webp"
+          alt="ACELT Admin Preview"
           className="w-full h-full object-cover object-top"
         />
         <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#014E62]/90 via-[#014E62]/40 to-transparent p-2 text-white">
@@ -353,7 +353,7 @@ export const AceltSupervisorScreen: React.FC<ScreenProps> = ({ mini = false }) =
     <>
       {lightboxOpen && (
         <LightboxModal
-          src="/assets/projects/aceltadmin-screen.jpg"
+          src="/assets/projects/aceltadmin-screen.webp"
           alt="ACELT Admin Portal Dashboard"
           title="ACELT Admin  -  Test Authoring CMS & Student Analytics Portal (Flutter Web)"
           onClose={() => setLightboxOpen(false)}
@@ -383,13 +383,13 @@ export const AceltSupervisorScreen: React.FC<ScreenProps> = ({ mini = false }) =
         </div>
 
         {/* Image - Uncropped & Clickable */}
-        <div 
+        <div
           onClick={() => setLightboxOpen(true)}
           className="relative w-full bg-slate-100 flex items-center justify-center overflow-hidden cursor-zoom-in group"
         >
-          <img 
-            src="/assets/projects/aceltadmin-screen.jpg" 
-            alt="ACELT Admin Portal Dashboard" 
+          <img
+            src="/assets/projects/aceltadmin-screen.webp"
+            alt="ACELT Admin Portal Dashboard"
             className="w-full h-auto max-h-[580px] object-contain transition-transform duration-200 group-hover:scale-[1.01]"
           />
           <div className="absolute top-3 right-3 bg-slate-900/80 backdrop-blur-sm text-white px-2.5 py-1 rounded-full text-[11px] font-mono flex items-center gap-1.5 opacity-90 group-hover:opacity-100 transition-opacity shadow-md">
@@ -445,9 +445,9 @@ export const PharmaCoreScreen: React.FC<ScreenProps> = ({ mini = false }) => {
   if (mini) {
     return (
       <div className="w-full h-full bg-white flex flex-col relative overflow-hidden select-none">
-        <img 
-          src="/assets/projects/pharmacore-screen.jpg" 
-          alt="PharmaCore POS Preview" 
+        <img
+          src="/assets/projects/pharmacore-screen.webp"
+          alt="PharmaCore POS Preview"
           className="w-full h-full object-cover object-top"
         />
         <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#014E62]/90 via-[#014E62]/40 to-transparent p-2 text-white">
@@ -462,7 +462,7 @@ export const PharmaCoreScreen: React.FC<ScreenProps> = ({ mini = false }) => {
     <>
       {lightboxOpen && (
         <LightboxModal
-          src="/assets/projects/pharmacore-screen.jpg"
+          src="/assets/projects/pharmacore-screen.webp"
           alt="PharmaCore POS Desktop Application"
           title="PharmaCore POS  -  Pharmacy Management & Inventory System"
           onClose={() => setLightboxOpen(false)}
@@ -483,7 +483,7 @@ export const PharmaCoreScreen: React.FC<ScreenProps> = ({ mini = false }) => {
               </div>
             </div>
           </div>
-          
+
           {/* Tags: cleanly wrapped on next line on mobile */}
           <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
             <span className="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 font-semibold border border-emerald-200 whitespace-nowrap shadow-xs">
@@ -496,13 +496,13 @@ export const PharmaCoreScreen: React.FC<ScreenProps> = ({ mini = false }) => {
         </div>
 
         {/* Horizontal image: completely uncropped on mobile and clickable */}
-        <div 
+        <div
           onClick={() => setLightboxOpen(true)}
           className="relative w-full bg-slate-100 flex items-center justify-center overflow-hidden cursor-zoom-in group"
         >
-          <img 
-            src="/assets/projects/pharmacore-screen.jpg" 
-            alt="PharmaCore POS Desktop Application" 
+          <img
+            src="/assets/projects/pharmacore-screen.webp"
+            alt="PharmaCore POS Desktop Application"
             className="w-full h-auto max-h-[580px] object-contain transition-transform duration-200 group-hover:scale-[1.01]"
           />
           <div className="absolute top-3 right-3 bg-slate-900/80 backdrop-blur-sm text-white px-2.5 py-1 rounded-full text-[11px] font-mono flex items-center gap-1.5 opacity-90 group-hover:opacity-100 transition-opacity shadow-md">
@@ -628,12 +628,12 @@ export const BeanPointDemandScreen: React.FC<ScreenProps> = ({ mini = false }) =
           <span className="font-bold text-petrol">Hourly Footfall & Beverage Sales Distribution</span>
           <span className="text-slate-500">Peak: 08:30 - 10:30 AM</span>
         </div>
-        
+
         {/* Simple Hourly Histogram */}
         <div className="h-28 w-full flex items-end gap-1.5 pt-2">
           {[30, 45, 95, 100, 75, 60, 80, 50, 40, 65, 55, 35].map((val, i) => (
             <div key={i} className="flex-1 flex flex-col items-center gap-1 h-full justify-end">
-              <div 
+              <div
                 className={`w-full rounded-t transition-all ${
                   val >= 90 ? 'bg-amber-600' : 'bg-slate-300'
                 }`}

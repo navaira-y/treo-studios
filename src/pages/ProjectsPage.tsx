@@ -1,96 +1,40 @@
-import React, { useRef, useState } from 'react';
-import { sounds } from '../utils/sound';
-import { orbitMetrics, useReducedMotion, useScrollProgress, useViewportSize } from '../utils/motion';
+import React from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import { PROJECT_SUMMARIES } from '../content/projectSummaries';
 import { CallToAction } from '../components/CallToAction';
 import { ProjectPreview } from '../components/ProjectPreview';
-interface ProjectsPageProps {
-  onNavigate: (page: string) => void;
-}
 
+export const ProjectsPage: React.FC<{ onNavigate: (page: string) => void }> = ({ onNavigate }) => (
+  <div className="w-full bg-white text-petrol">
+    <section className="projects-opening studio-container pt-32 sm:pt-40 pb-12">
+      <span className="editorial-kicker">TREO / SELECTED PROJECTS</span>
+      <div><h1 className="display-title mt-5">The work.<br /><span>And what makes it work.</span></h1><p className="mt-6 max-w-2xl text-slate-600">Browse six project examples by the problem they solve. Each detail page explains the customer journey, daily tasks and the thinking behind the build.</p></div>
+    </section>
 
-export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const scrollProgress = useScrollProgress(containerRef);
-  const reduced = useReducedMotion();
-  const [hoveredId, setHoveredId] = useState<string | null>(null);
-  const [focusedId, setFocusedId] = useState<string | null>(null);
-  const [mouseOffset, setMouseOffset] = useState({ x: 0, y: 0 });
-  const { width, height } = useViewportSize();
-  const layout = orbitMetrics(width, height);
-
-  // Keep the single full revolution; the nearest story changes along the scroll.
-  const spinAngle = reduced ? 0 : scrollProgress * 360;
-  const scrollIndex = Math.min(PROJECT_SUMMARIES.length - 1, Math.floor(scrollProgress * PROJECT_SUMMARIES.length));
-  const active = PROJECT_SUMMARIES.find((project) => project.id === (focusedId || hoveredId)) || PROJECT_SUMMARIES[scrollIndex];
-
-  const openProject = (id: string) => onNavigate(`/project/${id}`);
-
-  return (
-    <div className="w-full bg-white text-petrol">
-      <section className="projects-opening studio-container">
-        <span className="editorial-kicker">TREO / SELECTED PROJECTS</span>
-        <div><h1>The work.<br/><span>And what makes<br/>it work.</span></h1><p>A screen is only part of the story. Explore the customer journeys, daily tasks and decisions behind these projects.<span className="projects-scroll-cue" aria-hidden="true">↓</span></p></div>
-      </section>
-
-      <div
-        ref={containerRef}
-        className="project-orbit-section"
-        data-project-orbit
-        onMouseMove={(event) => {
-          if (layout.mobile || reduced || !window.matchMedia('(pointer: fine)').matches) return;
-          setMouseOffset({ x: (event.clientX / width - 0.5) * 10, y: (event.clientY / height - 0.5) * 6 });
-        }}
-        onMouseLeave={() => setMouseOffset({ x: 0, y: 0 })}
-      >
-        <div className="project-orbit-sticky">
-          <div className="orbit-stage">
-            {PROJECT_SUMMARIES.map((project, index) => {
-              const angle = ((index * 60 + spinAngle) * Math.PI) / 180;
-              const posX = Math.cos(angle) * layout.radiusX + (layout.mobile ? 0 : mouseOffset.x);
-              const posY = Math.sin(angle) * layout.radiusY + (layout.mobile ? 0 : mouseOffset.y);
-              const isApp = project.id === 'acelt-app';
-              return (
-                <div
-                  key={project.id}
-                  role="button"
-                  tabIndex={0}
-                  aria-label={`${project.name}. ${project.line} Open the project.`}
-                  data-project-tile={project.id}
-                  data-active={active.id === project.id}
-                  className="orbit-tile"
-                  onClick={() => openProject(project.id)}
-                  onKeyDown={(event) => {
-                    if (event.key === 'Enter' || event.key === ' ') {
-                      event.preventDefault();
-                      openProject(project.id);
-                    }
-                  }}
-                  onFocus={() => setFocusedId(project.id)}
-                  onBlur={() => setFocusedId(null)}
-                  onMouseEnter={() => { sounds.playHover(); setHoveredId(project.id); }}
-                  onMouseLeave={() => setHoveredId(null)}
-                  style={{
-                    width: isApp ? layout.appWidth : layout.tileWidth,
-                    height: isApp ? layout.appHeight : layout.tileHeight,
-                    transform: `translate3d(${posX}px, ${posY}px, 0) translate(-50%, -50%)`,
-                  }}
-                >
-                  <div className="orbit-screen" aria-hidden="true"><ProjectPreview projectId={project.id} mini /></div>
-                  <span className="orbit-project-name">{project.name}</span>
-                </div>
-              );
-            })}
-          </div>
-          <p className="orbit-instruction">Scroll to rotate. Select a project to see how it works.</p>
-        </div>
+    <section className="studio-container pb-16 sm:pb-24" aria-label="Project examples">
+      <div className="grid gap-6 md:grid-cols-2">
+        {PROJECT_SUMMARIES.map((project, index) => (
+          <article key={project.id} className="editorial-card rounded-2xl overflow-hidden flex flex-col">
+            <a href={`/project/${project.id}`} className="flex flex-col flex-1" onClick={event => {
+              if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button === 0) {
+                event.preventDefault(); onNavigate(`/project/${project.id}`);
+              }
+            }}>
+              <div className="bg-slate-50 border-b border-slate-200 p-4 sm:p-6">
+                <div className="flex items-center justify-between mb-4 font-mono text-xs text-slate-500"><span>0{index + 1} / {project.stat.toUpperCase()}</span><ArrowUpRight size={18} aria-hidden="true" /></div>
+                <div className="overflow-hidden rounded-lg border border-slate-200 bg-white"><ProjectPreview projectId={project.id} /></div>
+              </div>
+              <div className="p-6 flex flex-col flex-1">
+                <h2 className="font-display text-2xl">{project.name}</h2>
+                <p className="mt-3 text-sm leading-relaxed text-slate-600 flex-1">{project.line}</p>
+                <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold">View project details <ArrowUpRight size={16} aria-hidden="true" /></span>
+              </div>
+            </a>
+          </article>
+        ))}
       </div>
-
-      <section className="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
-        <div className="project-quick-links" aria-label="All projects">{PROJECT_SUMMARIES.map(project => <button key={project.id} onClick={() => openProject(project.id)}>{project.name}<span aria-hidden="true">↗</span></button>)}</div>
-
-      </section>
-      <CallToAction onNavigate={onNavigate} />
-    </div>
-  );
-};
+      <p className="mt-6 text-xs text-slate-500">Interface previews are illustrative. BeanPoint and SpamShield use sample data and are labeled as interface concepts.</p>
+    </section>
+    <CallToAction onNavigate={onNavigate} />
+  </div>
+);

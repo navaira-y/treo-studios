@@ -4,3 +4,6 @@ dist
 *.local
 tsconfig.tsbuildinfo
 *.mp4
+.env
+.env.*
+!.env.example

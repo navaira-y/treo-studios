@@ -45,6 +45,12 @@ async function buildHarness() {
           media: query,
           addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {},
         });
+        window.IntersectionObserver = class {
+          observe() {} unobserve() {} disconnect() {}
+        };
+        window.ResizeObserver = class {
+          observe() {} unobserve() {} disconnect() {}
+        };
         window.__scrollTargets = [];
         window.Element.prototype.scrollIntoView = function () { window.__scrollTargets.push(this.id); };
         window.scrollTo = () => {};
