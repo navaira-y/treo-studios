@@ -1420,3 +1420,4 @@ body { background: var(--treo-sky); color: var(--treo-ink); overflow-x: clip; }
  .treo-manifesto-pin{height:300vh}.treo-manifesto-layout{grid-template-columns:1fr;gap:24px}.treo-safe-orbit{min-height:300px}.treo-safe-visual>p{display:none}.treo-manifesto-line p{font-size:clamp(1.35rem,6vw,2rem)}.treo-word-popup{left:8%;top:78%;max-width:280px}.treo-safe-core{width:92px;height:92px;font-size:1.45rem}.treo-safe-card{width:210px;padding:12px 14px}
 }
 @media (prefers-reduced-motion:reduce){.treo-manifesto-pin{height:auto}.treo-manifesto-sticky{position:relative;height:auto;padding-block:96px}.treo-manifesto-line,.treo-word-popup,.treo-safe-card{transition:none}}
+.treo-word-popup { left: 38%; top: 96%; }
