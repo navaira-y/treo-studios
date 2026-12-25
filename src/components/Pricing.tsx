@@ -37,8 +37,8 @@ export const Pricing: React.FC<PricingProps> = ({
     const draw = () => {
       frame = 0;
       const rect = journey.getBoundingClientRect();
-      const travel = Math.max(1, rect.height - window.innerHeight * 0.08);
-      const progress = reduced ? 1 : Math.min(1, Math.max(0, ((window.innerHeight * 1.02 - rect.top) / travel) * 1.34));
+      const travel = Math.max(1, rect.height - window.innerHeight * 0.28);
+      const progress = reduced ? 1 : Math.min(1, Math.max(0, (window.innerHeight * 0.8 - rect.top) / travel));
       path.style.strokeDashoffset = String(length * (1 - progress));
       journey.dataset.scrollProgress = progress.toFixed(4);
       journey.querySelectorAll<HTMLElement>('[data-service-stop]').forEach((stop) => {
