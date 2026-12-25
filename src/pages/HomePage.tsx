@@ -100,7 +100,7 @@ const Manifesto: React.FC = () => {
     return () => { window.cancelAnimationFrame(frame); window.removeEventListener('scroll', schedule); window.removeEventListener('resize', schedule); };
   }, [reduced]);
 
-  const frontier = progress * chars.length;
+  const frontier = progress * (chars.length + 22);
   return (
     <section ref={sectionRef} id="who" className="treo-manifesto-v2" aria-labelledby="who-heading">
       <div className="treo-manifesto-v2-sticky">
