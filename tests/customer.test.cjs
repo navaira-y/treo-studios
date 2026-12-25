@@ -22,7 +22,7 @@ const check = (label, condition, detail = '') => {
 
   const home = await render('/');
   const homeText = textOf(home.doc.body);
-  check('home has one clear value proposition', home.doc.querySelectorAll('main h1').length === 1 && homeText.includes('Grow your business with a website, software and AI that fit how you work.'));
+  check('home has one clear value proposition', home.doc.querySelectorAll('main h1').length === 1 && homeText.includes('Grow your') && homeText.includes('We build') && homeText.includes('what helps'));
   check('home names the audience without Australia-only positioning', homeText.includes('growing businesses') && !homeText.includes('AUSTRALIA') && !homeText.includes('Australia time'));
   check('hero CTAs are visible without scrolling', homeText.includes('Book a free intro call') && homeText.includes('See starting prices') && !home.doc.querySelector('[data-custom-cursor]'));
   const heroBook = [...home.doc.querySelectorAll('button')].find(button => button.textContent.includes('Book a free intro call'));
@@ -34,7 +34,7 @@ const check = (label, condition, detail = '') => {
   await wait(80);
   check('services and starting prices are present without timelines', home.doc.querySelector('#services') && home.doc.querySelector('#pricing') && homeText.includes('$950') && homeText.includes('$2,900') && homeText.includes('$3,500') && homeText.includes('$6,500') && !homeText.includes('weeks'));
   check('process includes client outputs without durations', homeText.includes('You receive:') && homeText.includes('Written plan and fixed quote') && !homeText.includes('weeks'));
-  check('home makes the first step approachable', homeText.includes('A rough idea is enough') && homeText.includes('Website') && homeText.includes('Software') && homeText.includes('AI') && !homeText.includes('A CLEAR NEXT STEP'));
+  check('home makes the first step approachable', homeText.includes('A rough idea is enough') && homeText.includes('website that sells') && homeText.includes('software without') && homeText.includes('AI for the repeat') && !homeText.includes('A CLEAR NEXT STEP'));
   const aiQuestion = [...home.doc.querySelectorAll('.faq-question')].find(button => button.textContent.includes('What could AI do'));
   click(aiQuestion, home.window);
   await wait(80);

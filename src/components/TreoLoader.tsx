@@ -29,7 +29,7 @@ export const TreoLoader: React.FC = () => {
           <path
             className="treo-loader-path"
             d="M 400 160 L 228 160 L 228 360 L 400 360 L 590 160 L 772 160 L 772 360 L 580 360 L 400 540 L 400 710 L 600 710 L 600 520"
-            pathLength={100}
+           
           />
           <circle className="treo-loader-node treo-loader-node-start" cx="400" cy="160" r="34" />
           <circle className="treo-loader-node treo-loader-node-end" cx="600" cy="520" r="34" />

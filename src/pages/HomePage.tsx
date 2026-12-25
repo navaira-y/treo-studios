@@ -7,12 +7,11 @@ import { SITE } from '../config/site';
 import { openBookingModal } from '../utils/booking';
 import { useReducedMotion } from '../utils/motion';
 
-const MANIFESTO_LINES = [
-  { text: 'We are Treo. We build what your customers touch, and what your team relies on.', popup: null },
-  { text: 'A website that makes the offer obvious.', popup: 'So the right people enquire, instead of guessing.' },
-  { text: 'Software that removes the busywork.', popup: 'One place for the job, instead of five tabs and a spreadsheet.' },
-  { text: 'AI that handles the repeat work.', popup: 'Routine replies and documents, with a person checking what matters.' },
-  { text: 'You stay in control of every step.', popup: 'Written plan. Fixed scope. Your work stays yours.' },
+const MANIFESTO = 'We are Treo. We build the website your customers judge you by, the software your team actually enjoys using, and the AI that quietly handles the repeat work, so your business feels lighter, clearer and in control.';
+const MANIFESTO_STICKERS = [
+  { at: 0.48, text: 'software = one place for the job', className: 'sticker-one' },
+  { at: 0.82, text: 'AI = repeat work, checked by a person', className: 'sticker-two' },
+  { at: 0.985, text: 'a safe place to bring the work', className: 'sticker-three' },
 ];
 
 const PROMISES = [
@@ -81,6 +80,7 @@ const Manifesto: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const [progress, setProgress] = useState(0);
   const reduced = useReducedMotion();
+  const chars = MANIFESTO.split('');
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -91,9 +91,7 @@ const Manifesto: React.FC = () => {
       if (reduced) { setProgress(1); return; }
       const rect = section.getBoundingClientRect();
       const travel = Math.max(1, rect.height - window.innerHeight);
-      const next = Math.min(1, Math.max(0, -rect.top / travel));
-      setProgress(next);
-      section.dataset.manifestoProgress = next.toFixed(4);
+      setProgress(Math.min(1, Math.max(0, -rect.top / travel)));
     };
     const schedule = () => { if (!frame) frame = window.requestAnimationFrame(read); };
     read();
@@ -102,38 +100,24 @@ const Manifesto: React.FC = () => {
     return () => { window.cancelAnimationFrame(frame); window.removeEventListener('scroll', schedule); window.removeEventListener('resize', schedule); };
   }, [reduced]);
 
-  const stage = reduced ? MANIFESTO_LINES.length : Math.min(MANIFESTO_LINES.length, Math.floor(progress * MANIFESTO_LINES.length) + 1);
+  const frontier = progress * chars.length;
   return (
-    <section ref={sectionRef} id="who" className="treo-manifesto-pin" aria-labelledby="who-heading">
-      <div className="treo-manifesto-sticky">
-        <div className="studio-container treo-manifesto-layout">
-          <div className="treo-manifesto-copy">
-            <span className="editorial-kicker">WHO WE ARE</span>
-            <h2 id="who-heading" className="treo-visually-hidden">Who Treo is and how we help your business</h2>
-            <div className="treo-manifesto-lines">
-              {MANIFESTO_LINES.map((line, index) => {
-                const active = index < stage;
-                const current = index === stage - 1;
-                return (
-                  <div key={line.text} className="treo-manifesto-line" data-active={active} data-current={current}>
-                    <p>{line.text}</p>
-                    {line.popup && <span className="treo-word-popup" data-visible={current}>{line.popup}</span>}
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-          <div className="treo-safe-visual" aria-hidden="true">
-            <div className="treo-safe-orbit" data-stage={stage}>
-              <span className="treo-safe-core">treo</span>
-              <span className="treo-safe-card card-enquiry" data-visible={stage >= 2}><small>New enquiry</small><strong>Assigned to the right person</strong></span>
-              <span className="treo-safe-card card-work" data-visible={stage >= 3}><small>Busywork</small><strong>One clear place for the job</strong></span>
-              <span className="treo-safe-card card-ai" data-visible={stage >= 4}><small>Repeat work</small><strong>Handled, then checked by a person</strong></span>
-              <span className="treo-safe-card card-control" data-visible={stage >= 5}><small>You decide</small><strong>Plan, scope and price in writing</strong></span>
-            </div>
-            <p>A safe place to bring the work.</p>
-          </div>
-        </div>
+    <section ref={sectionRef} id="who" className="treo-manifesto-v2" aria-labelledby="who-heading">
+      <div className="treo-manifesto-v2-sticky">
+        <span className="treo-manifesto-eyebrow"><i /> WHO WE ARE</span>
+        <h2 id="who-heading" className="treo-visually-hidden">Who Treo is and how we help your business</h2>
+        <p className="treo-manifesto-v2-text" aria-label={MANIFESTO}>
+          {chars.map((char, index) => {
+            const distance = frontier - index;
+            const state = reduced || distance > 14 ? 'done' : distance > 0 ? 'frontier' : 'ghost';
+            const weight = state === 'done' ? 760 : state === 'frontier' ? 820 : 430;
+            const width = state === 'ghost' ? 72 : 96;
+            return <span key={index} aria-hidden="true" data-state={state} style={{ fontWeight: weight, fontVariationSettings: `'wdth' ${width}` }}>{char}</span>;
+          })}
+        </p>
+        {MANIFESTO_STICKERS.map((sticker) => (
+          <span key={sticker.text} className={`treo-manifesto-sticker ${sticker.className}`} data-visible={reduced || progress >= sticker.at}>{sticker.text}</span>
+        ))}
       </div>
     </section>
   );
@@ -234,30 +218,37 @@ export const HomePage: React.FC<{ onNavigate: (page: string) => void }> = ({ onN
   return (
     <div className="treo-page treo-home">
       <>
-        <section className="treo-hero" aria-labelledby="home-heading">
-          <div className="studio-container treo-hero-focal">
-            <div>
-              <span className="editorial-kicker">TREO STUDIOS FOR GROWING BUSINESSES</span>
-              <h1 id="home-heading">Grow your business with a website, software and AI that fit how you work.</h1>
-              <p className="treo-hero-copy">
-                Tell us what is not working. We listen first, explain the options in plain language and agree the scope and fixed price with you before any work begins.
-              </p>
-              <div className="treo-hero-actions">
-                <button type="button" className="treo-button treo-button-peach" onClick={openBookingModal}>
-                  Book a free intro call <ArrowUpRight size={17} aria-hidden="true" />
-                </button>
-                <button type="button" className="treo-button treo-button-dark" onClick={showPricing}>
-                  See starting prices <ArrowRight size={17} aria-hidden="true" />
-                </button>
-              </div>
-              <p className="treo-hero-note">A rough idea is enough. {SITE.responsePromise}</p>
+        <section className="treo-hero-v2" aria-labelledby="home-heading">
+          <div className="treo-hero-v2-inner">
+            <span className="treo-hero-eyebrow">TREO STUDIOS FOR GROWING BUSINESSES · WEBSITES, SOFTWARE & AI</span>
+            <h1 id="home-heading">
+              <span>Grow your</span>
+              <span>business<em>.</em></span>
+              <span className="treo-hero-outline">We build</span>
+              <span>what helps<em>.</em></span>
+            </h1>
+            <span className="treo-hero-sticker sticker-web">a website that sells the offer</span>
+            <span className="treo-hero-sticker sticker-soft">software without the busywork</span>
+            <span className="treo-hero-sticker sticker-ai">AI for the repeat work</span>
+            <p className="treo-hero-v2-copy">Tell us what is not working. We listen first, explain the options in plain language and agree scope and fixed price before we build.</p>
+            <div className="treo-hero-actions">
+              <button type="button" className="treo-button treo-button-peach" onClick={openBookingModal}>Book a free intro call <ArrowUpRight size={17} aria-hidden="true" /></button>
+              <button type="button" className="treo-button treo-button-dark" onClick={showPricing}>See starting prices <ArrowRight size={17} aria-hidden="true" /></button>
             </div>
-            <div className="treo-hero-scan" aria-label="What Treo builds">
-              <span><strong>Website</strong> that makes the offer obvious</span>
-              <span><strong>Software</strong> that removes busywork</span>
-              <span><strong>AI</strong> that handles repeat work</span>
+            <p className="treo-hero-note">A rough idea is enough. {SITE.responsePromise}</p>
+            <div className="treo-hero-stage" aria-hidden="true">
+              <svg className="treo-hero-route" viewBox="0 0 1200 360" preserveAspectRatio="none"><path d="M-20 300 C 220 80, 420 340, 650 170 C 850 25, 1030 260, 1220 90" /></svg>
+              <div className="treo-stage-browser">
+                <div className="treo-stage-bar"><i /><i /><i /><span>yourbusiness.com</span></div>
+                <strong>Clear offer.<br />Easy enquiry.</strong>
+                <span className="treo-stage-button">Book now</span>
+              </div>
+              <div className="treo-stage-card card-job"><small>NEW ENQUIRY</small><strong>Assigned</strong><span>Right person, right away</span></div>
+              <div className="treo-stage-card card-done"><small>REPEAT WORK</small><strong>Handled</strong><span>Checked by a person</span></div>
+              <div className="treo-stage-phone"><small>Today</small><strong>All caught up</strong><span>✓ Enquiries answered</span><span>✓ Documents read</span><span>✓ Team updated</span></div>
             </div>
           </div>
+          <div className="treo-marquee" aria-hidden="true"><div>UNDERSTAND IT · THEN BUILD IT · UNDERSTAND IT · THEN BUILD IT · UNDERSTAND IT · THEN BUILD IT · </div></div>
         </section>
 
         <Manifesto />
