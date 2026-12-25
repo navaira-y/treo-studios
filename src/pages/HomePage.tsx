@@ -233,11 +233,9 @@ export const HomePage: React.FC<{ onNavigate: (page: string) => void }> = ({ onN
               <button type="button" className="treo-button treo-button-dark" onClick={showPricing}>See starting prices <ArrowRight size={17} aria-hidden="true" /></button>
             </div>
             <p className="treo-hero-note">A rough idea is enough. {SITE.responsePromise}</p>
-            <div className="treo-gears" aria-label="Website, software and AI working together">
-              <div className="treo-gear gear-web"><span>◉</span><small>Website</small></div>
-              <div className="treo-gear gear-soft"><span>◎</span><small>Software</small></div>
-              <div className="treo-gear gear-ai"><span>✦</span><small>AI</small></div>
-              <p>Three parts. One system that runs your business.</p>
+            <div className="treo-gears" aria-hidden="true">
+              <span className="treo-settings-gear gear-left">⚙</span>
+              <span className="treo-settings-gear gear-right">⚙</span>
             </div>
           </div>
         </section>

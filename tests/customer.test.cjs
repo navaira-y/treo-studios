@@ -34,7 +34,7 @@ const check = (label, condition, detail = '') => {
   await wait(80);
   check('services and starting prices are present without timelines', home.doc.querySelector('#services') && home.doc.querySelector('#pricing') && homeText.includes('$950') && homeText.includes('$2,900') && homeText.includes('$3,500') && homeText.includes('$6,500') && !homeText.includes('weeks'));
   check('process includes client outputs without durations', homeText.includes('You receive:') && homeText.includes('Written plan and fixed quote') && !homeText.includes('weeks'));
-  check('home makes the first step approachable', homeText.includes('A rough idea is enough') && homeText.includes('One system that runs your business') && !homeText.includes('A CLEAR NEXT STEP'));
+  check('home makes the first step approachable', homeText.includes('A rough idea is enough') && homeText.includes('Grow your business') && !homeText.includes('A CLEAR NEXT STEP'));
   const aiQuestion = [...home.doc.querySelectorAll('.faq-question')].find(button => button.textContent.includes('What could AI do'));
   click(aiQuestion, home.window);
   await wait(80);

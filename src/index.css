@@ -1605,3 +1605,7 @@ body,.treo-app,.treo-page,.treo-home,.treo-hero-v2,.treo-services-journey,.treo-
 .treo-services-horizontal .treo-service-stop:nth-child(4){opacity:calc(.12 + clamp(0,(var(--services-progress,0) - .77) * 8,1) * .88)}
 @media(max-width:900px){.treo-gear{width:140px;height:140px}.gear-soft{width:165px;height:165px}.treo-services-track{grid-template-columns:1fr 1fr;padding-top:220px}}
 @media(prefers-reduced-motion:reduce){.treo-gear{animation:none}.treo-services-horizontal .treo-service-stop{opacity:1;transform:none}}
+.treo-gears{height:190px}
+.treo-settings-gear{position:absolute;top:50%;font-size:15rem;line-height:1;color:rgba(1,78,98,.14);animation:treo-spin 36s linear infinite}
+.gear-left{left:-70px;transform:translateY(-50%)}
+.gear-right{right:-70px;transform:translateY(-50%);animation-direction:reverse;color:rgba(230,106,61,.16)}
