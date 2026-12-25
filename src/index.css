@@ -1575,3 +1575,7 @@ body,.treo-app,.treo-page,.treo-home,.treo-hero-v2,.treo-services-journey,.treo-
 .treo-services-horizontal .treo-service-stop{max-height:none;overflow:visible}
 .treo-wave-point{z-index:5}
 @media(max-height:700px){.treo-services-horizontal .treo-service-stop{padding:20px}.treo-services-horizontal .treo-service-stop h3{font-size:2rem}.treo-services-horizontal .treo-service-includes{display:none}}
+.treo-services-wave{transform:none}
+.treo-wave-wrap{z-index:3}
+.treo-services-horizontal .treo-service-stop{background:#fffdf8}
+.treo-services-head{position:relative;z-index:0}
