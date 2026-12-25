@@ -65,7 +65,7 @@ export const Pricing: React.FC<PricingProps> = ({
         <h2 id="pricing-heading">{headingParts.map((part, index) => <span key={part}>{part.trim()}{index === headingParts.length - 1 ? <em>.</em> : '.'}</span>)}</h2>
         <p>{intro}</p>
       </div>
-      <div ref={journeyRef} className="treo-services-pin">        <svg className="treo-services-line treo-services-straight" viewBox="0 0 1000 20" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path className="treo-services-line-ghost" d="M0 10 H1000" pathLength={100} /><path ref={progressRef} className="treo-services-line-progress scroll-line-progress" d="M0 10 H1000" pathLength={100} /></svg>
+      <div ref={journeyRef} className="treo-services-pin">        <div className="treo-wave-wrap" aria-hidden="true"><svg className="treo-services-line treo-services-wave" viewBox="0 0 1000 200" preserveAspectRatio="none" focusable="false"><path className="treo-services-line-ghost" d="M0 100 C 125 20, 250 180, 375 100 C 500 20, 625 180, 750 100 C 875 20, 1000 180, 1125 100" pathLength={100} /><path ref={progressRef} className="treo-services-line-progress scroll-line-progress" d="M0 100 C 125 20, 250 180, 375 100 C 500 20, 625 180, 750 100 C 875 20, 1000 180, 1125 100" pathLength={100} /></svg><span className="treo-wave-point" /></div>
 <div className="treo-services-track">
         <span className="treo-services-terminal treo-services-terminal-start" aria-hidden="true" />
         <span className="treo-services-terminal treo-services-terminal-end" aria-hidden="true" />

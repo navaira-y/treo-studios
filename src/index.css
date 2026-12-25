@@ -1553,3 +1553,20 @@ body,.treo-app,.treo-page,.treo-home,.treo-hero-v2,.treo-services-journey,.treo-
 .treo-services-track{width:max-content;background:transparent;transform:translateX(calc(var(--services-progress,0) * -74vw))}
 .ui-property-hero span{color:#fff!important}
 @media(max-width:900px){.treo-services-track{transform:translateX(calc(var(--services-progress,0) * -258vw))}}
+
+/* Wavy centre services + professional examples */
+.treo-services-pin{height:440vh}
+.treo-wave-wrap{position:sticky;top:50svh;z-index:4;height:0;pointer-events:none}
+.treo-services-wave{position:absolute;left:0;top:-110px;width:100vw;height:220px;margin:0;overflow:visible;transform:translateX(calc(var(--services-progress,0) * -18vw))}
+.treo-services-wave .treo-services-line-ghost{stroke:rgba(230,106,61,.28);stroke-width:3}
+.treo-services-wave .treo-services-line-progress{stroke:#e66a3d;stroke-width:4}
+.treo-wave-point{position:absolute;left:50%;top:-14px;width:28px;height:28px;border-radius:50%;background:#e66a3d;border:5px solid #f7efe3;box-shadow:0 0 0 2px var(--treo-ink);transform:translate(-50%,-50%) scale(calc(.4 + var(--services-progress,0) * .6))}
+.treo-services-track{gap:36vw;padding-left:18vw;padding-right:18vw;transform:translateX(calc(var(--services-progress,0) * -300vw))}
+.treo-services-horizontal .treo-service-stop{flex-basis:64vw;background:rgba(255,253,248,.94)}
+.treo-example-pro{display:grid;gap:28px}
+.treo-example-pro figure{margin:0;overflow:hidden;border-radius:24px;background:#102a33;color:#fff;box-shadow:0 24px 60px rgba(16,42,51,.18)}
+.treo-example-pro img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top}
+.treo-example-pro figcaption{display:flex;justify-content:space-between;gap:20px;padding:20px 24px;font-family:'Archivo',sans-serif}
+.treo-example-pro figcaption span{font-size:1.35rem;font-weight:750}
+.treo-example-pro figcaption small{color:rgba(255,255,255,.72);font-size:.9rem}
+@media(max-width:900px){.treo-services-track{gap:16vw;padding-left:8vw;transform:translateX(calc(var(--services-progress,0) * -300vw))}.treo-services-horizontal .treo-service-stop{flex-basis:84vw}.treo-example-pro figcaption{display:grid}}

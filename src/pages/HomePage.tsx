@@ -155,10 +155,10 @@ const ExamplesTeaser: React.FC<{ onNavigate: (page: string) => void }> = ({ onNa
           View project examples <ArrowRight size={17} aria-hidden="true" />
         </button>
       </div>
-      <div className="treo-example-stack" aria-hidden="true">
-        <div className="treo-example-ui ui-retail"><div className="ui-bar"><i /><i /><i /><span>PharmaCore · stock</span></div><div className="ui-rows"><span>Low stock <b>12</b></span><span>Orders today <b>48</b></span><span>Expiry alerts <b>3</b></span></div><div className="ui-chart"><i style={{height:'38%'}} /><i style={{height:'62%'}} /><i style={{height:'48%'}} /><i style={{height:'84%'}} /><i style={{height:'70%'}} /></div></div>
-        <div className="treo-example-ui ui-admin"><div className="ui-bar"><i /><i /><i /><span>ACELT Admin · learners</span></div><div className="ui-rows"><span>New enrolments <b>26</b></span><span>Certificates <b>114</b></span><span>Support queue <b>0</b></span></div><div className="ui-progress"><i style={{width:'82%'}} /></div></div>
-        <div className="treo-example-ui ui-property"><div className="ui-bar"><i /><i /><i /><span>Valery · residences</span></div><div className="ui-property-hero"><strong>Live above<br />the city.</strong><span>View floor plans</span></div><div className="ui-rows"><span>2 bed <b>from $690k</b></span><span>Penthouse <b>1 left</b></span></div></div>
+      <div className="treo-example-stack treo-example-pro" aria-hidden="true">
+        <figure><img src="/assets/projects/valery-screen.webp" alt="" /><figcaption><span>Valery Residences</span><small>Property website · enquiry journey</small></figcaption></figure>
+        <figure><img src="/assets/projects/aceltadmin-screen.webp" alt="" /><figcaption><span>ACELT Admin</span><small>Operations software · learner management</small></figcaption></figure>
+        <figure><img src="/assets/projects/pharmacore-screen.webp" alt="" /><figcaption><span>PharmaCore</span><small>Retail system · stock and sales</small></figcaption></figure>
       </div>
     </div>
   </section>
