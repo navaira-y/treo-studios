@@ -1425,3 +1425,7 @@ body { background: var(--treo-sky); color: var(--treo-ink); overflow-x: clip; }
 .treo-word-popup { left: auto; right: 0; top: 50%; width: 30%; transform: translateY(-50%) rotate(-2deg) scale(.82); }
 .treo-word-popup[data-visible="true"] { transform: translateY(-50%) rotate(-2deg) scale(1); }
 @media (max-width:900px){.treo-manifesto-line p{max-width:100%}.treo-word-popup{right:0;top:104%;width:min(300px,86%);transform:rotate(-2deg) scale(.82)}.treo-word-popup[data-visible="true"]{transform:rotate(-2deg) scale(1)}}
+.treo-manifesto-sticky { padding-top: 56px; }
+.treo-manifesto-lines { gap: clamp(10px,1.7vh,18px); margin-top: 20px; }
+.treo-manifesto-line p { font-size: clamp(1.45rem,2.55vw,2.55rem); }
+.treo-safe-orbit { min-height: min(52vh,500px); }
