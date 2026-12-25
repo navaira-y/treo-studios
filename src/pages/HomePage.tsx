@@ -11,7 +11,7 @@ const MANIFESTO = 'We are Treo. We build the website your customers judge you by
 const MANIFESTO_STICKERS = [
   { at: 0.48, text: 'software = one place for the job', className: 'sticker-one' },
   { at: 0.82, text: 'AI = repeat work, checked by a person', className: 'sticker-two' },
-  { at: 0.985, text: 'a safe place to bring the work', className: 'sticker-three' },
+  { at: 0.985, text: 'your mess-sorting growth buddies', className: 'sticker-three' },
 ];
 
 const PROMISES = [
@@ -230,6 +230,7 @@ export const HomePage: React.FC<{ onNavigate: (page: string) => void }> = ({ onN
             <span className="treo-hero-sticker sticker-web">a website that sells the offer</span>
             <span className="treo-hero-sticker sticker-soft">software without the busywork</span>
             <span className="treo-hero-sticker sticker-ai">AI for the repeat work</span>
+            <span className="treo-hero-sticker sticker-mess">professional mess-sorters, growth buddies for hire</span>
             <p className="treo-hero-v2-copy">Tell us what is not working. We listen first, explain the options in plain language and agree scope and fixed price before we build.</p>
             <div className="treo-hero-actions">
               <button type="button" className="treo-button treo-button-peach" onClick={openBookingModal}>Book a free intro call <ArrowUpRight size={17} aria-hidden="true" /></button>
