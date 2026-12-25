@@ -1570,3 +1570,8 @@ body,.treo-app,.treo-page,.treo-home,.treo-hero-v2,.treo-services-journey,.treo-
 .treo-example-pro figcaption span{font-size:1.35rem;font-weight:750}
 .treo-example-pro figcaption small{color:rgba(255,255,255,.72);font-size:.9rem}
 @media(max-width:900px){.treo-services-track{gap:16vw;padding-left:8vw;transform:translateX(calc(var(--services-progress,0) * -300vw))}.treo-services-horizontal .treo-service-stop{flex-basis:84vw}.treo-example-pro figcaption{display:grid}}
+.treo-wave-wrap{z-index:1;margin-top:-42svh}
+.treo-services-track{position:sticky;z-index:2;align-items:center;padding-top:120px;padding-bottom:40px}
+.treo-services-horizontal .treo-service-stop{max-height:none;overflow:visible}
+.treo-wave-point{z-index:5}
+@media(max-height:700px){.treo-services-horizontal .treo-service-stop{padding:20px}.treo-services-horizontal .treo-service-stop h3{font-size:2rem}.treo-services-horizontal .treo-service-includes{display:none}}
