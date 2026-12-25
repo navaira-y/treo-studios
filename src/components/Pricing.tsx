@@ -31,7 +31,7 @@ export const Pricing: React.FC<PricingProps> = ({
     const journey = journeyRef.current;
     const path = progressRef.current;
     if (!journey || !path) return;
-    const length = typeof path.getTotalLength === 'function' ? path.getTotalLength() : 2400;
+    const length = 100;
     path.style.strokeDasharray = String(length);
     let frame = 0;
     const draw = () => {
@@ -66,8 +66,8 @@ export const Pricing: React.FC<PricingProps> = ({
       </div>
       <div ref={journeyRef} className="treo-services-route">
         <svg className="treo-services-line" viewBox="0 0 1000 1600" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-          <path className="treo-services-line-ghost" d={route} vectorEffect="non-scaling-stroke" />
-          <path ref={progressRef} className="treo-services-line-progress scroll-line-progress" d={route} vectorEffect="non-scaling-stroke" />
+          <path className="treo-services-line-ghost" d={route} pathLength={100} vectorEffect="non-scaling-stroke" />
+          <path ref={progressRef} className="treo-services-line-progress scroll-line-progress" d={route} pathLength={100} vectorEffect="non-scaling-stroke" />
         </svg>
         <span className="treo-services-terminal treo-services-terminal-start" aria-hidden="true" />
         <span className="treo-services-terminal treo-services-terminal-end" aria-hidden="true" />
