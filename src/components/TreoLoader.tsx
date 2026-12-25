@@ -6,7 +6,7 @@ export const TreoLoader: React.FC = () => {
   const [phase, setPhase] = useState<'drawing' | 'leaving' | 'done'>(() => {
     if (typeof window === 'undefined') return 'done';
     try {
-      return window.sessionStorage.getItem('treo-loader-seen') ? 'done' : 'drawing';
+      return 'drawing';
     } catch {
       return 'drawing';
     }
@@ -14,9 +14,9 @@ export const TreoLoader: React.FC = () => {
 
   useEffect(() => {
     if (phase !== 'drawing') return;
-    try { window.sessionStorage.setItem('treo-loader-seen', '1'); } catch { /* private mode */ }
-    const leave = window.setTimeout(() => setPhase('leaving'), reduced ? 120 : 1450);
-    const done = window.setTimeout(() => setPhase('done'), reduced ? 180 : 1900);
+    
+    const leave = window.setTimeout(() => setPhase('leaving'), reduced ? 120 : 2050);
+    const done = window.setTimeout(() => setPhase('done'), reduced ? 180 : 2550);
     return () => { window.clearTimeout(leave); window.clearTimeout(done); };
   }, [phase, reduced]);
 

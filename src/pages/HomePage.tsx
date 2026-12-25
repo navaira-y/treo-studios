@@ -7,8 +7,13 @@ import { SITE } from '../config/site';
 import { openBookingModal } from '../utils/booking';
 import { useReducedMotion } from '../utils/motion';
 
-const MANIFESTO = 'Most businesses do not need more software. They need less work around the work, a website that explains the offer clearly, and systems that fit the way the team already operates.';
-const STICKERS = ['Enquiry assigned', 'Document read', 'Updated, automatically'];
+const MANIFESTO_LINES = [
+  { text: 'We are Treo. We build what your customers touch, and what your team relies on.', popup: null },
+  { text: 'A website that makes the offer obvious.', popup: 'So the right people enquire, instead of guessing.' },
+  { text: 'Software that removes the busywork.', popup: 'One place for the job, instead of five tabs and a spreadsheet.' },
+  { text: 'AI that handles the repeat work.', popup: 'Routine replies and documents, with a person checking what matters.' },
+  { text: 'You stay in control of every step.', popup: 'Written plan. Fixed scope. Your work stays yours.' },
+];
 
 const PROMISES = [
   {
@@ -76,7 +81,6 @@ const Manifesto: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const [progress, setProgress] = useState(0);
   const reduced = useReducedMotion();
-  const words = MANIFESTO.split(' ');
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -84,65 +88,51 @@ const Manifesto: React.FC = () => {
     let frame = 0;
     const read = () => {
       frame = 0;
-      if (reduced) {
-        setProgress(1);
-        return;
-      }
+      if (reduced) { setProgress(1); return; }
       const rect = section.getBoundingClientRect();
-      const travel = Math.max(1, rect.height - window.innerHeight * 0.2);
-      const next = Math.min(1, Math.max(0, (window.innerHeight * 0.82 - rect.top) / travel));
+      const travel = Math.max(1, rect.height - window.innerHeight);
+      const next = Math.min(1, Math.max(0, -rect.top / travel));
       setProgress(next);
       section.dataset.manifestoProgress = next.toFixed(4);
     };
-    const schedule = () => {
-      if (!frame) frame = window.requestAnimationFrame(read);
-    };
+    const schedule = () => { if (!frame) frame = window.requestAnimationFrame(read); };
     read();
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
-    return () => {
-      window.cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', schedule);
-      window.removeEventListener('resize', schedule);
-    };
+    return () => { window.cancelAnimationFrame(frame); window.removeEventListener('scroll', schedule); window.removeEventListener('resize', schedule); };
   }, [reduced]);
 
+  const stage = reduced ? MANIFESTO_LINES.length : Math.min(MANIFESTO_LINES.length, Math.floor(progress * MANIFESTO_LINES.length) + 1);
   return (
-    <section ref={sectionRef} id="who" className="treo-section treo-manifesto" aria-labelledby="who-heading">
-      <div className="studio-container">
-        <span className="editorial-kicker">WHO WE ARE</span>
-        <h2 id="who-heading" className="treo-visually-hidden">A safe place to bring the work</h2>
-        <p className="treo-manifesto-text" aria-label={MANIFESTO}>
-          {words.map((word, index) => {
-            const threshold = index / words.length;
-            const filled = reduced || progress >= threshold;
-            return (
-              <span key={`${word}-${index}`} aria-hidden="true" data-filled={filled} style={{ opacity: filled ? 1 : 0.22 }}>
-                {word}{' '}
-              </span>
-            );
-          })}
-        </p>
-        <div className="treo-stickers" aria-hidden="true">
-          {STICKERS.map((sticker, index) => {
-            const active = reduced || progress >= 0.28 + index * 0.2;
-            return (
-              <span key={sticker} data-active={active} style={{ transform: active ? `rotate(${index === 1 ? 2 : -3}deg) scale(1)` : 'rotate(0deg) scale(.82)', opacity: active ? 1 : 0.25 }}>
-                <Check size={15} /> {sticker}
-              </span>
-            );
-          })}
-        </div>
-        <div className="treo-safe-grid">
-          <div>
-            <h3>A safe place to bring the work.</h3>
-            <p>Treo is a small studio for growing businesses that need a website, custom software or AI automation without the agency fog. You will know who you are reaching, what happens first and what the work will cost before we build.</p>
+    <section ref={sectionRef} id="who" className="treo-manifesto-pin" aria-labelledby="who-heading">
+      <div className="treo-manifesto-sticky">
+        <div className="studio-container treo-manifesto-layout">
+          <div className="treo-manifesto-copy">
+            <span className="editorial-kicker">WHO WE ARE</span>
+            <h2 id="who-heading" className="treo-visually-hidden">Who Treo is and how we help your business</h2>
+            <div className="treo-manifesto-lines">
+              {MANIFESTO_LINES.map((line, index) => {
+                const active = index < stage;
+                const current = index === stage - 1;
+                return (
+                  <div key={line.text} className="treo-manifesto-line" data-active={active} data-current={current}>
+                    <p>{line.text}</p>
+                    {line.popup && <span className="treo-word-popup" data-visible={current}>{line.popup}</span>}
+                  </div>
+                );
+              })}
+            </div>
           </div>
-          <ul>
-            <li><Check size={17} aria-hidden="true" /> Written plan and fixed scope</li>
-            <li><Check size={17} aria-hidden="true" /> Plain language, no technical theatre</li>
-            <li><Check size={17} aria-hidden="true" /> One clear next step</li>
-          </ul>
+          <div className="treo-safe-visual" aria-hidden="true">
+            <div className="treo-safe-orbit" data-stage={stage}>
+              <span className="treo-safe-core">treo</span>
+              <span className="treo-safe-card card-enquiry" data-visible={stage >= 2}><small>New enquiry</small><strong>Assigned to the right person</strong></span>
+              <span className="treo-safe-card card-work" data-visible={stage >= 3}><small>Busywork</small><strong>One clear place for the job</strong></span>
+              <span className="treo-safe-card card-ai" data-visible={stage >= 4}><small>Repeat work</small><strong>Handled, then checked by a person</strong></span>
+              <span className="treo-safe-card card-control" data-visible={stage >= 5}><small>You decide</small><strong>Plan, scope and price in writing</strong></span>
+            </div>
+            <p>A safe place to bring the work.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -245,7 +235,7 @@ export const HomePage: React.FC<{ onNavigate: (page: string) => void }> = ({ onN
     <div className="treo-page treo-home">
       <>
         <section className="treo-hero" aria-labelledby="home-heading">
-          <div className="studio-container treo-hero-grid">
+          <div className="studio-container treo-hero-focal">
             <div>
               <span className="editorial-kicker">TREO STUDIOS FOR GROWING BUSINESSES</span>
               <h1 id="home-heading">Grow your business with a website, software and AI that fit how you work.</h1>
@@ -262,15 +252,11 @@ export const HomePage: React.FC<{ onNavigate: (page: string) => void }> = ({ onN
               </div>
               <p className="treo-hero-note">A rough idea is enough. {SITE.responsePromise}</p>
             </div>
-            <aside className="treo-next-card" aria-label="What happens next">
-              <span className="editorial-kicker">A CLEAR NEXT STEP</span>
-              <h2>You know what happens next.</h2>
-              <ol>
-                <li><span>01</span><div><strong>A conversation first</strong><p>A rough idea is enough. No polished brief needed.</p></div></li>
-                <li><span>02</span><div><strong>A plan to review</strong><p>Scope and fixed price agreed in writing.</p></div></li>
-                <li><span>03</span><div><strong>A build you can try</strong><p>Working versions, feedback and a clear handover.</p></div></li>
-              </ol>
-            </aside>
+            <div className="treo-hero-scan" aria-label="What Treo builds">
+              <span><strong>Website</strong> that makes the offer obvious</span>
+              <span><strong>Software</strong> that removes busywork</span>
+              <span><strong>AI</strong> that handles repeat work</span>
+            </div>
           </div>
         </section>
 

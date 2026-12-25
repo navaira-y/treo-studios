@@ -34,7 +34,7 @@ const check = (label, condition, detail = '') => {
   await wait(80);
   check('services and starting prices are present without timelines', home.doc.querySelector('#services') && home.doc.querySelector('#pricing') && homeText.includes('$950') && homeText.includes('$2,900') && homeText.includes('$3,500') && homeText.includes('$6,500') && !homeText.includes('weeks'));
   check('process includes client outputs without durations', homeText.includes('You receive:') && homeText.includes('Written plan and fixed quote') && !homeText.includes('weeks'));
-  check('home makes the first step approachable', homeText.includes('A rough idea is enough') && homeText.includes('A conversation first') && homeText.includes('You know what happens next'));
+  check('home makes the first step approachable', homeText.includes('A rough idea is enough') && homeText.includes('Website') && homeText.includes('Software') && homeText.includes('AI') && !homeText.includes('A CLEAR NEXT STEP'));
   const aiQuestion = [...home.doc.querySelectorAll('.faq-question')].find(button => button.textContent.includes('What could AI do'));
   click(aiQuestion, home.window);
   await wait(80);
@@ -45,7 +45,7 @@ const check = (label, condition, detail = '') => {
 
   const services = await render('/services');
   const servicesText = textOf(services.doc.body);
-  check('services page has four scoped offers and prices', services.doc.querySelectorAll('#pricing article').length === 4 && servicesText.includes('Not in the starting scope') && servicesText.includes('$950') && servicesText.includes('$6,500'));
+  check('services page has four scoped offers and prices', services.doc.querySelectorAll('#pricing article').length === 4 && servicesText.includes('Bigger work is planned and quoted separately') && !servicesText.includes('What is not included') && servicesText.includes('$950') && servicesText.includes('$6,500'));
   check('services page has scroll line and no timelines', services.doc.querySelector('[data-scroll-line="services"] .treo-services-line-progress') && !servicesText.includes('weeks') && !servicesText.includes('—'));
 
   const projects = await render('/projects');

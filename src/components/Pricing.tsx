@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { ArrowUpRight, Check, Minus } from 'lucide-react';
+import { ArrowUpRight, Check } from 'lucide-react';
 import { PRICING, PRICING_NOTE } from '../content/pricing';
 import { openBookingModal } from '../utils/booking';
 import { useReducedMotion } from '../utils/motion';
@@ -85,11 +85,7 @@ export const Pricing: React.FC<PricingProps> = ({
               <ul className="treo-service-includes">
                 {tier.includes.slice(0, detailed ? undefined : 4).map((item) => <li key={item}><Check size={15} aria-hidden="true" />{item}</li>)}
               </ul>
-              {detailed ? (
-                <div className="treo-service-excludes"><h4>Not in the starting scope</h4><ul>{tier.excludes.map((item) => <li key={item}><Minus size={14} aria-hidden="true" />{item}</li>)}</ul></div>
-              ) : (
-                <details className="treo-service-details"><summary>What is not included?</summary><ul>{tier.excludes.map((item) => <li key={item}><Minus size={14} aria-hidden="true" />{item}</li>)}</ul></details>
-              )}
+              <p className="treo-service-boundary">Bigger work is planned and quoted separately, before you commit.</p>
             </article>
           );
         })}

@@ -1380,3 +1380,43 @@ body { background: var(--treo-sky); color: var(--treo-ink); overflow-x: clip; }
 .treo-service-meta p, .treo-service-includes li, .treo-service-details li, .treo-service-excludes li { text-shadow: 0 0 12px var(--treo-sky), 0 0 22px var(--treo-sky); }
 .treo-service-meta, .treo-service-includes, .treo-service-details { background: var(--treo-sky); box-shadow: 0 0 0 14px var(--treo-sky); border-radius: 6px; }
 .treo-service-meta, .treo-service-includes, .treo-service-details { box-shadow: 0 0 0 6px var(--treo-sky); }
+
+/* Psychology pass: one focal hero, pinned visual manifesto, exact loader sequence. */
+.treo-loader-path { animation-duration: 1.35s; animation-delay: .32s; }
+.treo-loader-node-start { animation-delay: 0s; }
+.treo-loader-node-end { animation-delay: 1.62s; }
+.treo-loader-mark span { animation-delay: 1.72s; }
+.treo-hero { min-height: 100svh; display: grid; align-items: center; text-align: center; }
+.treo-hero-focal { max-width: 1180px; }
+.treo-hero-focal .editorial-kicker { justify-content: center; }
+.treo-hero h1 { margin-inline: auto; font-size: clamp(3rem, 6.4vw, 6.4rem); max-width: 1080px; }
+.treo-hero-copy { margin-inline: auto; max-width: 720px; }
+.treo-hero-actions, .treo-hero-note { justify-content: center; text-align: center; }
+.treo-hero-scan { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: clamp(38px, 6vh, 64px); }
+.treo-hero-scan span { padding: 13px 18px; border: 1px solid rgba(1,78,98,.16); border-radius: 999px; background: rgba(255,255,255,.72); color: var(--treo-ink-soft); }
+.treo-hero-scan strong { color: var(--treo-ink); }
+.treo-manifesto-pin { position: relative; height: 340vh; background: var(--treo-sky); }
+.treo-manifesto-sticky { position: sticky; top: 0; height: 100svh; display: grid; align-items: center; overflow: hidden; padding-top: 72px; }
+.treo-manifesto-layout { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(340px,.85fr); gap: clamp(40px,6vw,96px); align-items: center; }
+.treo-manifesto-lines { display: grid; gap: clamp(14px,2.4vh,26px); margin-top: 30px; }
+.treo-manifesto-line { position: relative; opacity: .16; transform: translateY(14px); transition: opacity .35s ease, transform .35s ease; }
+.treo-manifesto-line[data-active="true"] { opacity: 1; transform: none; }
+.treo-manifesto-line p { font-family:'Montserrat',sans-serif; font-size: clamp(1.65rem,3.2vw,3.15rem); line-height: 1.08; letter-spacing: -.04em; font-weight: 650; color: var(--treo-ink); }
+.treo-word-popup { position: absolute; left: 46%; top: 62%; z-index: 3; max-width: 330px; padding: 12px 16px; border-radius: 16px; background: #fff; color: var(--treo-ink); font-weight: 650; line-height: 1.35; box-shadow: 0 18px 45px rgba(1,78,98,.16); transform: rotate(-2deg) scale(.82); opacity: 0; pointer-events: none; transition: opacity .3s ease, transform .35s cubic-bezier(.2,.9,.25,1.25); }
+.treo-word-popup[data-visible="true"] { opacity: 1; transform: rotate(-2deg) scale(1); }
+.treo-safe-visual { text-align: center; }
+.treo-safe-visual > p { margin-top: 22px; font-family:'Montserrat',sans-serif; font-size: clamp(1.35rem,2vw,1.8rem); font-weight: 700; color: var(--treo-ink); }
+.treo-safe-orbit { position: relative; min-height: min(58vh,560px); border: 1px solid rgba(1,78,98,.14); border-radius: 42px; background: radial-gradient(circle at 50% 48%, rgba(250,170,140,.34), rgba(255,255,255,.72) 42%, rgba(255,255,255,.35) 72%); overflow: hidden; }
+.treo-safe-orbit::before,.treo-safe-orbit::after { content:""; position:absolute; inset:16% 12%; border:1.5px dashed rgba(1,78,98,.22); border-radius:50%; }
+.treo-safe-orbit::after { inset:30% 24%; }
+.treo-safe-core { position:absolute; left:50%; top:48%; transform:translate(-50%,-50%); width:128px; height:128px; display:grid; place-items:center; border-radius:50%; background:var(--treo-ink); color:#fff; font-family:'Montserrat',sans-serif; font-size:2rem; font-weight:800; box-shadow:0 24px 60px rgba(1,78,98,.22); }
+.treo-safe-card { position:absolute; z-index:2; width:min(250px,72%); padding:16px 18px; border-radius:20px; background:#fff; text-align:left; box-shadow:0 20px 50px rgba(1,78,98,.14); opacity:0; transform:translateY(18px) scale(.92); transition:opacity .35s ease,transform .4s cubic-bezier(.2,.9,.25,1.2); }
+.treo-safe-card small { display:block; color:#c75b35; font-weight:800; letter-spacing:.06em; text-transform:uppercase; font-size:.68rem; }
+.treo-safe-card strong { display:block; margin-top:6px; color:var(--treo-ink); line-height:1.3; }
+.treo-safe-card[data-visible="true"] { opacity:1; transform:none; }
+.card-enquiry{left:6%;top:7%;transform:rotate(-3deg)} .card-work{right:5%;top:24%;transform:rotate(3deg)} .card-ai{left:7%;bottom:18%;transform:rotate(2deg)} .card-control{right:7%;bottom:6%;transform:rotate(-2deg)}
+.treo-service-boundary { margin-top: 18px; color: var(--treo-ink-soft); font-weight: 650; }
+@media (max-width:900px){
+ .treo-manifesto-pin{height:300vh}.treo-manifesto-layout{grid-template-columns:1fr;gap:24px}.treo-safe-orbit{min-height:300px}.treo-safe-visual>p{display:none}.treo-manifesto-line p{font-size:clamp(1.35rem,6vw,2rem)}.treo-word-popup{left:8%;top:78%;max-width:280px}.treo-safe-core{width:92px;height:92px;font-size:1.45rem}.treo-safe-card{width:210px;padding:12px 14px}
+}
+@media (prefers-reduced-motion:reduce){.treo-manifesto-pin{height:auto}.treo-manifesto-sticky{position:relative;height:auto;padding-block:96px}.treo-manifesto-line,.treo-word-popup,.treo-safe-card{transition:none}}
