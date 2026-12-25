@@ -5,7 +5,6 @@ import { CountryCodePicker } from '../components/CountryCodePicker';
 import { CountryCode, DEFAULT_COUNTRY_ISO2, getCountryByIso2 } from '../data/countryCodes';
 import { SITE } from '../config/site';
 import { openBookingModal } from '../utils/booking';
-import { ScrollLine } from '../components/ScrollLine';
 
 interface ContactPageProps { onNavigate: (page: string) => void; }
 const SERVICES = ['Help me work it out', 'A website or redesign', 'Software for our business', 'AI & automation', 'A new business or product'];
@@ -62,7 +61,7 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
 
   const error = (field: Field) => errors[field] && <p className="contact-error" id={`contact-${field}-error`}>{errors[field]}</p>;
 
-  return <div className="contact-studio treo-page"><ScrollLine label="contact" nodes={[{ label: 'Book', at: 0.08, x: 84 }, { label: 'Message', at: 0.52, x: 16 }, { label: 'Next step', at: 0.9, x: 82 }]}>
+  return <div className="contact-studio treo-page"><>
     <section className="contact-opening studio-container">
       <span className="editorial-kicker">CONTACT TREO</span>
       <h1>Let’s start with<br/><span>what you know.</span><ArrowUpRight aria-hidden="true"/></h1>
@@ -94,5 +93,5 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
         </form>}
       </div>
     </section>
-  </ScrollLine></div>;
+  </></div>;
 };

@@ -2,19 +2,11 @@ import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { CallToAction } from '../components/CallToAction';
 import { ProjectPreview } from '../components/ProjectPreview';
-import { ScrollLine } from '../components/ScrollLine';
 import { PROJECT_SUMMARIES } from '../content/projectSummaries';
 
 export const ProjectsPage: React.FC<{ onNavigate: (page: string) => void }> = ({ onNavigate }) => (
   <div className="treo-page">
-    <ScrollLine
-      label="projects"
-      nodes={[
-        { label: 'Examples', at: 0.08, x: 84 },
-        { label: 'Journeys', at: 0.48, x: 16 },
-        { label: 'Next step', at: 0.9, x: 82 },
-      ]}
-    >
+    <>
       <section className="treo-page-hero" aria-labelledby="projects-heading">
         <div className="studio-container">
           <span className="editorial-kicker">PROJECT EXAMPLES</span>
@@ -55,6 +47,6 @@ export const ProjectsPage: React.FC<{ onNavigate: (page: string) => void }> = ({
       </section>
 
       <CallToAction onNavigate={onNavigate} heading="Have a workflow like these?" />
-    </ScrollLine>
+    </>
   </div>
 );

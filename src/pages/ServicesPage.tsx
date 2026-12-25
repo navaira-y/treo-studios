@@ -3,7 +3,6 @@ import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import { CallToAction } from '../components/CallToAction';
 import { Pricing } from '../components/Pricing';
 import { ProcessRail } from '../components/ProcessRail';
-import { ScrollLine } from '../components/ScrollLine';
 import { openBookingModal } from '../utils/booking';
 
 const CHOOSING = [
@@ -15,15 +14,7 @@ const CHOOSING = [
 
 export const ServicesPage: React.FC<{ onNavigate: (page: string) => void }> = ({ onNavigate }) => (
   <div className="treo-page">
-    <ScrollLine
-      label="services"
-      nodes={[
-        { label: 'Choose', at: 0.1, x: 84 },
-        { label: 'Services', at: 0.38, x: 16 },
-        { label: 'How we work', at: 0.72, x: 82 },
-        { label: 'Next step', at: 0.92, x: 18 },
-      ]}
-    >
+    <>
       <section className="treo-page-hero" aria-labelledby="services-heading">
         <div className="studio-container treo-page-hero-grid">
           <div>
@@ -74,6 +65,6 @@ export const ServicesPage: React.FC<{ onNavigate: (page: string) => void }> = ({
       </section>
 
       <CallToAction onNavigate={onNavigate} heading="Bring the rough problem." />
-    </ScrollLine>
+    </>
   </div>
 );

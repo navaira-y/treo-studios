@@ -3,7 +3,6 @@ import { ArrowRight, ArrowUpRight, Check, Plus } from 'lucide-react';
 import { CallToAction } from '../components/CallToAction';
 import { Pricing } from '../components/Pricing';
 import { ProcessRail } from '../components/ProcessRail';
-import { ScrollLine } from '../components/ScrollLine';
 import { SITE } from '../config/site';
 import { openBookingModal } from '../utils/booking';
 import { useReducedMotion } from '../utils/motion';
@@ -244,17 +243,7 @@ export const HomePage: React.FC<{ onNavigate: (page: string) => void }> = ({ onN
 
   return (
     <div className="treo-page treo-home">
-      <ScrollLine
-        label="home"
-        nodes={[
-          { label: 'Safe place', at: 0.13, x: 84 },
-          { label: 'How we work', at: 0.31, x: 16 },
-          { label: 'Services', at: 0.5, x: 84 },
-          { label: 'Promises', at: 0.68, x: 16 },
-          { label: 'Examples', at: 0.81, x: 82 },
-          { label: 'Questions', at: 0.92, x: 18 },
-        ]}
-      >
+      <>
         <section className="treo-hero" aria-labelledby="home-heading">
           <div className="studio-container treo-hero-grid">
             <div>
@@ -299,7 +288,7 @@ export const HomePage: React.FC<{ onNavigate: (page: string) => void }> = ({ onN
         <ExamplesTeaser onNavigate={onNavigate} />
         <FaqAccordion />
         <CallToAction onNavigate={onNavigate} />
-      </ScrollLine>
+      </>
     </div>
   );
 };

@@ -4,6 +4,7 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { WhatsAppModal } from './components/WhatsAppModal';
 import { BookingModal } from './components/BookingModal';
+import { TreoLoader } from './components/TreoLoader';
 import { HomePage } from './pages/HomePage';
 import { ProjectsPage } from './pages/ProjectsPage';
 import { ProjectJourneyPage } from './pages/ProjectJourneyPage';
@@ -99,6 +100,7 @@ export const App: React.FC = () => {
   return (
     <div className="treo-app min-h-screen w-full flex flex-col font-sans selection:bg-peach selection:text-petrol">
       <Analytics route={currentPage} path={currentPage} />
+      <TreoLoader />
       <Navbar currentPage={currentPage} onNavigate={navigateTo} />
       <main id="main-content" tabIndex={-1} className="flex-grow w-full">
         {!knownPage && <section className="studio-container py-40"><span className="editorial-kicker">404 / PAGE NOT FOUND</span><h1 className="display-title mt-4">This page isn’t here.</h1><p className="mt-5 mb-7 text-slate-600">Explore our work or tell us what you have in mind.</p><button className="btn-petrol px-6 py-3 rounded-lg" onClick={() => navigateTo('/projects')}>View projects</button></section>}

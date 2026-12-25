@@ -89,7 +89,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose }) =
           <div className="booking-frame-wrap">
             <iframe
               title="Book a free intro call with Treo Studios"
-              src={SITE.bookingUrl}
+              src={SITE.bookingEmbedUrl}
               className="booking-frame"
               loading="lazy"
               referrerPolicy="strict-origin-when-cross-origin"

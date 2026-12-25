@@ -10,6 +10,7 @@ const check = (label, condition, detail = '') => {
 
 (async () => {
   process.env.VITE_BOOKING_URL = 'https://calendar.app.google/PDnYceuC3ephp4us9';
+  process.env.VITE_BOOKING_EMBED_URL = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1Rt6VKx2BpFzd_UtClttpXMWesyCe-eyAn0pGEzrvGoFjfD6pXx8I7pAyKi11aZOAQO_VZXkl-?gv=true';
   const renderBundle = await buildHarness();
   const pages = [];
   const render = async (route, options = {}) => {
@@ -27,7 +28,7 @@ const check = (label, condition, detail = '') => {
   const heroBook = [...home.doc.querySelectorAll('button')].find(button => button.textContent.includes('Book a free intro call'));
   click(heroBook, home.window);
   await wait(120);
-  check('hero booking opens the on-page calendar popup', home.doc.querySelector('[role="dialog"]') && home.doc.querySelector('iframe')?.src === process.env.VITE_BOOKING_URL && [...home.doc.querySelectorAll('a')].some(a => a.href === process.env.VITE_BOOKING_URL && a.target === '_blank' && a.rel.includes('noopener')));
+  check('hero booking opens the on-page calendar popup', home.doc.querySelector('[role="dialog"]') && home.doc.querySelector('iframe')?.src === process.env.VITE_BOOKING_EMBED_URL && [...home.doc.querySelectorAll('a')].some(a => a.href === process.env.VITE_BOOKING_URL && a.target === '_blank' && a.rel.includes('noopener')));
   check('booking popup explains the 24 hour preparation rule', textOf(home.doc.querySelector('[role="dialog"]')).includes('book at least 24 hours ahead') && textOf(home.doc.querySelector('[role="dialog"]')).includes('go through your business and understand it'));
   click(home.doc.querySelector('button[aria-label="Close booking popup"]'), home.window);
   await wait(80);
@@ -39,13 +40,13 @@ const check = (label, condition, detail = '') => {
   await wait(80);
   check('FAQ answers cost, ownership and AI data questions', homeText.includes('What does a project cost?') && homeText.includes('Who owns the finished work?') && textOf(home.doc.body).includes('what data it can see'));
   check('no unsupported performance stats or mascot are shown', !homeText.includes('99.4') && !homeText.includes('1,800+') && !home.doc.querySelector('img[src*="robot"]'));
-  check('home has the scroll-drawn line and no em dashes', home.doc.querySelector('[data-scroll-line="home"] .scroll-line-progress') && home.doc.querySelectorAll('[data-scroll-node]').length >= 6 && !homeText.includes('—'));
+  check('home has the scroll-drawn line and no em dashes', home.doc.querySelector('[data-scroll-line="services"] .treo-services-line-progress') && home.doc.querySelectorAll('[data-service-stop]').length === 4 && home.doc.querySelector('[data-treo-loader]') && !homeText.includes('—'));
   check('only the studio email is published', homeText.includes('treostudios@gmail.com') && !homeText.includes('hello@treo-studios.com'));
 
   const services = await render('/services');
   const servicesText = textOf(services.doc.body);
   check('services page has four scoped offers and prices', services.doc.querySelectorAll('#pricing article').length === 4 && servicesText.includes('Not in the starting scope') && servicesText.includes('$950') && servicesText.includes('$6,500'));
-  check('services page has scroll line and no timelines', services.doc.querySelector('[data-scroll-line="services"]') && !servicesText.includes('weeks') && !servicesText.includes('—'));
+  check('services page has scroll line and no timelines', services.doc.querySelector('[data-scroll-line="services"] .treo-services-line-progress') && !servicesText.includes('weeks') && !servicesText.includes('—'));
 
   const projects = await render('/projects');
   const projectText = textOf(projects.doc.body);
@@ -83,7 +84,7 @@ const check = (label, condition, detail = '') => {
   const contactBook = [...contact.doc.querySelectorAll('button')].find(button => button.textContent.includes('Book a free intro call'));
   click(contactBook, contact.window);
   await wait(120);
-  check('contact page uses the same booking popup', contact.doc.querySelector('[role="dialog"]') && contact.doc.querySelector('iframe')?.src === process.env.VITE_BOOKING_URL);
+  check('contact page uses the same booking popup', contact.doc.querySelector('[role="dialog"]') && contact.doc.querySelector('iframe')?.src === process.env.VITE_BOOKING_EMBED_URL);
   click(contact.doc.querySelector('button[aria-label="Close booking popup"]'), contact.window);
   await wait(80);
   check('contact page has no mascot or mailto-only form', !contact.doc.querySelector('img[src*="robot"]') && contact.doc.querySelector('form'));
