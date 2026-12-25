@@ -1550,3 +1550,6 @@ body,.treo-app,.treo-page,.treo-home,.treo-hero-v2,.treo-services-journey,.treo-
 .treo-promise-visual.visual-5 i:nth-child(1){width:24px;height:24px;border-radius:50%}.treo-promise-visual.visual-5 i:nth-child(2){left:44px;width:34px}.treo-promise-visual.visual-5 i:nth-child(3){left:44px;width:22px}
 .treo-promise-visual.visual-6 i{height:12px}.treo-promise-visual.visual-6 i:nth-child(1){width:64px;background:var(--treo-ink)}.treo-promise-visual.visual-6 i:nth-child(2){width:44px}.treo-promise-visual.visual-6 i:nth-child(3){width:24px}
 @media(max-height:620px){.treo-services-track{padding-top:132px}.treo-services-horizontal .treo-service-stop{padding:22px}.treo-services-horizontal .treo-service-includes li:nth-child(n+4){display:none}}
+.treo-services-track{width:max-content;background:transparent;transform:translateX(calc(var(--services-progress,0) * -74vw))}
+.ui-property-hero span{color:#fff!important}
+@media(max-width:900px){.treo-services-track{transform:translateX(calc(var(--services-progress,0) * -258vw))}}
