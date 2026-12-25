@@ -37,8 +37,8 @@ export const Pricing: React.FC<PricingProps> = ({
     const draw = () => {
       frame = 0;
       const rect = journey.getBoundingClientRect();
-      const travel = Math.max(1, rect.height - window.innerHeight * 0.28);
-      const progress = reduced ? 1 : Math.min(1, Math.max(0, (window.innerHeight * 0.8 - rect.top) / travel));
+      const travel = Math.max(1, rect.height - window.innerHeight * 0.12);
+      const progress = reduced ? 1 : Math.min(1, Math.max(0, (window.innerHeight * 0.62 - rect.top) / travel));
       path.style.strokeDashoffset = String(length * (1 - progress));
       journey.dataset.scrollProgress = progress.toFixed(4);
       journey.querySelectorAll<HTMLElement>('[data-service-stop]').forEach((stop) => {
@@ -54,7 +54,7 @@ export const Pricing: React.FC<PricingProps> = ({
     return () => { observer?.disconnect(); window.cancelAnimationFrame(frame); window.removeEventListener('scroll', schedule); window.removeEventListener('resize', schedule); };
   }, [reduced]);
 
-  const route = 'M 945 0 C 760 90, 300 70, 210 210 C 130 335, 390 405, 610 430 C 845 457, 930 555, 825 690 C 720 825, 350 790, 230 905 C 115 1015, 330 1125, 590 1140 C 820 1153, 905 1245, 790 1360 C 675 1475, 300 1455, 95 1600';
+  const route = 'M 945 0 C 700 40, 180 70, 125 190 C 85 280, 105 350, 210 395 C 420 485, 760 430, 875 540 C 950 615, 920 720, 790 775 C 560 875, 220 810, 130 920 C 65 1000, 110 1105, 250 1150 C 500 1230, 800 1175, 885 1285 C 950 1370, 850 1470, 610 1510 C 400 1545, 190 1540, 95 1600';
   const headingParts = heading.split('.').filter(Boolean);
 
   return (
