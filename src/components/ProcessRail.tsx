@@ -5,8 +5,8 @@ import { useReducedMotion } from '../utils/motion';
 const STEPS = [
   {
     word: 'Understand',
-    title: 'Start with the real work.',
-    body: 'We listen to what is not working, look at your current tools and follow the steps your customers and team take. A rough idea is enough.',
+    title: 'Tell us what is not working.',
+    body: 'Bring the problem in your own words. We look at your tools and how your team works today.',
     output: 'A clear problem to solve',
   },
   {
@@ -17,8 +17,8 @@ const STEPS = [
   },
   {
     word: 'Build',
-    title: 'Make something you can try.',
-    body: 'We design and build working versions. You see the work, use it and shape the next step with real feedback.',
+    title: 'See it working, then shape it.',
+    body: 'You try each version as it is built and tell us what to change before we go further.',
     output: 'Working version to review',
   },
   {
@@ -76,7 +76,6 @@ export const ProcessRail: React.FC = () => {
           {STEPS.map((step, index) => (
             <li key={step.word} className="treo-process-card" data-process-step data-active={reduced ? 'true' : 'false'}>
               <div className="treo-process-top"><span>0{index + 1}</span><span>{step.word}</span></div>
-              <div className={`treo-process-visual visual-${index + 1}`} aria-hidden="true"><i /><i /><i /><span>{step.word}</span></div>
               <h3>{step.title}</h3>
               <p>{step.body}</p>
               <p className="treo-process-output">You receive: {step.output}</p>
@@ -84,6 +83,9 @@ export const ProcessRail: React.FC = () => {
           ))}
         </ol>
         <p className="treo-process-note"><ArrowRight size={16} aria-hidden="true" /> Questions and feedback are part of the process. Support, maintenance and ownership are agreed in writing before launch.</p>
+      </div>
+      <div className="treo-merged-promises">
+        <span>Fixed price in writing</span><span>You own the work</span><span>Honest advice if simpler fits</span><span>AI checked by a person</span><span>No pressure to proceed</span>
       </div>
     </section>
   );

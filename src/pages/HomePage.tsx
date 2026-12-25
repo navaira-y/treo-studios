@@ -7,7 +7,7 @@ import { SITE } from '../config/site';
 import { openBookingModal } from '../utils/booking';
 import { useReducedMotion } from '../utils/motion';
 
-const MANIFESTO = 'We are Treo. We build the website your customers judge you by, the software your team actually enjoys using, and the AI that quietly handles the repeat work, so your business feels lighter, clearer and in control.';
+const MANIFESTO = 'We are Treo. We build the website your customers judge you by, the software your team actually enjoys using, and the AI that quietly handles the repeat work, so you can grow without carrying the mess.';
 const MANIFESTO_STICKERS = [
   { at: 0.48, text: 'software = one place for the job', className: 'sticker-one' },
   { at: 0.82, text: 'AI = repeat work, checked by a person', className: 'sticker-two' },
@@ -29,7 +29,7 @@ const PROMISES = [
   },
   {
     title: 'Working versions, not slideware',
-    body: 'You review real work as it takes shape and shape the next step with feedback.',
+    body: 'You see the work as it takes shape and tell us what to change.',
   },
   {
     title: 'AI with a person checking',
@@ -227,27 +227,17 @@ export const HomePage: React.FC<{ onNavigate: (page: string) => void }> = ({ onN
               <span className="treo-hero-outline">We build</span>
               <span>what helps<em>.</em></span>
             </h1>
-            <span className="treo-hero-sticker sticker-web">a website that sells the offer</span>
-            <span className="treo-hero-sticker sticker-soft">software without the busywork</span>
-            <span className="treo-hero-sticker sticker-ai">AI for the repeat work</span>
-            <span className="treo-hero-sticker sticker-mess">professional mess-sorters, growth buddies for hire</span>
             <p className="treo-hero-v2-copy">Tell us what is not working. We listen first, explain the options in plain language and agree scope and fixed price before we build.</p>
             <div className="treo-hero-actions">
               <button type="button" className="treo-button treo-button-peach" onClick={openBookingModal}>Book a free intro call <ArrowUpRight size={17} aria-hidden="true" /></button>
               <button type="button" className="treo-button treo-button-dark" onClick={showPricing}>See starting prices <ArrowRight size={17} aria-hidden="true" /></button>
             </div>
             <p className="treo-hero-note">A rough idea is enough. {SITE.responsePromise}</p>
-            <div className="treo-workflow" aria-label="How work moves with Treo">
-              <svg viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
-                <path className="treo-workflow-ghost" d="M40 210 C 260 60, 430 270, 620 140 C 800 20, 980 230, 1160 90" />
-                <path className="treo-workflow-line" d="M40 210 C 260 60, 430 270, 620 140 C 800 20, 980 230, 1160 90" />
-                <circle className="treo-workflow-dot" r="10"><animateMotion dur="7s" repeatCount="indefinite" path="M40 210 C 260 60, 430 270, 620 140 C 800 20, 980 230, 1160 90" /></circle>
-              </svg>
-              <span className="treo-flow-node node-1"><i />Enquiry comes in</span>
-              <span className="treo-flow-node node-2"><i />We sort the mess</span>
-              <span className="treo-flow-node node-3"><i />Right person assigned</span>
-              <span className="treo-flow-node node-4"><i />Handled and checked</span>
-              <span className="treo-flow-node node-5"><i />You grow</span>
+            <div className="treo-gears" aria-label="Website, software and AI working together">
+              <div className="treo-gear gear-web"><span>◉</span><small>Website</small></div>
+              <div className="treo-gear gear-soft"><span>◎</span><small>Software</small></div>
+              <div className="treo-gear gear-ai"><span>✦</span><small>AI</small></div>
+              <p>Three parts. One system that runs your business.</p>
             </div>
           </div>
         </section>
@@ -262,7 +252,6 @@ export const HomePage: React.FC<{ onNavigate: (page: string) => void }> = ({ onN
             </button>
           </div>
         </div>
-        <Promises />
         <ExamplesTeaser onNavigate={onNavigate} />
         <FaqAccordion />
         <CallToAction onNavigate={onNavigate} />
