@@ -1,4 +1,4 @@
-// Add REAL testimonials here only — name, business, quote, and permission to publish.
+// Add REAL testimonials here only: name, business, quote, and permission to publish.
 // Leave empty until you have them: the section stays hidden rather than showing fakes.
 export interface Testimonial {
   quote: string;

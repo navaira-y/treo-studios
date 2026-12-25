@@ -3,7 +3,9 @@ import { ArrowUpRight, ArrowRight, Mail, MessageCircle, CalendarCheck, CheckCirc
 import { openWhatsAppModal } from '../utils/whatsapp';
 import { CountryCodePicker } from '../components/CountryCodePicker';
 import { CountryCode, DEFAULT_COUNTRY_ISO2, getCountryByIso2 } from '../data/countryCodes';
-import { SITE, bookingHref } from '../config/site';
+import { SITE } from '../config/site';
+import { openBookingModal } from '../utils/booking';
+import { ScrollLine } from '../components/ScrollLine';
 
 interface ContactPageProps { onNavigate: (page: string) => void; }
 const SERVICES = ['Help me work it out', 'A website or redesign', 'Software for our business', 'AI & automation', 'A new business or product'];
@@ -42,7 +44,7 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
           phone: form.phone.trim() ? `+${country.dialCode} ${form.phone.trim()}` : '',
           service: form.service,
           message: form.message.trim(),
-          website: form.website, // honeypot — must stay empty
+          website: form.website, // Honeypot. It must stay empty.
         }),
       });
       const data = await res.json().catch(() => ({}));
@@ -59,31 +61,24 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
   };
 
   const error = (field: Field) => errors[field] && <p className="contact-error" id={`contact-${field}-error`}>{errors[field]}</p>;
-  const isExternalBooking = bookingHref.startsWith('http');
-  const requestCall = (event: React.MouseEvent<HTMLAnchorElement>) => {
-    if (isExternalBooking) return;
-    event.preventDefault();
-    document.getElementById('contact-brief')?.scrollIntoView({ behavior: 'smooth' });
-    document.getElementById('contact-message')?.focus();
-  };
 
-  return <div className="contact-studio">
+  return <div className="contact-studio treo-page"><ScrollLine label="contact" nodes={[{ label: 'Book', at: 0.08, x: 84 }, { label: 'Message', at: 0.52, x: 16 }, { label: 'Next step', at: 0.9, x: 82 }]}>
     <section className="contact-opening studio-container">
       <span className="editorial-kicker">CONTACT TREO</span>
       <h1>Let’s start with<br/><span>what you know.</span><ArrowUpRight aria-hidden="true"/></h1>
       <p>A rough idea is enough. Tell us the task, website or problem that’s on your mind, and we’ll help you find a clear next step.</p>
-      <p className="mt-3 text-sm font-mono text-slate-500">{SITE.location} · {SITE.businessHours} · {SITE.responsePromise}</p>
+      <p className="mt-3 text-sm font-mono text-slate-500">For {SITE.audience}. {SITE.responsePromise}</p>
     </section>
     <section className="contact-conversation studio-container" aria-label="Start a conversation">
       <div className="contact-direct">
         <div className="flex items-center gap-3 text-petrol"><MessageCircle aria-hidden="true"/><span className="text-lg font-medium">Start with a conversation, at your pace.</span></div>
-        <a className="contact-channel" href={bookingHref} target={isExternalBooking ? '_blank' : undefined} rel={isExternalBooking ? 'noopener noreferrer' : undefined} onClick={requestCall}><CalendarCheck aria-hidden="true"/><span><small>{isExternalBooking ? 'PREFER TO BOOK?' : 'REQUEST A CALL'}</small>{isExternalBooking ? 'Book a free intro call' : 'Request a free intro call'}</span><ArrowUpRight aria-hidden="true"/></a>
+        <button className="contact-channel" type="button" onClick={openBookingModal}><CalendarCheck aria-hidden="true"/><span><small>PREFER TO BOOK?</small>Book a free intro call</span><ArrowUpRight aria-hidden="true"/></button>
         <a className="contact-channel" href={`mailto:${SITE.email}`}><Mail aria-hidden="true"/><span><small>EMAIL US</small>{SITE.email}</span><ArrowUpRight aria-hidden="true"/></a>
-        <button className="contact-channel" type="button" onClick={openWhatsAppModal}><MessageCircle aria-hidden="true"/><span><small>MORE OF A MESSAGE PERSON?</small>Let’s talk on WhatsApp</span><ArrowUpRight aria-hidden="true"/></button>
-        <div className="contact-next"><h2>What happens next?</h2><ol><li><span>01</span>We read what you share — a few lines is enough.</li><li><span>02</span>We arrange a conversation to understand the work.</li><li><span>03</span>You receive a clear next step before deciding whether to proceed.</li></ol></div>
+        <button className="contact-channel" type="button" onClick={openWhatsAppModal}><MessageCircle aria-hidden="true"/><span><small>SECONDARY OPTION</small>Message on WhatsApp</span><ArrowUpRight aria-hidden="true"/></button>
+        <div className="contact-next"><h2>What happens next?</h2><ol><li><span>01</span>Book at least 24 hours ahead, or send a few lines by form or email.</li><li><span>02</span>We use that time to go through your business and understand it before we speak.</li><li><span>03</span>You receive a clear next step before deciding whether to proceed.</li></ol></div>
       </div>
       <div className="contact-note" id="contact-brief">
-        {status === 'sent' ? <div className="contact-draft"><CheckCircle2 aria-hidden="true"/><h2 ref={doneHeading} tabIndex={-1}>Thanks — your enquiry has been submitted.</h2><p>We’ll reply within 1 business day using the email address you provided.</p><button className="contact-edit" type="button" onClick={() => { setStatus('idle'); setForm({ name: '', email: '', phone: '', message: '', service: SERVICES[0], website: '' }); }}>Send another message</button></div> : <form onSubmit={submit} noValidate>
+        {status === 'sent' ? <div className="contact-draft"><CheckCircle2 aria-hidden="true"/><h2 ref={doneHeading} tabIndex={-1}>Thanks, your enquiry has been submitted.</h2><p>We’ll reply within 1 business day using the email address you provided.</p><button className="contact-edit" type="button" onClick={() => { setStatus('idle'); setForm({ name: '', email: '', phone: '', message: '', service: SERVICES[0], website: '' }); }}>Send another message</button></div> : <form onSubmit={submit} noValidate>
           <h2>What’s on your mind?</h2><p className="contact-form-intro">A few lines are plenty. No polished brief needed. Ask questions before deciding whether to proceed.</p>
           {/* Honeypot: hidden from humans, catches bots */}
           <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', opacity: 0, height: 0, overflow: 'hidden' }}>
@@ -99,5 +94,5 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
         </form>}
       </div>
     </section>
-  </div>;
+  </ScrollLine></div>;
 };

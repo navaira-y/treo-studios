@@ -169,7 +169,7 @@ export const ValeryResidencesScreen: React.FC<ScreenProps> = ({ mini = false }) 
               <span>Interactive Scroll Animation</span>
             </div>
             <p className="text-slate-600 leading-relaxed">
-              Smooth GSAP timeline choreography opening hero perspectives as the user navigates down the page.
+              Smooth scroll choreography opening hero perspectives as the user navigates down the page.
             </p>
           </div>
 

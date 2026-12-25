@@ -1,10 +1,18 @@
-import React, { useState, useEffect } from 'react';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { openBookingModal } from '../utils/booking';
 
 interface NavbarProps {
   currentPage: string;
   onNavigate: (page: string) => void;
 }
+
+const NAV_LINKS = [
+  { label: 'Services', path: '/services' },
+  { label: 'Projects', path: '/projects' },
+  { label: 'About', path: '/about' },
+  { label: 'Contact', path: '/contact' },
+];
 
 export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
   const [scrolled, setScrolled] = useState(false);
@@ -12,122 +20,68 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', onScroll);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const navLinks = [
-    { label: 'What We Do', path: '/#services' },
-    { label: 'Projects', path: '/projects' },
-    { label: 'Pricing', path: '/#pricing' },
-    { label: 'About Us', path: '/about' },
-    { label: 'Contact', path: '/contact' },
-  ];
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [currentPage]);
 
   const handleNav = (path: string) => {
     setMobileOpen(false);
-
-    if (path.startsWith('/#')) {
-      if (currentPage !== '/') {
-        onNavigate('/');
-        setTimeout(() => {
-          const el = document.getElementById(path.replace('/#', ''));
-          el?.scrollIntoView({ behavior: 'smooth' });
-        }, 100);
-      } else {
-        const el = document.getElementById(path.replace('/#', ''));
-        el?.scrollIntoView({ behavior: 'smooth' });
-      }
-      return;
-    }
-
     onNavigate(path);
   };
 
+  const isActive = (path: string) => currentPage === path || (path === '/projects' && currentPage.startsWith('/project/'));
+
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-8 pt-4">
-      <div
-        className={`max-w-6xl mx-auto rounded-xl px-5 sm:px-6 py-3 transition-all duration-300 border flex items-center justify-between ${
-          scrolled
-            ? 'bg-white/95 border-slate-200 backdrop-blur-md shadow-md'
-            : 'bg-white/90 border-slate-200/80'
-        }`}
-      >
-        {/* Official TREO STUDIOS Brand Logo */}
-        <button
-          onClick={() => handleNav('/')}
-          className="flex items-center gap-2.5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-petrol group cursor-pointer"
-          aria-label="Treo Studios Home"
-        >
-          <img
-            src="/assets/logo/treo-icon.svg"
-            alt="Treo Studios Emblem"
-            className="h-8 sm:h-9 w-auto object-contain group-hover:scale-105 transition-transform"
-          />
-          <span className="font-display font-medium text-[10px] sm:text-[13px] text-petrol tracking-[0.12em] sm:tracking-[0.16em] whitespace-nowrap select-none">
-            TREO STUDIOS
-          </span>
+    <header className="treo-header">
+      <div className={`treo-nav${scrolled ? ' is-scrolled' : ''}`}>
+        <button onClick={() => handleNav('/')} className="treo-brand" aria-label="Treo Studios home">
+          <img src="/assets/logo/treo-icon.svg" alt="" className="treo-brand-mark" />
+          <span>TREO STUDIOS</span>
         </button>
 
-        {/* Desktop Links */}
-        <nav className="hidden lg:flex items-center gap-7 text-xs font-mono text-slate-700">
-          {navLinks.map((item) => (
+        <nav className="treo-nav-links" aria-label="Main navigation">
+          {NAV_LINKS.map((item) => (
             <button
               key={item.path}
               onClick={() => handleNav(item.path)}
-              className={`hover:text-petrol font-semibold transition-colors ${
-                currentPage === item.path ? 'text-petrol underline underline-offset-4' : ''
-              }`}
+              className={isActive(item.path) ? 'is-active' : ''}
+              aria-current={isActive(item.path) ? 'page' : undefined}
             >
               {item.label}
             </button>
           ))}
         </nav>
 
-        {/* Call to Action button */}
-        <div className="hidden sm:flex items-center gap-3">
-          <button
-            onClick={() => handleNav('/contact')}
-            className="px-4 py-2 rounded-lg btn-peach text-xs font-semibold tracking-wide flex items-center gap-1.5 shadow-sm"
-          >
-            <span>Let’s talk</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </button>
-        </div>
+        <button type="button" className="treo-button treo-button-peach treo-nav-cta" onClick={openBookingModal}>
+          Book a call <ArrowUpRight size={15} aria-hidden="true" />
+        </button>
 
-        {/* Mobile menu toggle */}
         <button
           type="button"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-expanded={mobileOpen}
           aria-controls="mobile-nav-drawer"
           aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-          className="lg:hidden p-2 -mr-1 text-slate-700 hover:text-petrol focus:outline-none focus-visible:ring-2 focus-visible:ring-petrol/40 rounded-lg"
+          className="treo-menu-button"
         >
-          {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          {mobileOpen ? <X size={21} aria-hidden="true" /> : <Menu size={21} aria-hidden="true" />}
         </button>
       </div>
 
-      {/* Mobile Drawer */}
       {mobileOpen && (
-        <div
-          id="mobile-nav-drawer"
-          className="lg:hidden mt-2 max-w-6xl mx-auto p-4 rounded-xl bg-white border border-slate-200 shadow-xl space-y-3 font-mono text-xs"
-        >
-          {navLinks.map((item) => (
-            <button
-              key={item.path}
-              onClick={() => handleNav(item.path)}
-              className="w-full text-left py-2 px-3 rounded hover:bg-slate-50 text-slate-800 font-medium"
-            >
-              {item.label}
+        <div id="mobile-nav-drawer" className="treo-mobile-nav">
+          {NAV_LINKS.map((item) => (
+            <button key={item.path} onClick={() => handleNav(item.path)} aria-current={isActive(item.path) ? 'page' : undefined}>
+              {item.label}<ArrowUpRight size={16} aria-hidden="true" />
             </button>
           ))}
-          <button
-            onClick={() => handleNav('/contact')}
-            className="w-full py-2.5 btn-peach rounded text-center font-semibold"
-          >
-            Let’s talk →
+          <button type="button" className="treo-button treo-button-peach" onClick={() => { setMobileOpen(false); openBookingModal(); }}>
+            Book a free intro call <ArrowUpRight size={16} aria-hidden="true" />
           </button>
         </div>
       )}

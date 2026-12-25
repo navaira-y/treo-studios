@@ -948,3 +948,345 @@ button:focus-visible, a:focus-visible, [role="button"]:focus-visible { outline: 
 @media(prefers-reduced-motion:reduce){.about-work-image>img{transition:none}}
 .orbit-project-name{position:absolute;left:0;right:0;bottom:0;padding:6px 8px;background:#014e62;color:#fff;font-size:11px;line-height:1.25;text-align:left;pointer-events:none}
 @media(max-width:767px){.orbit-project-name{font-size:8px;padding:3px 4px}}
+
+/* Treo production redesign: calm light sky, scroll-drawn line, no entrance slides. */
+:root {
+  --treo-sky: #f2f8fc;
+  --treo-sky-2: #e8f3f9;
+  --treo-ink: #014e62;
+  --treo-ink-soft: #435863;
+  --treo-peach: #faaa8c;
+  --treo-peach-dark: #d97757;
+  --treo-line: rgba(1, 78, 98, .16);
+}
+html { scroll-behavior: smooth; }
+body { background: var(--treo-sky); color: var(--treo-ink); overflow-x: clip; }
+.treo-app { background: var(--treo-sky); color: var(--treo-ink); }
+.treo-page { background: var(--treo-sky); color: var(--treo-ink); overflow-x: clip; }
+.treo-visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+[data-reveal], [data-reveal][data-visible] { opacity: 1 !important; transform: none !important; clip-path: none !important; transition: none !important; }
+.grain-overlay { display: none !important; }
+.studio-container { width: min(1240px, 100%); padding-inline: clamp(22px, 5vw, 64px); }
+.editorial-kicker { color: #0a637a; font-weight: 600; letter-spacing: .09em; }
+.treo-section { position: relative; padding-block: clamp(72px, 9vw, 124px); }
+.treo-section-head { max-width: 820px; margin-bottom: clamp(36px, 5vw, 58px); }
+.treo-section-head h2, .treo-two-column h2, .treo-examples h2, .treo-services-faq h2 {
+  margin-top: 16px; font-size: clamp(2.15rem, 4.8vw, 4.35rem); line-height: 1.04; letter-spacing: -.045em; font-weight: 500;
+}
+.treo-section-head p, .treo-two-column p, .treo-examples p {
+  margin-top: 20px; max-width: 68ch; color: var(--treo-ink-soft); font-size: clamp(1rem, 1.35vw, 1.12rem); line-height: 1.75;
+}
+.treo-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 50px;
+  padding: 13px 20px; border-radius: 999px; font-size: .92rem; font-weight: 700; line-height: 1.2;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+}
+.treo-button:hover { transform: translateY(-1px); }
+.treo-button-peach { background: var(--treo-peach); color: var(--treo-ink); border: 1px solid var(--treo-peach); }
+.treo-button-peach:hover { background: #f89874; }
+.treo-button-dark { background: var(--treo-ink); color: white; border: 1px solid var(--treo-ink); }
+.treo-button-dark:hover { background: #0a637a; }
+.treo-check-list { display: grid; gap: 12px; list-style: none; }
+.treo-check-list li { display: flex; gap: 10px; align-items: flex-start; color: #334155; line-height: 1.55; }
+.treo-check-list svg { flex: none; margin-top: 2px; color: #0a637a; }
+.treo-two-column { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(36px, 7vw, 96px); align-items: start; }
+.treo-copy-stack { display: grid; gap: 20px; color: var(--treo-ink-soft); font-size: 1.05rem; line-height: 1.8; }
+.treo-link-panel { display: grid; border-top: 1px solid var(--treo-line); }
+.treo-link-panel button {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px; width: 100%;
+  padding: 22px 2px; border-bottom: 1px solid var(--treo-line); text-align: left;
+  font-family: 'Montserrat', sans-serif; font-size: clamp(1.05rem, 2vw, 1.35rem); font-weight: 500; color: var(--treo-ink);
+}
+.treo-link-panel button:hover { color: #0a637a; }
+
+/* Header */
+.treo-header { position: fixed; inset: 0 0 auto; z-index: 80; padding: 14px clamp(14px, 3vw, 34px) 0; pointer-events: none; }
+.treo-nav {
+  pointer-events: auto; width: min(1240px, 100%); margin-inline: auto; display: flex; align-items: center; gap: 24px;
+  padding: 11px 14px 11px 18px; border: 1px solid rgba(1,78,98,.14); border-radius: 999px;
+  background: rgba(255,255,255,.86); backdrop-filter: blur(16px); transition: box-shadow .25s ease, background-color .25s ease;
+}
+.treo-nav.is-scrolled { background: rgba(255,255,255,.96); box-shadow: 0 16px 42px rgba(1,78,98,.13); }
+.treo-brand { display: inline-flex; align-items: center; gap: 10px; margin-right: auto; color: var(--treo-ink); font-family: 'Montserrat', sans-serif; font-size: .78rem; font-weight: 700; letter-spacing: .16em; white-space: nowrap; }
+.treo-brand-mark { width: 34px; height: 34px; object-fit: contain; }
+.treo-nav-links { display: flex; align-items: center; gap: clamp(18px, 3vw, 34px); font-size: .88rem; font-weight: 600; color: #334155; }
+.treo-nav-links button { padding: 8px 0; border-bottom: 2px solid transparent; }
+.treo-nav-links button:hover, .treo-nav-links button.is-active { color: var(--treo-ink); border-bottom-color: var(--treo-peach); }
+.treo-nav-cta { min-height: 42px; padding: 10px 17px; }
+.treo-menu-button { display: none; width: 42px; height: 42px; place-items: center; border-radius: 50%; color: var(--treo-ink); }
+.treo-mobile-nav {
+  pointer-events: auto; width: min(1240px, 100%); margin: 10px auto 0; display: grid; gap: 4px; padding: 14px;
+  border: 1px solid rgba(1,78,98,.14); border-radius: 24px; background: rgba(255,255,255,.98); box-shadow: 0 24px 60px rgba(1,78,98,.16);
+}
+.treo-mobile-nav > button:not(.treo-button) {
+  display: flex; align-items: center; justify-content: space-between; padding: 15px 12px; border-bottom: 1px solid var(--treo-line);
+  font-family: 'Montserrat', sans-serif; font-size: 1.05rem; font-weight: 500; text-align: left;
+}
+.treo-mobile-nav .treo-button { margin-top: 12px; width: 100%; }
+
+/* Scroll line */
+.scroll-line { position: relative; isolation: isolate; overflow-x: clip; }
+.scroll-line-svg { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.scroll-line-track, .scroll-line-progress { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.scroll-line-track { stroke: rgba(250,170,140,.34); stroke-width: 5; }
+.scroll-line-progress { stroke: #e8845f; stroke-width: 5; }
+.scroll-line-content { position: relative; z-index: 1; }
+.scroll-line-node {
+  position: absolute; z-index: 2; display: flex; align-items: center; gap: 8px; pointer-events: none;
+  transform: translate(-50%, -50%); color: rgba(1,78,98,.52); font: 600 .62rem/1 'JetBrains Mono', monospace;
+  letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; transition: color .25s ease;
+}
+.scroll-line-node i {
+  display: block; width: 13px; height: 13px; border-radius: 50%; background: var(--treo-sky);
+  border: 3px solid rgba(232,132,95,.42); transition: background-color .25s ease, border-color .25s ease, transform .25s ease;
+}
+.scroll-line-node em { font-style: normal; padding: 5px 8px; border-radius: 999px; background: rgba(242,248,252,.88); }
+.scroll-line-node[data-active="true"] { color: var(--treo-ink); }
+.scroll-line-node[data-active="true"] i { background: #e8845f; border-color: white; box-shadow: 0 0 0 2px #e8845f; transform: scale(1.08); }
+
+/* Hero and page heroes */
+.treo-hero, .treo-page-hero { position: relative; padding: clamp(118px, 11vw, 158px) 0 clamp(64px, 8vw, 104px); }
+.treo-hero-grid, .treo-page-hero-grid { display: grid; grid-template-columns: minmax(0, 1.42fr) minmax(310px, .58fr); gap: clamp(38px, 6vw, 84px); align-items: center; }
+.treo-hero h1, .treo-page-hero h1 {
+  margin-top: 22px; max-width: 980px; font-size: clamp(2.65rem, 5.35vw, 5.05rem); line-height: .98;
+  letter-spacing: -.055em; font-weight: 500; overflow-wrap: break-word;
+}
+.treo-page-hero h1 { max-width: 900px; }
+.treo-hero-copy, .treo-page-hero p, .treo-page-lead {
+  margin-top: 28px; max-width: 68ch; color: var(--treo-ink-soft); font-size: clamp(1.05rem, 1.6vw, 1.25rem); line-height: 1.75;
+}
+.treo-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+.treo-hero-note { margin-top: 18px; color: #64748b; font-size: .92rem; }
+.treo-next-card {
+  padding: clamp(26px, 3.5vw, 40px); border: 1px solid rgba(1,78,98,.14); border-radius: 28px;
+  background: rgba(255,255,255,.92); box-shadow: 0 24px 70px rgba(1,78,98,.1);
+}
+.treo-next-card h2 { margin-top: 16px; font-size: clamp(1.75rem, 3vw, 2.55rem); line-height: 1.08; letter-spacing: -.04em; font-weight: 500; }
+.treo-next-card ol { display: grid; gap: 24px; margin-top: 30px; list-style: none; }
+.treo-next-card li { display: grid; grid-template-columns: 34px 1fr; gap: 14px; }
+.treo-next-card li > span { font: 600 .72rem/1.6 'JetBrains Mono', monospace; color: #0a637a; }
+.treo-next-card strong { display: block; font-family: 'Montserrat', sans-serif; font-size: 1rem; font-weight: 600; }
+.treo-next-card li p { margin-top: 5px; color: var(--treo-ink-soft); font-size: .94rem; line-height: 1.6; }
+.treo-choice-list { display: grid; gap: 18px; margin-top: 28px; list-style: none; }
+.treo-choice-list li { display: flex; gap: 11px; color: var(--treo-ink-soft); line-height: 1.6; }
+.treo-choice-list svg { flex: none; margin-top: 3px; color: #0a637a; }
+.treo-sample-note { max-width: 72ch; margin-top: 22px; color: #64748b; font-size: .92rem; line-height: 1.7; }
+
+/* Manifesto */
+.treo-manifesto { background: linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.72)); }
+.treo-manifesto-text {
+  margin-top: 34px; max-width: 1120px; font-family: 'Montserrat', sans-serif;
+  font-size: clamp(2rem, 4.7vw, 4.55rem); line-height: 1.12; letter-spacing: -.045em; font-weight: 500; color: var(--treo-ink);
+}
+.treo-manifesto-text span { transition: opacity .18s linear; }
+.treo-stickers { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 38px; }
+.treo-stickers span {
+  display: inline-flex; align-items: center; gap: 8px; padding: 11px 16px; border-radius: 999px;
+  background: var(--treo-peach); color: var(--treo-ink); font-weight: 700; font-size: .9rem;
+  box-shadow: 0 12px 30px rgba(217,119,87,.22); transition: opacity .25s ease, transform .35s cubic-bezier(.2,.9,.25,1.25);
+}
+.treo-stickers span:nth-child(2) { background: white; border: 1px solid rgba(1,78,98,.18); }
+.treo-stickers span:nth-child(3) { background: var(--treo-ink); color: white; }
+.treo-safe-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: clamp(36px, 7vw, 96px); margin-top: clamp(54px, 7vw, 84px); padding-top: 42px; border-top: 1px solid var(--treo-line); }
+.treo-safe-grid h3 { font-size: clamp(1.8rem, 3.4vw, 3rem); line-height: 1.1; letter-spacing: -.04em; font-weight: 500; }
+.treo-safe-grid p { margin-top: 18px; max-width: 62ch; color: var(--treo-ink-soft); line-height: 1.8; font-size: 1.05rem; }
+.treo-safe-grid ul { display: grid; gap: 16px; align-content: start; list-style: none; }
+.treo-safe-grid li { display: flex; gap: 11px; align-items: flex-start; font-weight: 600; line-height: 1.55; }
+.treo-safe-grid li svg { flex: none; margin-top: 3px; color: #0a637a; }
+
+/* Process */
+.treo-process { background: rgba(255,255,255,.58); }
+.treo-process-track { height: 5px; margin-bottom: 28px; border-radius: 999px; background: rgba(250,170,140,.34); overflow: hidden; }
+.treo-process-track span {
+  display: block; width: 100%; height: 100%; border-radius: inherit; background: #e8845f;
+  transform: scaleX(var(--process-progress, 0)); transform-origin: left center;
+}
+.treo-process-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; list-style: none; }
+.treo-process-card {
+  display: flex; flex-direction: column; min-height: 330px; padding: 28px; border: 1px solid rgba(1,78,98,.14);
+  border-radius: 24px; background: rgba(255,255,255,.94); transition: border-color .25s ease, box-shadow .25s ease;
+}
+.treo-process-card[data-active="true"] { border-color: rgba(232,132,95,.72); box-shadow: 0 20px 52px rgba(1,78,98,.1); }
+.treo-process-top { display: flex; justify-content: space-between; gap: 16px; font: 600 .7rem/1.5 'JetBrains Mono', monospace; letter-spacing: .06em; text-transform: uppercase; color: #0a637a; }
+.treo-process-card h3 { margin-top: 30px; font-size: clamp(1.45rem, 2.3vw, 2rem); line-height: 1.12; letter-spacing: -.035em; font-weight: 500; }
+.treo-process-card > p { margin-top: 16px; color: var(--treo-ink-soft); line-height: 1.75; }
+.treo-process-output { margin-top: auto; padding-top: 22px; border-top: 1px solid var(--treo-line); font-size: .88rem; font-weight: 700; color: var(--treo-ink) !important; }
+.treo-process-note { display: flex; gap: 10px; align-items: flex-start; margin-top: 26px; color: var(--treo-ink-soft); line-height: 1.65; }
+.treo-process-note svg { flex: none; margin-top: 3px; }
+
+/* Pricing and services */
+.treo-pricing { background: rgba(232,243,249,.72); scroll-margin-top: 104px; }
+.treo-price-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
+.treo-price-card {
+  display: flex; flex-direction: column; padding: 28px; border: 1px solid rgba(1,78,98,.14); border-radius: 26px;
+  background: rgba(255,255,255,.96); box-shadow: 0 18px 48px rgba(1,78,98,.07);
+}
+.treo-price-card.is-featured { border-color: rgba(232,132,95,.8); box-shadow: 0 24px 62px rgba(217,119,87,.16); }
+.treo-price-problem { min-height: 4.7em; color: #0a637a; font-weight: 700; line-height: 1.55; }
+.treo-price-card h3 { margin-top: 18px; font-size: clamp(1.55rem, 2.4vw, 2.1rem); line-height: 1.1; letter-spacing: -.04em; font-weight: 500; }
+.treo-price-blurb { margin-top: 14px; color: var(--treo-ink-soft); line-height: 1.7; }
+.treo-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+.treo-price span { font: 600 .68rem/1 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: #64748b; }
+.treo-price strong { font-family: 'Montserrat', sans-serif; font-size: clamp(2.2rem, 3.5vw, 3.2rem); line-height: 1; letter-spacing: -.05em; font-weight: 500; }
+.treo-price small { font-weight: 700; color: #64748b; }
+.treo-price-scope { margin-top: 16px; padding: 16px; border-radius: 16px; background: var(--treo-sky); color: var(--treo-ink-soft); line-height: 1.65; font-size: .94rem; }
+.treo-price-card .treo-check-list { margin-top: 24px; font-size: .94rem; }
+.treo-scope-details { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--treo-line); }
+.treo-scope-details summary { cursor: pointer; font-weight: 700; color: var(--treo-ink); }
+.treo-scope-details ul, .treo-excludes ul { display: grid; gap: 9px; margin-top: 14px; list-style: none; color: #64748b; font-size: .9rem; line-height: 1.55; }
+.treo-scope-details li, .treo-excludes li { display: flex; gap: 8px; align-items: flex-start; }
+.treo-scope-details svg, .treo-excludes svg { flex: none; margin-top: 3px; }
+.treo-excludes { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--treo-line); }
+.treo-excludes h4 { font-size: .92rem; font-weight: 700; }
+.treo-price-cta { width: 100%; margin-top: auto; padding-top: 13px; }
+.treo-price-card .treo-scope-details + .treo-price-cta, .treo-price-card .treo-excludes + .treo-price-cta { margin-top: 26px; }
+.treo-pricing-note { max-width: 820px; margin-top: 28px; color: var(--treo-ink-soft); line-height: 1.75; }
+.treo-services-link { padding-bottom: clamp(56px, 7vw, 84px); background: rgba(232,243,249,.72); }
+.treo-services-link button { display: inline-flex; align-items: center; gap: 9px; font-weight: 800; color: var(--treo-ink); border-bottom: 2px solid var(--treo-peach); padding-bottom: 5px; }
+.treo-services-faq { background: rgba(255,255,255,.58); }
+
+/* Promises, examples, FAQ */
+.treo-promises { background: var(--treo-ink); color: white; }
+.treo-promises .editorial-kicker { color: var(--treo-peach); }
+.treo-promises h2, .treo-promises h3 { color: white; }
+.treo-promises .treo-section-head p { color: rgba(255,255,255,.78); }
+.treo-promise-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.treo-promise-grid-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.treo-promise-grid article { padding: 30px; border: 1px solid rgba(255,255,255,.18); border-radius: 24px; background: rgba(255,255,255,.06); }
+.treo-promise-grid svg { color: var(--treo-peach); }
+.treo-promise-grid h3 { margin-top: 22px; font-size: clamp(1.35rem, 2.2vw, 1.85rem); line-height: 1.18; letter-spacing: -.035em; font-weight: 500; }
+.treo-promise-grid p { margin-top: 14px; color: rgba(255,255,255,.78); line-height: 1.75; }
+.treo-examples { background: rgba(255,255,255,.72); }
+.treo-examples-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(40px, 7vw, 100px); align-items: center; }
+.treo-examples .treo-button { margin-top: 30px; }
+.treo-example-stack { display: grid; gap: 14px; }
+.treo-example-stack span {
+  padding: clamp(24px, 4vw, 42px); border-radius: 24px; background: white; border: 1px solid rgba(1,78,98,.14);
+  font-family: 'Montserrat', sans-serif; font-size: clamp(1.7rem, 3.6vw, 3.2rem); letter-spacing: -.045em; font-weight: 500;
+  box-shadow: 0 20px 52px rgba(1,78,98,.08);
+}
+.treo-example-stack span:nth-child(2) { margin-left: clamp(18px, 5vw, 72px); background: #fff1e9; }
+.treo-example-stack span:nth-child(3) { margin-right: clamp(18px, 5vw, 72px); background: var(--treo-sky-2); }
+.treo-faq { background: rgba(242,248,252,.9); }
+.treo-faq .faq-item[data-open="true"] { background: rgba(255,255,255,.9); }
+.treo-faq .faq-heading-block h2 { font-size: clamp(2.7rem, 5.6vw, 5rem); line-height: 1.02; letter-spacing: -.05em; font-weight: 500; }
+
+/* Final CTA and footer */
+.treo-final-cta { position: relative; padding-block: clamp(76px, 9vw, 124px); background: var(--treo-peach); color: var(--treo-ink); }
+.treo-final-grid { display: grid; grid-template-columns: 1.35fr .65fr; gap: clamp(40px, 7vw, 96px); align-items: center; }
+.treo-final-cta h2 { margin-top: 18px; max-width: 12ch; font-size: clamp(2.8rem, 6vw, 5.6rem); line-height: .98; letter-spacing: -.055em; font-weight: 500; }
+.treo-final-cta p { margin-top: 24px; max-width: 58ch; font-size: 1.08rem; line-height: 1.75; }
+.treo-final-note { font-size: .94rem !important; color: rgba(1,78,98,.78); }
+.treo-final-secondary { display: flex; flex-wrap: wrap; gap: 18px 28px; margin-top: 30px; }
+.treo-final-secondary button { font-weight: 800; border-bottom: 2px solid rgba(1,78,98,.55); padding-bottom: 4px; }
+.treo-final-book {
+  width: min(320px, 82vw); aspect-ratio: 1; justify-self: end; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border: 2px solid var(--treo-ink); border-radius: 50%; color: var(--treo-ink); text-align: center;
+  transition: background-color .25s ease, color .25s ease, transform .25s ease;
+}
+.treo-final-book:hover { background: var(--treo-ink); color: var(--treo-peach); transform: rotate(-3deg); }
+.treo-final-book svg { width: 46px; height: 46px; }
+.treo-final-book span { margin: 8px 0 18px; font-family: 'Montserrat', sans-serif; font-size: clamp(2.7rem, 5vw, 4.6rem); line-height: .95; letter-spacing: -.055em; font-weight: 500; }
+.treo-final-book small { font-size: .82rem; font-weight: 700; }
+.treo-footer { background: var(--treo-ink); color: #fff4eb; }
+.treo-footer-link { display: flex; align-items: center; justify-content: space-between; max-width: 170px; font-size: .94rem; }
+.treo-footer-book { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; color: var(--treo-peach); font-weight: 800; border-bottom: 2px solid rgba(250,170,140,.65); padding-bottom: 4px; }
+.treo-footer-response { color: rgba(255,244,235,.72); }
+
+/* Projects */
+.treo-projects { padding-top: clamp(28px, 5vw, 56px); }
+.treo-project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.treo-project-card { overflow: hidden; border: 1px solid rgba(1,78,98,.14); border-radius: 26px; background: rgba(255,255,255,.96); box-shadow: 0 20px 54px rgba(1,78,98,.08); }
+.treo-project-card a { display: flex; flex-direction: column; height: 100%; }
+.treo-project-preview { padding: clamp(18px, 3vw, 30px); background: var(--treo-sky-2); border-bottom: 1px solid var(--treo-line); }
+.treo-project-meta { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 18px; font: 600 .7rem/1.5 'JetBrains Mono', monospace; letter-spacing: .05em; text-transform: uppercase; color: #0a637a; }
+.treo-project-frame { overflow: hidden; border: 1px solid rgba(1,78,98,.16); border-radius: 16px; background: white; }
+.treo-project-copy { display: flex; flex: 1; flex-direction: column; padding: clamp(24px, 3vw, 34px); }
+.treo-project-copy h2 { font-size: clamp(1.7rem, 3vw, 2.5rem); line-height: 1.08; letter-spacing: -.04em; font-weight: 500; }
+.treo-project-copy p { margin-top: 14px; color: var(--treo-ink-soft); line-height: 1.75; }
+.treo-project-copy span { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 26px; font-weight: 800; }
+
+/* Contact and legal */
+.contact-studio { background: var(--treo-sky) !important; color: var(--treo-ink); }
+.contact-opening h1 { font-weight: 500; }
+.contact-note { border-radius: 26px; box-shadow: 0 24px 64px rgba(1,78,98,.12); }
+.contact-submit { border-radius: 999px; }
+.treo-legal { max-width: 900px; padding-top: clamp(118px, 11vw, 158px); padding-bottom: clamp(76px, 9vw, 124px); }
+.treo-legal h1 { margin-top: 20px; font-size: clamp(2.7rem, 6vw, 5.2rem); line-height: 1; letter-spacing: -.05em; font-weight: 500; }
+.treo-legal-date { margin-top: 18px; color: #64748b; font-size: .92rem; }
+.treo-legal-copy { display: grid; gap: 22px; margin-top: 42px; color: var(--treo-ink-soft); font-size: 1.05rem; line-height: 1.85; }
+
+/* Booking popup */
+.booking-backdrop {
+  position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; padding: 18px;
+  background: rgba(1,51,64,.68); backdrop-filter: blur(8px);
+}
+.booking-dialog {
+  width: min(980px, 100%); max-height: calc(100dvh - 36px); display: flex; flex-direction: column; overflow: hidden;
+  border-radius: 28px; background: var(--treo-sky); color: var(--treo-ink); box-shadow: 0 34px 100px rgba(0,0,0,.32);
+}
+.booking-dialog-scroll { overflow-y: auto; overscroll-contain: contain; padding: clamp(24px, 4vw, 44px); }
+.booking-dialog-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
+.booking-dialog-header h2 { margin-top: 12px; font-size: clamp(2.1rem, 5vw, 4rem); line-height: 1; letter-spacing: -.05em; font-weight: 500; }
+.booking-close { flex: none; width: 46px; height: 46px; display: grid; place-items: center; border: 1px solid var(--treo-line); border-radius: 50%; background: white; }
+.booking-intro { margin-top: 24px; max-width: 72ch; color: var(--treo-ink-soft); font-size: 1.05rem; line-height: 1.75; }
+.booking-facts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; list-style: none; }
+.booking-facts li { padding: 10px 14px; border-radius: 999px; background: white; border: 1px solid var(--treo-line); font-weight: 700; font-size: .9rem; }
+.booking-questions { margin-top: 20px; max-width: 72ch; color: var(--treo-ink-soft); line-height: 1.7; }
+.booking-frame-wrap { margin-top: 28px; overflow: hidden; border: 1px solid var(--treo-line); border-radius: 22px; background: white; }
+.booking-frame { display: block; width: 100%; height: min(620px, 62dvh); min-height: 430px; border: 0; background: white; }
+.booking-frame-note { margin-top: 14px; color: #64748b; font-size: .9rem; line-height: 1.65; }
+.booking-dialog-actions {
+  position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px;
+  padding: 18px clamp(24px, 4vw, 44px); border-top: 1px solid var(--treo-line); background: rgba(255,255,255,.97);
+}
+.booking-open {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 52px; padding: 13px 22px;
+  border-radius: 999px; background: var(--treo-peach); color: var(--treo-ink); font-weight: 800;
+}
+.booking-open:hover { background: #f89874; }
+.booking-email { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--treo-ink); overflow-wrap: anywhere; }
+
+@media (max-width: 1100px) {
+  .treo-price-grid, .treo-process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .treo-promise-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .treo-nav-links, .treo-nav-cta { display: none; }
+  .treo-menu-button { display: grid; }
+  .treo-hero-grid, .treo-page-hero-grid, .treo-two-column, .treo-examples-grid, .treo-final-grid { grid-template-columns: 1fr; }
+  .treo-next-card { max-width: 640px; }
+  .treo-safe-grid { grid-template-columns: 1fr; }
+  .treo-final-book { justify-self: start; }
+  .scroll-line-node em { display: none; }
+  .scroll-line-track, .scroll-line-progress { stroke-width: 3.5; }
+  .contact-conversation { grid-template-columns: 1fr; }
+  .contact-note { grid-row: auto; }
+}
+@media (max-width: 680px) {
+  .studio-container { padding-inline: 22px; }
+  .treo-header { padding-inline: 10px; }
+  .treo-brand span { font-size: .68rem; letter-spacing: .12em; }
+  .treo-brand-mark { width: 30px; height: 30px; }
+  .treo-hero, .treo-page-hero { padding-top: 124px; }
+  .treo-hero h1, .treo-page-hero h1 { font-size: clamp(2.45rem, 12vw, 3.65rem); }
+  .treo-hero-actions .treo-button { width: 100%; }
+  .treo-price-grid, .treo-process-grid, .treo-promise-grid, .treo-promise-grid-two, .treo-project-grid { grid-template-columns: 1fr; }
+  .treo-price-problem { min-height: 0; }
+  .treo-process-card { min-height: 0; }
+  .treo-manifesto-text { font-size: clamp(1.85rem, 9vw, 2.65rem); }
+  .treo-faq .faq-editorial-grid { grid-template-columns: 1fr; gap: 34px; }
+  .booking-backdrop { padding: 8px; }
+  .booking-dialog { max-height: calc(100dvh - 16px); border-radius: 22px; }
+  .booking-dialog-scroll { padding: 22px; }
+  .booking-frame { height: 52dvh; min-height: 360px; }
+  .booking-dialog-actions { padding: 14px 18px; }
+  .booking-open, .booking-email { width: 100%; justify-content: center; text-align: center; }
+  .footer-middle { grid-template-columns: 1fr; }
+  .footer-top { align-items: flex-start; flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .treo-button, .treo-final-book, .scroll-line-node, .scroll-line-node i, .treo-stickers span, .treo-manifesto-text span { transition: none !important; }
+  .treo-button:hover, .treo-final-book:hover { transform: none; }
+}

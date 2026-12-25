@@ -1,63 +1,102 @@
 import React from 'react';
-import { ArrowUpRight } from 'lucide-react';
-import { SITE, bookingHref } from '../config/site';
-import './about.css';
+import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
+import { AboutScrollLine } from '../components/AboutScrollLine';
+import { CallToAction } from '../components/CallToAction';
+import { SITE } from '../config/site';
+import { openBookingModal } from '../utils/booking';
 
 const PRINCIPLES = [
-  { title: 'A conversation first', body: 'Bring a rough idea or an unfinished problem. We’ll ask questions and explain the next step in plain language.' },
-  { title: 'Fixed quote, no surprises', body: 'You get a clear scope and fixed price in writing before we build. If a simpler setup fits, we will say so.' },
-  { title: 'Working versions, not slideware', body: 'You review real, working software at each stage and shape the next step.' },
-  { title: 'You own the work', body: 'The delivered website, system and content are yours. Handover and training are included.' },
+  {
+    title: 'A conversation first',
+    body: 'Bring a rough idea or an unfinished problem. We ask questions and explain the next step in plain language.',
+  },
+  {
+    title: 'Fixed quote, no surprises',
+    body: 'You get a clear scope and fixed price in writing before we build. If a simpler setup fits, we will say so.',
+  },
+  {
+    title: 'Working versions, not slideware',
+    body: 'You review real, working software at each stage and shape the next step with feedback.',
+  },
+  {
+    title: 'You own the work',
+    body: 'The delivered website, system, content and accounts are yours under the written proposal. Handover and training are included.',
+  },
 ];
 
-export const AboutPage: React.FC<{ onNavigate: (page: string) => void }> = ({ onNavigate }) => {
-  const isExternal = bookingHref.startsWith('http');
-  const navigate = (event: React.MouseEvent<HTMLAnchorElement>, path: string) => {
-    if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
-      event.preventDefault(); onNavigate(path);
-    }
-  };
-
-  return (
-    <div className="abt-page">
-      <section className="abt-intro abt-container">
-        <span className="editorial-kicker">ABOUT TREO STUDIOS</span>
-        <h1>A head for business.<br />A hand in the build.</h1>
-        <p className="mt-6 max-w-2xl text-slate-600">Treo Studios is a software and AI studio for growing businesses in {SITE.location}. We plan, design and build websites, apps and automation around the way your business actually works. You can start with a rough idea; we’ll help make the next step clear.</p>
-        <p className="mt-4 text-sm font-mono text-slate-500">{SITE.businessHours} · {SITE.responsePromise}</p>
-        <div className="abt-intro-bottom">
-          <a href="/projects" onClick={event => navigate(event, '/projects')}>See our work <ArrowUpRight aria-hidden="true" /></a>
-          <a href={bookingHref} target={isExternal ? '_blank' : undefined} rel={isExternal ? 'noopener noreferrer' : undefined} onClick={isExternal ? undefined : event => navigate(event, '/contact')}>Book a free intro call <ArrowUpRight aria-hidden="true" /></a>
+export const AboutPage: React.FC<{ onNavigate: (page: string) => void }> = ({ onNavigate }) => (
+  <div className="treo-page">
+    <AboutScrollLine>
+      <section className="treo-page-hero" aria-labelledby="about-heading">
+        <div className="studio-container">
+          <span className="editorial-kicker">ABOUT TREO STUDIOS</span>
+          <h1 id="about-heading">Understand it. Then build it.</h1>
+          <p className="treo-page-lead">
+            Treo Studios plans, designs and builds websites, custom software and AI automation for {SITE.audience}. We start with your customers, your team and the work between them, then build what needs to work better.
+          </p>
+          <div className="treo-hero-actions">
+            <button type="button" className="treo-button treo-button-peach" onClick={openBookingModal}>
+              Book a free intro call <ArrowUpRight size={17} aria-hidden="true" />
+            </button>
+            <button type="button" className="treo-button treo-button-dark" onClick={() => onNavigate('/projects')}>
+              See project examples <ArrowRight size={17} aria-hidden="true" />
+            </button>
+          </div>
+          <p className="treo-hero-note">{SITE.responsePromise}</p>
         </div>
       </section>
 
-      <section className="abt-container py-16 sm:py-20" aria-labelledby="principles-title">
-        <span className="editorial-kicker">HOW WE WORK</span>
-        <h2 id="principles-title" className="mt-4">What you can expect.</h2>
-        <div className="grid gap-5 sm:grid-cols-2 mt-8">
-          {PRINCIPLES.map(principle => (
-            <article key={principle.title} className="editorial-card rounded-xl p-6">
-              <h3 className="font-display text-lg">{principle.title}</h3>
-              <p className="mt-2 text-slate-600">{principle.body}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="abt-offer" aria-labelledby="offer-title">
-        <div className="abt-container">
-          <span className="editorial-kicker">WHAT WE DO</span>
-          <h2 id="offer-title" className="mt-4">Plan it. Design it. Build it.</h2>
-          <div className="abt-offer-bottom">
-            <ul aria-label="Our services">
-              <li>Business &amp; product planning</li>
-              <li>Websites, apps &amp; business systems</li>
-              <li>AI automation &amp; integrations</li>
+      <section className="treo-section" aria-labelledby="about-safe-heading">
+        <div className="studio-container treo-two-column">
+          <div>
+            <span className="editorial-kicker">WHO YOU REACH</span>
+            <h2 id="about-safe-heading">A safe place to bring important work.</h2>
+          </div>
+          <div className="treo-copy-stack">
+            <p>You do not need a polished brief or a technical vocabulary. Bring what you know about the business and where the work gets stuck. We will help turn that into a clear first version.</p>
+            <p>Before building, you review the written plan, scope and fixed price. During the build, you review working versions. At handover, you own the delivered work and know how to use it.</p>
+            <ul className="treo-check-list">
+              <li><Check size={17} aria-hidden="true" /> Written plan before build</li>
+              <li><Check size={17} aria-hidden="true" /> Honest advice if a simpler setup fits</li>
+              <li><Check size={17} aria-hidden="true" /> No pressure to proceed</li>
             </ul>
-            <a href={bookingHref} target={isExternal ? '_blank' : undefined} rel={isExternal ? 'noopener noreferrer' : undefined} onClick={isExternal ? undefined : event => navigate(event, '/contact')}>Book a free intro call <ArrowUpRight aria-hidden="true" /></a>
           </div>
         </div>
       </section>
-    </div>
-  );
-};
+
+      <section className="treo-section treo-promises" aria-labelledby="principles-heading">
+        <div className="studio-container">
+          <div className="treo-section-head">
+            <span className="editorial-kicker">HOW WE WORK</span>
+            <h2 id="principles-heading">What you can expect.</h2>
+          </div>
+          <div className="treo-promise-grid treo-promise-grid-two">
+            {PRINCIPLES.map((principle) => (
+              <article key={principle.title}>
+                <Check size={19} aria-hidden="true" />
+                <h3>{principle.title}</h3>
+                <p>{principle.body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="treo-section" aria-labelledby="about-offer-heading">
+        <div className="studio-container treo-two-column">
+          <div>
+            <span className="editorial-kicker">WHAT WE DO</span>
+            <h2 id="about-offer-heading">Plan it. Design it. Build it.</h2>
+          </div>
+          <div className="treo-link-panel">
+            <button type="button" onClick={() => onNavigate('/services')}>Business and product planning <ArrowRight size={16} aria-hidden="true" /></button>
+            <button type="button" onClick={() => onNavigate('/services')}>Websites, stores and business systems <ArrowRight size={16} aria-hidden="true" /></button>
+            <button type="button" onClick={() => onNavigate('/services')}>AI automation and integrations <ArrowRight size={16} aria-hidden="true" /></button>
+          </div>
+        </div>
+      </section>
+
+      <CallToAction onNavigate={onNavigate} />
+    </AboutScrollLine>
+  </div>
+);
