@@ -37,8 +37,8 @@ export const Pricing: React.FC<PricingProps> = ({
     const draw = () => {
       frame = 0;
       const rect = journey.getBoundingClientRect();
-      const travel = Math.max(1, rect.height - window.innerHeight * 0.42);
-      const progress = reduced ? 1 : Math.min(1, Math.max(0, (window.innerHeight * 0.68 - rect.top) / travel));
+      const travel = Math.max(1, rect.height - window.innerHeight * 0.08);
+      const progress = reduced ? 1 : Math.min(1, Math.max(0, ((window.innerHeight * 0.92 - rect.top) / travel) * 1.16));
       path.style.strokeDashoffset = String(length * (1 - progress));
       journey.dataset.scrollProgress = progress.toFixed(4);
       journey.querySelectorAll<HTMLElement>('[data-service-stop]').forEach((stop) => {
@@ -68,9 +68,9 @@ export const Pricing: React.FC<PricingProps> = ({
         <svg className="treo-services-line" viewBox="0 0 1000 1600" preserveAspectRatio="none" aria-hidden="true" focusable="false">
           <path className="treo-services-line-ghost" d={route} vectorEffect="non-scaling-stroke" />
           <path ref={progressRef} className="treo-services-line-progress scroll-line-progress" d={route} vectorEffect="non-scaling-stroke" />
-          <circle className="treo-services-terminal" cx="930" cy="8" r="17" vectorEffect="non-scaling-stroke" />
-          <circle className="treo-services-terminal" cx="90" cy="1572" r="17" vectorEffect="non-scaling-stroke" />
         </svg>
+        <span className="treo-services-terminal treo-services-terminal-start" aria-hidden="true" />
+        <span className="treo-services-terminal treo-services-terminal-end" aria-hidden="true" />
         {PRICING.map((tier, index) => {
           const [first, rest] = splitName(tier.name);
           return (

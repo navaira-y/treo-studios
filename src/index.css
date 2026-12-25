@@ -1362,3 +1362,12 @@ body { background: var(--treo-sky); color: var(--treo-ink); overflow-x: clip; }
   .treo-loader { transition: none; }
   .treo-loader-path, .treo-loader-node, .treo-loader-node-hole, .treo-loader-mark span { animation: none; stroke-dashoffset: 0; opacity: 1; }
 }
+
+/* Services finish pass: round terminals, readable copy over the route. */
+.treo-services-head { min-height: 40vh; }
+.treo-service-stop { padding-block: clamp(58px, 7.5vw, 108px); }
+.treo-services-terminal { position: absolute; z-index: 1; width: 34px; height: 34px; border: 3px solid var(--treo-ink); border-radius: 50%; background: #e66a3d; box-shadow: 0 0 0 8px var(--treo-sky); }
+.treo-services-terminal-start { top: -8px; right: 5.5%; }
+.treo-services-terminal-end { bottom: -8px; left: 6.5%; }
+.treo-service-problem, .treo-service-stop h3 { text-shadow: 0 0 18px var(--treo-sky), 0 0 34px var(--treo-sky); }
+.treo-service-meta, .treo-service-includes, .treo-service-details, .treo-service-excludes { position: relative; background: rgba(242,248,252,.9); box-shadow: 0 0 0 12px rgba(242,248,252,.9); border-radius: 4px; }
