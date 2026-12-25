@@ -32,7 +32,7 @@ export const Pricing: React.FC<PricingProps> = ({
     const path = progressRef.current;
     if (!journey || !path) return;
     const length = 100;
-    path.style.strokeDasharray = String(length);
+    path.style.strokeDasharray = `0 ${length}`;
     let frame = 0;
     const draw = () => {
       frame = 0;
@@ -40,7 +40,7 @@ export const Pricing: React.FC<PricingProps> = ({
       const travel = Math.max(1, rect.height - window.innerHeight);
       const progress = reduced ? 1 : Math.min(1, Math.max(0, -rect.top / travel));
       journey.style.setProperty('--services-progress', progress.toFixed(4));
-      path.style.strokeDashoffset = String(length * (1 - progress));
+      path.style.strokeDasharray = `${progress * length * 0.5} ${length}`; path.style.strokeDashoffset = String(-length * 0.5);
       journey.dataset.scrollProgress = progress.toFixed(4);
       journey.querySelectorAll<HTMLElement>('[data-service-stop]').forEach((stop) => {
         stop.dataset.active = String(progress >= Number(stop.dataset.at || 0));
