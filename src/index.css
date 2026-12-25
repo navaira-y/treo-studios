@@ -1371,3 +1371,5 @@ body { background: var(--treo-sky); color: var(--treo-ink); overflow-x: clip; }
 .treo-services-terminal-end { bottom: -8px; left: 6.5%; }
 .treo-service-problem, .treo-service-stop h3 { text-shadow: 0 0 18px var(--treo-sky), 0 0 34px var(--treo-sky); }
 .treo-service-meta, .treo-service-includes, .treo-service-details, .treo-service-excludes { position: relative; background: rgba(242,248,252,.9); box-shadow: 0 0 0 12px rgba(242,248,252,.9); border-radius: 4px; }
+.treo-services-terminal-start { top: -17px; right: calc(5.5% - 17px); }
+.treo-services-terminal-end { bottom: -17px; left: calc(6.5% - 17px); }
