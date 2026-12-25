@@ -54,7 +54,7 @@ export const Pricing: React.FC<PricingProps> = ({
     return () => { observer?.disconnect(); window.cancelAnimationFrame(frame); window.removeEventListener('scroll', schedule); window.removeEventListener('resize', schedule); };
   }, [reduced]);
 
-  const route = 'M 945 0 C 700 -25, 220 -5, 125 70 C 85 150, 100 270, 230 340 C 450 460, 790 390, 875 500 C 930 575, 900 690, 760 750 C 520 850, 210 790, 130 900 C 75 980, 120 1080, 280 1135 C 540 1225, 820 1160, 885 1270 C 935 1355, 850 1450, 610 1495 C 400 1535, 190 1540, 95 1600';
+  const route = 'M 945 0 C 700 -25, 220 -5, 125 70 C 85 150, 100 270, 230 340 C 450 460, 790 390, 875 500 C 925 580, 910 760, 905 920 C 900 1030, 620 1075, 390 1105 C 220 1128, 130 1190, 118 1320 C 108 1440, 100 1520, 95 1600';
   const headingParts = heading.split('.').filter(Boolean);
 
   return (
