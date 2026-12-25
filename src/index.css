@@ -1530,3 +1530,23 @@ body,.treo-app,.treo-page,.treo-home,.treo-hero-v2,.treo-services-journey,.treo-
 @media(prefers-reduced-motion:reduce){.treo-workflow-line{animation:none}.treo-services-pin{height:auto}.treo-services-track{position:relative;height:auto;overflow-x:auto;transform:none}}
 .treo-services-straight{position:sticky;top:118px;left:8vw;width:84vw;margin-left:8vw;z-index:6}
 .treo-services-track{margin-top:-20px}
+
+/* V3 QA fixes */
+.sticker-mess{top:47%}
+.treo-services-track{transform:translateX(calc(var(--services-progress,0) * -210vw));align-items:flex-start;padding-top:150px}
+.treo-services-horizontal .treo-service-stop{max-height:calc(100svh - 190px);overflow:hidden;padding:30px}
+.treo-services-horizontal .treo-service-stop h3{font-size:clamp(2.2rem,4vw,4rem);margin:10px 0}
+.treo-services-horizontal .treo-service-pill{font-size:1rem}
+.treo-services-horizontal .treo-service-includes{margin-top:14px}
+.treo-example-ui span,.treo-example-ui b{font-size:inherit!important;letter-spacing:normal!important;text-transform:none!important;-webkit-text-stroke:0!important;color:inherit!important}
+.treo-example-stack{overflow:hidden}.treo-example-ui{max-width:100%}
+.treo-process-visual.visual-2 i:nth-child(1){border-radius:50%;background:#faaa8c}.treo-process-visual.visual-2 i:nth-child(2){border-radius:16px;background:#fff}.treo-process-visual.visual-2 i:nth-child(3){background:#e66a3d}
+.treo-process-visual.visual-3 i:nth-child(1){background:var(--treo-ink)}.treo-process-visual.visual-3 i:nth-child(2){border-radius:16px}.treo-process-visual.visual-3 i:nth-child(3){border-radius:50%;background:#faaa8c}
+.treo-process-visual.visual-4 i:nth-child(1){background:#e66a3d}.treo-process-visual.visual-4 i:nth-child(2){background:var(--treo-ink)}.treo-process-visual.visual-4 i:nth-child(3){background:#fff}
+.treo-process-visual span{background:#f7efe3;padding:3px 8px;border-radius:999px}
+.treo-promise-visual.visual-2 i:nth-child(1){width:18px;height:42px}.treo-promise-visual.visual-2 i:nth-child(2){left:42px;width:18px;height:42px}.treo-promise-visual.visual-2 i:nth-child(3){left:66px;width:14px;height:42px}
+.treo-promise-visual.visual-3 i{border-radius:50%;width:22px;height:22px}.treo-promise-visual.visual-3 i:nth-child(2){left:38px}.treo-promise-visual.visual-3 i:nth-child(3){left:62px}
+.treo-promise-visual.visual-4 i:nth-child(1){width:56px;height:38px;border-radius:14px;background:#fff;border:2px solid var(--treo-ink)}.treo-promise-visual.visual-4 i:nth-child(2){left:28px;top:26px;width:28px}.treo-promise-visual.visual-4 i:nth-child(3){display:none}
+.treo-promise-visual.visual-5 i:nth-child(1){width:24px;height:24px;border-radius:50%}.treo-promise-visual.visual-5 i:nth-child(2){left:44px;width:34px}.treo-promise-visual.visual-5 i:nth-child(3){left:44px;width:22px}
+.treo-promise-visual.visual-6 i{height:12px}.treo-promise-visual.visual-6 i:nth-child(1){width:64px;background:var(--treo-ink)}.treo-promise-visual.visual-6 i:nth-child(2){width:44px}.treo-promise-visual.visual-6 i:nth-child(3){width:24px}
+@media(max-height:620px){.treo-services-track{padding-top:132px}.treo-services-horizontal .treo-service-stop{padding:22px}.treo-services-horizontal .treo-service-includes li:nth-child(n+4){display:none}}
