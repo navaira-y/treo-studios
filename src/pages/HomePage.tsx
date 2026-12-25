@@ -132,9 +132,9 @@ const Promises: React.FC = () => (
         <p>These are Treo promises, not customer quotes. They are how we remove fear before you hand over important work.</p>
       </div>
       <div className="treo-promise-grid">
-        {PROMISES.map((promise) => (
+        {PROMISES.map((promise, index) => (
           <article key={promise.title}>
-            <Check size={19} aria-hidden="true" />
+            <span className={`treo-promise-visual visual-${index + 1}`} aria-hidden="true"><i /><i /><i /></span>
             <h3>{promise.title}</h3>
             <p>{promise.body}</p>
           </article>
@@ -156,9 +156,9 @@ const ExamplesTeaser: React.FC<{ onNavigate: (page: string) => void }> = ({ onNa
         </button>
       </div>
       <div className="treo-example-stack" aria-hidden="true">
-        <span>PharmaCore</span>
-        <span>ACELT Admin</span>
-        <span>Valery</span>
+        <div className="treo-example-ui ui-retail"><div className="ui-bar"><i /><i /><i /><span>PharmaCore · stock</span></div><div className="ui-rows"><span>Low stock <b>12</b></span><span>Orders today <b>48</b></span><span>Expiry alerts <b>3</b></span></div><div className="ui-chart"><i style={{height:'38%'}} /><i style={{height:'62%'}} /><i style={{height:'48%'}} /><i style={{height:'84%'}} /><i style={{height:'70%'}} /></div></div>
+        <div className="treo-example-ui ui-admin"><div className="ui-bar"><i /><i /><i /><span>ACELT Admin · learners</span></div><div className="ui-rows"><span>New enrolments <b>26</b></span><span>Certificates <b>114</b></span><span>Support queue <b>0</b></span></div><div className="ui-progress"><i style={{width:'82%'}} /></div></div>
+        <div className="treo-example-ui ui-property"><div className="ui-bar"><i /><i /><i /><span>Valery · residences</span></div><div className="ui-property-hero"><strong>Live above<br />the city.</strong><span>View floor plans</span></div><div className="ui-rows"><span>2 bed <b>from $690k</b></span><span>Penthouse <b>1 left</b></span></div></div>
       </div>
     </div>
   </section>
@@ -237,19 +237,19 @@ export const HomePage: React.FC<{ onNavigate: (page: string) => void }> = ({ onN
               <button type="button" className="treo-button treo-button-dark" onClick={showPricing}>See starting prices <ArrowRight size={17} aria-hidden="true" /></button>
             </div>
             <p className="treo-hero-note">A rough idea is enough. {SITE.responsePromise}</p>
-            <div className="treo-hero-stage" aria-hidden="true">
-              <svg className="treo-hero-route" viewBox="0 0 1200 360" preserveAspectRatio="none"><path d="M-20 300 C 220 80, 420 340, 650 170 C 850 25, 1030 260, 1220 90" /></svg>
-              <div className="treo-stage-browser">
-                <div className="treo-stage-bar"><i /><i /><i /><span>yourbusiness.com</span></div>
-                <strong>Clear offer.<br />Easy enquiry.</strong>
-                <span className="treo-stage-button">Book now</span>
-              </div>
-              <div className="treo-stage-card card-job"><small>NEW ENQUIRY</small><strong>Assigned</strong><span>Right person, right away</span></div>
-              <div className="treo-stage-card card-done"><small>REPEAT WORK</small><strong>Handled</strong><span>Checked by a person</span></div>
-              <div className="treo-stage-phone"><small>Today</small><strong>All caught up</strong><span>✓ Enquiries answered</span><span>✓ Documents read</span><span>✓ Team updated</span></div>
+            <div className="treo-workflow" aria-label="How work moves with Treo">
+              <svg viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+                <path className="treo-workflow-ghost" d="M40 210 C 260 60, 430 270, 620 140 C 800 20, 980 230, 1160 90" />
+                <path className="treo-workflow-line" d="M40 210 C 260 60, 430 270, 620 140 C 800 20, 980 230, 1160 90" />
+                <circle className="treo-workflow-dot" r="10"><animateMotion dur="7s" repeatCount="indefinite" path="M40 210 C 260 60, 430 270, 620 140 C 800 20, 980 230, 1160 90" /></circle>
+              </svg>
+              <span className="treo-flow-node node-1"><i />Enquiry comes in</span>
+              <span className="treo-flow-node node-2"><i />We sort the mess</span>
+              <span className="treo-flow-node node-3"><i />Right person assigned</span>
+              <span className="treo-flow-node node-4"><i />Handled and checked</span>
+              <span className="treo-flow-node node-5"><i />You grow</span>
             </div>
           </div>
-          <div className="treo-marquee" aria-hidden="true"><div>UNDERSTAND IT · THEN BUILD IT · UNDERSTAND IT · THEN BUILD IT · UNDERSTAND IT · THEN BUILD IT · </div></div>
         </section>
 
         <Manifesto />

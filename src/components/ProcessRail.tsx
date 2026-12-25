@@ -76,6 +76,7 @@ export const ProcessRail: React.FC = () => {
           {STEPS.map((step, index) => (
             <li key={step.word} className="treo-process-card" data-process-step data-active={reduced ? 'true' : 'false'}>
               <div className="treo-process-top"><span>0{index + 1}</span><span>{step.word}</span></div>
+              <div className={`treo-process-visual visual-${index + 1}`} aria-hidden="true"><i /><i /><i /><span>{step.word}</span></div>
               <h3>{step.title}</h3>
               <p>{step.body}</p>
               <p className="treo-process-output">You receive: {step.output}</p>

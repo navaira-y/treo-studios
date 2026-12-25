@@ -15,8 +15,8 @@ export const TreoLoader: React.FC = () => {
   useEffect(() => {
     if (phase !== 'drawing') return;
     
-    const leave = window.setTimeout(() => setPhase('leaving'), reduced ? 120 : 2050);
-    const done = window.setTimeout(() => setPhase('done'), reduced ? 180 : 2550);
+    const leave = window.setTimeout(() => setPhase('leaving'), reduced ? 120 : 3450);
+    const done = window.setTimeout(() => setPhase('done'), reduced ? 180 : 4000);
     return () => { window.clearTimeout(leave); window.clearTimeout(done); };
   }, [phase, reduced]);
 

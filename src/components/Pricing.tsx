@@ -37,8 +37,9 @@ export const Pricing: React.FC<PricingProps> = ({
     const draw = () => {
       frame = 0;
       const rect = journey.getBoundingClientRect();
-      const travel = Math.max(1, rect.height - window.innerHeight * 0.12);
-      const progress = reduced ? 1 : Math.min(1, Math.max(0, (window.innerHeight * 0.62 - rect.top) / travel));
+      const travel = Math.max(1, rect.height - window.innerHeight);
+      const progress = reduced ? 1 : Math.min(1, Math.max(0, -rect.top / travel));
+      journey.style.setProperty('--services-progress', progress.toFixed(4));
       path.style.strokeDashoffset = String(length * (1 - progress));
       journey.dataset.scrollProgress = progress.toFixed(4);
       journey.querySelectorAll<HTMLElement>('[data-service-stop]').forEach((stop) => {
@@ -58,17 +59,14 @@ export const Pricing: React.FC<PricingProps> = ({
   const headingParts = heading.split('.').filter(Boolean);
 
   return (
-    <section id="pricing" className="treo-services-journey" aria-labelledby="pricing-heading" data-scroll-line="services">
+    <section id="pricing" className="treo-services-journey treo-services-horizontal" aria-labelledby="pricing-heading" data-scroll-line="services">
       <div className="treo-services-head">
         <span className="treo-services-eyebrow">OUR SERVICES</span>
         <h2 id="pricing-heading">{headingParts.map((part, index) => <span key={part}>{part.trim()}{index === headingParts.length - 1 ? <em>.</em> : '.'}</span>)}</h2>
         <p>{intro}</p>
       </div>
-      <div ref={journeyRef} className="treo-services-route">
-        <svg className="treo-services-line" viewBox="0 0 1000 1600" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-          <path className="treo-services-line-ghost" d={route} pathLength={100} />
-          <path ref={progressRef} className="treo-services-line-progress scroll-line-progress" d={route} pathLength={100} />
-        </svg>
+      <div ref={journeyRef} className="treo-services-pin">        <svg className="treo-services-line treo-services-straight" viewBox="0 0 1000 20" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path className="treo-services-line-ghost" d="M0 10 H1000" pathLength={100} /><path ref={progressRef} className="treo-services-line-progress scroll-line-progress" d="M0 10 H1000" pathLength={100} /></svg>
+<div className="treo-services-track">
         <span className="treo-services-terminal treo-services-terminal-start" aria-hidden="true" />
         <span className="treo-services-terminal treo-services-terminal-end" aria-hidden="true" />
         {PRICING.map((tier, index) => {
@@ -89,7 +87,7 @@ export const Pricing: React.FC<PricingProps> = ({
             </article>
           );
         })}
-      </div>
+      </div></div>
       <div className="treo-services-end">
         <p>{PRICING_NOTE}</p>
         <button type="button" className="treo-button treo-button-peach" onClick={openBookingModal}>Book a free intro call <ArrowUpRight size={17} aria-hidden="true" /></button>
