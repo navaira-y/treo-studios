@@ -17,7 +17,7 @@
       "headers": { "Cache-Control": "public, max-age=31536000, immutable" },
       "continue": true
     },
-    { "src": "^/(projects|about|contact|privacy|terms)/?$", "dest": "/index.html" },
+    { "src": "^/(services|projects|about|contact|privacy|terms)/?$", "dest": "/index.html" },
     { "src": "^/project/(valery-residences|acelt-app|acelt-admin|pharmacore-pos|beanpoint-sales|spamshield-nlp)/?$", "dest": "/index.html" },
     { "handle": "filesystem" },
     { "src": "^/api/(.*)$", "dest": "/api/404" },
