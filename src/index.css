@@ -1620,3 +1620,10 @@ body,.treo-app,.treo-page,.treo-home,.treo-hero-v2,.treo-services-journey,.treo-
 .treo-settings-gear svg{width:100%;height:100%}
 .gear-left{left:-170px;top:46%}
 .gear-right{right:-170px;top:46%;color:rgba(230,106,61,.15)}
+.treo-services-track{width:100%;box-sizing:border-box}
+.treo-services-horizontal .treo-service-stop{opacity:.08}
+.treo-services-horizontal article.treo-service-stop:nth-of-type(1){opacity:calc(.08 + clamp(0,(var(--services-progress,0) - .03) * 9,1) * .92)}
+.treo-services-horizontal article.treo-service-stop:nth-of-type(2){opacity:calc(.08 + clamp(0,(var(--services-progress,0) - .28) * 9,1) * .92)}
+.treo-services-horizontal article.treo-service-stop:nth-of-type(3){opacity:calc(.08 + clamp(0,(var(--services-progress,0) - .53) * 9,1) * .92)}
+.treo-services-horizontal article.treo-service-stop:nth-of-type(4){opacity:calc(.08 + clamp(0,(var(--services-progress,0) - .78) * 9,1) * .92)}
+.treo-services-horizontal .treo-service-stop h3{font-size:clamp(1.7rem,2.4vw,2.8rem)}
