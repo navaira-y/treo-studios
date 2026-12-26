@@ -1642,3 +1642,11 @@ body,.treo-app,.treo-page,.treo-home,.treo-hero-v2,.treo-services-journey,.treo-
 .treo-services-horizontal article.treo-service-stop:nth-of-type(3){opacity:clamp(0,(var(--services-progress,0) - .53) * 9,1)}
 .treo-services-horizontal article.treo-service-stop:nth-of-type(4){opacity:clamp(0,(var(--services-progress,0) - .78) * 9,1)}
 @media(max-height:800px){.treo-services-horizontal .treo-service-boundary{display:none}.treo-services-horizontal .treo-service-includes li:nth-child(n+4){display:none}}
+.treo-services-horizontal .treo-service-pill{width:100%;box-sizing:border-box}
+.treo-services-horizontal .treo-service-boundary{display:none}
+.treo-services-horizontal .treo-service-includes li:nth-child(n+4){display:none}
+.treo-wave-wrap{top:150px}
+.treo-services-horizontal article.treo-service-stop:nth-of-type(1){opacity:clamp(0,(var(--services-progress,0) - .03) * 40,1)}
+.treo-services-horizontal article.treo-service-stop:nth-of-type(2){opacity:clamp(0,(var(--services-progress,0) - .28) * 40,1)}
+.treo-services-horizontal article.treo-service-stop:nth-of-type(3){opacity:clamp(0,(var(--services-progress,0) - .53) * 40,1)}
+.treo-services-horizontal article.treo-service-stop:nth-of-type(4){opacity:clamp(0,(var(--services-progress,0) - .78) * 40,1)}
