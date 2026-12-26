@@ -234,8 +234,8 @@ export const HomePage: React.FC<{ onNavigate: (page: string) => void }> = ({ onN
             </div>
             <p className="treo-hero-note">A rough idea is enough. {SITE.responsePromise}</p>
             <div className="treo-gears" aria-hidden="true">
-              <span className="treo-settings-gear gear-left">⚙</span>
-              <span className="treo-settings-gear gear-right">⚙</span>
+              <span className="treo-settings-gear gear-left"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="1.6"><circle cx="50" cy="50" r="13"/><path d="M50 6v14M50 80v14M6 50h14M80 50h14M19 19l10 10M71 71l10 10M81 19L71 29M29 71L19 81"/><circle cx="50" cy="50" r="30" strokeDasharray="4 7"/></svg></span>
+              <span className="treo-settings-gear gear-right"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="1.6"><circle cx="50" cy="50" r="13"/><path d="M50 6v14M50 80v14M6 50h14M80 50h14M19 19l10 10M71 71l10 10M81 19L71 29M29 71L19 81"/><circle cx="50" cy="50" r="30" strokeDasharray="4 7"/></svg></span>
             </div>
           </div>
         </section>
