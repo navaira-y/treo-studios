@@ -1627,3 +1627,18 @@ body,.treo-app,.treo-page,.treo-home,.treo-hero-v2,.treo-services-journey,.treo-
 .treo-services-horizontal article.treo-service-stop:nth-of-type(3){opacity:calc(.08 + clamp(0,(var(--services-progress,0) - .53) * 9,1) * .92)}
 .treo-services-horizontal article.treo-service-stop:nth-of-type(4){opacity:calc(.08 + clamp(0,(var(--services-progress,0) - .78) * 9,1) * .92)}
 .treo-services-horizontal .treo-service-stop h3{font-size:clamp(1.7rem,2.4vw,2.8rem)}
+.treo-services-track{padding:230px 5vw 40px;gap:18px}
+.treo-services-horizontal .treo-service-stop{padding:24px;min-width:0;overflow:hidden}
+.treo-service-art{display:none}
+.treo-services-horizontal .treo-service-pill{white-space:normal;transform:none;border-radius:18px}
+.treo-services-horizontal .treo-service-meta{display:block}
+.treo-services-horizontal .treo-service-price{display:flex;gap:8px;align-items:baseline}
+.treo-services-horizontal .treo-service-scope{width:auto}
+.treo-services-horizontal .treo-service-includes{display:grid;gap:8px}
+.treo-wave-point{left:calc(4% + var(--services-progress,0) * 92%)}
+.treo-services-horizontal .treo-service-stop{opacity:0}
+.treo-services-horizontal article.treo-service-stop:nth-of-type(1){opacity:clamp(0,(var(--services-progress,0) - .03) * 9,1)}
+.treo-services-horizontal article.treo-service-stop:nth-of-type(2){opacity:clamp(0,(var(--services-progress,0) - .28) * 9,1)}
+.treo-services-horizontal article.treo-service-stop:nth-of-type(3){opacity:clamp(0,(var(--services-progress,0) - .53) * 9,1)}
+.treo-services-horizontal article.treo-service-stop:nth-of-type(4){opacity:clamp(0,(var(--services-progress,0) - .78) * 9,1)}
+@media(max-height:800px){.treo-services-horizontal .treo-service-boundary{display:none}.treo-services-horizontal .treo-service-includes li:nth-child(n+4){display:none}}
