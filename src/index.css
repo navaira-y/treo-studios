@@ -1650,3 +1650,5 @@ body,.treo-app,.treo-page,.treo-home,.treo-hero-v2,.treo-services-journey,.treo-
 .treo-services-horizontal article.treo-service-stop:nth-of-type(2){opacity:clamp(0,(var(--services-progress,0) - .28) * 40,1)}
 .treo-services-horizontal article.treo-service-stop:nth-of-type(3){opacity:clamp(0,(var(--services-progress,0) - .53) * 40,1)}
 .treo-services-horizontal article.treo-service-stop:nth-of-type(4){opacity:clamp(0,(var(--services-progress,0) - .78) * 40,1)}
+.treo-services-horizontal .treo-service-pill{margin:0;max-width:100%}
+.treo-services-horizontal .treo-service-includes li:nth-child(n+3){display:none}
