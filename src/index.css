@@ -1652,3 +1652,53 @@ body,.treo-app,.treo-page,.treo-home,.treo-hero-v2,.treo-services-journey,.treo-
 .treo-services-horizontal article.treo-service-stop:nth-of-type(4){opacity:clamp(0,(var(--services-progress,0) - .78) * 40,1)}
 .treo-services-horizontal .treo-service-pill{margin:0;max-width:100%}
 .treo-services-horizontal .treo-service-includes li:nth-child(n+3){display:none}
+
+/* Loopsii-style process stack: copy left, workflow stage right */
+.treo-process{background:#f7efe3}
+.treo-process .studio-container{max-width:1440px}
+.treo-process-grid{display:grid;grid-template-columns:1fr;gap:28px;max-width:none;margin:0;padding:0;list-style:none}
+.treo-process-card{position:sticky;display:grid;grid-template-columns:1fr 1fr;min-height:580px;padding:0;overflow:hidden;border:1px solid rgba(1,78,98,.16);border-radius:44px;background:#fffdf8;box-shadow:0 -18px 60px rgba(1,78,98,.12);color:var(--treo-ink)}
+.treo-process-card:nth-child(1){top:96px}.treo-process-card:nth-child(2){top:112px}.treo-process-card:nth-child(3){top:128px}.treo-process-card:nth-child(4){top:144px}
+.treo-process-copy{padding:56px 60px;display:flex;flex-direction:column}
+.treo-process-top{display:flex;justify-content:space-between;font:700 .72rem 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#0a637a}
+.treo-process-card h3{font-family:'Archivo',sans-serif;font-size:clamp(2.2rem,3.4vw,3.4rem);line-height:1.02;letter-spacing:-.035em;max-width:13ch;margin:34px 0 18px;color:var(--treo-ink)}
+.treo-process-copy>p{color:var(--treo-ink-soft);line-height:1.75;font-size:1.05rem;max-width:46ch}
+.treo-process-features{list-style:none;margin:auto 0 0;padding:26px 0 0}
+.treo-process-features li{display:flex;align-items:center;gap:12px;padding:14px 2px;border-top:1px solid rgba(1,78,98,.14);font-weight:650}
+.treo-process-features svg{color:#e66a3d;flex:none}
+.treo-process-output{margin-top:20px;padding-top:18px;border-top:2px solid var(--treo-ink);font-weight:800;color:var(--treo-ink)!important}
+.treo-process-stage{display:grid;place-items:center;padding:48px}
+.tone-peach .treo-process-stage{background:#f2b894}.tone-mint .treo-process-stage{background:#bfe0da}.tone-sand .treo-process-stage{background:#f0cf9a}.tone-teal .treo-process-stage{background:#014e62}
+.treo-flow{width:min(560px,100%);background:#fffdf8;border-radius:26px;box-shadow:0 28px 70px rgba(1,40,50,.22);padding:30px;color:var(--treo-ink);font-size:.95rem}
+.treo-flow-understand{display:grid;grid-template-columns:1fr 84px 1fr;align-items:center;gap:6px}
+.treo-flow-sources{display:grid;gap:14px}
+.treo-flow-sources span{display:flex;gap:9px;align-items:center;background:#fff;border:1px solid rgba(1,78,98,.16);border-radius:14px;padding:13px 14px;font-weight:650;box-shadow:0 8px 22px rgba(1,78,98,.08)}
+.treo-flow-sources span:nth-child(1){transform:rotate(-2deg)}.treo-flow-sources span:nth-child(3){transform:rotate(2deg)}
+.treo-flow-lines{width:84px;height:220px}.treo-flow-lines path{fill:none;stroke:#e66a3d;stroke-width:2.5;stroke-dasharray:5 6}
+.treo-flow-target{background:var(--treo-ink);color:#fff;border-radius:20px;padding:24px 20px;display:grid;gap:7px}
+.treo-flow-target small{font:700 .62rem 'JetBrains Mono',monospace;letter-spacing:.16em;color:#faaa8c}
+.treo-flow-target strong{font-size:1.35rem;line-height:1.15}.treo-flow-target span{opacity:.82}
+.treo-flow-doc-head,.treo-flow-doc-foot{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.treo-flow-doc-head b{background:#e66a3d;color:#fff;border-radius:999px;padding:7px 13px}
+.treo-flow-doc ul,.treo-flow-launch ul{list-style:none;margin:22px 0;padding:0;display:grid;gap:12px}
+.treo-flow-doc li,.treo-flow-launch li{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid rgba(1,78,98,.13);border-radius:14px;padding:14px 16px;font-weight:650}
+.treo-flow-doc li svg,.treo-flow-launch li svg{color:#0a637a;flex:none}
+.treo-flow-doc li.is-later{opacity:.62}.treo-flow-doc li.is-later span{font:700 .62rem 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;background:#f7efe3;border-radius:999px;padding:5px 9px}
+.treo-flow-doc-foot{border-top:1px solid rgba(1,78,98,.14);padding-top:18px}.treo-flow-doc-foot b{color:#0a637a}
+.treo-flow-build{background:transparent;box-shadow:none;padding:0;display:grid;gap:18px}
+.treo-flow-browser{background:#fffdf8;border-radius:24px;overflow:hidden;box-shadow:0 28px 70px rgba(1,40,50,.22)}
+.treo-flow-browser-bar{display:flex;align-items:center;gap:7px;padding:13px 16px;border-bottom:1px solid rgba(1,78,98,.12);background:#fff}
+.treo-flow-browser-bar i{width:10px;height:10px;border-radius:50%;background:#f2b894}.treo-flow-browser-bar i:nth-child(2){background:#bfe0da}.treo-flow-browser-bar i:nth-child(3){background:#f0cf9a}
+.treo-flow-browser-bar span{margin-left:10px;background:#f7efe3;border-radius:999px;padding:5px 13px;font-size:.8rem;color:var(--treo-ink-soft)}
+.treo-flow-screen{padding:28px}
+.treo-flow-screen-head{display:flex;justify-content:space-between;align-items:center}.treo-flow-screen-head strong{font-size:1.45rem}.treo-flow-screen-head span{font:700 .65rem 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#0a637a}
+.treo-flow-slots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0}
+.treo-flow-slots span{text-align:center;border:1.5px solid rgba(1,78,98,.2);border-radius:13px;padding:13px 4px;font-weight:750;background:#fff}
+.treo-flow-slots .is-picked{background:var(--treo-ink);color:#fff;border-color:var(--treo-ink)}
+.treo-flow-cta{background:#e66a3d;color:#fff;text-align:center;font-weight:800;border-radius:14px;padding:15px}
+.treo-flow-comment{display:flex;align-items:center;gap:11px;background:#fffdf8;border-radius:16px;padding:16px 18px;box-shadow:0 18px 44px rgba(1,40,50,.18);font-weight:600}
+.treo-flow-done{margin-left:auto;color:#0a7a5c}
+.treo-flow-live{display:flex;align-items:center;gap:11px}.treo-flow-live span:last-child{margin-left:auto;color:var(--treo-ink-soft)}
+.treo-flow-dot{width:11px;height:11px;border-radius:50%;background:#1da97a;box-shadow:0 0 0 6px rgba(29,169,122,.18)}
+.treo-flow-owner{background:var(--treo-ink);color:#fff;border-radius:14px;padding:15px 17px;font-weight:800;text-align:center}
+@media(max-width:900px){.treo-process-card{grid-template-columns:1fr;min-height:0}.treo-process-copy{padding:34px 28px}.treo-process-stage{padding:30px 22px 38px}.treo-flow-understand{grid-template-columns:1fr}.treo-flow-lines{display:none}}
