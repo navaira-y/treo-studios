@@ -20,7 +20,7 @@ const SHAPES: Record<string, React.ReactNode> = {
       <circle className="wire-node" cx="470" cy="90" r="8" /><circle className="wire-node wire-node-accent" cx="690" cy="120" r="9" />
       <text x="52" y="368">problem</text><text x="218" y="160">workflow</text>
       <text x="430" y="70">first version</text><text x="612" y="100">fixed quote</text>
-      <text x="548" y="300">later, if needed</text>
+      <text x="536" y="300">later</text>
     </g>
   ),
   website: (
@@ -35,7 +35,7 @@ const SHAPES: Record<string, React.ReactNode> = {
       <circle className="wire-node wire-node-accent" cx="498" cy="315" r="7" />
       <path className="wire wire-faint" d="M560 262 L625 262 M560 292 L625 292 M560 322 L600 322" />
       <path className="wire" d="M70 360 L690 360" />
-      <text x="150" y="232">your offer, clear</text><text x="420" y="392">enquiries in</text>
+      <text x="150" y="240">your offer, clear</text><text x="420" y="392">enquiries in</text>
     </g>
   ),
   'ai-automation': (
@@ -43,8 +43,8 @@ const SHAPES: Record<string, React.ReactNode> = {
       <path className="wire" d="M380 62 L380 104" />
       <circle className="wire-node wire-node-accent" cx="380" cy="48" r="14" />
       <rect className="wire-rect wire-rect-strong" x="255" y="104" width="250" height="150" rx="52" />
-      <circle className="wire-eye" cx="330" cy="168" r="13" /><circle className="wire-eye" cx="430" cy="168" r="13" />
-      <path className="wire wire-accent" d="M335 214 Q380 238 425 214" />
+      <rect className="wire-eye" x="306" y="158" width="48" height="16" rx="8" /><rect className="wire-eye" x="406" y="158" width="48" height="16" rx="8" />
+      <path className="wire wire-accent" d="M340 218 L420 218" /><circle className="wire-node wire-node-accent" cx="380" cy="218" r="6" />
       <path className="wire" d="M255 170 L222 170 L222 214 L255 214 M505 170 L538 170 L538 214 L505 214" />
       <path className="wire" d="M320 254 L320 330 Q320 356 380 356 Q440 356 440 330 L440 254" />
       <circle className="wire-node" cx="380" cy="305" r="17" />
@@ -64,7 +64,7 @@ const SHAPES: Record<string, React.ReactNode> = {
       <circle className="wire-node" cx="122" cy="104" r="6" /><circle className="wire-node" cx="150" cy="104" r="6" /><circle className="wire-node wire-node-accent" cx="178" cy="104" r="6" />
       <path className="wire wire-faint" d="M90 190 L210 190 M90 252 L210 252 M90 314 L210 314 M210 128 L210 360" />
       <path className="wire" d="M245 175 L330 175 L330 225 L245 225 Z M355 175 L455 175 L455 225 L355 225 Z" />
-      <path className="wire wire-accent" d="M245 300 L300 262 L355 288 L455 238" />
+      <path className="wire wire-faint" d="M262 192 L313 192 M372 192 L438 192 M262 208 L296 208 M372 208 L420 208" /><path className="wire wire-accent" d="M245 300 L300 262 L355 288 L455 238" />
       <circle className="wire-node wire-node-accent" cx="455" cy="238" r="8" />
       <path className="wire" d="M560 150 L560 300 Q560 332 625 332 Q690 332 690 300 L690 150" />
       <ellipse className="wire-rect" cx="625" cy="150" rx="65" ry="24" />

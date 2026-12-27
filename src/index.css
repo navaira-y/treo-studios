@@ -1767,3 +1767,17 @@ body,.treo-app,.treo-page,.treo-home,.treo-hero-v2,.treo-services-journey,.treo-
 .treo-wire-item h3{color:#0b2e3a}
 .treo-wire-detail li{opacity:1;transform:none}
 }
+.treo-wire-canvas .wire-rect{fill:rgba(20,96,122,.05)}
+.treo-wire-journey{height:560vh}
+@media(max-height:700px) and (min-width:901px){
+.treo-wire-stage{padding:78px 6vw 18px}
+.treo-wire-head h2{font-size:2rem;margin:6px 0}
+.treo-wire-head p{display:none}
+.treo-wire-body{margin-top:14px;gap:3vw}
+.treo-wire-item h3{font-size:1.55rem}
+.treo-wire-item.is-active .treo-wire-detail{max-height:300px}
+.treo-wire-detail ul{gap:5px;margin:8px 0}
+.treo-wire-price strong{font-size:1.9rem}
+.treo-wire-canvas svg{max-height:58vh;margin-inline:auto}
+.treo-wire-scope{display:none}
+}
