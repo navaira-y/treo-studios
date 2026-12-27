@@ -1702,3 +1702,11 @@ body,.treo-app,.treo-page,.treo-home,.treo-hero-v2,.treo-services-journey,.treo-
 .treo-flow-dot{width:11px;height:11px;border-radius:50%;background:#1da97a;box-shadow:0 0 0 6px rgba(29,169,122,.18)}
 .treo-flow-owner{background:var(--treo-ink);color:#fff;border-radius:14px;padding:15px 17px;font-weight:800;text-align:center}
 @media(max-width:900px){.treo-process-card{grid-template-columns:1fr;min-height:0}.treo-process-copy{padding:34px 28px}.treo-process-stage{padding:30px 22px 38px}.treo-flow-understand{grid-template-columns:1fr}.treo-flow-lines{display:none}}
+.treo-process-card:nth-child(4){background:#fffdf8;color:var(--treo-ink)}
+.treo-process-card:nth-child(4) .treo-process-copy *{color:var(--treo-ink)!important}
+.treo-process-card:nth-child(4) .treo-process-copy p{color:var(--treo-ink-soft)!important}
+.treo-process-card:nth-child(4) .treo-flow *{color:var(--treo-ink)!important}
+.treo-process-card:nth-child(4) .treo-flow-owner{color:#fff!important}
+.treo-process-card:nth-child(4) .treo-flow-live span:last-child{color:var(--treo-ink-soft)!important}
+.treo-flow{width:min(620px,100%)}
+.treo-process-stage{padding:36px}
