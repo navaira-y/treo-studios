@@ -14,7 +14,7 @@ const SHAPES: Record<string, React.ReactNode> = {
       <path className="wire wire-faint" d="M60 300 C200 220 300 380 430 300 C560 220 620 360 700 290" />
       <path className="wire" d="M70 330 L70 180 L250 180 L250 90 L470 90 L470 210 L690 210" />
       <path className="wire wire-accent" d="M70 330 C240 330 300 250 430 250 C560 250 600 180 690 120" />
-      <rect className="wire-rect" x="180" y="52" width="220" height="76" rx="10" />
+      
       <rect className="wire-rect wire-rect-dash" x="520" y="250" width="190" height="86" rx="10" />
       <circle className="wire-node" cx="70" cy="330" r="8" /><circle className="wire-node" cx="250" cy="180" r="8" />
       <circle className="wire-node" cx="470" cy="90" r="8" /><circle className="wire-node wire-node-accent" cx="690" cy="120" r="9" />

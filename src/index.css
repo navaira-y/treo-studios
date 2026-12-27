@@ -1781,3 +1781,12 @@ body,.treo-app,.treo-page,.treo-home,.treo-hero-v2,.treo-services-journey,.treo-
 .treo-wire-canvas svg{max-height:58vh;margin-inline:auto}
 .treo-wire-scope{display:none}
 }
+.treo-wire-stage{padding:96px 8vw 24px;justify-content:flex-start}
+.treo-wire-head h2{font-size:clamp(2.1rem,3.4vw,3.2rem)}
+.treo-wire-body{margin-top:20px}
+.treo-wire-item h3{font-size:clamp(1.5rem,2.1vw,2.1rem)}
+.treo-wire-detail li{font-size:.95rem}
+.treo-wire-detail ul{gap:6px;margin:9px 0}
+.treo-wire-price strong{font-size:2.2rem}
+.treo-wire-canvas svg{max-height:54vh;margin-inline:auto}
+.treo-wire-item.is-active .treo-wire-detail{max-height:400px}
