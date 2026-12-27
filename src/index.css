@@ -1812,3 +1812,7 @@ body,.treo-app,.treo-page,.treo-home,.treo-hero-v2,.treo-services-journey,.treo-
 .treo-wire-item{position:static;opacity:1;transform:none;pointer-events:auto}
 .treo-wire-item li{opacity:1;transform:none}
 }
+.treo-wire-item{transition:opacity .35s ease,transform .45s ease}
+.treo-wire-item.is-past{transform:translateY(-84px)}
+.treo-wire-item.is-past li,.treo-wire-item.is-next li{opacity:0!important}
+.treo-wire-canvas text{text-anchor:middle}

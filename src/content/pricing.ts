@@ -11,7 +11,7 @@ export interface PricingTier {
 }
 
 export const PRICING_NOTE =
-  'Starting prices are for a focused first version. Scope and fixed price are agreed in writing before we build. No hourly billing and no surprise extras.';
+  'Scope and fixed price are agreed in writing before we build. No hourly billing and no surprise extras.';
 
 export const PRICING: PricingTier[] = [
   {
@@ -37,7 +37,7 @@ export const PRICING: PricingTier[] = [
     problem: 'Your website does not explain the business or bring the right enquiries.',
     name: 'Website or store',
     from: '$2,900',
-    blurb: 'A focused first version for a small business that needs to look clear and credible.',
+    blurb: 'For a small business that needs to look clear and credible online.',
     scope: 'A small-business website first version. A complex store is scoped and quoted after planning.',
     includes: [
       'Custom design around your customers and offer',

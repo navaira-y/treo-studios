@@ -45,7 +45,7 @@ export const ServicesPage: React.FC<{ onNavigate: (page: string) => void }> = ({
       <Pricing
         detailed
         heading="Four focused ways to start."
-        intro="Each starting price covers a focused first version. Each offer shows what the first version covers, so you can judge the price without guessing."
+        intro="Each offer shows what it covers, so you can judge the price without guessing."
       />
       <ProcessRail />
 

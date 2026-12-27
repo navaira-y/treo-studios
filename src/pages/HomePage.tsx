@@ -44,7 +44,7 @@ const PROMISES = [
 const FAQ_ITEMS = [
   {
     q: 'What does a project cost?',
-    a: 'Starting prices in AUD are listed with the services. They are for a focused first version. After a free intro call, we agree the scope and give you a fixed quote in writing before work begins.',
+    a: 'Starting prices in AUD are listed with the services. After a free intro call, we agree the scope and give you a fixed quote in writing before work begins.',
   },
   {
     q: 'What if we know the problem, but not the solution?',
