@@ -233,9 +233,20 @@ export const HomePage: React.FC<{ onNavigate: (page: string) => void }> = ({ onN
               <button type="button" className="treo-button treo-button-dark" onClick={showProcess}>See how it works <ArrowRight size={17} aria-hidden="true" /></button>
             </div>
             <p className="treo-hero-note">For growing businesses that need a website, software or AI that actually fits how they work. We understand the business first, agree scope and fixed price in writing, and only build what helps. A rough idea is enough, and there is no pressure to proceed.</p>
-            <div className="treo-gears" aria-hidden="true">
-              <span className="treo-settings-gear gear-left"><Settings size={340} strokeWidth={0.7} /></span>
-              <span className="treo-settings-gear gear-right"><Settings size={340} strokeWidth={0.7} /></span>
+            <div className="treo-hero-auto" aria-hidden="true">
+              <svg viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice">
+                <path className="auto-wire" d="M60 430 C300 430 320 150 560 150 C800 150 820 380 1140 380" />
+                <path className="auto-wire auto-wire-faint" d="M60 150 C340 150 420 470 700 470 C900 470 980 220 1140 220" />
+                <path className="auto-wire auto-wire-faint" d="M200 540 C420 340 760 340 1000 90" />
+                <circle className="auto-pulse" r="7"><animateMotion dur="7s" repeatCount="indefinite" path="M60 430 C300 430 320 150 560 150 C800 150 820 380 1140 380" /></circle>
+                <circle className="auto-pulse auto-pulse-2" r="6"><animateMotion dur="9s" repeatCount="indefinite" path="M60 150 C340 150 420 470 700 470 C900 470 980 220 1140 220" /></circle>
+                <circle className="auto-pulse auto-pulse-3" r="5"><animateMotion dur="11s" repeatCount="indefinite" path="M200 540 C420 340 760 340 1000 90" /></circle>
+              </svg>
+              <span className="auto-chip chip-1">Enquiry received</span>
+              <span className="auto-chip chip-2">Reply sent</span>
+              <span className="auto-chip chip-3">Booked</span>
+              <span className="auto-chip chip-4">Reminder scheduled</span>
+              <span className="auto-chip chip-5">Follow-up done</span>
             </div>
           </div>
         </section>

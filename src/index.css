@@ -1862,3 +1862,19 @@ body,.treo-app,.treo-page,.treo-home,.treo-hero-v2,.treo-services-journey,.treo-
 @keyframes svcMove{from{transform:translateX(-8px)}to{transform:translateX(8px)}}
 .svc-dash .svc-plan-foot{margin-top:8px}
 @media(max-width:900px){.svc-stage{min-height:0}.svc-board{grid-template-columns:1fr}}
+
+/* Hero automation backdrop */
+.treo-hero-v2{position:relative;overflow:hidden}
+.treo-hero-auto{position:absolute;inset:0;pointer-events:none;opacity:.85}
+.treo-hero-auto svg{width:100%;height:100%}
+.auto-wire{fill:none;stroke:rgba(20,96,122,.28);stroke-width:2.5;stroke-dasharray:7 9;animation:autoDash 3.2s linear infinite}
+.auto-wire-faint{stroke:rgba(20,96,122,.15)}
+@keyframes autoDash{to{stroke-dashoffset:-64}}
+.auto-pulse{fill:#e66a3d}
+.auto-pulse-2{fill:#14607a}.auto-pulse-3{fill:#1da97a}
+.auto-chip{position:absolute;background:rgba(255,253,248,.88);border:1px solid rgba(11,46,58,.16);border-radius:999px;padding:9px 15px;font:700 .72rem 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#48626c;box-shadow:0 12px 32px rgba(11,46,58,.1);animation:autoFloat 5s ease-in-out infinite alternate}
+.chip-1{left:5%;bottom:18%}.chip-2{left:38%;top:16%;animation-delay:.8s}.chip-3{right:7%;bottom:26%;animation-delay:1.6s}
+.chip-4{right:16%;top:14%;animation-delay:2.2s}.chip-5{left:12%;top:22%;animation-delay:1.2s}
+@keyframes autoFloat{from{transform:translateY(-6px)}to{transform:translateY(8px)}}
+.treo-hero-v2-inner{position:relative;z-index:2}
+@media(max-width:900px){.auto-chip{display:none}.chip-1,.chip-3{display:block}}
