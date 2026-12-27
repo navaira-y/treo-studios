@@ -1790,3 +1790,25 @@ body,.treo-app,.treo-page,.treo-home,.treo-hero-v2,.treo-services-journey,.treo-
 .treo-wire-price strong{font-size:2.2rem}
 .treo-wire-canvas svg{max-height:54vh;margin-inline:auto}
 .treo-wire-item.is-active .treo-wire-detail{max-height:400px}
+
+/* Wire morph services v2: one slot, same wires rearrange */
+.treo-wire-slot{position:relative;padding-left:34px;min-height:520px}
+.treo-wire-item{position:absolute;inset:0 0 auto 34px;opacity:0;transform:translateY(56px);transition:opacity .55s ease,transform .55s ease;pointer-events:none}
+.treo-wire-item.is-active{opacity:1;transform:none;pointer-events:auto}
+.treo-wire-item.is-past{opacity:0;transform:translateY(-56px)}
+.treo-wire-item h3{color:#0b2e3a;font-size:clamp(2rem,3vw,3rem)}
+.treo-wire-item ul{list-style:none;margin:14px 0;padding:0;display:grid;gap:9px}
+.treo-wire-item li{display:flex;gap:10px;align-items:flex-start;font-weight:620;color:#294b57;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.treo-wire-item.is-active li{opacity:1;transform:none}
+.treo-wire-item li svg{color:#e66a3d;flex:none;margin-top:3px}
+.treo-wire-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-top:22px!important}
+.treo-wire-price span{font-family:'Archivo',sans-serif;font-size:1.65rem;font-weight:650;letter-spacing:-.02em;color:#0b2e3a;border-bottom:3px solid #e66a3d;padding-bottom:3px}
+.treo-wire-price small{color:#48626c;font-size:.92rem}
+.treo-wire-canvas polyline.wire{fill:none;stroke:#14607a;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.treo-wire-canvas polyline.wire-accent{stroke:#e66a3d}
+.treo-wire-canvas g[data-wire-labels]{transition:opacity .35s}
+@media(max-width:900px){
+.treo-wire-slot{min-height:0;display:grid;gap:44px}
+.treo-wire-item{position:static;opacity:1;transform:none;pointer-events:auto}
+.treo-wire-item li{opacity:1;transform:none}
+}
