@@ -1816,3 +1816,4 @@ body,.treo-app,.treo-page,.treo-home,.treo-hero-v2,.treo-services-journey,.treo-
 .treo-wire-item.is-past{transform:translateY(-84px)}
 .treo-wire-item.is-past li,.treo-wire-item.is-next li{opacity:0!important}
 .treo-wire-canvas text{text-anchor:middle}
+.treo-wire-head .treo-services-eyebrow{position:static!important;transform:none!important}
