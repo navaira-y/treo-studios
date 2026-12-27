@@ -1710,3 +1710,13 @@ body,.treo-app,.treo-page,.treo-home,.treo-hero-v2,.treo-services-journey,.treo-
 .treo-process-card:nth-child(4) .treo-flow-live span:last-child{color:var(--treo-ink-soft)!important}
 .treo-flow{width:min(620px,100%)}
 .treo-process-stage{padding:36px}
+@media(max-height:760px) and (min-width:901px){
+.treo-process-card{min-height:0}
+.treo-process-copy{padding:34px 44px}
+.treo-process-card h3{font-size:2.3rem;margin:18px 0 10px}
+.treo-process-features{padding-top:14px}
+.treo-process-features li{padding:8px 2px}
+.treo-process-output{margin-top:12px;padding-top:12px}
+.treo-process-stage{padding:24px}
+.treo-flow{padding:20px}
+}
