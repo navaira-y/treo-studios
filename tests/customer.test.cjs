@@ -24,7 +24,7 @@ const check = (label, condition, detail = '') => {
   const homeText = textOf(home.doc.body);
   check('home has one clear value proposition', home.doc.querySelectorAll('main h1').length === 1 && homeText.includes('Grow your') && homeText.includes('We build') && homeText.includes('what helps'));
   check('home names the audience without Australia-only positioning', homeText.includes('growing businesses') && !homeText.includes('AUSTRALIA') && !homeText.includes('Australia time'));
-  check('hero CTAs are visible without scrolling', homeText.includes('Book a free intro call') && homeText.includes('See starting prices') && !home.doc.querySelector('[data-custom-cursor]'));
+  check('hero CTAs are visible without scrolling', homeText.includes('Book a free intro call') && homeText.includes('See how it works') && !homeText.includes('See starting prices') && !home.doc.querySelector('[data-custom-cursor]'));
   const heroBook = [...home.doc.querySelectorAll('button')].find(button => button.textContent.includes('Book a free intro call'));
   click(heroBook, home.window);
   await wait(120);
@@ -40,13 +40,13 @@ const check = (label, condition, detail = '') => {
   await wait(80);
   check('FAQ answers cost, ownership and AI data questions', homeText.includes('What does a project cost?') && homeText.includes('Who owns the finished work?') && textOf(home.doc.body).includes('what data it can see'));
   check('no unsupported performance stats or mascot are shown', !homeText.includes('99.4') && !homeText.includes('1,800+') && !home.doc.querySelector('img[src*="robot"]'));
-  check('home has the scroll-drawn line and no em dashes', home.doc.querySelector('[data-scroll-line="services"] .treo-services-line-progress') && home.doc.querySelectorAll('[data-service-stop]').length === 4 && home.doc.querySelector('[data-treo-loader]') && !homeText.includes('—'));
+  check('home services slot and no em dashes', home.doc.querySelector('[data-scroll-line="services"] .svc-diagram') && home.doc.querySelectorAll('[data-service-stop]').length === 4 && home.doc.querySelector('[data-treo-loader]') && !homeText.includes('—'));
   check('only the studio email is published', homeText.includes('treostudios@gmail.com') && !homeText.includes('hello@treo-studios.com'));
 
   const services = await render('/services');
   const servicesText = textOf(services.doc.body);
   check('services page has four scoped offers and prices', services.doc.querySelectorAll('#pricing article').length === 4 && servicesText.includes('Bigger work is planned and quoted separately') && !servicesText.includes('What is not included') && servicesText.includes('$950') && servicesText.includes('$6,500'));
-  check('services page has scroll line and no timelines', services.doc.querySelector('[data-scroll-line="services"] .treo-services-line-progress') && !servicesText.includes('weeks') && !servicesText.includes('—'));
+  check('services address lands on homepage services', services.doc.querySelector('[data-scroll-line="services"] .svc-diagram') && !servicesText.includes('weeks') && !servicesText.includes('—'));
 
   const projects = await render('/projects');
   const projectText = textOf(projects.doc.body);
@@ -105,7 +105,7 @@ const check = (label, condition, detail = '') => {
   check('contact form shows confirmation after success', textOf(contact.doc.querySelector('.contact-note')).includes('Thanks, your enquiry has been submitted'));
 
   const mobile = await render('/', { width: 390, height: 844, reduced: true });
-  check('mobile home renders the same buying information', textOf(mobile.doc.body).includes('See starting prices') && mobile.doc.querySelectorAll('#pricing article').length === 4);
+  check('mobile home renders the same buying information', textOf(mobile.doc.body).includes('See how it works') && mobile.doc.querySelectorAll('#pricing article').length === 4);
   check('mobile navigation is available', mobile.doc.querySelector('button[aria-controls="mobile-nav-drawer"]'));
   check('mobile projects do not depend on orbit scrolling', !mobile.doc.querySelector('[data-project-orbit]'));
 

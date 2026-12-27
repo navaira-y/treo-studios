@@ -6,7 +6,6 @@ import { openBookingModal } from '../utils/booking';
 interface FooterProps { onNavigate: (page: string) => void; }
 
 const FOOTER_LINKS = [
-  ['Services', '/services'],
   ['Projects', '/projects'],
   ['About', '/about'],
   ['Contact', '/contact'],

@@ -8,7 +8,6 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  { label: 'Services', path: '/services' },
   { label: 'Projects', path: '/projects' },
   { label: 'About', path: '/about' },
   { label: 'Contact', path: '/contact' },

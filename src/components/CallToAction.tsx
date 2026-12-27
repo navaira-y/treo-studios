@@ -25,7 +25,6 @@ export const CallToAction: React.FC<CallToActionProps> = ({
         <p>{body}</p>
         <p className="treo-final-note">{SITE.responsePromise} You can ask questions before deciding whether to proceed.</p>
         <div className="treo-final-secondary">
-          <button type="button" onClick={() => onNavigate('/services')}>See services and starting prices</button>
           <button type="button" onClick={openWhatsAppModal}>Prefer WhatsApp?</button>
         </div>
       </div>

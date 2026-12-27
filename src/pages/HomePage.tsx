@@ -210,9 +210,9 @@ const FaqAccordion: React.FC = () => {
 };
 
 export const HomePage: React.FC<{ onNavigate: (page: string) => void }> = ({ onNavigate }) => {
-  const showPricing = () => {
+  const showProcess = () => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    document.getElementById('pricing')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+    document.getElementById('process')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
   };
 
   return (
@@ -230,9 +230,9 @@ export const HomePage: React.FC<{ onNavigate: (page: string) => void }> = ({ onN
             <p className="treo-hero-v2-copy">Tell us what is not working. We listen first, explain the options in plain language and agree scope and fixed price before we build.</p>
             <div className="treo-hero-actions">
               <button type="button" className="treo-button treo-button-peach" onClick={openBookingModal}>Book a free intro call <ArrowUpRight size={17} aria-hidden="true" /></button>
-              <button type="button" className="treo-button treo-button-dark" onClick={showPricing}>See starting prices <ArrowRight size={17} aria-hidden="true" /></button>
+              <button type="button" className="treo-button treo-button-dark" onClick={showProcess}>See how it works <ArrowRight size={17} aria-hidden="true" /></button>
             </div>
-            <p className="treo-hero-note">A rough idea is enough. {SITE.responsePromise}</p>
+            <p className="treo-hero-note">For growing businesses that need a website, software or AI that actually fits how they work. We understand the business first, agree scope and fixed price in writing, and only build what helps. A rough idea is enough, and there is no pressure to proceed.</p>
             <div className="treo-gears" aria-hidden="true">
               <span className="treo-settings-gear gear-left"><Settings size={340} strokeWidth={0.7} /></span>
               <span className="treo-settings-gear gear-right"><Settings size={340} strokeWidth={0.7} /></span>
@@ -244,11 +244,6 @@ export const HomePage: React.FC<{ onNavigate: (page: string) => void }> = ({ onN
         <ProcessRail />
         <div id="services" className="scroll-mt-24">
           <Pricing />
-          <div className="studio-container treo-services-link">
-            <button type="button" onClick={() => onNavigate('/services')}>
-              Compare services and scope in detail <ArrowRight size={16} aria-hidden="true" />
-            </button>
-          </div>
         </div>
         <ExamplesTeaser onNavigate={onNavigate} />
         <FaqAccordion />
