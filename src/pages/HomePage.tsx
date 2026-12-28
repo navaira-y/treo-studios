@@ -232,7 +232,7 @@ export const HomePage: React.FC<{ onNavigate: (page: string) => void }> = ({ onN
               <button type="button" className="treo-button treo-button-peach" onClick={openBookingModal}>Book a free intro call <ArrowUpRight size={17} aria-hidden="true" /></button>
               <button type="button" className="treo-button treo-button-dark" onClick={showProcess}>See how it works <ArrowRight size={17} aria-hidden="true" /></button>
             </div>
-            <p className="treo-hero-note">For growing businesses that need a website, software or AI that actually fits how they work. We understand the business first, agree scope and fixed price in writing, and only build what helps. A rough idea is enough, and there is no pressure to proceed.</p>
+            <p className="treo-hero-note">A rough idea is enough. No pressure to proceed.</p>
             <div className="treo-hero-auto" aria-hidden="true">
               <svg viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice">
                 <path className="auto-wire" d="M60 430 C300 430 320 150 560 150 C800 150 820 380 1140 380" />
