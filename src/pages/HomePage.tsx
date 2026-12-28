@@ -145,22 +145,55 @@ const Promises: React.FC = () => (
 );
 
 const ExamplesTeaser: React.FC<{ onNavigate: (page: string) => void }> = ({ onNavigate }) => (
-  <section className="treo-section treo-examples" aria-labelledby="examples-heading">
-    <div className="studio-container treo-examples-grid">
-      <div>
-        <span className="editorial-kicker">EXAMPLES</span>
-        <h2 id="examples-heading">See the kind of work Treo builds.</h2>
-        <p>Explore interface examples for retail operations, learning tools and customer journeys. Previews are illustrative and sample data is labelled where it is used.</p>
-        <button type="button" className="treo-button treo-button-dark" onClick={() => onNavigate('/projects')}>
-          View project examples <ArrowRight size={17} aria-hidden="true" />
-        </button>
-      </div>
-      <div className="treo-example-stack treo-example-pro" aria-hidden="true">
-        <figure><img src="/assets/projects/valery-screen.webp" alt="" /><figcaption><span>Valery Residences</span><small>Property website · enquiry journey</small></figcaption></figure>
-        <figure><img src="/assets/projects/aceltadmin-screen.webp" alt="" /><figcaption><span>ACELT Admin</span><small>Operations software · learner management</small></figcaption></figure>
-        <figure><img src="/assets/projects/pharmacore-screen.webp" alt="" /><figcaption><span>PharmaCore</span><small>Retail system · stock and sales</small></figcaption></figure>
+  <section className="treo-projects" aria-labelledby="examples-heading">
+    <div className="treo-projects-top">
+      <span className="treo-projects-eyebrow">SELECTED WORK</span>
+      <div className="treo-projects-badge" aria-hidden="true">SELECTED<br />WORK<br />• TREO •</div>
+      <h2 id="examples-heading">Work we are<br />proud <em>of.</em></h2>
+      <p>Real screens from real builds. Each one replaced a mess of messages, spreadsheets and memory with one calm place to run the job.</p>
+    </div>
+    <div className="treo-projects-wave">
+      <div className="treo-projects-cards">
+        <article className="treo-project-card card-orange">
+          <div className="treo-project-screen" aria-hidden="true">
+            <div className="tp-bar"><span>Valery · Book a visit</span><b>Open</b></div>
+            <div className="tp-slots"><span>9:00</span><span className="picked">10:30</span><span>12:00</span><span>1:15</span><span>2:30</span><span>4:00</span></div>
+            <div className="tp-cta">Confirm booking</div>
+            <div className="tp-toast"><span>✓</span><span><b>Booked for 10:30</b><small>Confirmation sent to the customer</small></span></div>
+          </div>
+          <div className="tp-meta"><span className="tp-chip">Custom software</span><h3>Valery</h3><p>Customers book themselves in. Nobody plays phone tag.</p></div>
+          <button type="button" className="tp-arrow" aria-label="View Valery project" onClick={() => onNavigate('/project/valery-residences')}>↗</button>
+        </article>
+        <article className="treo-project-card card-cream">
+          <div className="treo-project-screen" aria-hidden="true">
+            <div className="tp-bar"><span>ACELT · Today</span><b>Live</b></div>
+            <div className="tp-timetable">
+              <time>09:00</time><div className="tp-lesson">English A2<small>Room 2 · 14 students</small></div>
+              <time>10:30</time><div className="tp-lesson hot">Speaking club<small>Reminder sent to 18 students</small></div>
+              <time>12:00</time><div className="tp-lesson">Kids phonics<small>Room 1 · 11 students</small></div>
+            </div>
+          </div>
+          <div className="tp-meta"><span className="tp-chip">Software + automation</span><h3>ACELT Admin</h3><p>The timetable runs the reminders. Staff just teach.</p></div>
+          <button type="button" className="tp-arrow" aria-label="View ACELT Admin project" onClick={() => onNavigate('/project/acelt-admin')}>↗</button>
+        </article>
+        <article className="treo-project-card card-petrol">
+          <div className="treo-project-screen" aria-hidden="true">
+            <div className="tp-bar"><span>PharmaCore · Reorder</span><b>Ready</b></div>
+            <div className="tp-order">
+              <div className="tp-row"><span>Paracetamol 500mg</span><span>× 40</span></div>
+              <div className="tp-row"><span>Vitamin D3</span><span>× 24</span></div>
+              <div className="tp-row"><span>Gloves, box</span><span>× 12</span></div>
+              <div className="tp-total"><span>Order total</span><span>£486</span></div>
+              <div className="tp-approve"><span>Review</span><span className="yes">Approve order</span></div>
+            </div>
+          </div>
+          <div className="tp-meta"><span className="tp-chip">Custom software</span><h3>PharmaCore</h3><p>Low stock becomes a ready order. One tap approves it.</p></div>
+          <button type="button" className="tp-arrow" aria-label="View PharmaCore project" onClick={() => onNavigate('/project/pharmacore-pos')}>↗</button>
+        </article>
       </div>
     </div>
+    <div className="treo-projects-marquee" aria-hidden="true"><span>WEBSITES ✕ CUSTOM SOFTWARE ✕ AI AUTOMATION ✕ WEBSITES ✕ CUSTOM SOFTWARE ✕ AI AUTOMATION ✕&nbsp;</span></div>
+    <p className="treo-projects-note">Screens shown with sample data. <button type="button" onClick={() => onNavigate('/projects')}>See all projects</button></p>
   </section>
 );
 
