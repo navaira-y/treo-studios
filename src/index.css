@@ -1878,3 +1878,10 @@ body,.treo-app,.treo-page,.treo-home,.treo-hero-v2,.treo-services-journey,.treo-
 @keyframes autoFloat{from{transform:translateY(-6px)}to{transform:translateY(8px)}}
 .treo-hero-v2-inner{position:relative;z-index:2}
 @media(max-width:900px){.auto-chip{display:none}.chip-1,.chip-3{display:block}}
+
+.treo-hero-note{max-width:640px;margin-left:auto;margin-right:auto;line-height:1.65}
+.chip-2{left:auto;right:34%;top:9%}
+.chip-5{left:6%;top:15%}
+
+/* Phone services: journey must size to content, not the desktop 560vh pin travel */
+@media(max-width:900px){.treo-wire-journey{height:auto}}

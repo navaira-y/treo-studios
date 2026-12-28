@@ -17,6 +17,7 @@ import { BOOKING_EVENT } from './utils/booking';
 const SITE_URL = 'https://treo-studios.com';
 const PAGE_COPY: Record<string, { title: string; description: string }> = {
   '/': { title: 'Websites, software & AI for growing businesses', description: 'Treo Studios plans, designs and builds websites, custom software and AI automation for growing businesses in the UK, US and Australia.' },
+  '/services': { title: 'Websites, software & AI for growing businesses', description: 'Treo Studios plans, designs and builds websites, custom software and AI automation for growing businesses.' },
   '/projects': { title: 'Selected projects', description: 'Explore Treo Studios project examples, customer journeys and business workflows.' },
   '/about': { title: 'About Treo Studios', description: 'A software and AI studio for growing businesses. Clear scope, fixed quotes and working handovers.' },
   '/contact': { title: 'Contact Treo Studios', description: 'Book a free intro call or send Treo Studios a project enquiry.' },
