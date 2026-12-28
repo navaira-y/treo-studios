@@ -1886,3 +1886,5 @@ body,.treo-app,.treo-page,.treo-home,.treo-hero-v2,.treo-services-journey,.treo-
 /* Phone services: journey must size to content, not the desktop 560vh pin travel */
 @media(max-width:900px){.treo-wire-journey{height:auto}}
 .chip-2{left:46%;right:auto;top:5%}
+.chip-2{left:auto;right:4%;top:7%}
+.chip-4{right:20%;top:18%}
