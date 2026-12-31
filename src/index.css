@@ -1944,3 +1944,59 @@ body,.treo-app,.treo-page,.treo-home,.treo-hero-v2,.treo-services-journey,.treo-
 .treo-project-card.card-petrol{margin-left:-8px}
 .tp-meta{padding-left:22px}
 @media(max-width:900px){.treo-project-card.card-orange{transform:rotate(-1.5deg)}.treo-project-card.card-petrol{transform:rotate(1.5deg)}}
+
+/* Mobile rescue: phone layout rebuilt */
+@media(max-width:900px){
+html,body{overflow-x:hidden!important;max-width:100vw}
+img,svg{max-width:100%}
+.treo-hero-v2{padding:96px 0 56px!important}
+.treo-hero-v2-inner{padding-inline:20px!important}
+.treo-hero-eyebrow{font-size:.62rem!important;letter-spacing:.12em;line-height:1.7;display:block}
+.treo-hero-v2 h1{font-size:clamp(2.9rem,14.5vw,4.4rem)!important;line-height:.92!important}
+.treo-hero-v2-copy{font-size:1.05rem!important;line-height:1.6}
+.treo-hero-actions{display:grid!important;grid-template-columns:1fr!important;gap:12px!important}
+.treo-hero-actions .treo-button{width:100%;justify-content:center;padding:17px 20px}
+.auto-chip{display:none!important}
+.treo-hero-note{font-size:.95rem}
+.treo-manifesto-v2{height:340vh!important}
+.treo-manifesto-v2-text{width:92vw!important;font-size:clamp(1.55rem,7.4vw,2.2rem)!important;line-height:1.25!important}
+.treo-manifesto-sticker{font-size:.72rem!important;padding:8px 12px!important;max-width:62vw}
+.treo-process-card{grid-template-columns:1fr!important;min-height:0!important;border-radius:26px!important}
+.treo-process-copy{padding:30px 24px!important}
+.treo-process-stage{padding:24px 18px 32px!important}
+.treo-wire-journey{height:auto!important}
+.treo-wire-stage{position:static!important;min-height:0!important;padding:64px 20px 24px!important}
+.treo-wire-head h2{font-size:2.1rem!important;line-height:1.05}
+.treo-wire-body{display:block!important;margin-top:26px!important}
+.treo-wire-slot{min-height:0!important;display:grid!important;gap:52px!important;padding-left:0!important}
+.treo-wire-rule{display:none!important}
+.treo-wire-item{position:static!important;opacity:1!important;transform:none!important;pointer-events:auto!important}
+.treo-wire-item li{opacity:1!important;transform:none!important}
+.treo-wire-item h3{font-size:1.9rem!important}
+.svc-stage{min-height:0!important;margin-top:36px}
+.svc-diagram{transform:none!important;padding:20px!important;border-radius:22px!important;width:100%!important}
+.svc-slots{grid-template-columns:repeat(2,1fr)!important}
+.svc-kpis{grid-template-columns:repeat(3,1fr)!important;gap:8px!important}
+.svc-kpis div{padding:11px!important}.svc-kpis strong{font-size:1.25rem!important}
+.svc-board{grid-template-columns:1fr!important}
+.svc-msg{max-width:92%!important}
+.svc-plan-foot,.svc-ai-foot{flex-direction:column;align-items:flex-start!important;gap:6px!important}
+.treo-services-end{padding:34px 20px 64px!important;text-align:left!important}
+.treo-projects-top{padding:64px 20px 24px!important}
+.treo-projects-top h2{font-size:clamp(2.6rem,13vw,3.8rem)!important}
+.treo-projects-wave{padding:52px 16px 64px!important;border-radius:36px 36px 0 0!important}
+.treo-projects-cards{flex-direction:column!important;align-items:center!important;gap:40px!important}
+.treo-project-card{width:min(100%,430px)!important;height:auto!important;margin:0!important;padding:14px!important;border-radius:32px!important}
+.treo-project-card.card-orange{transform:rotate(-1.5deg)!important}
+.treo-project-card.card-petrol{transform:rotate(1.5deg)!important}
+.treo-project-screen{height:auto!important;min-height:0!important;padding:19px!important;border-radius:22px!important}
+.tp-slots{grid-template-columns:repeat(3,1fr)!important;gap:8px!important}
+.tp-slots span{padding:12px 2px!important}
+.tp-meta{padding:22px 8px 64px!important}
+.tp-meta h3{font-size:2rem!important}
+.treo-projects-marquee{font-size:1.25rem!important;padding:14px 0!important}
+.faq-editorial-grid{grid-template-columns:1fr!important;gap:28px!important}
+.treo-final-grid{grid-template-columns:1fr!important;gap:30px!important}
+.footer-top,.footer-middle{grid-template-columns:1fr!important;gap:28px!important}
+.footer-wordmark{font-size:clamp(4rem,22vw,7rem)!important}
+}
