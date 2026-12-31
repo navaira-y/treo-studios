@@ -2000,3 +2000,43 @@ img,svg{max-width:100%}
 .footer-top,.footer-middle{grid-template-columns:1fr!important;gap:28px!important}
 .footer-wordmark{font-size:clamp(4rem,22vw,7rem)!important}
 }
+
+/* Mobile animations ON */
+@media(max-width:900px){
+.auto-chip.chip-1,.auto-chip.chip-3{display:block!important;font-size:.6rem;padding:7px 11px}
+.chip-1{left:4%!important;bottom:6%!important}
+.chip-3{right:4%!important;bottom:6%!important}
+/* Services: pinned stage, diagram top, one service slot below, scroll swaps */
+.treo-wire-journey{height:460vh!important}
+.treo-wire-stage{position:sticky!important;top:0!important;height:100dvh!important;min-height:100dvh!important;padding:76px 20px 18px!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;overflow:hidden}
+.treo-wire-head h2{font-size:1.85rem!important}
+.treo-wire-head p{display:none!important}
+.treo-wire-body{display:flex!important;flex-direction:column!important;gap:14px!important;margin-top:16px!important;flex:1;min-height:0}
+.svc-stage{order:-1;margin-top:0!important;min-height:0!important}
+.svc-diagram{padding:16px!important;border-radius:20px!important}
+.svc-bar{padding-bottom:10px!important}
+.svc-plan-row{padding:10px 2px!important}
+.svc-slots{grid-template-columns:repeat(3,1fr)!important;margin:12px 0!important}
+.svc-slots span{padding:10px 2px!important}
+.svc-store-cta{padding:12px!important}
+.svc-toast{padding:11px 13px!important;margin-top:11px!important}
+.svc-msg{margin-top:10px!important;padding:10px 13px!important}
+.svc-kpis{margin:12px 0!important}
+.svc-board{display:none!important}
+.tp-order{margin-top:12px!important}
+.treo-wire-slot{position:relative!important;display:block!important;min-height:300px!important;flex:1}
+.treo-wire-item{position:absolute!important;inset:0 0 auto 0!important;opacity:0!important;transform:translateY(44px)!important;pointer-events:none!important;transition:opacity .45s ease,transform .45s ease!important}
+.treo-wire-item.is-active{opacity:1!important;transform:none!important;pointer-events:auto!important}
+.treo-wire-item.is-past{opacity:0!important;transform:translateY(-44px)!important}
+.treo-wire-item li{opacity:0!important;transform:translateY(8px)!important}
+.treo-wire-item.is-active li{opacity:1!important;transform:none!important}
+.treo-wire-item h3{font-size:1.65rem!important;margin:4px 0!important}
+.treo-wire-item ul{gap:6px!important;margin:10px 0!important}
+.treo-wire-price{margin-top:12px!important}
+.treo-wire-scope{display:none!important}
+/* Process cards sticky-stack on phone */
+.treo-process-card{position:sticky!important;top:84px!important}
+/* Project cards rise and straighten as they enter */
+.treo-project-card{animation:tpRise linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+@keyframes tpRise{from{opacity:.25;translate:0 70px}to{opacity:1;translate:0 0}}
+}
