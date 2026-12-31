@@ -1940,3 +1940,7 @@ body,.treo-app,.treo-page,.treo-home,.treo-hero-v2,.treo-services-journey,.treo-
 .treo-projects-note{text-align:center;color:#7d97a0;padding:44px}
 .treo-projects-note button{background:none;border:none;color:#14607a;font-weight:800;text-decoration:underline;cursor:pointer;font-size:1rem}
 @media(max-width:900px){.treo-projects-cards{flex-direction:column;align-items:center;gap:36px}.treo-project-card{margin:0!important;width:100%;height:auto}.treo-projects-badge{display:none}}
+.treo-project-card.card-orange{margin-right:-8px}
+.treo-project-card.card-petrol{margin-left:-8px}
+.tp-meta{padding-left:22px}
+@media(max-width:900px){.treo-project-card.card-orange{transform:rotate(-1.5deg)}.treo-project-card.card-petrol{transform:rotate(1.5deg)}}
