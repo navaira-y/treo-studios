@@ -2048,3 +2048,7 @@ body,.treo-app,.treo-page,.treo-home,.treo-hero-v2,.treo-manifesto-v2,.treo-proc
 .ui-rows span{background:#fbf7ee}
 .treo-flow-browser-bar span{background:#fbf7ee}
 .treo-wave-point{border-color:#fbf7ee}
+
+/* QA fixes 2027-01-01 */
+.treo-project-card.card-petrol .tp-meta h3,.treo-project-card.card-petrol .tp-meta p{color:#fff}
+.treo-projects-top h2{letter-spacing:-.02em;word-spacing:.12em}

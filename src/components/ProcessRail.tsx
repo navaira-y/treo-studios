@@ -13,7 +13,7 @@ const Diagram: React.FC<{ index: number }> = ({ index }) => {
     <div className="treo-flow treo-flow-understand" aria-hidden="true">
       <div className="treo-flow-sources">
         <span><MessageCircle size={15} /> Messages waiting</span>
-        <span><FileSpreadsheet size={15} /> Spreadsheet, version 7</span>
+        <span><FileSpreadsheet size={15} /> Spreadsheet, version 12</span>
         <span><StickyNote size={15} /> Sticky notes and chasing</span>
       </div>
       <svg className="treo-flow-lines" viewBox="0 0 120 220" preserveAspectRatio="none"><path d="M0 30 C60 30 60 110 120 110" /><path d="M0 110 L120 110" /><path d="M0 190 C60 190 60 110 120 110" /></svg>
