@@ -44,35 +44,35 @@ const PROMISES = [
 const FAQ_ITEMS = [
   {
     q: 'What does a project cost?',
-    a: 'Starting prices in AUD are listed with the services. After a free intro call, we agree the scope and give you a fixed quote in writing before work begins.',
+    a: 'Starting prices in USD are listed with the services. Then a fixed quote in writing before work begins.',
   },
   {
     q: 'What if we know the problem, but not the solution?',
-    a: 'You do not need a technical brief. Bring the task that takes too long, the information that gets lost, or the experience you want to improve. Planning can define a useful first version and the honest options around it.',
+    a: 'No technical brief needed. Bring the task that takes too long. Planning defines the first version.',
   },
   {
     q: 'Can you improve what we already use?',
-    a: 'Yes. We look at your existing website, tools and workflow before recommending changes. A connection, focused redesign or simpler setup may make more sense than replacing everything.',
+    a: 'Yes. Sometimes a connection or simpler setup beats replacing everything. We will say so.',
   },
   {
     q: 'What could AI do for our business?',
-    a: 'AI can help answer routine enquiries, pull information from documents, search company knowledge and prepare follow-ups. We agree what data it can see before connecting anything, and a person reviews important outputs.',
+    a: 'Routine enquiries, documents, follow-ups. We agree what data it can see first, and a person reviews important outputs.',
   },
   {
     q: 'Who owns the finished work?',
-    a: 'The delivered website, system and content are yours under the written proposal. Handover and training are included. Any third-party licences are listed in the scope.',
+    a: 'Yours, under the written proposal. Handover and training included.',
   },
   {
     q: 'What happens after launch?',
-    a: 'We test the agreed journeys and provide handover and training. Support, maintenance, running costs and any ongoing changes are scoped and priced in writing before launch.',
+    a: 'Testing, handover, training. Support and running costs are priced in writing before launch.',
   },
   {
     q: 'Can we take our time to decide?',
-    a: 'Yes. You can ask questions and review the written proposal before deciding whether to proceed. There is no pressure to say yes on the first call.',
+    a: 'Yes. Review the proposal, take your time. No pressure on the first call.',
   },
   {
     q: 'What do you need from us to start?',
-    a: 'One person who can explain the business and the work, access to any existing tools we need, and feedback on working versions. You do not need to prepare a technical specification.',
+    a: 'One person who knows the work, access to your tools, honest feedback. That is it.',
   },
 ];
 
@@ -150,7 +150,7 @@ const ExamplesTeaser: React.FC<{ onNavigate: (page: string) => void }> = ({ onNa
       <span className="treo-projects-eyebrow">SELECTED WORK</span>
       <div className="treo-projects-badge" aria-hidden="true">SELECTED<br />WORK<br />• TREO •</div>
       <h2 id="examples-heading">Work we are<br />proud <em>of.</em></h2>
-      <p>Real screens from real builds. Each one replaced a mess of messages, spreadsheets and memory with one calm place to run the job.</p>
+      <p>Real screens, sample data. Each replaced messages, spreadsheets and memory with one calm place.</p>
     </div>
     <div className="treo-projects-wave">
       <div className="treo-projects-cards">
@@ -260,7 +260,7 @@ export const HomePage: React.FC<{ onNavigate: (page: string) => void }> = ({ onN
               <span className="treo-hero-outline">We build</span>
               <span>what helps<em>.</em></span>
             </h1>
-            <p className="treo-hero-v2-copy">Tell us what is not working. We listen first, explain the options in plain language and agree scope and fixed price before we build.</p>
+            <p className="treo-hero-v2-copy">Tell us what is not working. We sort the options, agree scope and fixed price, then build.</p>
             <div className="treo-hero-actions">
               <button type="button" className="treo-button treo-button-peach" onClick={openBookingModal}>Book a free intro call <ArrowUpRight size={17} aria-hidden="true" /></button>
               <button type="button" className="treo-button treo-button-dark" onClick={showProcess}>See how it works <ArrowRight size={17} aria-hidden="true" /></button>

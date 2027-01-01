@@ -2,10 +2,10 @@ import React from 'react';
 import { ArrowRight, Check, MessageCircle, FileSpreadsheet, StickyNote, KeyRound, MonitorCheck, MessagesSquare, ClipboardCheck } from 'lucide-react';
 
 const STEPS = [
-  { word: 'Understand', title: 'Tell us what is not working.', body: 'Bring the problem in your own words. We look at your tools, your messages and how your team works today, then name the one problem worth solving first.', features: ['Your current tools, reviewed', 'Where work gets stuck', 'What your team repeats daily', 'Honest advice if simpler fits'], output: 'A clear problem to solve', tone: 'peach' },
-  { word: 'Plan', title: 'Agree the first version.', body: 'You see the scope, the fixed price and what can wait, in writing, before any building starts. Nothing begins until the plan makes sense to you.', features: ['Written scope, plain language', 'Fixed price agreed upfront', 'What can wait, listed clearly', 'No pressure to proceed'], output: 'Written plan and fixed quote', tone: 'mint' },
-  { word: 'Build', title: 'See it working, then shape it.', body: 'You try each version as it is built and tell us what to change before we go further. AI parts are checked by a person, not left to guess.', features: ['Working versions to try', 'Your feedback, built in', 'AI checked by a person', 'Changes agreed before they happen'], output: 'Working version to review', tone: 'sand' },
-  { word: 'Launch', title: 'Test, hand over and support.', body: 'We test the journeys your customers actually take, walk your team through the system, and hand over the keys. The work, accounts and data are yours.', features: ['Real customer journeys tested', 'Your team walked through it', 'You own the work and accounts', 'Support agreed in writing'], output: 'Checked build and training', tone: 'teal' },
+  { word: 'Understand', title: 'Tell us what is not working.', body: 'Bring the problem in your own words. We find the one thing worth fixing first.', features: ['Your current tools, reviewed', 'Where work gets stuck', 'What your team repeats daily', 'Honest advice if simpler fits'], output: 'A clear problem to solve', tone: 'peach' },
+  { word: 'Plan', title: 'Agree the first version.', body: 'Scope, fixed price, what can wait. In writing, before anything is built.', features: ['Written scope, plain language', 'Fixed price agreed upfront', 'What can wait, listed clearly', 'No pressure to proceed'], output: 'Written plan and fixed quote', tone: 'mint' },
+  { word: 'Build', title: 'See it working, then shape it.', body: 'Try each version as it is built. Tell us what to change. AI gets checked by a person.', features: ['Working versions to try', 'Your feedback, built in', 'AI checked by a person', 'Changes agreed before they happen'], output: 'Working version to review', tone: 'sand' },
+  { word: 'Launch', title: 'Test, hand over and support.', body: 'We test real customer journeys, train your team, hand over the keys. Yours, not ours.', features: ['Real customer journeys tested', 'Your team walked through it', 'You own the work and accounts', 'Support agreed in writing'], output: 'Checked build and training', tone: 'teal' },
 ];
 
 const Diagram: React.FC<{ index: number }> = ({ index }) => {
@@ -64,7 +64,7 @@ export const ProcessRail: React.FC = () => (
       <div className="treo-section-head">
         <span className="editorial-kicker">HOW WORKING WITH TREO WORKS</span>
         <h2 id="process-heading">Everything around your work, handled.</h2>
-        <p>No technical brief, no pressure and no building before the plan makes sense. Four steps, each one visible, each one leaving something in your hands.</p>
+        <p>Four steps, each leaving something in your hands. Spreadsheet v12, we see you.</p>
       </div>
       <ol className="treo-process-grid">
         {STEPS.map((step, index) => (
@@ -82,7 +82,7 @@ export const ProcessRail: React.FC = () => (
           </li>
         ))}
       </ol>
-      <p className="treo-process-note"><ArrowRight size={16} aria-hidden="true" /> Questions and feedback are part of the process. Support, maintenance and ownership are agreed in writing before launch.</p>
+      <p className="treo-process-note"><ArrowRight size={16} aria-hidden="true" /> Support, maintenance and ownership, agreed in writing before launch.</p>
     </div>
   </section>
 );

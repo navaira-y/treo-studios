@@ -14,7 +14,7 @@ interface CallToActionProps {
 export const CallToAction: React.FC<CallToActionProps> = ({
   onNavigate,
   heading = 'Start with what is not working.',
-  body = 'A rough idea is enough. We will listen, ask useful questions and help you see the next step, with no polished brief required.',
+  body = 'Bring the mess. A rough idea is enough, we will help you see the next step.',
   onBook,
 }) => (
   <section className="treo-final-cta" data-closing-cta>

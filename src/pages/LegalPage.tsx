@@ -27,7 +27,7 @@ export const TermsPage: React.FC = () => (
       <p className="treo-legal-date">Last updated: 25 December 2026</p>
       <div className="treo-legal-copy">
         <p>Content on this site describes the services Treo Studios offers. Project examples marked as sample data or illustrative are examples of capability and approach, not client results or measured performance claims.</p>
-        <p>Prices shown are starting points in AUD. A fixed quote for your project is agreed in writing before work begins and is the price that applies to the agreed scope.</p>
+        <p>Prices shown are starting points in USD. A fixed quote for your project is agreed in writing before work begins and is the price that applies to the agreed scope.</p>
         <p>Work is delivered under a written proposal covering scope, payment stages, ownership of the delivered work, third-party licences, support and maintenance. Nothing on this site creates a contract until a proposal is accepted.</p>
         <p>Questions about these terms: {SITE.email}.</p>
       </div>

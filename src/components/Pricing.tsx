@@ -81,7 +81,7 @@ export const Pricing: React.FC<PricingProps> = ({ detailed = false }) => {
           <div className="treo-wire-head">
             <span className="treo-services-eyebrow">OUR SERVICES</span>
             <h2 id="pricing-heading">Pick the work. Know the price.</h2>
-            <p>Four ways to start. Each one leaves something in your hands.</p>
+            <p>Four ways in. Prices upfront, quote in writing. No hourly meter running.</p>
           </div>
           <div className="treo-wire-body">
             <div className="treo-wire-slot">
@@ -96,7 +96,7 @@ export const Pricing: React.FC<PricingProps> = ({ detailed = false }) => {
                       <li key={item} style={{ transitionDelay: `${j * 90}ms` }}><Check size={15} aria-hidden="true" />{item}</li>
                     ))}
                   </ul>
-                  <p className="treo-wire-price"><span>From {tier.from} AUD</span><small>fixed quote in writing before we build</small></p>
+                  <p className="treo-wire-price"><span>From {tier.from} USD</span><small>fixed quote in writing before we build</small></p>
                   <p className="treo-wire-scope">Bigger work is planned and quoted separately, before you commit.</p>
                 </article>
               ))}
@@ -108,7 +108,7 @@ export const Pricing: React.FC<PricingProps> = ({ detailed = false }) => {
         </div>
       </div>
       <div className="treo-services-end">
-        <p>Scope and fixed price are agreed in writing before we build. No hourly billing and no surprise extras.</p>
+        <p>Fixed price in writing before we build. That is the whole pricing trick.</p>
         <button type="button" className="treo-button treo-button-peach" onClick={openBookingModal}>Book a free intro call <ArrowUpRight size={17} aria-hidden="true" /></button>
       </div>
     </section>

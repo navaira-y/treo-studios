@@ -32,7 +32,7 @@ const check = (label, condition, detail = '') => {
   check('booking popup explains the 24 hour preparation rule', textOf(home.doc.querySelector('[role="dialog"]')).includes('book at least 24 hours ahead') && textOf(home.doc.querySelector('[role="dialog"]')).includes('go through your business and understand it'));
   click(home.doc.querySelector('button[aria-label="Close booking popup"]'), home.window);
   await wait(80);
-  check('services and starting prices are present without timelines', home.doc.querySelector('#services') && home.doc.querySelector('#pricing') && homeText.includes('$950') && homeText.includes('$2,900') && homeText.includes('$3,500') && homeText.includes('$6,500') && !homeText.includes('weeks'));
+  check('services and starting prices are present without timelines', home.doc.querySelector('#services') && home.doc.querySelector('#pricing') && homeText.includes('$650') && homeText.includes('$1,950') && homeText.includes('$2,450') && homeText.includes('$4,500') && homeText.includes('USD') && !homeText.includes('AUD') && !homeText.includes('weeks'));
   check('process includes client outputs without durations', homeText.includes('You receive:') && homeText.includes('Written plan and fixed quote') && !homeText.includes('weeks'));
   check('home makes the first step approachable', homeText.includes('A rough idea is enough') && homeText.includes('Grow your business') && !homeText.includes('A CLEAR NEXT STEP'));
   const aiQuestion = [...home.doc.querySelectorAll('.faq-question')].find(button => button.textContent.includes('What could AI do'));
@@ -45,7 +45,7 @@ const check = (label, condition, detail = '') => {
 
   const services = await render('/services');
   const servicesText = textOf(services.doc.body);
-  check('services page has four scoped offers and prices', services.doc.querySelectorAll('#pricing article').length === 4 && servicesText.includes('Bigger work is planned and quoted separately') && !servicesText.includes('What is not included') && servicesText.includes('$950') && servicesText.includes('$6,500'));
+  check('services page has four scoped offers and prices', services.doc.querySelectorAll('#pricing article').length === 4 && servicesText.includes('Bigger work is planned and quoted separately') && !servicesText.includes('What is not included') && servicesText.includes('$650') && servicesText.includes('$4,500'));
   check('services address lands on homepage services', services.doc.querySelector('[data-scroll-line="services"] .svc-diagram') && !servicesText.includes('weeks') && !servicesText.includes('—'));
 
   const projects = await render('/projects');
